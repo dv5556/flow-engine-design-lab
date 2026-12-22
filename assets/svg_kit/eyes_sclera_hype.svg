@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="70" viewBox="0 0 140 70">
+  <title>Sclera Eyes — Hype Final Minute</title>
+  <!-- Left wide sparkling eye -->
+  <g id="sclera-hype-left">
+    <ellipse cx="42" cy="41" rx="20" ry="21" fill="#FFFFFF" stroke="#2A1610" stroke-width="4"/>
+    <circle cx="44" cy="41" r="10.5" fill="#23120D"/>
+    <circle cx="39.5" cy="35.5" r="4.2" fill="#FFFFFF"/>
+    <circle cx="48.5" cy="45.5" r="2" fill="#FFFFFF"/>
+  </g>
+  <!-- Right wide sparkling eye -->
+  <g id="sclera-hype-right">
+    <ellipse cx="98" cy="41" rx="20" ry="21" fill="#FFFFFF" stroke="#2A1610" stroke-width="4"/>
+    <circle cx="96" cy="41" r="10.5" fill="#23120D"/>
+    <circle cx="91.5" cy="35.5" r="4.2" fill="#FFFFFF"/>
+    <circle cx="100.5" cy="45.5" r="2" fill="#FFFFFF"/>
+  </g>
+  <!-- Fired-up raised eyebrows -->
+  <path id="brow-hype-left" d="M18 14 L58 21" fill="none" stroke="#2A1610" stroke-width="6" stroke-linecap="round"/>
+  <path id="brow-hype-right" d="M122 14 L82 21" fill="none" stroke="#2A1610" stroke-width="6" stroke-linecap="round"/>
+  <!-- Effort sweat drop -->
+  <path id="sweat-drop" d="M126 6 C126 6, 134 17, 134 23 C134 28, 130.4 31, 126 31 C121.6 31, 118 28, 118 23 C118 17, 126 6, 126 6 Z" fill="#68C8F5" stroke="#256D99" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="123.5" cy="21.5" rx="2" ry="4" transform="rotate(-18 123.5 21.5)" fill="#DDF5FF"/>
+</svg>

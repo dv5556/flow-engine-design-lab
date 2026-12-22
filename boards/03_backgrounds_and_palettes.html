@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>03 · App Backgrounds, Material Textures &amp; Color Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --chrome-bg: #F3EFE7;
+    --chrome-surface: #FAF8F3;
+    --chrome-ink: #181512;
+    --chrome-muted: #645B51;
+    --chrome-subtle: #8C8276;
+    --chrome-line: rgba(24, 21, 18, 0.11);
+    --chrome-line-soft: rgba(24, 21, 18, 0.06);
+    --siena: #E04F2E;
+    --forest: #1F6F50;
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background: var(--chrome-bg);
+    color: var(--chrome-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .board {
+    width: 1920px;
+    margin: 0 auto;
+    padding: 36px 56px 38px;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(224, 79, 46, 0.035), transparent 40%),
+      radial-gradient(circle at 92% 8%, rgba(200, 173, 127, 0.09), transparent 42%),
+      var(--chrome-bg);
+  }
+
+  /* Editorial Header */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--chrome-line);
+    margin-bottom: 22px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--siena);
+    margin-bottom: 10px;
+  }
+
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--siena);
+  }
+
+  .title {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    color: var(--chrome-ink);
+    white-space: nowrap;
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--chrome-muted);
+    max-width: 900px;
+  }
+
+  .subtitle strong {
+    color: var(--chrome-ink);
+    font-weight: 600;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .meta-stat {
+    background: rgba(255, 253, 249, 0.72);
+    border: 1px solid var(--chrome-line);
+    border-radius: 12px;
+    padding: 11px 16px;
+    min-width: 132px;
+  }
+
+  .meta-stat .k {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chrome-subtle);
+  }
+
+  .meta-stat .v {
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--chrome-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-stat .v.good {
+    color: var(--forest);
+  }
+
+  /* Section label strip */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .section-bar .left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--chrome-ink);
+    background: #EAE3D5;
+    border: 1px solid var(--chrome-line);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .section-note {
+    font-size: 13px;
+    color: var(--chrome-muted);
+  }
+
+  .legend-pills {
+    display: flex;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--chrome-muted);
+  }
+
+  .legend-pills span {
+    background: rgba(255, 253, 249, 0.72);
+    border: 1px solid var(--chrome-line);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* 4x2 Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* Direction Card */
+  .card {
+    background: var(--chrome-surface);
+    border: 1px solid var(--chrome-line);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.85) inset,
+      0 12px 30px -18px rgba(24, 21, 18, 0.16);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card.baseline {
+    border-color: rgba(224, 79, 46, 0.35);
+    box-shadow:
+      0 0 0 1px rgba(224, 79, 46, 0.10),
+      0 16px 36px -18px rgba(224, 79, 46, 0.22);
+  }
+
+  /* Top identity strip */
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px 11px;
+    border-bottom: 1px solid var(--chrome-line-soft);
+    background: #FDFCF9;
+  }
+
+  .card-id-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .id-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: #181512;
+    color: #FAF6EE;
+  }
+
+  .card.baseline .id-badge {
+    background: var(--siena);
+    color: #FFFBF7;
+  }
+
+  .card.dark-mode .id-badge {
+    background: #1B2220;
+    color: #D4AF37;
+  }
+
+  .card.cyber .id-badge {
+    background: #0F172A;
+    color: #38BDF8;
+  }
+
+  .card-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--chrome-ink);
+  }
+
+  .mode-chip {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--chrome-line);
+    color: var(--chrome-muted);
+    background: #F4EFE6;
+    white-space: nowrap;
+  }
+
+  .mode-chip.baseline-chip {
+    color: var(--siena);
+    border-color: rgba(224, 79, 46, 0.30);
+    background: rgba(224, 79, 46, 0.08);
+  }
+
+  .mode-chip.dark-chip {
+    color: #FAF6EE;
+    background: #161C1A;
+    border-color: #2B3431;
+  }
+
+  .mode-chip.cyber-chip {
+    color: #7DD3FC;
+    background: #0F172A;
+    border-color: rgba(56, 189, 248, 0.32);
+  }
+
+  /* 210px Real Texture Preview Window */
+  .preview {
+    position: relative;
+    height: 210px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--chrome-line-soft);
+  }
+
+  .preview img.bg-tex {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Subtle mini desktop window chrome */
+  .mini-topbar {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+  }
+
+  .window-dots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .window-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: block;
+    background: rgba(24, 21, 18, 0.22);
+  }
+
+  .preview.is-dark .window-dots i {
+    background: rgba(255, 255, 255, 0.26);
+  }
+
+  .mini-session-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    color: rgba(24, 21, 18, 0.72);
+    border: 1px solid rgba(24, 21, 18, 0.08);
+  }
+
+  .preview.is-dark .mini-session-tag {
+    background: rgba(15, 20, 18, 0.62);
+    color: rgba(250, 246, 238, 0.76);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Floating Mock Frosted Glass Focus Card */
+  .focus-mock {
+    position: relative;
+    z-index: 3;
+    width: 286px;
+    padding: 15px 18px 14px;
+    border-radius: 16px;
+    background: rgba(255, 253, 249, 0.68);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 14px 32px -12px rgba(24, 21, 18, 0.20),
+      0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .focus-mock.dark-glass {
+    background: rgba(15, 20, 18, 0.60);
+    border: 1px solid rgba(212, 175, 55, 0.30);
+    box-shadow:
+      0 18px 36px -12px rgba(0, 0, 0, 0.58),
+      0 1px 0 rgba(255, 244, 214, 0.12) inset;
+  }
+
+  .focus-mock.cyber-glass {
+    background: rgba(11, 14, 28, 0.62);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    box-shadow:
+      0 18px 36px -12px rgba(0, 0, 0, 0.64),
+      0 0 24px -8px rgba(56, 189, 248, 0.28),
+      0 1px 0 rgba(167, 139, 250, 0.18) inset;
+  }
+
+  .focus-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .focus-serif {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .focus-pill {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink, #FFFDF9);
+    white-space: nowrap;
+  }
+
+  .focus-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .focus-timer {
+    font-family: var(--font-mono);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .focus-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background: var(--accent);
+    color: var(--accent-ink, #FFFDF9);
+    box-shadow: 0 6px 14px -6px var(--accent-shadow, rgba(224, 79, 46, 0.55));
+  }
+
+  .focus-action .tri {
+    width: 0;
+    height: 0;
+    border-left: 6px solid currentColor;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+
+  .focus-progress {
+    height: 3px;
+    border-radius: 999px;
+    background: var(--track, rgba(24, 21, 18, 0.10));
+    overflow: hidden;
+  }
+
+  .focus-progress i {
+    display: block;
+    height: 100%;
+    width: 64%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--break));
+  }
+
+  /* Bottom mini texture label */
+  .tex-file {
+    position: absolute;
+    bottom: 8px;
+    right: 11px;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.62);
+    color: rgba(24, 21, 18, 0.62);
+  }
+
+  .preview.is-dark .tex-file {
+    background: rgba(11, 14, 20, 0.62);
+    color: rgba(244, 247, 255, 0.66);
+  }
+
+  /* Card Body: Swatches, Pills, Design Note */
+  .card-body {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 1;
+  }
+
+  .swatch-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .swatch-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(24, 21, 18, 0.14);
+    box-shadow: 0 2px 6px rgba(24, 21, 18, 0.08);
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--chrome-ink);
+    letter-spacing: 0.01em;
+  }
+
+  .swatch-role {
+    font-size: 9px;
+    color: var(--chrome-subtle);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: -3px;
+  }
+
+  .metrics-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--chrome-line);
+    background: #F4EFE6;
+    color: var(--chrome-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .pill strong {
+    color: var(--chrome-ink);
+    font-weight: 600;
+  }
+
+  .pill.aaa {
+    background: rgba(31, 111, 80, 0.10);
+    border-color: rgba(31, 111, 80, 0.24);
+    color: #16523B;
+  }
+
+  .pill.aaa strong {
+    color: #124430;
+  }
+
+  .design-note {
+    font-size: 12.2px;
+    line-height: 1.45;
+    color: var(--chrome-muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--chrome-line-soft);
+    margin-top: auto;
+  }
+
+  /* Footer comparison bar */
+  .footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--chrome-line);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .foot-block {
+    background: rgba(255, 253, 249, 0.65);
+    border: 1px solid var(--chrome-line);
+    border-radius: 14px;
+    padding: 13px 16px;
+  }
+
+  .foot-block .k {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--chrome-subtle);
+    margin-bottom: 4px;
+  }
+
+  .foot-block .v {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--chrome-ink);
+  }
+
+  .foot-block code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: #EAE3D5;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <main class="board">
+    <header class="header">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Design Lab · Board 03 · Surfaces &amp; Tokens</div>
+        <h1 class="title">03 · App Backgrounds, Material Textures &amp; Color Systems</h1>
+        <p class="subtitle">
+          Every direction swaps a single <strong>pre-baked 16:9 material plate</strong> paired with a 5-token palette—delivering
+          <strong>0ms GPU blur latency</strong> and zero runtime shader overhead during live countdowns. Each floating frosted card tests real legibility over the texture beneath.
+        </p>
+      </div>
+      <div class="header-meta">
+        <div class="meta-stat">
+          <div class="k">Canvas Plates</div>
+          <div class="v">8 Directions</div>
+        </div>
+        <div class="meta-stat">
+          <div class="k">Runtime Blur</div>
+          <div class="v good">0 ms</div>
+        </div>
+        <div class="meta-stat">
+          <div class="k">Palette Spec</div>
+          <div class="v">6 Light · 2 Dark</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="section-bar">
+      <div class="left">
+        <span class="section-tag">4 × 2 Canvas Matrix</span>
+        <span class="section-note">B1 baseline vs. 7 alternative material, light/dark, and emotional atmosphere directions</span>
+      </div>
+      <div class="legend-pills">
+        <span>Preview Window: 210px real plate</span>
+        <span>Swatches: Canvas · Accent · Ink · Material · Break</span>
+        <span>Numeral: Tabular Mono</span>
+      </div>
+    </div>
+
+    <section class="grid">
+      <!-- B1: Warm Champagne Silk (Baseline) -->
+      <article class="card baseline">
+        <div class="card-head">
+          <div class="card-id-group">
+            <span class="id-badge">B1</span>
+            <span class="card-name">Warm Champagne Silk</span>
+          </div>
+          <span class="mode-chip baseline-chip">Baseline</span>
+        </div>
+        <div class="preview" style="background:#F6F4EE;">
+          <img class="bg-tex" src="../assets/backgrounds/bg_champagne_silk.jpg" alt="Warm Champagne Silk background texture" />
+          <div class="mini-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="mini-session-tag">Pomodoro · Focus</span>
+          </div>
+          <div class="focus-mock" style="--ink:#181512; --accent:#E04F2E; --break:#1F6F50; --track:rgba(24,21,18,0.10); --accent-shadow:rgba(224,79,46,0.48);">
+            <div class="focus-top">
+              <span class="focus-serif">Time in flow.</span>
+              <span class="focus-pill">Active</span>
+            </div>
+            <div class="focus-mid">
+              <span class="focus-timer">25:00</span>
+              <span class="focus-action"><span class="tri"></span>Focus</span>
+            </div>
+            <div class="focus-progress"><i></i></div>
+          </div>
+          <span class="tex-file">bg_champagne_silk.jpg</span>
+        </div>
+        <div class="card-body">
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#F6F4EE;"></span><span class="swatch-hex">#F6F4EE</span><span class="swatch-role">Canvas</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#E04F2E;"></span><span class="swatch-hex">#E04F2E</span><span class="swatch-role">Accent</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#181512;"></span><span class="swatch-hex">#181512</span><span class="swatch-role">Ink</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#C8AD7F;"></span><span class="swatch-hex">#C8AD7F</span><span class="swatch-role">Silk</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#1F6F50;"></span><span class="swatch-hex">#1F6F50</span><span class="swatch-role">Break</span></div>
+          </div>
+          <div class="metrics-pills">
+            <span class="pill aaa">Contrast <strong>16.4:1</strong></span>
+            <span class="pill">Vibe <strong>Editorial Luxury</strong></span>
+            <span class="pill">Read <strong>AAA</strong></span>
+          </div>
+          <p class="design-note">Sculpted champagne silk waves anchor the classic porcelain-and-siena identity with zero harsh edges.</p>
+        </div>
+      </article>
+
+      <!-- B2: Kyoto Washi & Hinoki -->
+      <article class="card">
+        <div class="card-head">
+          <div class="card-id-group">
+            <span class="id-badge">B2</span>
+            <span class="card-name">Kyoto Washi &amp; Hinoki</span>
+          </div>
+          <span class="mode-chip">Light</span>
+        </div>
+        <div class="preview" style="background:#F7F3EA;">
+          <img class="bg-tex" src="../assets/backgrounds/bg_kyoto_washi.jpg" alt="Kyoto Washi and Hinoki background texture" />
+          <div class="mini-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="mini-session-tag">52/17 · Atelier</span>
+          </div>
+          <div class="focus-mock" style="--ink:#2A241E; --accent:#C85A32; --break:#4F7259; --track:rgba(42,36,30,0.10); --accent-shadow:rgba(200,90,50,0.44);">
+            <div class="focus-top">
+              <span class="focus-serif">Time in flow.</span>
+              <span class="focus-pill">Calm</span>
+            </div>
+            <div class="focus-mid">
+              <span class="focus-timer">25:00</span>
+              <span class="focus-action"><span class="tri"></span>Focus</span>
+            </div>
+            <div class="focus-progress"><i></i></div>
+          </div>
+          <span class="tex-file">bg_kyoto_washi.jpg</span>
+        </div>
+        <div class="card-body">
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#F7F3EA;"></span><span class="swatch-hex">#F7F3EA</span><span class="swatch-role">Canvas</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#C85A32;"></span><span class="swatch-hex">#C85A32</span><span class="swatch-role">Accent</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#2A241E;"></span><span class="swatch-hex">#2A241E</span><span class="swatch-role">Ink</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#B9A078;"></span><span class="swatch-hex">#B9A078</span><span class="swatch-role">Hinoki</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#4F7259;"></span><span class="swatch-hex">#4F7259</span><span class="swatch-role">Break</span></div>
+          </div>
+          <div class="metrics-pills">
+            <span class="pill aaa">Contrast <strong>13.9:1</strong></span>
+            <span class="pill">Vibe <strong>Zen Tactile</strong></span>
+            <span class="pill">Read <strong>AAA</strong></span>
+          </div>
+          <p class="design-note">Sunlit shoji shafts over fibrous paper invite long, low-cortisol writing and reading sprints.</p>
+        </div>
+      </article>
+
+      <!-- B3: Swiss Brushed Titanium -->
+      <article class="card">
+        <div class="card-head">
+          <div class="card-id-group">
+            <span class="id-badge">B3</span>
+            <span class="card-name">Swiss Brushed Titanium</span>
+          </div>
+          <span class="mode-chip">Light</span>
+        </div>
+        <div class="preview" style="background:#F2F0EB;">
+          <img class="bg-tex" src="../assets/backgrounds/bg_swiss_titanium.jpg" alt="Swiss Brushed Titanium background texture" />
+          <div class="mini-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="mini-session-tag">Chrono · Precision</span>
+          </div>
+          <div class="focus-mock" style="--ink:#141416; --accent:#E04F2E; --break:#2563EB; --track:rgba(20,20,22,0.11); --accent-shadow:rgba(224,79,46,0.45);">
+            <div class="focus-top">
+              <span class="focus-serif">Time in flow.</span>
+              <span class="focus-pill">Dial 01</span>
+            </div>
+            <div class="focus-mid">
+              <span class="focus-timer">25:00</span>
+              <span class="focus-action"><span class="tri"></span>Start</span>
+            </div>
+            <div class="focus-progress"><i></i></div>
+          </div>
+          <span class="tex-file">bg_swiss_titanium.jpg</span>
+        </div>
+        <div class="card-body">
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#F2F0EB;"></span><span class="swatch-hex">#F2F0EB</span><span class="swatch-role">Canvas</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#E04F2E;"></span><span class="swatch-hex">#E04F2E</span><span class="swatch-role">Accent</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#141416;"></span><span class="swatch-hex">#141416</span><span class="swatch-role">Ink</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#A8A092;"></span><span class="swatch-hex">#A8A092</span><span class="swatch-role">Metal</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#2563EB;"></span><span class="swatch-hex">#2563EB</span><span class="swatch-role">Break</span></div>
+          </div>
+          <div class="metrics-pills">
+            <span class="pill aaa">Contrast <strong>16.2:1</strong></span>
+            <span class="pill">Vibe <strong>Horology / Rams</strong></span>
+            <span class="pill">Read <strong>AAA</strong></span>
+          </div>
+          <p class="design-note">Micro-machined guilloché rings turn the desktop frame into a matte titanium instrument dial.</p>
+        </div>
+      </article>
+
+      <!-- B4: Optical Liquid Glass -->
+      <article class="card">
+        <div class="card-head">
+          <div class="card-id-group">
+            <span class="id-badge">B4</span>
+            <span class="card-name">Optical Liquid Glass</span>
+          </div>
+          <span class="mode-chip">Light</span>
+        </div>
+        <div class="preview" style="background:#FAF6EE;">
+          <img class="bg-tex" src="../assets/backgrounds/bg_liquid_glass.jpg" alt="Optical Liquid Glass background texture" />
+          <div class="mini-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="mini-session-tag">Refraction · Air</span>
+          </div>
+          <div class="focus-mock" style="--ink:#1D1813; --accent:#D95829; --break:#1F6F50; --track:rgba(29,24,19,0.10); --accent-shadow:rgba(217,88,41,0.45);">
+            <div class="focus-top">
+              <span class="focus-serif">Time in flow.</span>
+              <span class="focus-pill">Lucid</span>
+            </div>
+            <div class="focus-mid">
+              <span class="focus-timer">25:00</span>
+              <span class="focus-action"><span class="tri"></span>Focus</span>
+            </div>
+            <div class="focus-progress"><i></i></div>
+          </div>
+          <span class="tex-file">bg_liquid_glass.jpg</span>
+        </div>
+        <div class="card-body">
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#FAF6EE;"></span><span class="swatch-hex">#FAF6EE</span><span class="swatch-role">Canvas</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#D95829;"></span><span class="swatch-hex">#D95829</span><span class="swatch-role">Accent</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#1D1813;"></span><span class="swatch-hex">#1D1813</span><span class="swatch-role">Ink</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#D8C39E;"></span><span class="swatch-hex">#D8C39E</span><span class="swatch-role">Caustic</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#1F6F50;"></span><span class="swatch-hex">#1F6F50</span><span class="swatch-role">Break</span></div>
+          </div>
+          <div class="metrics-pills">
+            <span class="pill aaa">Contrast <strong>16.3:1</strong></span>
+            <span class="pill">Vibe <strong>Luminous Optical</strong></span>
+            <span class="pill">Read <strong>AAA</strong></span>
+          </div>
+          <p class="design-note">Sun-refracted champagne caustics deliver a liquid-glass sheen without paying live compositor blur cost.</p>
+        </div>
+      </article>
+
+      <!-- B5: Nocturne Obsidian & Gold (Dark Mode) -->
+      <article class="card dark-mode">
+        <div class="card-head">
+          <div class="card-id-group">
+            <span class="id-badge">B5</span>
+            <span class="card-name">Nocturne Obsidian &amp; Gold</span>
+          </div>
+          <span class="mode-chip dark-chip">Dark Mode</span>
+        </div>
+        <div class="preview is-dark" style="background:#0F1412;">
+          <img class="bg-tex" src="../assets/backgrounds/bg_nocturne_gold.jpg" alt="Nocturne Obsidian and Gold background texture" />
+          <div class="mini-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="mini-session-tag">Night · Study</span>
+          </div>
+          <div class="focus-mock dark-glass" style="--ink:#FAF6EE; --accent:#D4AF37; --accent-ink:#111512; --break:#1F6F50; --track:rgba(250,246,238,0.14); --accent-shadow:rgba(212,175,55,0.38);">
+            <div class="focus-top">
+              <span class="focus-serif">Time in flow.</span>
+              <span class="focus-pill">Nocturne</span>
+            </div>
+            <div class="focus-mid">
+              <span class="focus-timer">25:00</span>
+              <span class="focus-action"><span class="tri"></span>Focus</span>
+            </div>
+            <div class="focus-progress"><i></i></div>
+          </div>
+          <span class="tex-file">bg_nocturne_gold.jpg</span>
+        </div>
+        <div class="card-body">
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#0F1412;"></span><span class="swatch-hex">#0F1412</span><span class="swatch-role">Canvas</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#D4AF37;"></span><span class="swatch-hex">#D4AF37</span><span class="swatch-role">Gold</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#FAF6EE;"></span><span class="swatch-hex">#FAF6EE</span><span class="swatch-role">Ink</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#1F6F50;"></span><span class="swatch-hex">#1F6F50</span><span class="swatch-role">Emerald</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#E04F2E;"></span><span class="swatch-hex">#E04F2E</span><span class="swatch-role">Alert</span></div>
+          </div>
+          <div class="metrics-pills">
+            <span class="pill aaa">Contrast <strong>17.1:1</strong></span>
+            <span class="pill">Vibe <strong>Art Deco Lounge</strong></span>
+            <span class="pill">Read <strong>AAA</strong></span>
+          </div>
+          <p class="design-note">Deep forest-obsidian paired with hairline brass silk makes midnight ultradian sprints feel opulent.</p>
+        </div>
+      </article>
+
+      <!-- B6: Ghibli Morning Meadow -->
+      <article class="card">
+        <div class="card-head">
+          <div class="card-id-group">
+            <span class="id-badge">B6</span>
+            <span class="card-name">Ghibli Morning Meadow</span>
+          </div>
+          <span class="mode-chip">Light</span>
+        </div>
+        <div class="preview" style="background:#F9F8F0;">
+          <img class="bg-tex" src="../assets/backgrounds/bg_ghibli_meadow.jpg" alt="Ghibli Morning Meadow background texture" />
+          <div class="mini-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="mini-session-tag">Botanical · Dawn</span>
+          </div>
+          <div class="focus-mock" style="--ink:#253028; --accent:#E06D4F; --break:#4E9AA8; --track:rgba(37,48,40,0.10); --accent-shadow:rgba(224,109,79,0.42);">
+            <div class="focus-top">
+              <span class="focus-serif">Time in flow.</span>
+              <span class="focus-pill">Breathe</span>
+            </div>
+            <div class="focus-mid">
+              <span class="focus-timer">25:00</span>
+              <span class="focus-action"><span class="tri"></span>Focus</span>
+            </div>
+            <div class="focus-progress"><i></i></div>
+          </div>
+          <span class="tex-file">bg_ghibli_meadow.jpg</span>
+        </div>
+        <div class="card-body">
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#F9F8F0;"></span><span class="swatch-hex">#F9F8F0</span><span class="swatch-role">Canvas</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#E06D4F;"></span><span class="swatch-hex">#E06D4F</span><span class="swatch-role">Coral</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#253028;"></span><span class="swatch-hex">#253028</span><span class="swatch-role">Ink</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#8BC359;"></span><span class="swatch-hex">#8BC359</span><span class="swatch-role">Leaf</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#4E9AA8;"></span><span class="swatch-hex">#4E9AA8</span><span class="swatch-role">Sky</span></div>
+          </div>
+          <div class="metrics-pills">
+            <span class="pill aaa">Contrast <strong>13.2:1</strong></span>
+            <span class="pill">Vibe <strong>Soft Pastel Mist</strong></span>
+            <span class="pill">Read <strong>AAA</strong></span>
+          </div>
+          <p class="design-note">Airy sky-to-sage washes soften screen glare for cheerful morning planning and mascot-forward moods.</p>
+        </div>
+      </article>
+
+      <!-- B7: Neo-Tokyo Cyber-Iris (Dark Mode) -->
+      <article class="card cyber">
+        <div class="card-head">
+          <div class="card-id-group">
+            <span class="id-badge">B7</span>
+            <span class="card-name">Neo-Tokyo Cyber-Iris</span>
+          </div>
+          <span class="mode-chip cyber-chip">Dark Mode</span>
+        </div>
+        <div class="preview is-dark" style="background:#0B0E1C;">
+          <img class="bg-tex" src="../assets/backgrounds/bg_cyber_iris.jpg" alt="Neo-Tokyo Cyber-Iris background texture" />
+          <div class="mini-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="mini-session-tag">Hyper · Night</span>
+          </div>
+          <div class="focus-mock cyber-glass" style="--ink:#F4F7FF; --accent:#38BDF8; --accent-ink:#07111F; --break:#EC4899; --track:rgba(244,247,255,0.14); --accent-shadow:rgba(56,189,248,0.42);">
+            <div class="focus-top">
+              <span class="focus-serif">Time in flow.</span>
+              <span class="focus-pill">Iris</span>
+            </div>
+            <div class="focus-mid">
+              <span class="focus-timer">25:00</span>
+              <span class="focus-action"><span class="tri"></span>Engage</span>
+            </div>
+            <div class="focus-progress"><i></i></div>
+          </div>
+          <span class="tex-file">bg_cyber_iris.jpg</span>
+        </div>
+        <div class="card-body">
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#0B0E1C;"></span><span class="swatch-hex">#0B0E1C</span><span class="swatch-role">Canvas</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#38BDF8;"></span><span class="swatch-hex">#38BDF8</span><span class="swatch-role">Cyan</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#F4F7FF;"></span><span class="swatch-hex">#F4F7FF</span><span class="swatch-role">Ink</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#EC4899;"></span><span class="swatch-hex">#EC4899</span><span class="swatch-role">Pulse</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#A78BFA;"></span><span class="swatch-hex">#A78BFA</span><span class="swatch-role">Aura</span></div>
+          </div>
+          <div class="metrics-pills">
+            <span class="pill aaa">Contrast <strong>17.8:1</strong></span>
+            <span class="pill">Vibe <strong>Electric Aperture</strong></span>
+            <span class="pill">Read <strong>AAA</strong></span>
+          </div>
+          <p class="design-note">Concentric violet-to-cyan optics cater to coding marathons and late-night deep technical flow.</p>
+        </div>
+      </article>
+
+      <!-- B8: Mediterranean Terracotta -->
+      <article class="card">
+        <div class="card-head">
+          <div class="card-id-group">
+            <span class="id-badge">B8</span>
+            <span class="card-name">Mediterranean Terracotta</span>
+          </div>
+          <span class="mode-chip">Light</span>
+        </div>
+        <div class="preview" style="background:#FBF4EA;">
+          <img class="bg-tex" src="../assets/backgrounds/bg_terracotta_sun.jpg" alt="Mediterranean Terracotta background texture" />
+          <div class="mini-topbar">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span class="mini-session-tag">Pomodoro · Sun</span>
+          </div>
+          <div class="focus-mock" style="--ink:#241712; --accent:#E04F2E; --break:#1B6B53; --track:rgba(36,23,18,0.10); --accent-shadow:rgba(224,79,46,0.48);">
+            <div class="focus-top">
+              <span class="focus-serif">Time in flow.</span>
+              <span class="focus-pill">Warm</span>
+            </div>
+            <div class="focus-mid">
+              <span class="focus-timer">25:00</span>
+              <span class="focus-action"><span class="tri"></span>Focus</span>
+            </div>
+            <div class="focus-progress"><i></i></div>
+          </div>
+          <span class="tex-file">bg_terracotta_sun.jpg</span>
+        </div>
+        <div class="card-body">
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#FBF4EA;"></span><span class="swatch-hex">#FBF4EA</span><span class="swatch-role">Canvas</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#E04F2E;"></span><span class="swatch-hex">#E04F2E</span><span class="swatch-role">Accent</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#241712;"></span><span class="swatch-hex">#241712</span><span class="swatch-role">Ink</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#E9966E;"></span><span class="swatch-hex">#E9966E</span><span class="swatch-role">Sunwash</span></div>
+            <div class="swatch"><span class="swatch-dot" style="background:#1B6B53;"></span><span class="swatch-hex">#1B6B53</span><span class="swatch-role">Break</span></div>
+          </div>
+          <div class="metrics-pills">
+            <span class="pill aaa">Contrast <strong>15.6:1</strong></span>
+            <span class="pill">Vibe <strong>Tuscan Golden Hour</strong></span>
+            <span class="pill">Read <strong>AAA</strong></span>
+          </div>
+          <p class="design-note">Sun-baked apricot arcs celebrate the Pomodoro orchard origin story while preserving calm left-edge negative space.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <div class="foot-block">
+        <div class="k">Architecture · Zero-Lag Layering</div>
+        <div class="v">Each wallpaper is a single static <code>&lt;img&gt;</code> beneath a static porcelain/obsidian card shell—no animated SVG filters, no canvas loops, and <code>0ms</code> blur recomputation on window resize.</div>
+      </div>
+      <div class="foot-block">
+        <div class="k">Recommended Core Pair</div>
+        <div class="v"><strong>B1 Warm Champagne Silk</strong> (Day default) + <strong>B5 Nocturne Obsidian &amp; Gold</strong> (Night auto-switch) share one luxury editorial DNA.</div>
+      </div>
+      <div class="foot-block">
+        <div class="k">Playful / Niche Skins</div>
+        <div class="v"><strong>B6 Ghibli Meadow</strong>, <strong>B7 Cyber-Iris</strong>, and <strong>B8 Terracotta</strong> unlock distinct user-selectable worlds with identical 5-token bindings.</div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

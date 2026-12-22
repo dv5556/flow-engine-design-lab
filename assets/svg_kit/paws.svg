@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="50" viewBox="0 0 140 50">
+  <title>Rim-Gripping Tomato Paws</title>
+  <!-- Left paw -->
+  <g id="paw-left">
+    <path d="M16 14 C16 6, 44 6, 44 18 L44 34 C44 41, 36 44, 30 44 C22 44, 16 39, 16 32 Z" fill="#D94B27" stroke="#8C2812" stroke-width="4.5" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="18" rx="4.5" ry="3" fill="#EC7B55"/>
+    <path d="M25 32 L25 40" stroke="#8C2812" stroke-width="3" stroke-linecap="round"/>
+    <path d="M35 32 L35 40" stroke="#8C2812" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Right paw -->
+  <g id="paw-right">
+    <path d="M96 18 C96 6, 124 6, 124 14 L124 32 C124 39, 118 44, 110 44 C104 44, 96 41, 96 34 Z" fill="#D94B27" stroke="#8C2812" stroke-width="4.5" stroke-linejoin="round"/>
+    <ellipse cx="114" cy="18" rx="4.5" ry="3" fill="#EC7B55"/>
+    <path d="M105 32 L105 40" stroke="#8C2812" stroke-width="3" stroke-linecap="round"/>
+    <path d="M115 32 L115 40" stroke="#8C2812" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

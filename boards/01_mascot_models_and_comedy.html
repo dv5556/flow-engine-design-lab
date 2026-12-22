@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 · Mascot Models &amp; Comedy Lab</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --canvas: #F6F4EE;
+    --surface: #FFFDF8;
+    --surface-tint: #F1EDE3;
+    --ink: #1E1815;
+    --ink-muted: #665C54;
+    --ink-soft: #8E8277;
+    --border: rgba(30, 24, 21, 0.10);
+    --border-strong: rgba(30, 24, 21, 0.18);
+    --coral: #D94B27;
+    --coral-deep: #B8381A;
+    --sage: #5E8742;
+    --amber: #C48A2D;
+    --shadow-card: 0 2px 6px rgba(42, 30, 20, 0.04), 0 12px 28px rgba(42, 30, 20, 0.05);
+    --shadow-badge: 0 2px 6px rgba(30, 24, 21, 0.10);
+  }
+
+  html, body {
+    width: 1920px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: 52px 64px 56px;
+    background-image:
+      radial-gradient(ellipse 900px 420px at 8% 0%, rgba(236, 180, 140, 0.16), transparent 65%),
+      radial-gradient(ellipse 800px 420px at 94% 6%, rgba(160, 194, 145, 0.13), transparent 65%);
+  }
+
+  /* Header */
+  .board-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-strong);
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 46px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    max-width: 820px;
+  }
+
+  .rule-callout {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow-card);
+    flex-shrink: 0;
+  }
+
+  .rule-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rule-chip .mini-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--surface-tint);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+  }
+
+  .rule-chip strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-chip span {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .rule-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--border-strong);
+  }
+
+  /* Section Headers */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .section-head h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .section-head .meta {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Grids */
+  .grid-models {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+
+  .grid-comedy {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+
+  /* Shared Card Style */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-stage {
+    position: relative;
+    background:
+      radial-gradient(circle at 50% 42%, #FFFDF9 0%, #F4EFE4 72%, #ECE5D6 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grid-models .card-stage {
+    height: 248px;
+    padding: 20px;
+  }
+
+  .grid-comedy .card-stage {
+    height: 208px;
+    padding: 18px;
+  }
+
+  .code-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--ink);
+    color: #FBF8F2;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--shadow-badge);
+    z-index: 4;
+  }
+
+  .code-badge.coral { background: var(--coral); }
+  .code-badge.sage { background: #4B6E34; }
+
+  .tag-pill {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    z-index: 4;
+  }
+
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .card-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .grid-comedy .card-title {
+    font-size: 18px;
+  }
+
+  .card-quote {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--coral-deep);
+    line-height: 1.35;
+  }
+
+  .card-use {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(30, 24, 21, 0.12);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .card-use b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Artwork Helpers */
+  .art-img {
+    max-width: 176px;
+    max-height: 176px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 10px 18px rgba(42, 24, 16, 0.12));
+  }
+
+  .grid-comedy .art-img {
+    max-width: 158px;
+    max-height: 158px;
+  }
+
+  .art-icon-squircle {
+    width: 162px;
+    height: 162px;
+    border-radius: 36px;
+    overflow: hidden;
+    border: 1px solid rgba(30, 24, 21, 0.12);
+    box-shadow: 0 14px 28px rgba(42, 24, 16, 0.14), inset 0 1px 0 rgba(255,255,255,0.8);
+    background: #F7F4EB;
+  }
+
+  .art-icon-squircle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* M1 Composite Tomato */
+  .composite-m1 {
+    position: relative;
+    width: 176px;
+    height: 184px;
+    filter: drop-shadow(0 12px 18px rgba(42, 24, 16, 0.13));
+  }
+
+  .composite-m1 .m1-leaves {
+    position: absolute;
+    width: 106px;
+    left: 50%;
+    top: 16px;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .composite-m1 .m1-body {
+    position: absolute;
+    width: 146px;
+    left: 50%;
+    top: 48px;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .composite-m1 .m1-face {
+    position: absolute;
+    width: 82px;
+    left: 50%;
+    top: 90px;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  /* M6 Scale-Adaptive Strip */
+  .scale-strip {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    padding: 26px 12px 0;
+  }
+
+  .scale-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .scale-figure {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scale-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    background: rgba(255, 253, 248, 0.9);
+    border: 1px solid var(--border-strong);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .scale-sub {
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    margin-top: -6px;
+    white-space: nowrap;
+  }
+
+  .svg-tomato {
+    position: relative;
+    display: inline-block;
+  }
+
+  .svg-tomato img.t-leaves {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    width: 68%;
+    z-index: 1;
+  }
+
+  .svg-tomato img.t-body {
+    position: relative;
+    width: 100%;
+    display: block;
+    z-index: 2;
+    margin-top: 26%;
+  }
+
+  .svg-tomato img.t-eyes {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 52%;
+    z-index: 3;
+  }
+
+  /* Special dark backdrop tint for E2 panic fire pop */
+  .stage-warm {
+    background: radial-gradient(circle at 50% 48%, #FFF7ED 0%, #F5E6D3 72%, #EAD7BE 100%);
+  }
+
+  .stage-cool {
+    background: radial-gradient(circle at 50% 45%, #F2F6F8 0%, #E4ECEE 75%, #D8E2E5 100%);
+  }
+
+  .stage-mint {
+    background: radial-gradient(circle at 50% 45%, #F5FBF5 0%, #E5F0E3 75%, #D8E7D5 100%);
+  }
+
+  .stage-gold {
+    background: radial-gradient(circle at 50% 45%, #FDF9EE 0%, #F2E8CF 75%, #E8DAB7 100%);
+  }
+
+  /* Modular SVG Kit Footer Strip */
+  .kit-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px 26px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .kit-strip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .kit-strip-head h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .kit-strip-head span {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .kit-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+  }
+
+  .kit-cell {
+    background: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kit-thumb {
+    height: 46px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kit-thumb img {
+    max-width: 84%;
+    max-height: 44px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .kit-name {
+    font-size: 9.8px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    font-family: "Cascadia Code", Consolas, monospace;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .board-footer {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="board-header">
+    <div>
+      <div class="eyebrow">Flow Engine · Design Lab · Board 01 of 02</div>
+      <h1>01 &middot; Mascot Models &amp; Comedy Lab</h1>
+      <p class="subtitle">
+        Exploring six distinct visual interpretations of our tomato companion alongside eight comedic emotional states.
+        Every direction respects the <strong>Scale-Adaptive Eye Rule</strong> so the silhouette reads razor-sharp from tray icon to hero view.
+      </p>
+    </div>
+
+    <div class="rule-callout">
+      <div class="rule-chip">
+        <div class="mini-icon">
+          <img src="../assets/svg_kit/eyes_dot_happy.svg" alt="Dot eyes" width="26">
+        </div>
+        <div>
+          <strong>&le; 32px &middot; Dot Eyes</strong>
+          <span>Glossy dots &middot; zero clutter</span>
+        </div>
+      </div>
+      <div class="rule-divider"></div>
+      <div class="rule-chip">
+        <div class="mini-icon">
+          <img src="../assets/svg_kit/eyes_sclera_serious.svg" alt="Sclera eyes" width="30">
+        </div>
+        <div>
+          <strong>&ge; 44px &middot; Sclera + Brows</strong>
+          <span>Full comedy &amp; micro-acting</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Row 1: 6 Mascot Aesthetic Models -->
+  <div class="section-head">
+    <h2>Row 1 &mdash; Six Aesthetic Models</h2>
+    <div class="meta">M1 &ndash; M6 &middot; Style Exploration</div>
+  </div>
+
+  <section class="grid-models">
+    <!-- M1 -->
+    <article class="card">
+      <div class="card-stage">
+        <span class="code-badge coral">M1</span>
+        <span class="tag-pill">Warm &amp; Tactile</span>
+        <div class="composite-m1">
+          <img class="m1-leaves" src="../assets/mascots/mascot_peek_leaves.png" alt="Sprout leaves">
+          <img class="m1-body" src="../assets/mascots/mascot_peek_body.png" alt="Tomato body">
+          <svg class="m1-face" viewBox="0 0 120 68" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="30" cy="28" rx="8.5" ry="9.8" fill="#2A1610"/>
+            <circle cx="27" cy="24" r="3" fill="#FFFFFF"/>
+            <circle cx="33" cy="31" r="1.3" fill="#FFFFFF" opacity="0.85"/>
+            <ellipse cx="90" cy="28" rx="8.5" ry="9.8" fill="#2A1610"/>
+            <circle cx="87" cy="24" r="3" fill="#FFFFFF"/>
+            <circle cx="93" cy="31" r="1.3" fill="#FFFFFF" opacity="0.85"/>
+            <path d="M50 38 C55 46, 65 46, 70 38" fill="none" stroke="#2A1610" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Classic Flat-Vector Duolingo Sticker</div>
+        <div class="card-use"><b>Personality:</b> Friendly, bouncy, instantly lovable. <b>Best for:</b> Primary desktop widget, rim-peek loops, and playful daily streaks.</div>
+      </div>
+    </article>
+
+    <!-- M2 -->
+    <article class="card">
+      <div class="card-stage">
+        <span class="code-badge">M2</span>
+        <span class="tag-pill">Minimalist</span>
+        <img class="art-img" src="../assets/mascots/style_bauhaus_geometric.png" alt="Bauhaus geometric tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Bauhaus Geometric Icon</div>
+        <div class="card-use"><b>Personality:</b> Swiss-clean, razor-sharp, architectural. <b>Best for:</b> Menu bar icons, tiny 20&ndash;28px status dots, and quiet focus modes.</div>
+      </div>
+    </article>
+
+    <!-- M3 -->
+    <article class="card">
+      <div class="card-stage stage-gold">
+        <span class="code-badge">M3</span>
+        <span class="tag-pill">Luxury Tactile</span>
+        <img class="art-img" src="../assets/mascots/style_porcelain_nb.png" alt="Luxury matte porcelain figurine" style="max-width:186px;max-height:186px;">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Luxury Matte Porcelain Figurine</div>
+        <div class="card-use"><b>Personality:</b> Calm desk-toy ceramic with celadon leaves &amp; subtle gold collar. <b>Best for:</b> Champagne editorial hero cards &amp; milestone trophies.</div>
+      </div>
+    </article>
+
+    <!-- M4 -->
+    <article class="card">
+      <div class="card-stage stage-cool">
+        <span class="code-badge">M4</span>
+        <span class="tag-pill">Editorial Indie</span>
+        <img class="art-img" src="../assets/mascots/style_risograph_nb.png" alt="Japanese editorial risograph tomato" style="max-width:186px;max-height:186px;">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Japanese Editorial Risograph</div>
+        <div class="card-use"><b>Personality:</b> Charming zine print with offset teal/gold ink &amp; halftone arc. <b>Best for:</b> Weekly reflection summaries, empty states, and seasonal skins.</div>
+      </div>
+    </article>
+
+    <!-- M5 -->
+    <article class="card">
+      <div class="card-stage">
+        <span class="code-badge">M5</span>
+        <span class="tag-pill">Iconic Brand</span>
+        <div class="art-icon-squircle">
+          <img src="../assets/mascots/mascot_classic_app_icon.png" alt="Classic app icon emblem">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Classic App Icon Emblem</div>
+        <div class="card-use"><b>Personality:</b> Heritage warmth, soft silhouette, unmistakable identity. <b>Best for:</b> Windows/macOS dock icon, splash screen, and brand anchor.</div>
+      </div>
+    </article>
+
+    <!-- M6 -->
+    <article class="card">
+      <div class="card-stage">
+        <span class="code-badge sage">M6</span>
+        <span class="tag-pill">Adaptive Rig</span>
+        <div class="scale-strip">
+          <!-- 22px dot -->
+          <div class="scale-step">
+            <div class="scale-figure" style="height:98px;align-items:flex-end;">
+              <div class="svg-tomato" style="width:28px;">
+                <img class="t-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="t-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="t-eyes" src="../assets/svg_kit/eyes_dot_happy.svg" style="width:60%;top:55%;" alt="">
+              </div>
+            </div>
+            <div class="scale-label">22px &middot; Dot</div>
+            <div class="scale-sub">Tray / badge</div>
+          </div>
+          <!-- 32px dot -->
+          <div class="scale-step">
+            <div class="scale-figure" style="height:98px;align-items:flex-end;">
+              <div class="svg-tomato" style="width:42px;">
+                <img class="t-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="t-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="t-eyes" src="../assets/svg_kit/eyes_dot_happy.svg" style="width:62%;top:54%;" alt="">
+                <svg style="position:absolute;left:50%;transform:translateX(-50%);top:73%;width:28%;z-index:3;" viewBox="0 0 28 14"><path d="M5 4 C9 11, 19 11, 23 4" fill="none" stroke="#2A1610" stroke-width="3.6" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="scale-label">32px &middot; Dot</div>
+            <div class="scale-sub">Pill rim</div>
+          </div>
+          <!-- 52px sclera -->
+          <div class="scale-step">
+            <div class="scale-figure" style="height:98px;align-items:flex-end;">
+              <div class="svg-tomato" style="width:60px;">
+                <img class="t-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="t-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="t-eyes" src="../assets/svg_kit/eyes_sclera_serious.svg" style="width:74%;top:51%;" alt="">
+                <svg style="position:absolute;left:50%;transform:translateX(-50%);top:78%;width:28%;z-index:3;" viewBox="0 0 28 10"><line x1="6" y1="5" x2="22" y2="5" stroke="#2A1610" stroke-width="3.6" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="scale-label">52px &middot; Sclera</div>
+            <div class="scale-sub">Active card</div>
+          </div>
+          <!-- 84px sclera -->
+          <div class="scale-step">
+            <div class="scale-figure" style="height:98px;align-items:flex-end;">
+              <div class="svg-tomato" style="width:78px;">
+                <img class="t-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="t-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="t-eyes" src="../assets/svg_kit/eyes_sclera_smug.svg" style="width:76%;top:51%;" alt="">
+                <svg style="position:absolute;left:50%;transform:translateX(-50%);top:76%;width:30%;z-index:3;" viewBox="0 0 32 14"><path d="M5 6 C12 12, 22 10, 27 3" fill="none" stroke="#2A1610" stroke-width="3.2" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+            <div class="scale-label">84px &middot; Sclera</div>
+            <div class="scale-sub">Hero / popup</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Modular SVG Scale-Adaptive System</div>
+        <div class="card-use"><b>Personality:</b> One rig, infinite expressions, zero raster blur. <b>Best for:</b> Production code &amp; Figma components using our 12-part SVG kit.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 2: 8 Expression & Comedy Archetypes -->
+  <div class="section-head">
+    <h2>Row 2 &mdash; Eight Expression &amp; Comedy Archetypes</h2>
+    <div class="meta">E1 &ndash; E8 &middot; Emotional Range &amp; Wit</div>
+  </div>
+
+  <section class="grid-comedy">
+    <!-- E1 -->
+    <article class="card">
+      <div class="card-stage">
+        <span class="code-badge coral">E1</span>
+        <span class="tag-pill">Locked In</span>
+        <img class="art-img" src="../assets/mascots/mascot_serious_lockin.png" alt="Serious lock-in tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Serious Lock-In</div>
+        <div class="card-quote">&ldquo;5m left. Don&rsquo;t touch your phone.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Final 5 minutes of sprint or manual Strict Mode toggle.</div>
+      </div>
+    </article>
+
+    <!-- E2 -->
+    <article class="card">
+      <div class="card-stage stage-warm">
+        <span class="code-badge coral">E2</span>
+        <span class="tag-pill">Chaos Energy</span>
+        <img class="art-img" src="../assets/mascots/comedy_panic_nb.png" alt="Unhinged 30 second panic tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Unhinged 30s Panic</div>
+        <div class="card-quote">&ldquo;30 seconds. NO BLINKING.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Last 30s countdown sprint or snoozing a break twice.</div>
+      </div>
+    </article>
+
+    <!-- E3 -->
+    <article class="card">
+      <div class="card-stage stage-gold">
+        <span class="code-badge sage">E3</span>
+        <span class="tag-pill">Triumph</span>
+        <img class="art-img" src="../assets/mascots/mascot_smug_done.png" alt="Smug victory tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Smug Victory</div>
+        <div class="card-quote">&ldquo;Actually finished it. Legend.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Completing a session cleanly with zero distraction leaks.</div>
+      </div>
+    </article>
+
+    <!-- E4 -->
+    <article class="card">
+      <div class="card-stage stage-mint">
+        <span class="code-badge sage">E4</span>
+        <span class="tag-pill">Recovery</span>
+        <img class="art-img" src="../assets/mascots/mascot_cozy_break.png" alt="Cozy tea break tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Cozy Tea Break</div>
+        <div class="card-quote">&ldquo;Screens don&rsquo;t exist for 5m.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Entering short rest (5m) or long recharge window (17&ndash;20m).</div>
+      </div>
+    </article>
+
+    <!-- E5 -->
+    <article class="card">
+      <div class="card-stage stage-cool">
+        <span class="code-badge">E5</span>
+        <span class="tag-pill">Absurdist</span>
+        <img class="art-img" src="../assets/mascots/comedy_melted_ultradian.png" alt="Melted ultradian tomato puddle">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Melted 90m Puddle</div>
+        <div class="card-quote">&ldquo;Brain = soup. Worth it.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Finishing a full 90-minute Ultradian deep dive marathon.</div>
+      </div>
+    </article>
+
+    <!-- E6 -->
+    <article class="card">
+      <div class="card-stage stage-gold">
+        <span class="code-badge">E6</span>
+        <span class="tag-pill">Gentle Roast</span>
+        <img class="art-img" src="../assets/mascots/comedy_detective_leak.png" alt="Detective leak tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Suspicious Leak Detective</div>
+        <div class="card-quote">&ldquo;Caught in 4K opening YouTube.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Switching to a blocked distraction tab mid-session.</div>
+      </div>
+    </article>
+
+    <!-- E7 -->
+    <article class="card">
+      <div class="card-stage">
+        <span class="code-badge">E7</span>
+        <span class="tag-pill">Dry Humor</span>
+        <img class="art-img" src="../assets/mascots/comedy_ceo_nb.png" alt="CEO of deep work tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">CEO of Deep Work</div>
+        <div class="card-quote">&ldquo;Meetings? Declined.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> 3+ consecutive focus blocks or enabling Do Not Disturb.</div>
+      </div>
+    </article>
+
+    <!-- E8 -->
+    <article class="card">
+      <div class="card-stage stage-warm">
+        <span class="code-badge coral">E8</span>
+        <span class="tag-pill">Pep Talk</span>
+        <img class="art-img" src="../assets/mascots/mascot_hype_final.png" alt="Hyped final minute tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Hyped Final Minute</div>
+        <div class="card-quote">&ldquo;Empty the tank, chief.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Final 60&ndash;90 seconds to push through to the finish chime.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 3: Bonus Nano Banana Pack (M7-M8 & E9-E10) -->
+  <div class="section-head">
+    <h2>Row 3 &mdash; Bonus Nano Banana Art Pack (Crown-Leaf Verified)</h2>
+    <div class="meta">M7 &ndash; M8 &middot; E9 &ndash; E10 &middot; 2&times;2 Quota-Safe Sheets</div>
+  </div>
+
+  <section class="grid-comedy">
+    <!-- M7 -->
+    <article class="card">
+      <div class="card-stage stage-mint">
+        <span class="code-badge sage">M7</span>
+        <span class="tag-pill">Storybook Gouache</span>
+        <img class="art-img" src="../assets/mascots/style_ghibli_gouache_nb.png" alt="Studio Ghibli gouache tomato spirit">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Studio Ghibli Gouache Spirit</div>
+        <div class="card-quote">&ldquo;Hand-painted warmth &amp; dewy soul.&rdquo;</div>
+        <div class="card-use"><b>Best for:</b> Sakura &amp; Ghibli realm, gentle break transitions, warm welcome cards.</div>
+      </div>
+    </article>
+
+    <!-- M8 -->
+    <article class="card">
+      <div class="card-stage stage-gold">
+        <span class="code-badge">M8</span>
+        <span class="tag-pill">Cloisonn&eacute; Pin</span>
+        <img class="art-img" src="../assets/mascots/style_enamel_pin_nb.png" alt="Retro gold enamel pin tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Retro Gold Enamel Pin</div>
+        <div class="card-quote">&ldquo;Collectible brushed-brass badge.&rdquo;</div>
+        <div class="card-use"><b>Best for:</b> Streak achievements, Celebrate Day trophies, and Pro emblems.</div>
+      </div>
+    </article>
+
+    <!-- E9 -->
+    <article class="card">
+      <div class="card-stage stage-mint">
+        <span class="code-badge sage">E9</span>
+        <span class="tag-pill">Zen Halo</span>
+        <img class="art-img" src="../assets/mascots/comedy_zen_master_nb.png" alt="Levitating zen tea master tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Levitating Zen Tea Master</div>
+        <div class="card-quote">&ldquo;Zero leaks. Pure nirvana.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> 100% Pure Flow Score streak or long 20m Ultradian tea recovery.</div>
+      </div>
+    </article>
+
+    <!-- E10 -->
+    <article class="card">
+      <div class="card-stage stage-cool">
+        <span class="code-badge">E10</span>
+        <span class="tag-pill">Night Owl</span>
+        <img class="art-img" src="../assets/mascots/comedy_night_owl_nb.png" alt="Sleepy 2 AM night-owl tomato">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Sleepy 2 AM Night-Owl</div>
+        <div class="card-quote">&ldquo;One more sprint, then sleep. Promise.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Late-night work-date sessions (midnight &ndash; 5 AM) &amp; wind-down prompt.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 4: Canonical M5 Silhouette Expansion (E11-E19) -->
+  <div class="section-head" style="margin-top: 26px;">
+    <h2>Row 4 &mdash; Canonical M5 Silhouette Expansion (Bottom-Heavy Clay Drop Lock)</h2>
+    <div class="meta">E11 &ndash; E19 &middot; 100% App Icon Continuity &middot; Zero Tomato Ridges</div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid rgba(217,75,39,0.28);border-radius:18px;padding:14px 20px;margin-bottom:20px;box-shadow:var(--shadow-card);">
+    <img src="../assets/mascots/mascot_classic_app_icon.png" alt="Canonical M5" style="width:52px;height:52px;border-radius:13px;border:1px solid var(--border-strong);flex-shrink:0;">
+    <div style="font-size:13.5px;color:var(--ink-muted);line-height:1.45;">
+      <strong style="color:var(--ink);">Why this matters:</strong> Rows 1&ndash;3 preserve your existing favorite expressions untouched. Every <em>new</em> expression below locks strictly to your classic <strong>M5</strong> bottom-heavy matte terracotta clay drop (Daruma pebble balance = rolls back upright into flow), with twin crown-originating sage leaves and zero ridged supermarket-tomato drift.
+    </div>
+  </div>
+
+  <section class="grid-comedy" style="grid-template-columns: repeat(5, 1fr); gap: 16px;">
+    <article class="card">
+      <div class="card-stage stage-warm">
+        <span class="code-badge coral">E11</span>
+        <span class="tag-pill">Curious</span>
+        <img class="art-img" src="../assets/mascots/m5_e11_curious_tilt.png" alt="Curious head tilt">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Curious Head-Tilt</div>
+        <div class="card-quote">&ldquo;Ooh, bold objective.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Naming a fresh focus objective or hovering Plan cards.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-stage stage-cool">
+        <span class="code-badge">E12</span>
+        <span class="tag-pill">Deadpan</span>
+        <img class="art-img" src="../assets/mascots/m5_e12_side_eye.png" alt="Deadpan side-eye">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Deadpan Side-Eye</div>
+        <div class="card-quote">&ldquo;Still reorganizing tabs?&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Idling on Focus tab 3+ minutes without starting.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-stage stage-gold">
+        <span class="code-badge coral">E13</span>
+        <span class="tag-pill">Shocked</span>
+        <img class="art-img" src="../assets/mascots/m5_e13_playful_betrayal.png" alt="Playful shocked betrayal">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Playful Betrayal</div>
+        <div class="card-quote">&ldquo;Not YouTube at 4m left!&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Attention Shield leak near the final stretch.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-stage stage-mint">
+        <span class="code-badge sage">E14</span>
+        <span class="tag-pill">Zero Guilt</span>
+        <img class="art-img" src="../assets/mascots/m5_e14_warm_forgiveness.png" alt="Warm forgiveness">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Warm Forgiveness</div>
+        <div class="card-quote">&ldquo;Honest stop still counts.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Clicking Finish Early deliberately.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-stage stage-mint">
+        <span class="code-badge sage">E15</span>
+        <span class="tag-pill">17m Break</span>
+        <img class="art-img" src="../assets/mascots/m5_e15_big_stretch_yawn.png" alt="Cozy big stretch yawn">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Big Stretch &amp; Yawn</div>
+        <div class="card-quote">&ldquo;Shoulders down. Sky time.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Entering a 17m 52/17 or 20m Ultradian break.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-stage stage-warm">
+        <span class="code-badge coral">E16</span>
+        <span class="tag-pill">Morning</span>
+        <img class="art-img" src="../assets/mascots/m5_e16_early_bird.png" alt="Early-bird dewdrop">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Early-Bird Dewdrop</div>
+        <div class="card-quote">&ldquo;First leaf catches sun.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Starting a sprint before 9:00 AM local time.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-stage stage-gold">
+        <span class="code-badge coral">E17</span>
+        <span class="tag-pill">Record</span>
+        <img class="art-img" src="../assets/mascots/m5_e17_starry_record.png" alt="Starry-eyed new record">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Starry-Eyed Record</div>
+        <div class="card-quote">&ldquo;New deepest block!&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Beating your all-time longest uninterrupted sprint.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-stage stage-gold">
+        <span class="code-badge sage">E18</span>
+        <span class="tag-pill">Celebrate</span>
+        <img class="art-img" src="../assets/mascots/m5_e18_proud_celebrate.png" alt="Proud celebrate glow">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Proud Celebrate Glow</div>
+        <div class="card-quote">&ldquo;Day sealed cleanly.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Celebrate Day ritual &amp; daily target milestone.</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-stage stage-warm">
+        <span class="code-badge coral">E19</span>
+        <span class="tag-pill">Comeback</span>
+        <img class="art-img" src="../assets/mascots/m5_e19_comeback_hero.png" alt="Comeback hero with scarf">
+      </div>
+      <div class="card-body">
+        <div class="card-title">Comeback Hero</div>
+        <div class="card-quote">&ldquo;Desk stayed warm for you.&rdquo;</div>
+        <div class="card-use"><b>Trigger:</b> Returning after 2+ days away (zero guilt restart).</div>
+      </div>
+    </article>
+
+    <article class="card" style="background:linear-gradient(160deg,#FAF5EB,#F2ECE0);">
+      <div class="card-stage" style="gap:8px;flex-direction:column;padding:12px;">
+        <span class="code-badge">3×</span>
+        <span class="tag-pill">Blank Rigs</span>
+        <div style="display:flex;gap:4px;align-items:flex-end;">
+          <img src="../assets/mascots/m5_body_neutral_blank.png" alt="Neutral" style="width:52px;height:52px;object-fit:contain;">
+          <img src="../assets/mascots/m5_body_squash_blank.png" alt="Squash" style="width:56px;height:56px;object-fit:contain;">
+          <img src="../assets/mascots/m5_body_stretch_blank.png" alt="Stretch" style="width:52px;height:52px;object-fit:contain;">
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Modular Clay Bodies</div>
+        <div class="card-quote">&ldquo;One silhouette, 50+ souls.&rdquo;</div>
+        <div class="card-use"><b>Live below:</b> Neutral, Squash &amp; Stretch blank bodies power the SVG rig.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Section 5: Interactive Layered M5 Puppet Micro-Acting Lab -->
+  <section id="m5-rig-lab" style="background:var(--surface);border:1px solid var(--border-strong);border-radius:24px;padding:28px 32px;margin:28px 0 36px;box-shadow:var(--shadow-card);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px;flex-wrap:wrap;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px;">Section 5 &middot; Live Interactive Prototype</div>
+        <h2 style="font-family:Georgia,serif;font-size:26px;font-weight:400;color:var(--ink);">Layered Canonical M5 Micro-Acting Lab</h2>
+        <p style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;">Real blank terracotta clay PNG bodies + live SVG face &amp; prop overlays &mdash; zero CSS color filters, instant 0% idle CPU at rest.</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="rig-scale-hero" class="rig-btn active" onclick="setRigScale('hero')">Hero (156px &middot; Sclera)</button>
+        <button type="button" id="rig-scale-small" class="rig-btn" onclick="setRigScale('small')">Small (32px &middot; Dot Eyes)</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:center;">
+      <div style="height:260px;border-radius:20px;background:radial-gradient(circle at 50% 42%,#FFFDF9 0%,#F3EDE0 74%,#E9E0CE 100%);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+        <span id="rig-status-pill" style="position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:#1E1815;color:#FBF8F2;padding:4px 10px;border-radius:999px;">Neutral &middot; Calm</span>
+        <div id="rig-stage" style="position:relative;width:184px;height:184px;transition:transform 260ms cubic-bezier(0.22,1,0.36,1);">
+          <img id="rig-body-img" src="../assets/mascots/m5_body_neutral_blank.png" alt="Modular M5 body" style="width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 14px 20px rgba(42,24,16,0.14));">
+          <!-- Modular SVG Face Layer -->
+          <svg id="rig-face-svg" viewBox="0 0 184 184" width="184" height="184" style="position:absolute;inset:0;pointer-events:none;transition:transform 220ms cubic-bezier(0.22,1,0.36,1);">
+            <g id="rig-cheeks" opacity="0.72">
+              <ellipse cx="64" cy="119" rx="10" ry="5.5" fill="#F29172"/>
+              <ellipse cx="120" cy="119" rx="10" ry="5.5" fill="#F29172"/>
+            </g>
+            <g id="rig-eyes-layer"></g>
+            <g id="rig-mouth-layer"></g>
+            <g id="rig-prop-layer"></g>
+          </svg>
+        </div>
+        <div id="rig-caption" style="position:absolute;bottom:10px;font-size:12px;font-style:italic;font-family:Georgia,serif;color:var(--coral-deep);">&ldquo;Quiet clay balance. Ready to roll upright.&rdquo;</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">1. Sculpted Body Posture (Layer 1)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="rig-btn active" data-body="neutral" onclick="setRigBody('neutral')">Neutral</button>
+            <button type="button" class="rig-btn" data-body="squash" onclick="setRigBody('squash')">Squashed Bounce</button>
+            <button type="button" class="rig-btn" data-body="stretch" onclick="setRigBody('stretch')">Stretched Float</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">2. Live Micro-Emotion (Layer 3)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="rig-btn active" data-expr="calm" onclick="setRigExpr('calm')">Calm Smile</button>
+            <button type="button" class="rig-btn" data-expr="brow" onclick="setRigExpr('brow')">Raise One Eyebrow</button>
+            <button type="button" class="rig-btn" data-expr="sideeye" onclick="setRigExpr('sideeye')">Side-Eye Dart</button>
+            <button type="button" class="rig-btn" data-expr="blink" onclick="setRigExpr('blink')">Soft Blink</button>
+            <button type="button" class="rig-btn" data-expr="lockin" onclick="setRigExpr('lockin')">Locked-In Brow</button>
+            <button type="button" class="rig-btn" data-expr="starry" onclick="setRigExpr('starry')">Starry Sparkle</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">3. Swappable Micro-Props (Layer 4)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="rig-btn active" data-prop="none" onclick="setRigProp('none')">None</button>
+            <button type="button" class="rig-btn" data-prop="tea" onclick="setRigProp('tea')">Warm Teacup</button>
+            <button type="button" class="rig-btn" data-prop="magnifier" onclick="setRigProp('magnifier')">Leak Magnifier</button>
+            <button type="button" class="rig-btn" data-prop="shades" onclick="setRigProp('shades')">CEO Gold Shades</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-muted);padding-top:6px;border-top:1px dashed rgba(30,24,21,0.12);">
+          <strong>Scale-adaptive rule:</strong> Switch to <em>Small (32px)</em> above &mdash; eyes automatically simplify to glossy espresso dots so the silhouette stays razor-sharp on trays &amp; compact Mini-HUDs!
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .rig-btn {
+        border: 1px solid rgba(30,24,21,0.16);
+        background: #FFFDF9;
+        color: #2B241F;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+      .rig-btn:hover { border-color: rgba(217,75,39,0.55); transform: translateY(-1px); }
+      .rig-btn.active { background: #1E1815; color: #FBF8F2; border-color: #1E1815; }
+    </style>
+    <script>
+      (function () {
+        const BODIES = {
+          neutral: { src: '../assets/mascots/m5_body_neutral_blank.png', dy: 0, label: 'Neutral' },
+          squash:  { src: '../assets/mascots/m5_body_squash_blank.png', dy: 14, label: 'Squash' },
+          stretch: { src: '../assets/mascots/m5_body_stretch_blank.png', dy: -4, label: 'Stretch' }
+        };
+        const CAPTIONS = {
+          calm: '“Quiet clay balance. Ready to roll upright.”',
+          brow: '“Bold claim. Shall we actually press Start?”',
+          sideeye: '“I saw that browser tab flicker.”',
+          blink: '“Soft exhale. Blink away screen strain.”',
+          lockin: '“5 minutes left. Phone stays face down.”',
+          starry: '“New deepest block unlocked!”'
+        };
+        let state = { body: 'neutral', expr: 'calm', prop: 'none', scale: 'hero' };
+
+        function renderRig() {
+          const b = BODIES[state.body];
+          const stage = document.getElementById('rig-stage');
+          const img = document.getElementById('rig-body-img');
+          const svg = document.getElementById('rig-face-svg');
+          const eyes = document.getElementById('rig-eyes-layer');
+          const mouth = document.getElementById('rig-mouth-layer');
+          const prop = document.getElementById('rig-prop-layer');
+          const cheeks = document.getElementById('rig-cheeks');
+          const pill = document.getElementById('rig-status-pill');
+          const cap = document.getElementById('rig-caption');
+
+          img.src = b.src;
+          svg.style.transform = `translateY(${b.dy}px)`;
+          stage.style.width = state.scale === 'small' ? '44px' : '184px';
+          stage.style.height = state.scale === 'small' ? '44px' : '184px';
+          pill.textContent = `${b.label} · ${state.expr} · ${state.scale === 'small' ? '32px dots' : 'hero sclera'}`;
+          cap.textContent = CAPTIONS[state.expr];
+
+          const isSmall = state.scale === 'small';
+          cheeks.setAttribute('opacity', isSmall ? '0.6' : '0.78');
+
+          let eyeHtml = '';
+          let mouthHtml = '';
+
+          if (isSmall || state.expr === 'calm') {
+            if (isSmall) {
+              eyeHtml = `<circle cx="71" cy="108" r="7.5" fill="#2A1B14"/><circle cx="113" cy="108" r="7.5" fill="#2A1B14"/>`;
+              mouthHtml = `<path d="M84 118 Q92 126 100 118" fill="none" stroke="#2A1B14" stroke-width="4.5" stroke-linecap="round"/>`;
+            } else {
+              eyeHtml = `<circle cx="71" cy="108" r="11" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="72" cy="109" r="6" fill="#2A1B14"/><circle cx="74" cy="106" r="2.2" fill="#FFFFFF"/>
+                         <circle cx="113" cy="108" r="11" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="114" cy="109" r="6" fill="#2A1B14"/><circle cx="116" cy="106" r="2.2" fill="#FFFFFF"/>`;
+              mouthHtml = `<path d="M83 121 Q92 129 101 121" fill="none" stroke="#2A1B14" stroke-width="3.2" stroke-linecap="round"/>`;
+            }
+          } else if (state.expr === 'brow') {
+            eyeHtml = `<path d="M58 95 Q71 94 83 96" fill="none" stroke="#2A1B14" stroke-width="3.4" stroke-linecap="round"/>
+                       <path d="M101 89 Q113 80 126 88" fill="none" stroke="#2A1B14" stroke-width="3.4" stroke-linecap="round"/>
+                       <circle cx="71" cy="109" r="11" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="73" cy="109" r="5.8" fill="#2A1B14"/><circle cx="75" cy="106.5" r="2" fill="#FFFFFF"/>
+                       <circle cx="113" cy="109" r="11" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="115" cy="108" r="5.8" fill="#2A1B14"/><circle cx="117" cy="105.5" r="2" fill="#FFFFFF"/>`;
+            mouthHtml = `<path d="M84 123 Q94 121 101 118" fill="none" stroke="#2A1B14" stroke-width="3.1" stroke-linecap="round"/>`;
+          } else if (state.expr === 'sideeye') {
+            eyeHtml = `<path d="M59 95 Q71 94 83 95" fill="none" stroke="#2A1B14" stroke-width="3.2" stroke-linecap="round"/>
+                       <path d="M101 91 Q113 87 125 92" fill="none" stroke="#2A1B14" stroke-width="3.2" stroke-linecap="round"/>
+                       <ellipse cx="71" cy="108" rx="12" ry="9" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="77" cy="109" r="5" fill="#2A1B14"/>
+                       <ellipse cx="113" cy="108" rx="12" ry="9" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="119" cy="109" r="5" fill="#2A1B14"/>`;
+            mouthHtml = `<path d="M85 122 L100 121" fill="none" stroke="#2A1B14" stroke-width="3.1" stroke-linecap="round"/>`;
+          } else if (state.expr === 'blink') {
+            eyeHtml = `<path d="M60 110 Q71 101 82 110" fill="none" stroke="#2A1B14" stroke-width="3.6" stroke-linecap="round"/>
+                       <path d="M102 110 Q113 101 124 110" fill="none" stroke="#2A1B14" stroke-width="3.6" stroke-linecap="round"/>`;
+            mouthHtml = `<path d="M84 121 Q92 128 100 121" fill="none" stroke="#2A1B14" stroke-width="3.1" stroke-linecap="round"/>`;
+          } else if (state.expr === 'lockin') {
+            eyeHtml = `<path d="M58 92 L83 99" fill="none" stroke="#2A1B14" stroke-width="3.8" stroke-linecap="round"/>
+                       <path d="M126 92 L101 99" fill="none" stroke="#2A1B14" stroke-width="3.8" stroke-linecap="round"/>
+                       <circle cx="71" cy="109" r="10.5" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="73" cy="109.5" r="5.6" fill="#2A1B14"/><circle cx="75" cy="107" r="2" fill="#FFFFFF"/>
+                       <circle cx="113" cy="109" r="10.5" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="111" cy="109.5" r="5.6" fill="#2A1B14"/><circle cx="113" cy="107" r="2" fill="#FFFFFF"/>`;
+            mouthHtml = `<path d="M84 123 Q92 119 100 123" fill="none" stroke="#2A1B14" stroke-width="3.1" stroke-linecap="round"/>`;
+          } else if (state.expr === 'starry') {
+            const star = (cx, cy) => `<polygon points="${cx},${cy-6.5} ${cx+1.8},${cy-1.8} ${cx+6.5},${cy} ${cx+1.8},${cy+1.8} ${cx},${cy+6.5} ${cx-1.8},${cy+1.8} ${cx-6.5},${cy} ${cx-1.8},${cy-1.8}" fill="#F5C451"/>`;
+            eyeHtml = `<circle cx="71" cy="108" r="12.5" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="71" cy="108" r="8.5" fill="#2A1B14"/>${star(71,108)}
+                       <circle cx="113" cy="108" r="12.5" fill="#FFFFFF" stroke="#2A1B14" stroke-width="2.2"/><circle cx="113" cy="108" r="8.5" fill="#2A1B14"/>${star(113,108)}`;
+            mouthHtml = `<path d="M81 120 Q92 135 103 120 Z" fill="#632318" stroke="#2A1B14" stroke-width="2.2"/>`;
+          }
+
+          let propHtml = '';
+          if (!isSmall && state.prop === 'tea') {
+            propHtml = `<g transform="translate(106,120)"><rect x="0" y="6" width="24" height="20" rx="5" fill="#FBF6EE" stroke="#2A1B14" stroke-width="2.2"/><path d="M24 10 C31 10 31 20 24 20" fill="none" stroke="#2A1B14" stroke-width="2.2"/><path d="M8 2 Q10 -4 8 -9 M15 3 Q17 -3 15 -8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85"/></g>`;
+          } else if (!isSmall && state.prop === 'magnifier') {
+            propHtml = `<g transform="translate(96,95)"><circle cx="17" cy="14" r="15" fill="rgba(220,240,255,0.28)" stroke="#C79A3F" stroke-width="3.5"/><line x1="28" y1="25" x2="41" y2="39" stroke="#5A3B22" stroke-width="4.5" stroke-linecap="round"/></g>`;
+          } else if (!isSmall && state.prop === 'shades') {
+            propHtml = `<g><rect x="53" y="99" width="32" height="19" rx="5" fill="#1E1815" stroke="#D4AF37" stroke-width="2.4"/><rect x="99" y="99" width="32" height="19" rx="5" fill="#1E1815" stroke="#D4AF37" stroke-width="2.4"/><line x1="85" y1="106" x2="99" y2="106" stroke="#D4AF37" stroke-width="2.6"/><line x1="59" y1="103" x2="66" y2="112" stroke="rgba(255,255,255,0.28)" stroke-width="2.2" stroke-linecap="round"/></g>`;
+          }
+
+          eyes.innerHTML = eyeHtml;
+          mouth.innerHTML = mouthHtml;
+          prop.innerHTML = propHtml;
+        }
+
+        function markActive(selector, val, attr) {
+          document.querySelectorAll(selector).forEach(el => {
+            el.classList.toggle('active', el.getAttribute(attr) === val);
+          });
+        }
+        window.setRigBody = (b) => { state.body = b; markActive('[data-body]', b, 'data-body'); renderRig(); };
+        window.setRigExpr = (e) => { state.expr = e; markActive('[data-expr]', e, 'data-expr'); renderRig(); };
+        window.setRigProp = (p) => { state.prop = p; markActive('[data-prop]', p, 'data-prop'); renderRig(); };
+        window.setRigScale = (s) => {
+          state.scale = s;
+          document.getElementById('rig-scale-hero').classList.toggle('active', s === 'hero');
+          document.getElementById('rig-scale-small').classList.toggle('active', s === 'small');
+          renderRig();
+        };
+        renderRig();
+      })();
+    </script>
+  </section>
+
+  <!-- Compact 12-part SVG Kit Inventory -->
+  <section class="kit-strip">
+    <div class="kit-strip-head">
+      <h3>Modular Vector Kit &mdash; 12 Editable Figma-Ready SVG Parts</h3>
+      <span>design_lab/assets/svg_kit/ &middot; explicit width, height &amp; viewBox</span>
+    </div>
+    <div class="kit-grid">
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/body.svg" alt="body"></div><div class="kit-name">body.svg</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/leaves.svg" alt="leaves"></div><div class="kit-name">leaves.svg</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/eyes_dot_happy.svg" alt="eyes dot happy"></div><div class="kit-name">dot_happy</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/eyes_dot_cozy.svg" alt="eyes dot cozy"></div><div class="kit-name">dot_cozy</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/eyes_sclera_serious.svg" alt="eyes sclera serious"></div><div class="kit-name">scl_serious</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/eyes_sclera_hype.svg" alt="eyes sclera hype"></div><div class="kit-name">scl_hype</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/eyes_sclera_smug.svg" alt="eyes sclera smug"></div><div class="kit-name">scl_smug</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/mouths.svg" alt="mouths"></div><div class="kit-name">mouths.svg</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/paws.svg" alt="paws"></div><div class="kit-name">paws.svg</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/prop_headphones.svg" alt="headphones"></div><div class="kit-name">headphones</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/prop_tea.svg" alt="tea mug"></div><div class="kit-name">prop_tea</div></div>
+      <div class="kit-cell"><div class="kit-thumb"><img src="../assets/svg_kit/prop_sunglasses.svg" alt="sunglasses"></div><div class="kit-name">sunglasses</div></div>
+    </div>
+  </section>
+
+  <footer class="board-footer">
+    <span>Flow Engine Design Lab &middot; Mascot &amp; Animation Storyboard Direction</span>
+    <span>Palette: Champagne #F6F4EE &middot; Terracotta #D94B27 &middot; Sprout #8BC359 &middot; Espresso #1E1815</span>
+  </footer>
+
+</body>
+</html>

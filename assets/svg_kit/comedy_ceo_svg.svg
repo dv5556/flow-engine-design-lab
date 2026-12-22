@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <title>CEO of Deep Work — Tilted Gold Shades</title>
+  <!-- Crown-originating sprout leaves nestled directly on tomato top with short stem -->
+  <g id="ceo-leaves">
+    <path d="M97 55 C80 54, 54 46, 44 28 C63 22, 85 32, 97 52 Z" fill="#8BC359" stroke="#568230" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M103 55 C120 54, 146 46, 156 28 C137 22, 115 32, 103 52 Z" fill="#8BC359" stroke="#568230" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M98 55 C98 46, 100 38, 104 31" fill="none" stroke="#568230" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Tomato body -->
+  <path d="M100 49 C148 49, 176 79, 176 118 C176 157, 146 177, 100 177 C54 177, 24 157, 24 118 C24 79, 52 49, 100 49 Z" fill="#D94B27"/>
+  <path d="M156 72 C170 86, 176 102, 176 118 C176 157, 146 177, 100 177 C76 177, 54 171, 40 158 C57 166, 79 169, 100 168 C140 166, 165 144, 165 106 C165 93, 162 82, 156 72 Z" fill="#B8381A"/>
+  <path d="M46 98 C50 80, 62 68, 76 64 C80 63, 83 67, 79 71 C68 78, 59 90, 54 103 C52 108, 44 105, 46 98 Z" fill="#EC7B55"/>
+  <ellipse cx="58" cy="133" rx="13" ry="7.5" fill="#F08A6C" opacity="0.68"/>
+  <ellipse cx="142" cy="133" rx="13" ry="7.5" fill="#F08A6C" opacity="0.68"/>
+  <path d="M100 49 C148 49, 176 79, 176 118 C176 157, 146 177, 100 177 C54 177, 24 157, 24 118 C24 79, 52 49, 100 49 Z" fill="none" stroke="#8C2812" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Raised confident brow above tilted shades -->
+  <path d="M114 82 C125 71, 141 72, 152 80" fill="none" stroke="#2A1610" stroke-width="5" stroke-linecap="round"/>
+  <!-- Tilted Gold-Rimmed CEO Shades -->
+  <g id="ceo-shades" transform="rotate(-6 100 108)">
+    <!-- Brow bar & bridge -->
+    <path d="M36 92 L164 92" stroke="#E0B660" stroke-width="4" stroke-linecap="round"/>
+    <path d="M90 100 C96 93, 104 93, 110 100" fill="none" stroke="#C99C46" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Left dark lens -->
+    <path d="M36 92 L92 92 L89 116 C87 126, 76 130, 62 130 C48 130, 39 125, 37 113 Z" fill="#1C1714" stroke="#D1A44E" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M47 97 L59 97 L46 123 L41 118 Z" fill="#FFFFFF" opacity="0.28"/>
+    <path d="M64 97 L70 97 L57 125 L53 125 Z" fill="#FFFFFF" opacity="0.18"/>
+    <!-- Right dark lens -->
+    <path d="M108 92 L164 92 L163 113 C161 125, 152 130, 138 130 C124 130, 113 126, 111 116 Z" fill="#1C1714" stroke="#D1A44E" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M119 97 L131 97 L118 123 L113 118 Z" fill="#FFFFFF" opacity="0.28"/>
+    <path d="M136 97 L142 97 L129 125 L125 125 Z" fill="#FFFFFF" opacity="0.18"/>
+    <!-- Tiny golden sparkle on left corner -->
+    <path d="M32 90 L35 81 L38 90 L47 93 L38 96 L35 105 L32 96 L23 93 Z" fill="#F8E2A6"/>
+  </g>
+  <!-- Unbothered CEO smirk -->
+  <path d="M88 143 C101 149, 116 146, 123 137" fill="none" stroke="#2A1610" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M120 135 C124 136, 126 138, 126 141" fill="none" stroke="#2A1610" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Cute hands peeking like boss on rim -->
+  <path d="M40 164 C40 152, 66 152, 66 165 C66 175, 58 180, 53 180 C45 180, 40 174, 40 164 Z" fill="#D94B27" stroke="#8C2812" stroke-width="4"/>
+  <path d="M134 165 C134 152, 160 152, 160 164 C160 174, 155 180, 147 180 C142 180, 134 175, 134 165 Z" fill="#D94B27" stroke="#8C2812" stroke-width="4"/>
+</svg>

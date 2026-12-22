@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60">
+  <title>Dot Eyes — Cozy Rest</title>
+  <!-- Left relaxed brow -->
+  <path d="M18 18 C24 14, 32 14, 38 17" fill="none" stroke="#4D2416" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <!-- Right relaxed brow -->
+  <path d="M82 17 C88 14, 96 14, 102 18" fill="none" stroke="#4D2416" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <!-- Left cozy closed arc -->
+  <path id="eye-cozy-left" d="M14 34 C21 24, 35 24, 42 34" fill="none" stroke="#2A1610" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Right cozy closed arc -->
+  <path id="eye-cozy-right" d="M78 34 C85 24, 99 24, 106 34" fill="none" stroke="#2A1610" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Tiny happy eye corner creases -->
+  <path d="M12 36 L15 39" stroke="#2A1610" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M108 36 L105 39" stroke="#2A1610" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+</svg>

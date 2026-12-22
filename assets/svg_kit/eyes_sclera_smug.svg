@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="70" viewBox="0 0 140 70">
+  <title>Sclera Eyes — Smug Victory</title>
+  <!-- Left half-lidded eye -->
+  <g id="sclera-smug-left">
+    <path d="M18 32 L60 32 C60 52, 18 52, 18 32 Z" fill="#FFFFFF" stroke="#2A1610" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="44" cy="39" r="7.5" fill="#23120D"/>
+    <circle cx="41.5" cy="36.5" r="2.2" fill="#FFFFFF"/>
+    <line x1="15" y1="32" x2="62" y2="32" stroke="#2A1610" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <!-- Right half-lidded eye -->
+  <g id="sclera-smug-right">
+    <path d="M80 32 L122 32 C122 52, 80 52, 80 32 Z" fill="#FFFFFF" stroke="#2A1610" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="106" cy="39" r="7.5" fill="#23120D"/>
+    <circle cx="103.5" cy="36.5" r="2.2" fill="#FFFFFF"/>
+    <line x1="78" y1="32" x2="125" y2="32" stroke="#2A1610" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <!-- Flat lowered left brow -->
+  <path id="brow-smug-left" d="M17 19 C28 18, 42 20, 56 24" fill="none" stroke="#2A1610" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Cocky raised arched right brow -->
+  <path id="brow-smug-right" d="M81 20 C91 7, 108 8, 121 15" fill="none" stroke="#2A1610" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

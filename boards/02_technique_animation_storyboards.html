@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 · Technique Animation Storyboards</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --canvas: #F6F4EE;
+    --surface: #FFFDF8;
+    --ink: #1E1815;
+    --ink-muted: #665C54;
+    --ink-soft: #8E8277;
+    --border: rgba(30, 24, 21, 0.10);
+    --border-strong: rgba(30, 24, 21, 0.18);
+    --coral: #D94B27;
+    --indigo: #2F3360;
+    --bronze: #9C7139;
+    --mint: #4A8B6F;
+    --shadow-card: 0 2px 6px rgba(42, 30, 20, 0.04), 0 12px 28px rgba(42, 30, 20, 0.06);
+    --shadow-pill: 0 8px 20px rgba(32, 22, 16, 0.12), 0 1px 3px rgba(32, 22, 16, 0.08);
+  }
+
+  html, body {
+    width: 1920px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: 46px 60px 50px;
+    background-image:
+      radial-gradient(ellipse 900px 380px at 5% 0%, rgba(238, 190, 140, 0.15), transparent 65%),
+      radial-gradient(ellipse 900px 380px at 95% 4%, rgba(120, 140, 195, 0.10), transparent 65%);
+  }
+
+  /* Header */
+  .board-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-strong);
+    margin-bottom: 30px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 37px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .subtitle {
+    margin-top: 8px;
+    font-size: 15.5px;
+    color: var(--ink-muted);
+    max-width: 900px;
+  }
+
+  .legend-pills {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .legend-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Technique Storyboard Band */
+  .storyboard-band {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 20px 24px 22px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 24px;
+  }
+
+  .band-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .band-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .band-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    transform: translateY(-1px);
+  }
+
+  .band-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .band-cadence {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    background: var(--canvas);
+    border: 1px solid var(--border-strong);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .band-arc {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-muted);
+  }
+
+  .beats-row {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .beat-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 20px;
+    font-weight: 600;
+    padding-bottom: 42px;
+  }
+
+  .beat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .beat-stage {
+    position: relative;
+    height: 166px;
+    background: linear-gradient(180deg, #F4EFE4 0%, #EBE3D2 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 18px 20px;
+    overflow: hidden;
+  }
+
+  .beat-stage.cosmic {
+    background: linear-gradient(180deg, #EDEBF5 0%, #E0DDF0 100%);
+  }
+
+  .beat-stage.gold {
+    background: linear-gradient(180deg, #F6F1E5 0%, #ECE2CC 100%);
+  }
+
+  .beat-stage.rest-mint {
+    background: linear-gradient(180deg, #EAF4EC 0%, #D9EBDD 100%);
+  }
+
+  .beat-stage.rest-aurora {
+    background: linear-gradient(180deg, #E2EEF0 0%, #CEE1E5 100%);
+  }
+
+  .beat-pct {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid var(--border-strong);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    z-index: 6;
+  }
+
+  .beat-phase {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    z-index: 6;
+  }
+
+  .phase-work { background: rgba(217, 75, 39, 0.12); color: #A63317; }
+  .phase-deep { background: rgba(47, 51, 96, 0.14); color: #2D3261; }
+  .phase-gold { background: rgba(156, 113, 57, 0.14); color: #7C5828; }
+  .phase-rest { background: rgba(74, 139, 111, 0.16); color: #2F684F; }
+  .phase-loop { background: rgba(30, 24, 21, 0.09); color: #4A4038; }
+
+  /* Mock Technique Pill inside each beat */
+  .pill-wrap {
+    position: relative;
+    width: 100%;
+    height: 76px;
+  }
+
+  .mock-pill {
+    position: relative;
+    width: 100%;
+    height: 76px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-pill);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+  }
+
+  .mock-pill.dark {
+    border-color: rgba(255, 244, 214, 0.24);
+  }
+
+  .mock-pill .pill-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    z-index: 0;
+  }
+
+  .mock-pill .pill-scrim-light {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(253, 248, 238, 0.94) 0%, rgba(253, 248, 238, 0.76) 44%, rgba(253, 248, 238, 0.08) 76%, transparent 100%);
+    z-index: 1;
+  }
+
+  .mock-pill .pill-scrim-dark {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(22, 23, 46, 0.88) 0%, rgba(22, 23, 46, 0.56) 48%, rgba(22, 23, 46, 0.06) 80%, transparent 100%);
+    z-index: 1;
+  }
+
+  .mock-pill .pill-scrim-mint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(235, 247, 238, 0.92) 0%, rgba(214, 238, 222, 0.62) 55%, rgba(188, 226, 205, 0.35) 100%);
+    z-index: 1;
+  }
+
+  .pill-text {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pill-text strong {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #241C16;
+  }
+
+  .pill-text span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6B5E52;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mock-pill.dark .pill-text strong { color: #F9F5EA; }
+  .mock-pill.dark .pill-text span { color: #C2C8E4; }
+
+  .pill-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    z-index: 3;
+    border-radius: 0 3px 0 0;
+  }
+
+  /* Mascot perched above pill rim */
+  .mascot-actor {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(32, 20, 14, 0.2));
+  }
+
+  .mascot-actor img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .rim-paws {
+    position: absolute;
+    z-index: 5;
+    width: 58px;
+    pointer-events: none;
+  }
+
+  .motion-arc {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* Beat Caption */
+  .beat-caption {
+    padding: 0 4px;
+  }
+
+  .beat-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16.5px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .beat-desc {
+    font-size: 12.2px;
+    line-height: 1.42;
+    color: var(--ink-muted);
+  }
+
+  /* Bottom Row: 3 Alternative Animation Directions */
+  .alt-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 30px 0 16px;
+  }
+
+  .alt-head h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+  }
+
+  .alt-head span {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .alt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .alt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .alt-stage {
+    position: relative;
+    height: 148px;
+    background: linear-gradient(180deg, #F5F1E8 0%, #EBE4D6 100%);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 22px;
+  }
+
+  .code-badge {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    background: var(--ink);
+    color: #FBF8F2;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    z-index: 6;
+  }
+
+  .code-badge.coral { background: var(--coral); }
+
+  .alt-tag {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: rgba(255, 253, 248, 0.92);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    z-index: 6;
+  }
+
+  .alt-body {
+    padding: 16px 20px 18px;
+  }
+
+  .alt-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  .alt-desc {
+    font-size: 13px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+  }
+
+  /* S2 Mood Gradient Strip */
+  .mood-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .mood-chip {
+    height: 68px;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(30, 24, 21, 0.10);
+    box-shadow: 0 6px 14px rgba(30, 24, 21, 0.08);
+  }
+
+  .mood-chip span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mood-chip strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  /* S3 Comic Speech Bubble */
+  .speech-bubble {
+    position: absolute;
+    left: 172px;
+    top: -32px;
+    background: #FFFDF8;
+    border: 2px solid #2A1610;
+    border-radius: 14px;
+    padding: 6px 11px;
+    font-size: 11.2px;
+    font-weight: 700;
+    color: #2A1610;
+    box-shadow: 3px 3px 0 rgba(42, 22, 16, 0.14);
+    z-index: 6;
+    white-space: nowrap;
+  }
+
+  .speech-bubble::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    bottom: 8px;
+    width: 12px;
+    height: 12px;
+    background: #FFFDF8;
+    border-left: 2px solid #2A1610;
+    border-bottom: 2px solid #2A1610;
+    transform: rotate(45deg);
+  }
+
+  /* Inline composite helper for tiny mascot poses */
+  .mini-tomato {
+    position: relative;
+    width: 56px;
+    height: 56px;
+  }
+
+  .mini-tomato .mt-leaves {
+    position: absolute;
+    width: 38px;
+    left: 50%;
+    top: -4px;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .mini-tomato .mt-body {
+    position: absolute;
+    width: 52px;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .mini-tomato .mt-eyes {
+    position: absolute;
+    width: 30px;
+    left: 50%;
+    top: 22px;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  .mini-tomato .mt-props {
+    position: absolute;
+    width: 60px;
+    left: 50%;
+    top: -4px;
+    transform: translateX(-50%);
+    z-index: 4;
+  }
+
+  .board-footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+  <header class="board-header">
+    <div>
+      <div class="eyebrow">Flow Engine · Design Lab · Board 02 of 02</div>
+      <h1>02 &middot; Technique Animation Storyboards &mdash; Telling the Story of Each Sprint</h1>
+      <p class="subtitle">
+        Each cadence has its own 4-beat physical narrative perched over its painterly diorama card &mdash; from energetic roll-in to deep work groove, earned recovery, and seamless loop reset.
+      </p>
+    </div>
+    <div class="legend-pills">
+      <div class="legend-pill">4-Beat Loop per Technique</div>
+      <div class="legend-pill">Live Rim Keyframes</div>
+      <div class="legend-pill">3 System Directions (S1&ndash;S3)</div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. POMODORO STORYBOARD ==================== -->
+  <section class="storyboard-band">
+    <div class="band-head">
+      <div class="band-title-group">
+        <span class="band-dot" style="background:#D94B27;"></span>
+        <h2 class="band-title">Pomodoro</h2>
+        <span class="band-cadence">25m + 5m</span>
+      </div>
+      <div class="band-arc">&ldquo;The Playful Loop&rdquo; &mdash; sunlit Tuscan terrace, bouncy momentum, cozy catnap</div>
+    </div>
+
+    <div class="beats-row">
+      <!-- Beat 1 -->
+      <div class="beat-card">
+        <div class="beat-stage">
+          <span class="beat-pct">Beat 1 &middot; 0&ndash;22%</span>
+          <span class="beat-phase phase-work">Entry</span>
+          <!-- Motion arc trail -->
+          <svg class="motion-arc" style="left:60px;top:36px;width:180px;height:60px;" viewBox="0 0 180 60">
+            <path d="M12 46 Q88 -12 162 28" fill="none" stroke="#D94B27" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.65"/>
+            <polygon points="166,30 156,22 155,32" fill="#D94B27" opacity="0.75"/>
+          </svg>
+          <div class="pill-wrap">
+            <!-- Rolling tilted mascot -->
+            <div class="mascot-actor" style="right:62px;top:-40px;transform:rotate(-28deg);">
+              <div class="mini-tomato">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_dot_happy.svg" alt="">
+              </div>
+            </div>
+            <div class="mock-pill">
+              <img class="pill-bg" src="../assets/dioramas/world_pomodoro.png" alt="">
+              <div class="pill-scrim-light"></div>
+              <div class="pill-text">
+                <strong>Pomodoro</strong>
+                <span>25:00 &middot; Start sprint</span>
+              </div>
+              <div class="pill-progress" style="width:14%;background:#D94B27;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Somersault Roll-In</div>
+          <div class="beat-desc">Excited tilted tomato tumbles onto the upper rim with springy overshoot and a playful speed arc.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 2 -->
+      <div class="beat-card">
+        <div class="beat-stage">
+          <span class="beat-pct">Beat 2 &middot; 22&ndash;72%</span>
+          <span class="beat-phase phase-work">Focus</span>
+          <!-- Tiny sparkle dots -->
+          <svg class="motion-arc" style="right:36px;top:30px;width:44px;height:44px;" viewBox="0 0 44 44">
+            <polygon points="14,6 16,12 22,14 16,16 14,22 12,16 6,14 12,12" fill="#E39D34"/>
+            <circle cx="32" cy="24" r="3" fill="#D94B27" opacity="0.7"/>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:76px;top:-42px;transform:translateY(-4px);">
+              <div class="mini-tomato" style="width:62px;height:62px;">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" style="width:42px;" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" style="width:58px;" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_sclera_hype.svg" style="width:40px;top:21px;" alt="">
+              </div>
+            </div>
+            <img class="rim-paws" style="right:78px;top:-7px;" src="../assets/svg_kit/paws.svg" alt="">
+            <div class="mock-pill">
+              <img class="pill-bg" src="../assets/dioramas/world_pomodoro.png" alt="">
+              <div class="pill-scrim-light"></div>
+              <div class="pill-text">
+                <strong>Pomodoro</strong>
+                <span>14:32 &middot; Deep groove</span>
+              </div>
+              <div class="pill-progress" style="width:54%;background:#D94B27;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Bouncing Focus Hustle</div>
+          <div class="beat-desc">Both paws grip the card rim as eyes sparkle and the body keeps a steady, upbeat micro-hop cadence.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 3 -->
+      <div class="beat-card">
+        <div class="beat-stage rest-mint">
+          <span class="beat-pct">Beat 3 &middot; 72&ndash;95%</span>
+          <span class="beat-phase phase-rest">5m Rest</span>
+          <!-- Tiny floating Zzz -->
+          <svg class="motion-arc" style="right:42px;top:28px;width:54px;height:36px;" viewBox="0 0 54 36">
+            <text x="6" y="28" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#4A8B6F">z</text>
+            <text x="20" y="20" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#4A8B6F" opacity="0.85">z</text>
+            <text x="36" y="13" font-family="Georgia,serif" font-weight="700" font-size="12" fill="#4A8B6F" opacity="0.65">z</text>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:74px;top:-28px;transform:rotate(5deg);">
+              <div class="mini-tomato" style="width:56px;height:48px;">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" style="width:36px;top:-6px;" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" style="width:52px;top:8px;" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_dot_cozy.svg" style="width:34px;top:21px;" alt="">
+              </div>
+            </div>
+            <div class="mock-pill">
+              <img class="pill-bg" src="../assets/dioramas/world_pomodoro.png" style="opacity:0.45;" alt="">
+              <div class="pill-scrim-mint"></div>
+              <div class="pill-text">
+                <strong style="color:#214D39;">Pomodoro Break</strong>
+                <span style="color:#3E7059;">04:18 &middot; Eyes off screen</span>
+              </div>
+              <div class="pill-progress" style="width:86%;background:#4A8B6F;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Cozy Catnap Tuck-In</div>
+          <div class="beat-desc">Tucks low onto the rim with closed arc eyelids and gentle breathing while the card shifts to serene mint.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 4 -->
+      <div class="beat-card">
+        <div class="beat-stage">
+          <span class="beat-pct">Beat 4 &middot; 95&ndash;100%</span>
+          <span class="beat-phase phase-loop">Loop</span>
+          <!-- Return loop arc -->
+          <svg class="motion-arc" style="right:88px;top:24px;width:150px;height:48px;" viewBox="0 0 150 48">
+            <path d="M134 32 Q72 -6 14 26" fill="none" stroke="#8E8277" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <polygon points="10,29 18,20 20,30" fill="#8E8277"/>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:52px;top:-44px;transform:rotate(22deg) scale(1.04);">
+              <div class="mini-tomato">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_sclera_smug.svg" style="width:36px;top:21px;" alt="">
+              </div>
+            </div>
+            <div class="mock-pill">
+              <img class="pill-bg" src="../assets/dioramas/world_pomodoro.png" alt="">
+              <div class="pill-scrim-light"></div>
+              <div class="pill-text">
+                <strong>Round 2 Ready</strong>
+                <span>00:00 &middot; Snap back!</span>
+              </div>
+              <div class="pill-progress" style="width:100%;background:#D94B27;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Snap-Back Roll</div>
+          <div class="beat-desc">Quick cheeky grin and spring flip launching seamlessly back into Beat 1 for the next playful sprint.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ULTRADIAN STORYBOARD ==================== -->
+  <section class="storyboard-band">
+    <div class="band-head">
+      <div class="band-title-group">
+        <span class="band-dot" style="background:#3A417B;"></span>
+        <h2 class="band-title">Ultradian</h2>
+        <span class="band-cadence">90m + 20m</span>
+      </div>
+      <div class="band-arc">&ldquo;The Deep Cosmic Wave&rdquo; &mdash; nocturnal aurora, weightless focus, total puddle recharge</div>
+    </div>
+
+    <div class="beats-row">
+      <!-- Beat 1 -->
+      <div class="beat-card">
+        <div class="beat-stage cosmic">
+          <span class="beat-pct">Beat 1 &middot; 0&ndash;15%</span>
+          <span class="beat-phase phase-deep">Dive</span>
+          <!-- Soft exhale glow halo -->
+          <svg class="motion-arc" style="right:52px;top:16px;width:96px;height:68px;" viewBox="0 0 96 68">
+            <circle cx="48" cy="40" r="30" fill="none" stroke="#6E7AC4" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+            <circle cx="14" cy="20" r="3" fill="#D4AF6A"/>
+            <circle cx="84" cy="18" r="2.5" fill="#7AC7BF"/>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:70px;top:-44px;transform:translateY(-4px);">
+              <div class="mini-tomato">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_sclera_hype.svg" style="width:36px;top:21px;" alt="">
+              </div>
+            </div>
+            <div class="mock-pill dark">
+              <img class="pill-bg" src="../assets/dioramas/world_ultradian.png" alt="">
+              <div class="pill-scrim-dark"></div>
+              <div class="pill-text">
+                <strong>Ultradian</strong>
+                <span>90:00 &middot; Deep exhale</span>
+              </div>
+              <div class="pill-progress" style="width:12%;background:#7CC8C0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Deep Breath &amp; Cosmic Dive-In</div>
+          <div class="beat-desc">Wide starry eyes and a gentle inhale-exhale aura set a calm, monumental tone for 90 unbroken minutes.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 2 -->
+      <div class="beat-card">
+        <div class="beat-stage cosmic">
+          <span class="beat-pct">Beat 2 &middot; 15&ndash;70%</span>
+          <span class="beat-phase phase-deep">Flow</span>
+          <!-- Orbiting golden constellation ring -->
+          <svg class="motion-arc" style="right:42px;top:16px;width:120px;height:66px;" viewBox="0 0 120 66">
+            <ellipse cx="60" cy="36" rx="50" ry="16" transform="rotate(-10 60 36)" fill="none" stroke="#C7A462" stroke-width="1.8" opacity="0.85"/>
+            <circle cx="14" cy="40" r="4" fill="#F0CF82"/>
+            <circle cx="106" cy="30" r="3.5" fill="#7AC7BF"/>
+            <circle cx="72" cy="18" r="2.6" fill="#F0CF82"/>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:72px;top:-52px;transform:rotate(-4deg);">
+              <div class="mini-tomato">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_sclera_serious.svg" style="width:36px;top:21px;" alt="">
+              </div>
+            </div>
+            <div class="mock-pill dark">
+              <img class="pill-bg" src="../assets/dioramas/world_ultradian.png" alt="">
+              <div class="pill-scrim-dark"></div>
+              <div class="pill-text">
+                <strong>Ultradian</strong>
+                <span>48:10 &middot; Zero friction</span>
+              </div>
+              <div class="pill-progress" style="width:52%;background:#D4AF6A;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Hypnotic Levitation &amp; Orbit</div>
+          <div class="beat-desc">Hovers silently above the cosmic rim while golden orbit dots trace slow, meditative 8-second ellipses.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 3 -->
+      <div class="beat-card">
+        <div class="beat-stage rest-aurora">
+          <span class="beat-pct">Beat 3 &middot; 70&ndash;92%</span>
+          <span class="beat-phase phase-rest">20m Rest</span>
+          <div class="pill-wrap">
+            <!-- Melted puddle cameo! -->
+            <div class="mascot-actor" style="right:52px;top:-40px;width:90px;">
+              <img src="../assets/mascots/comedy_melted_ultradian.png" alt="Melted puddle tomato">
+            </div>
+            <div class="mock-pill dark">
+              <img class="pill-bg" src="../assets/dioramas/world_ultradian.png" style="filter:saturate(1.25) brightness(1.08);" alt="">
+              <div class="pill-scrim-dark" style="background:linear-gradient(90deg, rgba(20, 44, 54, 0.88) 0%, rgba(30, 82, 88, 0.45) 55%, rgba(86, 178, 170, 0.16) 100%);"></div>
+              <div class="pill-text">
+                <strong>Total Recharge</strong>
+                <span style="color:#9EE0DA;">19:40 &middot; Brain = soup</span>
+              </div>
+              <div class="pill-progress" style="width:84%;background:#7CC8C0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Melted-Puddle Cloud Recharge</div>
+          <div class="beat-desc">Comedy payoff! After 90 minutes, the mascot melts straight onto the teal aurora rim for guilt-free recovery.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 4 -->
+      <div class="beat-card">
+        <div class="beat-stage cosmic">
+          <span class="beat-pct">Beat 4 &middot; 92&ndash;100%</span>
+          <span class="beat-phase phase-loop">Re-Entry</span>
+          <!-- Rising perk sparkle -->
+          <svg class="motion-arc" style="right:62px;top:16px;width:72px;height:36px;" viewBox="0 0 72 36">
+            <path d="M12 28 L12 10 M12 10 L7 16 M12 10 L17 16" stroke="#7CC8C0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <polygon points="52,6 54,13 61,15 54,17 52,24 50,17 43,15 50,13" fill="#E6C37A"/>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:70px;top:-44px;">
+              <div class="mini-tomato">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" style="transform:translateX(-50%) scale(1.12);" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_dot_happy.svg" alt="">
+              </div>
+            </div>
+            <div class="mock-pill dark">
+              <img class="pill-bg" src="../assets/dioramas/world_ultradian.png" alt="">
+              <div class="pill-scrim-dark"></div>
+              <div class="pill-text">
+                <strong>Ultradian</strong>
+                <span>Ready for wave 2</span>
+              </div>
+              <div class="pill-progress" style="width:100%;background:#7CC8C0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Refreshed Leaf-Perk Re-Entry</div>
+          <div class="beat-desc">Plumps cleanly back into form, twin leaves perk tall with a sparkle, ready for a second deep-work cycle.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 52/17 RULE STORYBOARD ==================== -->
+  <section class="storyboard-band">
+    <div class="band-head">
+      <div class="band-title-group">
+        <span class="band-dot" style="background:#B68A57;"></span>
+        <h2 class="band-title">52/17 Rule</h2>
+        <span class="band-cadence">52m + 17m</span>
+      </div>
+      <div class="band-arc">&ldquo;The Golden Cadence&rdquo; &mdash; sunlit ginkgo window, studio headphones, mindful tea disconnect</div>
+    </div>
+
+    <div class="beats-row">
+      <!-- Beat 1 -->
+      <div class="beat-card">
+        <div class="beat-stage gold">
+          <span class="beat-pct">Beat 1 &middot; 0&ndash;18%</span>
+          <span class="beat-phase phase-gold">Stride</span>
+          <!-- Crisp stride lines -->
+          <svg class="motion-arc" style="left:82px;top:40px;width:90px;height:40px;" viewBox="0 0 90 40">
+            <line x1="10" y1="14" x2="54" y2="14" stroke="#B68A57" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+            <line x1="26" y1="26" x2="72" y2="26" stroke="#B68A57" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:74px;top:-43px;transform:rotate(8deg);">
+              <div class="mini-tomato">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_dot_happy.svg" alt="">
+                <img class="mt-props" src="../assets/svg_kit/prop_headphones.svg" style="width:62px;top:6px;" alt="">
+              </div>
+            </div>
+            <div class="mock-pill">
+              <img class="pill-bg" src="../assets/dioramas/world_52_17.png" alt="">
+              <div class="pill-scrim-light"></div>
+              <div class="pill-text">
+                <strong>52/17 Rule</strong>
+                <span>52:00 &middot; Tune in</span>
+              </div>
+              <div class="pill-progress" style="width:16%;background:#B68A57;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Crisp Headphones Stride-In</div>
+          <div class="beat-desc">Cream &amp; bronze studio cans slide on with a confident forward lean &mdash; crisp, unhurried professionalism.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 2 -->
+      <div class="beat-card">
+        <div class="beat-stage gold">
+          <span class="beat-pct">Beat 2 &middot; 18&ndash;70%</span>
+          <span class="beat-phase phase-gold">Cruise</span>
+          <!-- Golden slipstream ribbon -->
+          <svg class="motion-arc" style="left:60px;top:38px;width:160px;height:44px;" viewBox="0 0 160 44">
+            <path d="M8 22 C44 8, 86 36, 128 18" fill="none" stroke="#C99A4E" stroke-width="2.4" opacity="0.65"/>
+            <path d="M22 32 C58 18, 96 42, 140 26" fill="none" stroke="#E0BC7C" stroke-width="1.8" opacity="0.75"/>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:64px;top:-45px;transform:translateX(-10px);">
+              <div class="mini-tomato">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_sclera_smug.svg" style="width:36px;top:21px;" alt="">
+                <img class="mt-props" src="../assets/svg_kit/prop_headphones.svg" style="width:62px;top:6px;" alt="">
+              </div>
+            </div>
+            <div class="mock-pill">
+              <img class="pill-bg" src="../assets/dioramas/world_52_17.png" alt="">
+              <div class="pill-scrim-light"></div>
+              <div class="pill-text">
+                <strong>52/17 Rule</strong>
+                <span>29:45 &middot; Slipstream</span>
+              </div>
+              <div class="pill-progress" style="width:54%;background:#B68A57;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Sustained Slipstream Glide</div>
+          <div class="beat-desc">Smooth horizontal glide across the golden window rim with subtle rhythmic nod matching the 52-minute pace.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 3 -->
+      <div class="beat-card">
+        <div class="beat-stage rest-mint">
+          <span class="beat-pct">Beat 3 &middot; 70&ndash;92%</span>
+          <span class="beat-phase phase-rest">17m Break</span>
+          <div class="pill-wrap">
+            <!-- Cozy tea break cameo! -->
+            <div class="mascot-actor" style="right:64px;top:-46px;width:62px;">
+              <img src="../assets/mascots/mascot_cozy_break.png" alt="Cozy tea break tomato">
+            </div>
+            <div class="mock-pill">
+              <img class="pill-bg" src="../assets/dioramas/world_52_17.png" style="opacity:0.55;" alt="">
+              <div class="pill-scrim-mint"></div>
+              <div class="pill-text">
+                <strong style="color:#214D39;">Step Away &middot; Tea</strong>
+                <span style="color:#3E7059;">16:20 &middot; True disconnect</span>
+              </div>
+              <div class="pill-progress" style="width:84%;background:#4A8B6F;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">Walk-Away Tea Stretch</div>
+          <div class="beat-desc">Headphones come off and a warm ceramic tea mug appears &mdash; inviting a real 17-minute walk away from the desk.</div>
+        </div>
+      </div>
+
+      <div class="beat-arrow">&rarr;</div>
+
+      <!-- Beat 4 -->
+      <div class="beat-card">
+        <div class="beat-stage gold">
+          <span class="beat-pct">Beat 4 &middot; 92&ndash;100%</span>
+          <span class="beat-phase phase-loop">Return</span>
+          <svg class="motion-arc" style="right:36px;top:24px;width:46px;height:36px;" viewBox="0 0 46 36">
+            <path d="M8 22 L18 10 M24 22 L28 6 M34 26 L42 16" stroke="#D9A34E" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <div class="pill-wrap">
+            <div class="mascot-actor" style="right:66px;top:-46px;transform:translateY(-4px) rotate(-6deg);">
+              <div class="mini-tomato">
+                <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+                <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+                <img class="mt-eyes" src="../assets/svg_kit/eyes_dot_happy.svg" alt="">
+                <img class="mt-props" src="../assets/svg_kit/prop_sunglasses.svg" style="width:42px;top:19px;" alt="">
+              </div>
+            </div>
+            <div class="mock-pill">
+              <img class="pill-bg" src="../assets/dioramas/world_52_17.png" alt="">
+              <div class="pill-scrim-light"></div>
+              <div class="pill-text">
+                <strong>52/17 Rule</strong>
+                <span>Energized &middot; Ready</span>
+              </div>
+              <div class="pill-progress" style="width:100%;background:#B68A57;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="beat-caption">
+          <div class="beat-name">High-Five Bounce Back</div>
+          <div class="beat-desc">Energized bright bounce &amp; quick optional gold-shades cameo when chaining multiple balanced 52/17 cycles.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOTTOM ROW: 3 ALTERNATIVE DIRECTIONS ==================== -->
+  <div class="alt-head">
+    <h2>Alternative Animation Directions</h2>
+    <span>S1 &ndash; S3 &middot; Motion Philosophy Options</span>
+  </div>
+
+  <section class="alt-grid">
+    <!-- S1 -->
+    <article class="alt-card">
+      <div class="alt-stage">
+        <span class="code-badge coral">S1</span>
+        <span class="alt-tag">Beloved Classic</span>
+        <div style="position:relative;width:300px;height:66px;margin-top:32px;">
+          <div class="mascot-actor" style="left:28px;top:-40px;transform:rotate(-18deg);">
+            <div class="mini-tomato">
+              <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+              <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+              <img class="mt-eyes" src="../assets/svg_kit/eyes_dot_happy.svg" alt="">
+            </div>
+          </div>
+          <!-- Ghost landing peek pose so roll-to-peek story reads instantly -->
+          <div class="mascot-actor" style="right:28px;top:-38px;opacity:0.48;">
+            <div class="mini-tomato">
+              <img class="mt-leaves" src="../assets/svg_kit/leaves.svg" alt="">
+              <img class="mt-body" src="../assets/svg_kit/body.svg" alt="">
+              <img class="mt-eyes" src="../assets/svg_kit/eyes_dot_happy.svg" alt="">
+            </div>
+          </div>
+          <img class="rim-paws" style="right:27px;top:-5px;opacity:0.75;" src="../assets/svg_kit/paws.svg" alt="">
+          <svg style="position:absolute;left:90px;top:-30px;width:124px;height:36px;z-index:3;" viewBox="0 0 124 36">
+            <path d="M8 26 Q62 -6 112 20" fill="none" stroke="#D94B27" stroke-width="2.2" stroke-dasharray="4 4"/>
+            <polygon points="116,22 106,14 105,24" fill="#D94B27"/>
+          </svg>
+          <div class="mock-pill" style="height:64px;border-radius:18px;">
+            <img class="pill-bg" src="../assets/dioramas/world_pomodoro.png" alt="">
+            <div class="pill-scrim-light"></div>
+            <div class="pill-text"><strong>Pomodoro</strong><span>Rim-roll &amp; peek</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="alt-body">
+        <div class="alt-title">Classic Rim-Roll &amp; Peek</div>
+        <div class="alt-desc">Keep the beloved core roll-and-peek motion language, elevated with tighter spring physics, paw grip depth, and scale-adaptive eye swaps.</div>
+      </div>
+    </article>
+
+    <!-- S2 -->
+    <article class="alt-card">
+      <div class="alt-stage" style="flex-direction:column;gap:8px;padding-top:34px;">
+        <span class="code-badge">S2</span>
+        <span class="alt-tag">Ambient World</span>
+        <div class="mood-strip">
+          <div class="mood-chip" style="background:linear-gradient(135deg,#FBE5CC 0%,#F2B885 100%);color:#5C2B10;">
+            <span>0 &ndash; 45%</span>
+            <strong>Warm Sunset</strong>
+          </div>
+          <div class="mood-chip" style="background:linear-gradient(135deg,#2D335B 0%,#544B7D 100%);color:#F4EEDB;">
+            <span>45 &ndash; 85%</span>
+            <strong>Focused Dusk</strong>
+          </div>
+          <div class="mood-chip" style="background:linear-gradient(135deg,#DDF1E5 0%,#A9DAC0 100%);color:#1F4D37;">
+            <span>Break</span>
+            <strong>Calm Mint</strong>
+          </div>
+        </div>
+      </div>
+      <div class="alt-body">
+        <div class="alt-title">Full-Card Environmental Mood Shift</div>
+        <div class="alt-desc">Minimal mascot movement; instead, the entire card&rsquo;s lighting smoothly cross-fades from golden sunset &rarr; quiet dusk &rarr; restorative mint as your sprint unfolds.</div>
+      </div>
+    </article>
+
+    <!-- S3 -->
+    <article class="alt-card">
+      <div class="alt-stage">
+        <span class="code-badge">S3</span>
+        <span class="alt-tag">Interactive Wit</span>
+        <div style="position:relative;width:300px;height:66px;margin-top:34px;transform:translateX(-54px);">
+          <div class="speech-bubble">Still on that tab? Bold choice.</div>
+          <div class="mascot-actor" style="left:108px;top:-48px;width:62px;">
+            <img src="../assets/mascots/mascot_smug_done.png" alt="Smug sidekick">
+          </div>
+          <div class="mock-pill" style="height:64px;border-radius:18px;">
+            <img class="pill-bg" src="../assets/dioramas/world_52_17.png" alt="">
+            <div class="pill-scrim-light"></div>
+            <div class="pill-text"><strong>52/17 Rule</strong><span>Hover for quip</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="alt-body">
+        <div class="alt-title">Comic Speech-Bubble Sidekick</div>
+        <div class="alt-desc">The mascot stays calm and unobtrusive during deep flow, popping out with punchy one-liner micro-quips on hover, click, or distraction leak events.</div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="board-footer">
+    <span>Flow Engine Design Lab &middot; Diorama Worlds: Pomodoro &middot; Ultradian &middot; 52/17</span>
+    <span>Recommended: Pair S1 core motion + S2 subtle rest shift + S3 rare hover quips</span>
+  </footer>
+
+</body>
+</html>

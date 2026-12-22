@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="180" viewBox="0 0 200 180">
+  <title>Tomato Body Base</title>
+  <!-- Main plump tomato body -->
+  <path id="body-fill" d="M100 18 C154 18, 184 52, 184 98 C184 146, 150 166, 100 166 C50 166, 16 146, 16 98 C16 52, 46 18, 100 18 Z" fill="#D94B27"/>
+  <!-- Deep coral lower-right crescent shadow -->
+  <path id="body-shadow-crescent" d="M161 45 C177 61, 184 80, 184 98 C184 146, 150 166, 100 166 C73 166, 48 159, 32 144 C49 152, 74 156, 98 155 C144 153, 171 127, 171 84 C171 69, 167 56, 161 45 Z" fill="#B8381A"/>
+  <!-- Subtle warm crown dimple -->
+  <path id="crown-crease-left" d="M84 26 C90 23, 95 22, 100 22" fill="none" stroke="#8C2812" stroke-width="2.5" stroke-linecap="round"/>
+  <path id="crown-crease-right" d="M100 22 C105 22, 110 23, 116 26" fill="none" stroke="#8C2812" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Glossy editorial highlight pill -->
+  <path id="highlight-main" d="M40 76 C45 55, 58 41, 74 36 C79 34, 83 39, 79 44 C66 53, 55 66, 50 82 C48 88, 39 85, 40 76 Z" fill="#EC7B55"/>
+  <!-- Secondary highlight dot -->
+  <ellipse id="highlight-dot" cx="38" cy="96" rx="4.5" ry="7" transform="rotate(-10 38 96)" fill="#EC7B55"/>
+  <!-- Soft blush cheeks -->
+  <ellipse id="blush-left" cx="56" cy="112" rx="15" ry="9" fill="#F08A6C" opacity="0.72"/>
+  <ellipse id="blush-right" cx="144" cy="112" rx="15" ry="9" fill="#F08A6C" opacity="0.72"/>
+  <!-- Crisp outer outline -->
+  <path id="body-outline" d="M100 18 C154 18, 184 52, 184 98 C184 146, 150 166, 100 166 C50 166, 16 146, 16 98 C16 52, 46 18, 100 18 Z" fill="none" stroke="#8C2812" stroke-width="6" stroke-linejoin="round"/>
+</svg>

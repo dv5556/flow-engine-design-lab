@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" viewBox="0 0 180 60">
+  <title>Mouth Variants (Smile, Cozy, Grin, Deadpan)</title>
+  <!-- 1: Happy tiny smile -->
+  <g id="mouth-smile">
+    <path d="M10 26 C15 36, 29 36, 34 26" fill="none" stroke="#2A1610" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- 2: Cozy cat-smile / w-mouth -->
+  <g id="mouth-cozy">
+    <path d="M52 27 C56 35, 62 35, 66 28 C70 35, 76 35, 80 27" fill="none" stroke="#2A1610" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- 3: Hype open grin -->
+  <g id="mouth-grin">
+    <path d="M97 22 L127 22 C127 40, 97 40, 97 22 Z" fill="#3B1A12" stroke="#2A1610" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M104 33 C109 28, 115 28, 120 33 C116 37, 108 37, 104 33 Z" fill="#E87461"/>
+  </g>
+  <!-- 4: Deadpan lock-in flat line -->
+  <g id="mouth-deadpan">
+    <line x1="145" y1="30" x2="171" y2="30" stroke="#2A1610" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

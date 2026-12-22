@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>05 · Liquid-Glass Mini-HUD Time Stages, Comedy Tones &amp; Plan Card Inheritance</title>
+  <style>
+    :root {
+      --canvas: #F4F0E8;
+      --canvas-deep: #EAE3D5;
+      --surface: #FCFBF8;
+      --surface-warm: #F8F5EE;
+      --ink: #1C1814;
+      --ink-2: #574F46;
+      --ink-3: #83796E;
+      --line: rgba(28, 24, 20, 0.10);
+      --line-strong: rgba(28, 24, 20, 0.18);
+
+      --terracotta: #C85630;
+      --terracotta-soft: rgba(200, 86, 48, 0.13);
+      --sapphire: #2659A8;
+      --sapphire-soft: rgba(38, 89, 168, 0.13);
+      --crunch: #D14722;
+      --crunch-soft: rgba(209, 71, 34, 0.15);
+      --gold: #B6882C;
+      --gold-soft: rgba(182, 136, 44, 0.16);
+      --mint: #327E60;
+      --mint-soft: rgba(50, 126, 96, 0.14);
+      --crimson: #B82936;
+      --crimson-soft: rgba(184, 41, 54, 0.14);
+      --indigo: #2E3A67;
+
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #E8E2D7;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    /* Fixed 1920px editorial artboard */
+    .artboard {
+      width: 1920px;
+      margin: 0 auto;
+      background:
+        radial-gradient(ellipse 1400px 520px at 88% 0%, rgba(214, 188, 146, 0.22), transparent 65%),
+        radial-gradient(ellipse 1100px 460px at 8% 12%, rgba(255, 252, 245, 0.72), transparent 60%),
+        var(--canvas);
+      padding: 52px 72px 68px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle silk ribbon watermark strictly in top header */
+    .header-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 230px;
+      background-image: url("../assets/backgrounds/bg_champagne_silk.jpg");
+      background-size: cover;
+      background-position: center 44%;
+      opacity: 0.28;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 68%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Header */
+    .board-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--terracotta);
+    }
+
+    .board-title {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .board-subtitle {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      max-width: 980px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .meta-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .meta-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(252, 251, 248, 0.78);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .meta-pill strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section {
+      margin-bottom: 52px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section:last-of-type {
+      margin-bottom: 36px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 22px;
+      gap: 24px;
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .section-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(200, 86, 48, 0.09);
+      border: 1px solid rgba(200, 86, 48, 0.22);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      max-width: 640px;
+      text-align: right;
+    }
+
+    /* =====================================================================
+       SECTION A: 7 Liquid-Glass Mini-HUD Time Stages (4 + 3 Grid)
+       ===================================================================== */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .stage-plate {
+      background: linear-gradient(180deg, rgba(252, 251, 248, 0.86) 0%, rgba(246, 241, 232, 0.92) 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(28, 24, 20, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      position: relative;
+    }
+
+    .stage-plate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stage-index {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .stage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .stage-temp {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.05em;
+    }
+
+    /* Stage mat framing the exact 360x104 HUD */
+    .hud-stage-mat {
+      height: 156px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(28, 24, 20, 0.06);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.45), rgba(226, 218, 204, 0.55));
+    }
+
+    /* Subtle desktop ambient wallpaper dots so glass looks grounded like floating on OS */
+    .hud-stage-mat::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(28, 24, 20, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Mat stage tint halos */
+    .mat-idle::after,
+    .mat-focus::after,
+    .mat-5m::after,
+    .mat-1m::after,
+    .mat-done::after,
+    .mat-break::after,
+    .mat-leak::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .mat-idle::after { background: radial-gradient(ellipse 280px 100px at 50% 50%, rgba(212, 184, 134, 0.16), transparent 72%); }
+    .mat-focus::after { background: radial-gradient(ellipse 290px 110px at 50% 50%, rgba(200, 86, 48, 0.14), transparent 72%); }
+    .mat-5m::after { background: radial-gradient(ellipse 300px 115px at 50% 50%, rgba(38, 89, 168, 0.20), transparent 74%); }
+    .mat-1m::after { background: radial-gradient(ellipse 300px 115px at 50% 50%, rgba(209, 71, 34, 0.24), transparent 74%); }
+    .mat-done::after { background: radial-gradient(ellipse 300px 115px at 50% 50%, rgba(206, 161, 64, 0.24), transparent 74%); }
+    .mat-break::after { background: radial-gradient(ellipse 300px 115px at 50% 50%, rgba(50, 126, 96, 0.20), transparent 74%); }
+    .mat-leak::after { background: radial-gradient(ellipse 300px 115px at 50% 50%, rgba(184, 41, 54, 0.22), transparent 74%); }
+
+    /* EXACT 360 x 104 Liquid-Glass Mini-HUD */
+    .mini-hud {
+      position: relative;
+      z-index: 2;
+      width: 360px;
+      height: 104px;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 18px 0 14px;
+      gap: 13px;
+      isolation: isolate;
+      box-shadow:
+        0 18px 34px -14px rgba(28, 22, 16, 0.28),
+        0 4px 10px -2px rgba(28, 22, 16, 0.10),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(28, 24, 20, 0.08);
+    }
+
+    /* Full-clarity liquid glass texture layer */
+    .hud-glass-tex {
+      position: absolute;
+      inset: 0;
+      background-image: url("../assets/backgrounds/bg_liquid_glass.jpg");
+      background-size: 138% auto;
+      filter: contrast(1.06) saturate(1.05);
+      z-index: -3;
+    }
+
+    /* Delicate atmospheric stage glaze — keeps liquid glass ripples crystal sharp */
+    .hud-glaze {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Crisp optical top specular sheen */
+    .hud-specular {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.06) 36%, transparent 62%),
+        radial-gradient(ellipse 200px 60px at 18% 0%, rgba(255,255,255,0.55), transparent 70%);
+    }
+
+    /* Individual Stage Liquid-Glass Positions & Glazes */
+    .hud-idle {
+      border: 1.5px solid rgba(190, 166, 128, 0.58);
+    }
+    .hud-idle .hud-glass-tex { background-position: 36% 48%; }
+    .hud-idle .hud-glaze {
+      background: linear-gradient(125deg, rgba(255, 251, 242, 0.14) 0%, rgba(235, 219, 191, 0.16) 100%);
+    }
+
+    .hud-focus {
+      border: 1.5px solid rgba(200, 86, 48, 0.56);
+      box-shadow:
+        0 18px 34px -14px rgba(130, 52, 26, 0.28),
+        0 0 0 3px rgba(200, 86, 48, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
+        inset 0 -1px 0 rgba(200, 86, 48, 0.18);
+    }
+    .hud-focus .hud-glass-tex { background-position: 62% 56%; }
+    .hud-focus .hud-glaze {
+      background: linear-gradient(125deg, rgba(200, 86, 48, 0.04) 0%, rgba(224, 124, 78, 0.15) 100%);
+    }
+
+    .hud-5m {
+      border: 1.5px solid rgba(38, 89, 168, 0.68);
+      box-shadow:
+        0 18px 36px -14px rgba(25, 62, 124, 0.34),
+        0 0 0 3px rgba(38, 89, 168, 0.12),
+        inset 0 1.5px 0 rgba(230, 242, 255, 0.92),
+        inset 0 0 22px rgba(38, 89, 168, 0.12);
+    }
+    .hud-5m .hud-glass-tex {
+      background-position: 48% 36%;
+      filter: contrast(1.08) saturate(0.88) hue-rotate(192deg) brightness(0.99);
+    }
+    .hud-5m .hud-glaze {
+      background: linear-gradient(125deg, rgba(46, 102, 192, 0.10) 0%, rgba(30, 74, 148, 0.22) 100%);
+    }
+
+    .hud-1m {
+      border: 1.5px solid rgba(209, 71, 34, 0.78);
+      box-shadow:
+        0 18px 38px -12px rgba(176, 52, 20, 0.40),
+        0 0 0 3.5px rgba(224, 86, 42, 0.18),
+        inset 0 1.5px 0 rgba(255, 236, 224, 0.92),
+        inset 0 0 28px rgba(220, 78, 34, 0.20);
+    }
+    .hud-1m .hud-glass-tex {
+      background-position: 28% 66%;
+      filter: contrast(1.10) saturate(1.22);
+    }
+    .hud-1m .hud-glaze {
+      background: linear-gradient(120deg, rgba(242, 118, 62, 0.16) 0%, rgba(209, 71, 34, 0.25) 100%);
+    }
+
+    .hud-done {
+      border: 1.5px solid rgba(192, 146, 46, 0.78);
+      box-shadow:
+        0 18px 36px -12px rgba(154, 112, 22, 0.34),
+        0 0 0 3px rgba(214, 174, 82, 0.18),
+        inset 0 1.5px 0 rgba(255, 249, 224, 0.96),
+        inset 0 0 26px rgba(224, 178, 72, 0.20);
+    }
+    .hud-done .hud-glass-tex {
+      background-position: 70% 42%;
+      filter: contrast(1.08) saturate(1.28) brightness(1.02);
+    }
+    .hud-done .hud-glaze {
+      background: linear-gradient(120deg, rgba(252, 228, 152, 0.22) 0%, rgba(206, 156, 48, 0.24) 100%);
+    }
+
+    .hud-break {
+      border: 1.5px solid rgba(50, 126, 96, 0.66);
+      box-shadow:
+        0 18px 36px -14px rgba(32, 92, 68, 0.30),
+        0 0 0 3px rgba(50, 126, 96, 0.12),
+        inset 0 1.5px 0 rgba(235, 252, 244, 0.92),
+        inset 0 0 22px rgba(56, 142, 108, 0.14);
+    }
+    .hud-break .hud-glass-tex {
+      background-position: 56% 72%;
+      filter: contrast(1.05) saturate(0.95) hue-rotate(112deg) brightness(1.0);
+    }
+    .hud-break .hud-glaze {
+      background: linear-gradient(125deg, rgba(164, 226, 198, 0.18) 0%, rgba(44, 124, 92, 0.18) 100%);
+    }
+
+    .hud-leak {
+      border: 1.5px solid rgba(184, 41, 54, 0.80);
+      box-shadow:
+        0 18px 36px -12px rgba(148, 22, 34, 0.36),
+        0 0 0 3.5px rgba(194, 46, 58, 0.16),
+        inset 0 1.5px 0 rgba(255, 232, 234, 0.92),
+        inset 0 0 24px rgba(184, 41, 54, 0.16);
+    }
+    .hud-leak .hud-glass-tex {
+      background-position: 20% 42%;
+      filter: contrast(1.10) saturate(1.12);
+    }
+    .hud-leak .hud-glaze {
+      background: linear-gradient(120deg, rgba(226, 86, 98, 0.14) 0%, rgba(178, 36, 48, 0.22) 100%);
+    }
+
+    /* HUD left slot: mascot / micro-mascot / focus ring */
+    .hud-avatar {
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hud-avatar img.char {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(28, 20, 14, 0.22));
+    }
+
+    .hud-avatar img.char-detective {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 7px rgba(80, 14, 20, 0.24));
+    }
+
+    /* Composite compact dot-eye micro-mascot for IDLE */
+    .micro-mascot {
+      position: relative;
+      width: 48px;
+      height: 50px;
+      filter: drop-shadow(0 4px 6px rgba(60, 32, 16, 0.20));
+    }
+    .micro-mascot .mm-leaves {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 22px;
+      object-fit: contain;
+      z-index: 2;
+    }
+    .micro-mascot .mm-body {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 36px;
+      object-fit: contain;
+      z-index: 1;
+    }
+    .micro-mascot .mm-eye {
+      position: absolute;
+      width: 4.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: #2C1810;
+      top: 28px;
+      z-index: 3;
+    }
+    .micro-mascot .mm-eye.left { left: 15px; }
+    .micro-mascot .mm-eye.right { right: 15px; }
+    .micro-mascot .mm-eye::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: 1.6px;
+      height: 1.6px;
+      border-radius: 50%;
+      background: #FFFFFF;
+    }
+
+    /* Quiet distraction-free focus ring */
+    .hud-ring-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 252, 246, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 4px rgba(200, 86, 48, 0.08);
+    }
+
+    /* HUD center text */
+    .hud-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .hud-time-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .hud-time {
+      font-family: var(--mono);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #1A1511;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.65);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-tag {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      line-height: 1.25;
+      border: 1px solid transparent;
+    }
+
+    .tag-idle { color: #6E5D46; background: rgba(255,255,255,0.52); border-color: rgba(154,132,96,0.28); }
+    .tag-focus { color: #9E3D1C; background: rgba(255,244,238,0.66); border-color: rgba(200,86,48,0.28); }
+    .tag-5m { color: #16407E; background: rgba(232,242,255,0.72); border-color: rgba(38,89,168,0.34); }
+    .tag-1m { color: #9C2E10; background: rgba(255,236,226,0.78); border-color: rgba(209,71,34,0.38); }
+    .tag-done { color: #7C5A12; background: rgba(255,246,214,0.80); border-color: rgba(182,136,44,0.38); }
+    .tag-break { color: #1F5B44; background: rgba(226,248,238,0.76); border-color: rgba(50,126,96,0.34); }
+    .tag-leak { color: #8E1A26; background: rgba(255,232,235,0.80); border-color: rgba(184,41,54,0.38); }
+
+    .hud-caption {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #2A221B;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.52);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-5m .hud-time { color: #0F2952; }
+    .hud-5m .hud-caption { color: #143361; }
+    .hud-1m .hud-time { color: #541B0A; }
+    .hud-1m .hud-caption { color: #6B210C; }
+    .hud-done .hud-time { color: #4A3508; }
+    .hud-done .hud-caption { color: #5A400B; }
+    .hud-break .hud-time { color: #143D2D; }
+    .hud-break .hud-caption { color: #1C4E3A; }
+    .hud-leak .hud-time { color: #561018; }
+    .hud-leak .hud-caption { color: #6E141E; }
+
+    /* HUD right action button */
+    .hud-btn {
+      flex-shrink: 0;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 4px 10px -3px rgba(24, 18, 12, 0.28), inset 0 1px 0 rgba(255,255,255,0.24);
+      white-space: nowrap;
+    }
+    .btn-idle { background: #1F1A16; color: #FCF8F0; }
+    .btn-focus { background: rgba(255, 250, 245, 0.78); color: #8E3719; border-color: rgba(200, 86, 48, 0.34); box-shadow: 0 2px 6px rgba(130, 46, 20, 0.12), inset 0 1px 0 rgba(255,255,255,0.9); }
+    .btn-5m { background: #1F4E96; color: #F4F8FF; }
+    .btn-1m { background: #C23E1B; color: #FFF5F0; }
+    .btn-done { background: linear-gradient(180deg, #C79936 0%, #9E741E 100%); color: #FFFDF7; border-color: rgba(255,244,204,0.45); }
+    .btn-break { background: #266A4F; color: #F2FCF7; }
+    .btn-leak { background: #A9212E; color: #FFF4F5; }
+
+    /* Bottom hairline progress bar inside HUD */
+    .hud-progress {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 0;
+      height: 2.5px;
+      background: rgba(28, 24, 20, 0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .hud-progress span {
+      display: block;
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    /* Plate footer specs */
+    .stage-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stage-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stage-copy {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+    .stage-token {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid rgba(28, 24, 20, 0.14);
+    }
+
+    /* 8th slot: Optical Glaze & Token Spec Card (keeps 4+3 visually intentional) */
+    .spec-plate {
+      background: #1E1A16;
+      color: #F3EDE2;
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 244, 224, 0.10);
+      box-shadow: 0 12px 28px -18px rgba(20, 14, 10, 0.55);
+    }
+    .spec-plate-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C7AD82;
+      margin-bottom: 8px;
+    }
+    .spec-plate h4 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: #FAF6EE;
+      margin-bottom: 10px;
+    }
+    .spec-plate p {
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(243, 237, 226, 0.72);
+      margin-bottom: 14px;
+    }
+    .spec-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-top: 1px solid rgba(255, 244, 224, 0.12);
+      padding-top: 12px;
+    }
+    .spec-layer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: rgba(243, 237, 226, 0.84);
+    }
+    .spec-layer span:last-child {
+      color: #C7AD82;
+    }
+    .spec-strip {
+      display: flex;
+      gap: 5px;
+      margin-top: 14px;
+    }
+    .spec-chip {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+    }
+
+    /* =====================================================================
+       SECTION B: 4 Competing Personality Tones (2x2 Grid)
+       ===================================================================== */
+    .tones-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .tone-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 26px 22px;
+      box-shadow: 0 2px 12px rgba(28, 24, 20, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tone-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .tone-h1::before { background: linear-gradient(90deg, #1E1A16 0%, #B8A589 100%); }
+    .tone-h2::before { background: linear-gradient(90deg, #D14722 0%, #E0A22E 50%, #B82936 100%); }
+    .tone-h3::before { background: linear-gradient(90deg, #2659A8 0%, #596980 100%); }
+    .tone-h4::before { background: linear-gradient(90deg, #327E60 0%, #C4A25E 100%); }
+
+    .tone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .tone-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .tone-badge {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .badge-h1 { background: #1E1A16; color: #F5EFE4; }
+    .badge-h2 { background: rgba(209, 71, 34, 0.12); color: #A83416; border: 1px solid rgba(209, 71, 34, 0.28); }
+    .badge-h3 { background: rgba(38, 89, 168, 0.10); color: #1E4785; border: 1px solid rgba(38, 89, 168, 0.26); }
+    .badge-h4 { background: rgba(50, 126, 96, 0.11); color: #1E5A43; border: 1px solid rgba(50, 126, 96, 0.28); }
+
+    .tone-title {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+
+    .tone-subtitle {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .tone-cameo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #F4EFE5;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tone-cameo img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+    .horology-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #1E1A16;
+      position: relative;
+    }
+    .horology-dot::after {
+      content: "";
+      position: absolute;
+      width: 1.5px;
+      height: 7px;
+      background: #C85630;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%) rotate(28deg);
+      transform-origin: bottom center;
+    }
+
+    .tone-lines {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .tone-row {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 4px;
+      border-bottom: 1px solid rgba(28, 24, 20, 0.06);
+    }
+
+    .tone-row:last-child {
+      border-bottom: none;
+    }
+
+    .tone-stage-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3.5px 8px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .tp-idle { background: #EFEAE0; color: #5E5345; }
+    .tp-5m { background: var(--sapphire-soft); color: #1A4587; }
+    .tp-1m { background: var(--crunch-soft); color: #9E3012; }
+    .tp-done { background: var(--gold-soft); color: #7C5A12; }
+    .tp-break { background: var(--mint-soft); color: #1E5B43; }
+    .tp-leak { background: var(--crimson-soft); color: #8F1B26; }
+
+    .tone-quote {
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+
+    .tone-h1 .tone-quote {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      color: #241F1B;
+    }
+
+    .tone-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .tone-meters {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .meter-dots {
+      display: inline-flex;
+      gap: 2.5px;
+    }
+    .meter-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(28, 24, 20, 0.14);
+      display: inline-block;
+    }
+    .meter-dots i.on {
+      background: var(--ink);
+    }
+    .tone-h2 .meter-dots i.on { background: var(--crunch); }
+    .tone-h3 .meter-dots i.on { background: var(--sapphire); }
+    .tone-h4 .meter-dots i.on { background: var(--mint); }
+
+    /* =====================================================================
+       SECTION C: 4 Plan Sequence Card Inheritance Concepts (2x2 Grid)
+       ===================================================================== */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .plan-card-concept {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 26px 22px;
+      box-shadow: 0 2px 12px rgba(28, 24, 20, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .concept-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .concept-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .concept-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .concept-sub {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
+
+    .concept-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #F2ECE1;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    /* Recessed Plan panel preview canvas */
+    .plan-stage {
+      background: #F3EEE4;
+      border: 1px solid rgba(28, 24, 20, 0.07);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 286px;
+      justify-content: center;
+    }
+
+    .plan-day-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: 0 4px 4px;
+    }
+
+    /* P1: Whisper Left-Ribbon DNA */
+    .p1-item {
+      background: #FCFBF8;
+      border: 1px solid rgba(28, 24, 20, 0.08);
+      border-radius: 12px;
+      padding: 13px 16px 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(28, 24, 20, 0.03);
+    }
+    .p1-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+    }
+    .p1-focus::before { background: var(--terracotta); }
+    .p1-break::before { background: var(--mint); }
+    .p1-ultra::before { background: var(--indigo); }
+
+    .p1-break {
+      background: rgba(246, 250, 247, 0.82);
+      padding: 10px 16px 10px 18px;
+      border-style: solid;
+      border-color: rgba(50, 126, 96, 0.16);
+    }
+    .p1-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .p1-glyph {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .p1-focus .p1-glyph { background: var(--terracotta-soft); color: var(--terracotta); }
+    .p1-break .p1-glyph { background: var(--mint-soft); color: var(--mint); }
+    .p1-ultra .p1-glyph { background: rgba(46, 58, 103, 0.11); color: var(--indigo); }
+
+    .p1-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .p1-break .p1-title { font-size: 13px; color: #20523D; font-weight: 500; }
+    .p1-meta {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-top: 1px;
+    }
+    .p1-badge {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .p1-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .p1-dur {
+      font-weight: 600;
+      color: var(--ink);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    /* P2: Split Editorial Ticket */
+    .p2-bundle {
+      background: #FCFBF8;
+      border: 1px solid rgba(28, 24, 20, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(28, 24, 20, 0.04);
+    }
+    .p2-row {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+    }
+    .p2-stub {
+      padding: 14px 16px;
+      border-right: 1px dashed rgba(28, 24, 20, 0.18);
+      background: #F9F6F0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .p2-stub-time {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--ink);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .p2-stub-end {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      margin-top: 3px;
+    }
+    .p2-body {
+      padding: 13px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+    }
+    .p2-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .p2-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .p2-preset {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--terracotta);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .p2-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #ECE6DA;
+      overflow: hidden;
+      display: flex;
+    }
+    .p2-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .p2-seam {
+      border-top: 1.5px dashed rgba(28, 24, 20, 0.18);
+      position: relative;
+      background: #F2F7F4;
+    }
+    .p2-seam::before,
+    .p2-seam::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #F3EEE4;
+      border: 1px solid rgba(28, 24, 20, 0.14);
+    }
+    .p2-seam::before { left: -6px; }
+    .p2-seam::after { right: -6px; }
+    .p2-seam .p2-stub {
+      background: #EAF3EE;
+      padding: 10px 16px;
+    }
+    .p2-seam .p2-stub-time {
+      font-size: 17px;
+      color: #1F5B43;
+    }
+    .p2-seam .p2-body {
+      padding: 10px 18px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .p2-scale-note {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    /* P3: Frosted Illustrated Banner Strip */
+    .p3-item {
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      padding: 14px 18px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(28, 24, 20, 0.10);
+      box-shadow: 0 2px 10px rgba(28, 24, 20, 0.05);
+      isolation: isolate;
+    }
+    .p3-bg {
+      position: absolute;
+      inset: 0;
+      background-size: auto 128%;
+      background-repeat: no-repeat;
+      background-position: right center;
+      z-index: -2;
+    }
+    .p3-fade {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+    .p3-pomo { background: #FBF4E7; }
+    .p3-pomo .p3-bg { background-image: url("../assets/dioramas/world_pomodoro.png"); background-size: 74% auto; background-position: right 48%; }
+    .p3-pomo .p3-fade { background: linear-gradient(90deg, #FBF6EC 0%, #FBF6EC 40%, rgba(251, 246, 236, 0.62) 64%, rgba(251, 246, 236, 0.12) 100%); }
+
+    .p3-52 { background: #FAF6EC; }
+    .p3-52 .p3-bg { background-image: url("../assets/dioramas/world_52_17.png"); background-size: 76% auto; background-position: right 52%; }
+    .p3-52 .p3-fade { background: linear-gradient(90deg, #FCF8EF 0%, #FCF8EF 40%, rgba(252, 248, 239, 0.58) 64%, rgba(252, 248, 239, 0.10) 100%); }
+
+    .p3-ultra { background: #1E2440; border-color: rgba(255, 255, 255, 0.14); }
+    .p3-ultra .p3-bg { background-image: url("../assets/dioramas/world_ultradian.png"); background-size: 86% auto; background-position: right 46%; opacity: 0.95; }
+    .p3-ultra .p3-fade { background: linear-gradient(90deg, rgba(24, 29, 54, 0.96) 0%, rgba(24, 29, 54, 0.84) 44%, rgba(24, 29, 54, 0.25) 74%, rgba(24, 29, 54, 0.08) 100%); }
+
+    .p3-break-strip {
+      border-radius: 12px;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, #EDF6F1 0%, #F7FBF8 100%);
+      border: 1px dashed rgba(50, 126, 96, 0.34);
+    }
+
+    .p3-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .p3-mascot-chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(28, 24, 20, 0.08);
+      flex-shrink: 0;
+    }
+    .p3-mascot-chip img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+    .p3-ultra .p3-mascot-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .p3-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .p3-sub {
+      font-size: 11px;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      margin-top: 2px;
+    }
+    .p3-ultra .p3-title { color: #F7F4EC; }
+    .p3-ultra .p3-sub { color: rgba(226, 232, 248, 0.78); }
+    .p3-right-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(28, 24, 20, 0.10);
+      color: var(--ink);
+      backdrop-filter: blur(4px);
+    }
+    .p3-ultra .p3-right-pill {
+      background: rgba(20, 26, 52, 0.70);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #F4E8C6;
+    }
+
+    /* P4: Tactile Chronometer Timeline Block */
+    .p4-timeline {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      gap: 0;
+    }
+    .p4-row {
+      display: grid;
+      grid-template-columns: 56px 26px 1fr;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .p4-time-col {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-align: right;
+      padding-top: 12px;
+      line-height: 1;
+    }
+    .p4-spine-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .p4-line {
+      width: 2px;
+      flex: 1;
+      background: rgba(28, 24, 20, 0.14);
+      position: relative;
+    }
+    .p4-line.active-line {
+      background: linear-gradient(180deg, var(--terracotta) 0%, rgba(200, 86, 48, 0.35) 100%);
+    }
+    .p4-line.break-line {
+      background: repeating-linear-gradient(180deg, var(--mint) 0px, var(--mint) 4px, transparent 4px, transparent 7px);
+    }
+    .p4-node {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-top: 12px;
+      flex-shrink: 0;
+      border: 2px solid #F3EEE4;
+      box-shadow: 0 0 0 1.5px rgba(28, 24, 20, 0.25);
+      background: #FCFBF8;
+      z-index: 2;
+    }
+    .p4-node.done { background: var(--terracotta); box-shadow: 0 0 0 1.5px var(--terracotta); }
+    .p4-node.now {
+      background: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(200, 86, 48, 0.22), 0 0 0 1.5px var(--terracotta);
+    }
+    .p4-node.mint { background: var(--mint); box-shadow: 0 0 0 1.5px var(--mint); }
+    .p4-node.ultra { background: var(--indigo); box-shadow: 0 0 0 1.5px var(--indigo); }
+
+    .p4-block {
+      margin: 4px 0 8px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: #FCFBF8;
+      border: 1px solid rgba(28, 24, 20, 0.09);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 1px 4px rgba(28, 24, 20, 0.03);
+    }
+    .p4-block.focus-now {
+      border-color: rgba(200, 86, 48, 0.42);
+      background: linear-gradient(180deg, #FFFDF9 0%, #FDF4EE 100%);
+    }
+    .p4-block.break-blk {
+      padding: 8px 15px;
+      background: rgba(235, 246, 240, 0.72);
+      border-style: dashed;
+      border-color: rgba(50, 126, 96, 0.34);
+    }
+    .p4-block.ultra-blk {
+      background: linear-gradient(180deg, #FAF9FD 0%, #F1F2F8 100%);
+      border-color: rgba(46, 58, 103, 0.22);
+      min-height: 62px;
+    }
+    .p4-block-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .p4-block-sub {
+      font-size: 11px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      margin-top: 2px;
+    }
+    .p4-ticks {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+    .p4-ticks i {
+      width: 2px;
+      border-radius: 1px;
+      background: rgba(28, 24, 20, 0.16);
+      display: block;
+    }
+    .p4-ticks i.t-hi { background: var(--terracotta); height: 14px; }
+    .p4-ticks i.t-mid { height: 10px; }
+    .p4-ticks i.t-lo { height: 6px; }
+    .p4-ticks i.t-mint { background: var(--mint); height: 9px; }
+
+    /* Concept Footer Metrics */
+    .concept-metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .metric-pair {
+      display: flex;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+    }
+    .metric-pair strong { color: var(--ink); font-weight: 700; }
+
+    /* Board Footer Synthesis Strip */
+    .board-footer {
+      border-top: 1px solid var(--line-strong);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-synthesis {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .footer-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #1E1A16;
+      color: #F4ECE0;
+    }
+
+    .footer-nav {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .footer-nav a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+    }
+  </style>
+</head>
+<body>
+  <main class="artboard">
+    <div class="header-backdrop" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="board-header">
+      <div>
+        <div class="eyebrow">
+          <span>Design Lab</span>
+          <span class="eyebrow-dot"></span>
+          <span>Board 05 of 05</span>
+          <span class="eyebrow-dot"></span>
+          <span>Mini-HUD &amp; Plan Card UX</span>
+        </div>
+        <h1 class="board-title">05 · Liquid-Glass Mini-HUD Time Stages, Comedy Tones &amp; Plan Card Inheritance</h1>
+        <p class="board-subtitle">
+          How our floating optical champagne HUD transforms across all seven session moments using real <code>bg_liquid_glass.jpg</code> caustics,
+          compares four competing copywriting personalities (<code>H1–H4</code>), and translates Focus-world DNA into calm Plan sequence cards (<code>P1–P4</code>).
+        </p>
+      </div>
+      <div class="header-meta">
+        <div class="meta-pills">
+          <div class="meta-pill">Artboard <strong>1920px</strong></div>
+          <div class="meta-pill">HUD Spec <strong>360 × 104px</strong></div>
+          <div class="meta-pill"><strong>7</strong> Stages · <strong>4</strong> Tones · <strong>4</strong> Plan Systems</div>
+        </div>
+        <div class="meta-pill">Real Asset Stack · <code>bg_liquid_glass.jpg</code> + RGBA Mascots + 3 Dioramas</div>
+      </div>
+    </header>
+
+    <!-- SECTION A: 7 TIME-STAGE TRANSFORMATIONS -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-code">Section A</span>
+          <h2 class="section-title">All 7 Time-Stage Transformations on Full-Clarity Liquid Glass</h2>
+        </div>
+        <p class="section-desc">
+          4 + 3 matrix preserving optical glass ripples clearly underneath subtle atmospheric edge glazes. Every stage shifts rim temperature, mascot expression, and primary affordance.
+        </p>
+      </div>
+
+      <div class="hud-grid">
+        <!-- 1. IDLE -->
+        <article class="stage-plate">
+          <div class="stage-plate-top">
+            <span class="stage-index"><span class="stage-dot" style="background:#C2A87C;"></span>01 · IDLE</span>
+            <span class="stage-temp">CHAMPAGNE NEUTRAL</span>
+          </div>
+          <div class="hud-stage-mat mat-idle">
+            <div class="mini-hud hud-idle">
+              <div class="hud-glass-tex"></div>
+              <div class="hud-glaze"></div>
+              <div class="hud-specular"></div>
+              <div class="hud-avatar">
+                <div class="micro-mascot">
+                  <img class="mm-leaves" src="../assets/mascots/mascot_peek_leaves.png" alt="Leaves" />
+                  <img class="mm-body" src="../assets/mascots/mascot_peek_body.png" alt="Micro mascot" />
+                  <span class="mm-eye left"></span>
+                  <span class="mm-eye right"></span>
+                </div>
+              </div>
+              <div class="hud-body">
+                <div class="hud-time-row">
+                  <span class="hud-time">25:00</span>
+                  <span class="hud-tag tag-idle">Ready</span>
+                </div>
+                <div class="hud-caption">Next: Architecture review</div>
+              </div>
+              <div class="hud-btn btn-idle">Start</div>
+              <div class="hud-progress"><span style="width:0%; background:#C2A87C;"></span></div>
+            </div>
+          </div>
+          <div class="stage-notes">
+            <div class="stage-name"><span>Pure Champagne Glass</span><span class="stage-temp">No urgency</span></div>
+            <div class="stage-copy">Layered <code>peek_body</code> + <code>peek_leaves</code> micro-mascot with crisp dot eyes. Whisper-calm pre-session presence.</div>
+            <div class="stage-token"><span class="swatch" style="background:#EDE2CE;"></span>Rim <code>#BEA680</code> · Glaze 14% · Espresso CTA</div>
+          </div>
+        </article>
+
+        <!-- 2. FOCUS FLOW -->
+        <article class="stage-plate">
+          <div class="stage-plate-top">
+            <span class="stage-index"><span class="stage-dot" style="background:#C85630;"></span>02 · FOCUS FLOW</span>
+            <span class="stage-temp">WARM TERRACOTTA</span>
+          </div>
+          <div class="hud-stage-mat mat-focus">
+            <div class="mini-hud hud-focus">
+              <div class="hud-glass-tex"></div>
+              <div class="hud-glaze"></div>
+              <div class="hud-specular"></div>
+              <div class="hud-avatar">
+                <div class="hud-ring-wrap">
+                  <svg width="46" height="46" viewBox="0 0 46 46">
+                    <circle cx="23" cy="23" r="19" fill="none" stroke="rgba(200,86,48,0.18)" stroke-width="3" />
+                    <circle cx="23" cy="23" r="19" fill="none" stroke="#C85630" stroke-width="3"
+                            stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="45.3"
+                            transform="rotate(-90 23 23)" />
+                    <circle cx="23" cy="23" r="3" fill="#C85630" opacity="0.85" />
+                  </svg>
+                </div>
+              </div>
+              <div class="hud-body">
+                <div class="hud-time-row">
+                  <span class="hud-time">15:30</span>
+                  <span class="hud-tag tag-focus">Flow</span>
+                </div>
+                <div class="hud-caption">Draft product narrative</div>
+              </div>
+              <div class="hud-btn btn-focus">Finish</div>
+              <div class="hud-progress"><span style="width:62%; background:#C85630;"></span></div>
+            </div>
+          </div>
+          <div class="stage-notes">
+            <div class="stage-name"><span>Quiet Distraction-Free Ring</span><span class="stage-temp">Deep flow</span></div>
+            <div class="stage-copy">Mascot steps back during core flow so eyes rest on a hairline terracotta arc and low-noise ghost pill.</div>
+            <div class="stage-token"><span class="swatch" style="background:#C85630;"></span>Rim <code>#C85630</code> · SVG Arc 62% · Glass CTA</div>
+          </div>
+        </article>
+
+        <!-- 3. 5 MIN LEFT -->
+        <article class="stage-plate">
+          <div class="stage-plate-top">
+            <span class="stage-index"><span class="stage-dot" style="background:#2659A8;"></span>03 · 5 MIN LEFT</span>
+            <span class="stage-temp">COBALT SHIFT</span>
+          </div>
+          <div class="hud-stage-mat mat-5m">
+            <div class="mini-hud hud-5m">
+              <div class="hud-glass-tex"></div>
+              <div class="hud-glaze"></div>
+              <div class="hud-specular"></div>
+              <div class="hud-avatar">
+                <img class="char" src="../assets/mascots/mascot_serious_lockin.png" alt="Serious lock-in mascot" />
+              </div>
+              <div class="hud-body">
+                <div class="hud-time-row">
+                  <span class="hud-time">05:00</span>
+                  <span class="hud-tag tag-5m">Lock In</span>
+                </div>
+                <div class="hud-caption">5m left. Don't touch your phone.</div>
+              </div>
+              <div class="hud-btn btn-5m">Focus</div>
+              <div class="hud-progress"><span style="width:80%; background:#2659A8;"></span></div>
+            </div>
+          </div>
+          <div class="stage-notes">
+            <div class="stage-name"><span>Cool Sapphire Focus Shift</span><span class="stage-temp">Final stretch</span></div>
+            <div class="stage-copy">Temperature flips cool cobalt to re-activate attention peripherally. <code>serious_lockin</code> gives the stare.</div>
+            <div class="stage-token"><span class="swatch" style="background:#2659A8;"></span>Rim <code>#2659A8</code> · Hue-shifted glass caustics</div>
+          </div>
+        </article>
+
+        <!-- 4. 1 MIN LEFT -->
+        <article class="stage-plate">
+          <div class="stage-plate-top">
+            <span class="stage-index"><span class="stage-dot" style="background:#D14722;"></span>04 · 1 MIN LEFT</span>
+            <span class="stage-temp">THERMAL CRUNCH</span>
+          </div>
+          <div class="hud-stage-mat mat-1m">
+            <div class="mini-hud hud-1m">
+              <div class="hud-glass-tex"></div>
+              <div class="hud-glaze"></div>
+              <div class="hud-specular"></div>
+              <div class="hud-avatar">
+                <img class="char" src="../assets/mascots/mascot_hype_final.png" alt="Hype final minute mascot" />
+              </div>
+              <div class="hud-body">
+                <div class="hud-time-row">
+                  <span class="hud-time">00:58</span>
+                  <span class="hud-tag tag-1m">Crunch</span>
+                </div>
+                <div class="hud-caption">60 seconds. Empty the tank.</div>
+              </div>
+              <div class="hud-btn btn-1m">Finish</div>
+              <div class="hud-progress"><span style="width:96%; background:linear-gradient(90deg,#E88234,#D14722);"></span></div>
+            </div>
+          </div>
+          <div class="stage-notes">
+            <div class="stage-name"><span>Thermal Crunch Glow</span><span class="stage-temp">Peak energy</span></div>
+            <div class="stage-copy">Rich amber-terracotta edge radiance turns liquid ripples incandescent. <code>hype_final</code> cheers the closing sprint.</div>
+            <div class="stage-token"><span class="swatch" style="background:#D14722;"></span>Rim <code>#D14722</code> · Inner thermal glow 20%</div>
+          </div>
+        </article>
+
+        <!-- 5. COMPLETED -->
+        <article class="stage-plate">
+          <div class="stage-plate-top">
+            <span class="stage-index"><span class="stage-dot" style="background:#B6882C;"></span>05 · COMPLETED</span>
+            <span class="stage-temp">CHAMPAGNE GOLD</span>
+          </div>
+          <div class="hud-stage-mat mat-done">
+            <div class="mini-hud hud-done">
+              <div class="hud-glass-tex"></div>
+              <div class="hud-glaze"></div>
+              <div class="hud-specular"></div>
+              <div class="hud-avatar">
+                <img class="char" src="../assets/mascots/mascot_smug_done.png" alt="Smug done mascot" />
+              </div>
+              <div class="hud-body">
+                <div class="hud-time-row">
+                  <span class="hud-time">25:00</span>
+                  <span class="hud-tag tag-done">Done</span>
+                </div>
+                <div class="hud-caption">Actually finished it. Legend.</div>
+              </div>
+              <div class="hud-btn btn-done">Log ↗</div>
+              <div class="hud-progress"><span style="width:100%; background:linear-gradient(90deg,#E0B95A,#B6882C);"></span></div>
+            </div>
+          </div>
+          <div class="stage-notes">
+            <div class="stage-name"><span>Victory Champagne Gold</span><span class="stage-temp">Reward state</span></div>
+            <div class="stage-copy">Sunlit bullion highlight sweeps across the optical glass with <code>smug_done</code> smirk and direct <code>Log ↗</code> handoff.</div>
+            <div class="stage-token"><span class="swatch" style="background:#C79936;"></span>Rim <code>#C0922E</code> · Specular bullion sweep</div>
+          </div>
+        </article>
+
+        <!-- 6. BREAK STARTED -->
+        <article class="stage-plate">
+          <div class="stage-plate-top">
+            <span class="stage-index"><span class="stage-dot" style="background:#327E60;"></span>06 · BREAK STARTED</span>
+            <span class="stage-temp">BOTANICAL MINT</span>
+          </div>
+          <div class="hud-stage-mat mat-break">
+            <div class="mini-hud hud-break">
+              <div class="hud-glass-tex"></div>
+              <div class="hud-glaze"></div>
+              <div class="hud-specular"></div>
+              <div class="hud-avatar">
+                <img class="char" src="../assets/mascots/mascot_cozy_break.png" alt="Cozy break mascot" />
+              </div>
+              <div class="hud-body">
+                <div class="hud-time-row">
+                  <span class="hud-time">05:00</span>
+                  <span class="hud-tag tag-break">Rest</span>
+                </div>
+                <div class="hud-caption">Step away. Doctor's orders.</div>
+              </div>
+              <div class="hud-btn btn-break">Pause</div>
+              <div class="hud-progress"><span style="width:18%; background:#327E60;"></span></div>
+            </div>
+          </div>
+          <div class="stage-notes">
+            <div class="stage-name"><span>Restorative Botanical Mint</span><span class="stage-temp">Exhale cue</span></div>
+            <div class="stage-copy">Cool herbal sage glaze lowers visual tension instantly. <code>cozy_break</code> sipping tea invites physical recovery.</div>
+            <div class="stage-token"><span class="swatch" style="background:#327E60;"></span>Rim <code>#327E60</code> · Soft mint caustic wash</div>
+          </div>
+        </article>
+
+        <!-- 7. SENTINEL LEAK -->
+        <article class="stage-plate">
+          <div class="stage-plate-top">
+            <span class="stage-index"><span class="stage-dot" style="background:#B82936;"></span>07 · SENTINEL LEAK</span>
+            <span class="stage-temp">CRIMSON ALERT</span>
+          </div>
+          <div class="hud-stage-mat mat-leak">
+            <div class="mini-hud hud-leak">
+              <div class="hud-glass-tex"></div>
+              <div class="hud-glaze"></div>
+              <div class="hud-specular"></div>
+              <div class="hud-avatar">
+                <img class="char-detective" src="../assets/mascots/comedy_detective_leak.png" alt="Detective leak mascot" />
+              </div>
+              <div class="hud-body">
+                <div class="hud-time-row">
+                  <span class="hud-time">11:42</span>
+                  <span class="hud-tag tag-leak">Leak</span>
+                </div>
+                <div class="hud-caption">Caught in 4K. Close that tab.</div>
+              </div>
+              <div class="hud-btn btn-leak">Refocus</div>
+              <div class="hud-progress"><span style="width:44%; background:#B82936;"></span></div>
+            </div>
+          </div>
+          <div class="stage-notes">
+            <div class="stage-name"><span>Caught in 4K Crimson Rim</span><span class="stage-temp">Drift intercept</span></div>
+            <div class="stage-copy">Sharp crimson bezel flags off-session window drift without shouting full-screen. <code>detective_leak</code> nails the comedic sting.</div>
+            <div class="stage-token"><span class="swatch" style="background:#B82936;"></span>Rim <code>#B82936</code> · Halo ring 16% crimson</div>
+          </div>
+        </article>
+
+        <!-- 8. Optical Glaze Formula Key Card (balances 4+3 grid cleanly) -->
+        <aside class="spec-plate">
+          <div>
+            <div class="spec-plate-kicker">Optical Stack · 5-Layer Recipe</div>
+            <h4>Why the glass stays sharp at every state</h4>
+            <p>
+              Instead of masking <code>bg_liquid_glass.jpg</code> behind heavy frosted white fills, each stage modulates a whisper-thin colored glaze and specular rim so the caustic ridges remain legible at 100% scale.
+            </p>
+            <div class="spec-layers">
+              <div class="spec-layer"><span>L1 · Liquid Glass JPG</span><span>138% scale · unique crop</span></div>
+              <div class="spec-layer"><span>L2 · Stage Glaze Wash</span><span>10%–24% alpha</span></div>
+              <div class="spec-layer"><span>L3 · Specular Highlight</span><span>inset 1.5px top edge</span></div>
+              <div class="spec-layer"><span>L4 · Bezel + Halo Ring</span><span>1.5px accent + 3px aura</span></div>
+              <div class="spec-layer"><span>L5 · Grounded Mascot</span><span>RGBA + drop-shadow</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="spec-layer" style="margin-bottom:6px; border:none; padding:0;">
+              <span>Chromatic State Spectrum</span>
+              <span>7 States</span>
+            </div>
+            <div class="spec-strip">
+              <span class="spec-chip" style="background:#C2A87C;"></span>
+              <span class="spec-chip" style="background:#C85630;"></span>
+              <span class="spec-chip" style="background:#2659A8;"></span>
+              <span class="spec-chip" style="background:#D14722;"></span>
+              <span class="spec-chip" style="background:#C79936;"></span>
+              <span class="spec-chip" style="background:#327E60;"></span>
+              <span class="spec-chip" style="background:#B82936;"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION B: 4 COMPETING PERSONALITY TONES -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-code">Section B</span>
+          <h2 class="section-title">4 Competing Personality Tones (H1–H4)</h2>
+        </div>
+        <p class="section-desc">
+          Same 6 session moments voiced by four distinct companion archetypes — selectable in Settings so users pick quiet horology or full mascot drama.
+        </p>
+      </div>
+
+      <div class="tones-grid">
+        <!-- H1 -->
+        <article class="tone-card tone-h1">
+          <div class="tone-header">
+            <div class="tone-title-group">
+              <div class="tone-badge badge-h1">H1</div>
+              <div>
+                <h3 class="tone-title">Luxury Minimal Editorial</h3>
+                <p class="tone-subtitle">Zero jokes. Whisper-quiet horological precision &amp; measured cadence.</p>
+              </div>
+            </div>
+            <div class="tone-cameo" title="Minimal dial">
+              <div class="horology-dot"></div>
+            </div>
+          </div>
+          <div class="tone-lines">
+            <div class="tone-row"><span class="tone-stage-pill tp-idle">Idle</span><span class="tone-quote">“Ready for the next interval.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-5m">5m Left</span><span class="tone-quote">“Five minutes remaining. Hold cadence.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-1m">1m Left</span><span class="tone-quote">“Final minute. Bring the stroke to close.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-done">Done</span><span class="tone-quote">“Interval complete. Record your outcome.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-break">Break</span><span class="tone-quote">“Rest cycle initiated. Unfocus the eyes.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-leak">Leak</span><span class="tone-quote">“Off-session window detected. Return to task.”</span></div>
+          </div>
+          <div class="tone-footer">
+            <span>Best for: <strong>Default Calm / Executive Flow</strong></span>
+            <div class="tone-meters">
+              <span class="meter">Restraint <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+              <span class="meter">Humor <span class="meter-dots"><i></i><i></i><i></i><i></i><i></i></span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- H2 -->
+        <article class="tone-card tone-h2">
+          <div class="tone-header">
+            <div class="tone-title-group">
+              <div class="tone-badge badge-h2">H2</div>
+              <div>
+                <h3 class="tone-title">Duolingo Unhinged Comedy</h3>
+                <p class="tone-subtitle">Dramatic guilt, chaotic hype, and full-commitment mascot theater.</p>
+              </div>
+            </div>
+            <div class="tone-cameo">
+              <img src="../assets/mascots/mascot_hype_final.png" alt="Hype mascot" />
+            </div>
+          </div>
+          <div class="tone-lines">
+            <div class="tone-row"><span class="tone-stage-pill tp-idle">Idle</span><span class="tone-quote">“Press Start. I know you're just reorganizing tabs.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-5m">5m Left</span><span class="tone-quote">“5m left. Don't touch your phone or I scream.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-1m">1m Left</span><span class="tone-quote">“60 seconds!! Empty the tank, NO MERCY.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-done">Done</span><span class="tone-quote">“Actually finished it. Absolute legend.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-break">Break</span><span class="tone-quote">“Walk away. Your chair is begging for mercy.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-leak">Leak</span><span class="tone-quote">“Caught in 4K. Close Reddit before I cry.”</span></div>
+          </div>
+          <div class="tone-footer">
+            <span>Best for: <strong>Opt-in “Spicy” Mode / Viral Delight</strong></span>
+            <div class="tone-meters">
+              <span class="meter">Restraint <span class="meter-dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></span>
+              <span class="meter">Humor <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- H3 -->
+        <article class="tone-card tone-h3">
+          <div class="tone-header">
+            <div class="tone-title-group">
+              <div class="tone-badge badge-h3">H3</div>
+              <div>
+                <h3 class="tone-title">Deadpan Sarcastic Coach</h3>
+                <p class="tone-subtitle">Dry British understatement, raised-eyebrow timing, subtle roasts.</p>
+              </div>
+            </div>
+            <div class="tone-cameo">
+              <img src="../assets/mascots/comedy_detective_leak.png" alt="Detective mascot" />
+            </div>
+          </div>
+          <div class="tone-lines">
+            <div class="tone-row"><span class="tone-stage-pill tp-idle">Idle</span><span class="tone-quote">“Whenever you're ready. Truly, no rush.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-5m">5m Left</span><span class="tone-quote">“Five minutes. Do try to look busy.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-1m">1m Left</span><span class="tone-quote">“Sixty seconds. A heroic sprint, allegedly.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-done">Done</span><span class="tone-quote">“Well. That was unexpectedly competent.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-break">Break</span><span class="tone-quote">“Please step away. You've earned a mild stretch.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-leak">Leak</span><span class="tone-quote">“Fascinating research tab. Wrong project, though.”</span></div>
+          </div>
+          <div class="tone-footer">
+            <span>Best for: <strong>Engineers / Long-Term Replay Value</strong></span>
+            <div class="tone-meters">
+              <span class="meter">Restraint <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span>
+              <span class="meter">Humor <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- H4 -->
+        <article class="tone-card tone-h4">
+          <div class="tone-header">
+            <div class="tone-title-group">
+              <div class="tone-badge badge-h4">H4</div>
+              <div>
+                <h3 class="tone-title">Cozy Ghibli Companion</h3>
+                <p class="tone-subtitle">Gentle encouragement, warm tea imagery, restorative calm.</p>
+              </div>
+            </div>
+            <div class="tone-cameo">
+              <img src="../assets/mascots/mascot_cozy_break.png" alt="Cozy tea mascot" />
+            </div>
+          </div>
+          <div class="tone-lines">
+            <div class="tone-row"><span class="tone-stage-pill tp-idle">Idle</span><span class="tone-quote">“The kettle is quiet. Begin gently when ready.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-5m">5m Left</span><span class="tone-quote">“Five calm minutes left — linger on the finish.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-1m">1m Left</span><span class="tone-quote">“One golden minute. Gather your last thought.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-done">Done</span><span class="tone-quote">“You kept your promise. Proud of this moment.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-break">Break</span><span class="tone-quote">“Step away. Warm tea and sky for your eyes.”</span></div>
+            <div class="tone-row"><span class="tone-stage-pill tp-leak">Leak</span><span class="tone-quote">“A wandering cloud pulled you away. Come home.”</span></div>
+          </div>
+          <div class="tone-footer">
+            <span>Best for: <strong>Burnout Recovery / Writers &amp; Designers</strong></span>
+            <div class="tone-meters">
+              <span class="meter">Restraint <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+              <span class="meter">Warmth <span class="meter-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION C: 4 PLAN SEQUENCE CARD INHERITANCE CONCEPTS -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-code">Section C</span>
+          <h2 class="section-title">4 Plan Sequence Card Inheritance Concepts (P1–P4)</h2>
+        </div>
+        <p class="section-desc">
+          How queued Focus + Break pairs in the Plan tab inherit world identity from the active Timer without cluttering scanability or sacrificing calm.
+        </p>
+      </div>
+
+      <div class="plan-grid">
+        <!-- P1: Whisper Left-Ribbon DNA -->
+        <article class="plan-card-concept">
+          <div class="concept-head">
+            <div>
+              <div class="concept-kicker">P1 · Calmest Inheritance</div>
+              <h3 class="concept-title">Whisper Left-Ribbon DNA</h3>
+              <p class="concept-sub">Ultra-clean 3px world-color spine + tiny circular glyph badge. Pure editorial restraint.</p>
+            </div>
+            <span class="concept-tag">Lowest Noise</span>
+          </div>
+
+          <div class="plan-stage">
+            <div class="plan-day-label"><span>Today's Queue · 3 Blocks</span><span>2h 07m Planned</span></div>
+
+            <div class="p1-item p1-focus">
+              <div class="p1-left">
+                <div class="p1-glyph">P</div>
+                <div>
+                  <div class="p1-title">Architecture Narrative <span class="p1-badge" style="background:var(--terracotta-soft); color:var(--terracotta);">Pomodoro</span></div>
+                  <div class="p1-meta">Focus block · Tuscan amber accent</div>
+                </div>
+              </div>
+              <div class="p1-right"><span>09:00 → 09:25</span><span class="p1-dur">25m</span></div>
+            </div>
+
+            <div class="p1-item p1-break">
+              <div class="p1-left">
+                <div class="p1-glyph">✦</div>
+                <div>
+                  <div class="p1-title">Short Reset · Eyes Away</div>
+                  <div class="p1-meta">Restorative botanical break</div>
+                </div>
+              </div>
+              <div class="p1-right"><span>09:25 → 09:30</span><span class="p1-dur" style="color:var(--mint);">5m</span></div>
+            </div>
+
+            <div class="p1-item p1-ultra">
+              <div class="p1-left">
+                <div class="p1-glyph">U</div>
+                <div>
+                  <div class="p1-title">Core Engine Refactor <span class="p1-badge" style="background:rgba(46,58,103,0.10); color:var(--indigo);">Ultradian</span></div>
+                  <div class="p1-meta">Deep marathon · Twilight indigo DNA</div>
+                </div>
+              </div>
+              <div class="p1-right"><span>09:30 → 11:00</span><span class="p1-dur">90m</span></div>
+            </div>
+          </div>
+
+          <div class="concept-metrics">
+            <span>Scales gracefully to <strong>12+ daily blocks</strong> without visual fatigue.</span>
+            <div class="metric-pair">
+              <span>Noise <strong>1/5</strong></span>
+              <span>Identity <strong>3/5</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- P2: Split Editorial Ticket -->
+        <article class="plan-card-concept">
+          <div class="concept-head">
+            <div>
+              <div class="concept-kicker">P2 · Horological Rhythm</div>
+              <h3 class="concept-title">Split Editorial Ticket</h3>
+              <p class="concept-sub">Proportional duration bar + crisp serif time stub + perforated dashed break seam.</p>
+            </div>
+            <span class="concept-tag">Tactile Print</span>
+          </div>
+
+          <div class="plan-stage">
+            <div class="plan-day-label"><span>Sequence Ticket · #04</span><span>Proportional Scale</span></div>
+
+            <div class="p2-bundle">
+              <div class="p2-row">
+                <div class="p2-stub">
+                  <div class="p2-stub-time">09:00</div>
+                  <div class="p2-stub-end">→ 09:25 · 25m</div>
+                </div>
+                <div class="p2-body">
+                  <div class="p2-title-row">
+                    <span class="p2-title">Architecture Narrative</span>
+                    <span class="p2-preset">Pomodoro</span>
+                  </div>
+                  <div class="p2-bar-track">
+                    <span class="p2-bar-fill" style="width:48%; background:linear-gradient(90deg,#C85630,#E08256);"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p2-row p2-seam">
+                <div class="p2-stub">
+                  <div class="p2-stub-time">09:25</div>
+                  <div class="p2-stub-end" style="color:#2B6E52;">→ 09:30 · 5m</div>
+                </div>
+                <div class="p2-body">
+                  <span style="font-size:12.5px; font-weight:600; color:#1E573F;">Tea &amp; Window Reset</span>
+                  <span style="font-family:var(--mono); font-size:10px; color:#2B6E52; text-transform:uppercase; letter-spacing:0.06em;">Break Stub</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p2-bundle">
+              <div class="p2-row">
+                <div class="p2-stub" style="background:#F8F5EE;">
+                  <div class="p2-stub-time">09:30</div>
+                  <div class="p2-stub-end">→ 10:22 · 52m</div>
+                </div>
+                <div class="p2-body">
+                  <div class="p2-title-row">
+                    <span class="p2-title">UI Motion Calibration</span>
+                    <span class="p2-preset" style="color:#9E7622;">52 / 17</span>
+                  </div>
+                  <div class="p2-bar-track">
+                    <span class="p2-bar-fill" style="width:100%; background:linear-gradient(90deg,#C79936,#DFC06C);"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p2-scale-note">
+              <span>0m</span><span>Bar width proportional to 52m ceiling</span><span>52m</span>
+            </div>
+          </div>
+
+          <div class="concept-metrics">
+            <span>Makes Focus-to-Break ratios <strong>felt at a glance</strong> like railway tickets.</span>
+            <div class="metric-pair">
+              <span>Noise <strong>2/5</strong></span>
+              <span>Identity <strong>4/5</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- P3: Frosted Illustrated Banner Strip -->
+        <article class="plan-card-concept">
+          <div class="concept-head">
+            <div>
+              <div class="concept-kicker">P3 · World Continuity</div>
+              <h3 class="concept-title">Frosted Illustrated Banner Strip</h3>
+              <p class="concept-sub">Cropped <code>world_*.png</code> diorama fades into right edge + miniature mascot cameo.</p>
+            </div>
+            <span class="concept-tag">Highest Charm</span>
+          </div>
+
+          <div class="plan-stage" style="gap:9px;">
+            <div class="plan-day-label"><span>World-Matched Queue</span><span>3 Dioramas Active</span></div>
+
+            <!-- Pomodoro diorama -->
+            <div class="p3-item p3-pomo">
+              <div class="p3-bg"></div>
+              <div class="p3-fade"></div>
+              <div class="p3-left">
+                <div class="p3-mascot-chip"><img src="../assets/mascots/mascot_serious_lockin.png" alt="Pomodoro cameo" /></div>
+                <div>
+                  <div class="p3-title">Architecture Narrative</div>
+                  <div class="p3-sub">09:00 → 09:25 · Pomodoro Terrace</div>
+                </div>
+              </div>
+              <span class="p3-right-pill">25m</span>
+            </div>
+
+            <!-- Break strip -->
+            <div class="p3-break-strip">
+              <div class="p3-left" style="gap:9px;">
+                <img src="../assets/mascots/mascot_cozy_break.png" alt="Cozy break" style="width:24px; height:24px; object-fit:contain;" />
+                <span style="font-size:12.5px; font-weight:600; color:#1E5740;">Short Reset · Kettle &amp; Stretch</span>
+              </div>
+              <span style="font-family:var(--mono); font-size:10.5px; font-weight:600; color:#2B6E52;">09:25 · 5m</span>
+            </div>
+
+            <!-- 52/17 diorama -->
+            <div class="p3-item p3-52">
+              <div class="p3-bg"></div>
+              <div class="p3-fade"></div>
+              <div class="p3-left">
+                <div class="p3-mascot-chip"><img src="../assets/mascots/mascot_smug_done.png" alt="52/17 cameo" /></div>
+                <div>
+                  <div class="p3-title">UI Motion Calibration</div>
+                  <div class="p3-sub">09:30 → 10:22 · Ginkgo Window</div>
+                </div>
+              </div>
+              <span class="p3-right-pill">52m</span>
+            </div>
+
+            <!-- Ultradian diorama -->
+            <div class="p3-item p3-ultra">
+              <div class="p3-bg"></div>
+              <div class="p3-fade"></div>
+              <div class="p3-left">
+                <div class="p3-mascot-chip"><img src="../assets/mascots/comedy_melted_ultradian.png" alt="Ultradian cameo" /></div>
+                <div>
+                  <div class="p3-title">Core Engine Refactor</div>
+                  <div class="p3-sub">10:40 → 12:10 · Ultradian Night</div>
+                </div>
+              </div>
+              <span class="p3-right-pill">90m</span>
+            </div>
+          </div>
+
+          <div class="concept-metrics">
+            <span>Unmistakable <strong>signature luxury craft</strong>; best for 2–5 headline blocks.</span>
+            <div class="metric-pair">
+              <span>Noise <strong>3/5</strong></span>
+              <span>Identity <strong>5/5</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- P4: Tactile Chronometer Timeline Block -->
+        <article class="plan-card-concept">
+          <div class="concept-head">
+            <div>
+              <div class="concept-kicker">P4 · Continuous Clock</div>
+              <h3 class="concept-title">Tactile Chronometer Timeline Block</h3>
+              <p class="concept-sub">Vertical watchmaker spine linking start → end timestamps, breaks, and live ticks.</p>
+            </div>
+            <span class="concept-tag">Temporal Truth</span>
+          </div>
+
+          <div class="plan-stage">
+            <div class="plan-day-label"><span>Live Day Spine · Morning</span><span>Now: 09:12</span></div>
+
+            <div class="p4-timeline">
+              <!-- Active Focus Block -->
+              <div class="p4-row">
+                <div class="p4-time-col" style="color:var(--terracotta);">09:00</div>
+                <div class="p4-spine-col">
+                  <span class="p4-node now"></span>
+                  <span class="p4-line active-line"></span>
+                </div>
+                <div class="p4-block focus-now">
+                  <div>
+                    <div class="p4-block-title">Architecture Narrative <span style="font-family:var(--mono); font-size:9.5px; color:var(--terracotta); margin-left:6px; font-weight:700;">LIVE</span></div>
+                    <div class="p4-block-sub">Pomodoro · 25m · 13m remaining</div>
+                  </div>
+                  <div class="p4-ticks">
+                    <i class="t-hi"></i><i class="t-hi"></i><i class="t-hi"></i><i class="t-mid"></i><i class="t-lo"></i><i class="t-mid"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Break Block -->
+              <div class="p4-row">
+                <div class="p4-time-col" style="color:var(--mint);">09:25</div>
+                <div class="p4-spine-col">
+                  <span class="p4-node mint"></span>
+                  <span class="p4-line break-line"></span>
+                </div>
+                <div class="p4-block break-blk">
+                  <div>
+                    <div class="p4-block-title" style="font-size:12.5px; color:#1E5B43;">Restorative Break</div>
+                    <div class="p4-block-sub" style="color:#2B6E52;">Step away · 5m dashed pause</div>
+                  </div>
+                  <div class="p4-ticks">
+                    <i class="t-mint"></i><i class="t-mint" style="height:5px;"></i><i class="t-mint"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Queued Ultradian Block -->
+              <div class="p4-row">
+                <div class="p4-time-col">09:30</div>
+                <div class="p4-spine-col">
+                  <span class="p4-node ultra"></span>
+                  <span class="p4-line"></span>
+                </div>
+                <div class="p4-block ultra-blk">
+                  <div>
+                    <div class="p4-block-title">Core Engine Refactor</div>
+                    <div class="p4-block-sub">Ultradian · 90m deep cycle · 11:00 end</div>
+                  </div>
+                  <div class="p4-ticks">
+                    <i class="t-mid"></i><i class="t-lo"></i><i class="t-lo"></i><i class="t-mid"></i><i class="t-lo"></i><i class="t-lo"></i><i class="t-mid"></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- End timestamp anchor -->
+              <div class="p4-row">
+                <div class="p4-time-col" style="padding-top:4px; color:var(--ink-3);">11:00</div>
+                <div class="p4-spine-col">
+                  <span class="p4-node" style="margin-top:4px;"></span>
+                </div>
+                <div style="font-family:var(--mono); font-size:10px; color:var(--ink-3); padding-top:4px;">Morning block concludes · Log summary</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-metrics">
+            <span>Turns abstract tasks into <strong>physical clock commitment</strong>.</span>
+            <div class="metric-pair">
+              <span>Noise <strong>2/5</strong></span>
+              <span>Identity <strong>4/5</strong></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER SYNTHESIS -->
+    <footer class="board-footer">
+      <div class="footer-synthesis">
+        <span class="footer-chip">UX Synthesis</span>
+        <span>
+          <strong>Recommended pairing:</strong> Full-clarity Liquid-Glass Time Stages (Section A) · <strong>H1</strong> calm default with opt-in <strong>H2</strong> comedy switch · <strong>P1</strong> default Plan rows with <strong>P3</strong> spotlight banner for the active session.
+        </span>
+      </div>
+      <div class="footer-nav">
+        <a href="../index.html">← Back to Design Lab Portal</a> &nbsp;·&nbsp; Board 05 / 05
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 · Focus Hero Rule-of-Thirds, Morph Controls, 10/10 Mini-HUD &amp; Offline Companion</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --canvas: #F6F4EE;
+    --surface: #FFFDF8;
+    --ink: #1E1815;
+    --ink-muted: #5F554C;
+    --ink-soft: #8A7F74;
+    --border: rgba(30,24,21,0.10);
+    --border-strong: rgba(30,24,21,0.18);
+    --terracotta: #E04F2E;
+    --bronze: #8A6F43;
+    --sage: #2E6B4F;
+    --shadow: 0 2px 6px rgba(42,30,20,0.04), 0 12px 28px rgba(42,30,20,0.06);
+  }
+  html, body {
+    width: 1920px; background: var(--canvas); color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body {
+    padding: 48px 64px 64px;
+    background-image:
+      radial-gradient(ellipse 920px 380px at 10% 0%, rgba(232,190,148,0.18), transparent 65%),
+      radial-gradient(ellipse 840px 380px at 90% 4%, rgba(162,194,160,0.14), transparent 65%);
+  }
+  .board-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border-strong); margin-bottom: 32px;
+  }
+  .eyebrow {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 8px;
+  }
+  h1 { font-family: Georgia, serif; font-size: 44px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; }
+  .subtitle { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--ink-muted); max-width: 880px; }
+  .pill-action {
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-size: 13px; font-weight: 700; padding: 11px 20px; border-radius: 999px; cursor: pointer;
+    box-shadow: var(--shadow); transition: all 140ms ease; white-space: nowrap;
+  }
+  .pill-action.active, .pill-action:hover { background: #1E1815; color: #FBF8F2; border-color: #1E1815; }
+
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 34px 0 18px; }
+  .section-head h2 { font-family: Georgia, serif; font-size: 26px; font-weight: 400; letter-spacing: -0.01em; }
+  .section-head .meta { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* ===== SECTION A: Rule of Thirds Hero Compositions ===== */
+  .hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px;
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .hero-frame {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    background: #F6F4EE url("../assets/backgrounds/bg_champagne_silk.jpg") center / cover no-repeat;
+  }
+  .hero-frame::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(246,244,238,0.28), rgba(246,244,238,0.08) 50%, rgba(246,244,238,0.28));
+  }
+  /* Toggleable 3x3 Rule-of-Thirds Overlay */
+  .thirds-overlay {
+    position: absolute; inset: 0; pointer-events: none; z-index: 20; opacity: 0; transition: opacity 220ms ease;
+  }
+  .show-thirds .thirds-overlay { opacity: 1; }
+  .thirds-overlay .line-v1, .thirds-overlay .line-v2 {
+    position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(224,79,46,0.58);
+  }
+  .thirds-overlay .line-v1 { left: 33.333%; }
+  .thirds-overlay .line-v2 { left: 66.666%; }
+  .thirds-overlay .line-h1, .thirds-overlay .line-h2 {
+    position: absolute; left: 0; right: 0; height: 1px; background: rgba(224,79,46,0.58);
+  }
+  .thirds-overlay .line-h1 { top: 33.333%; }
+  .thirds-overlay .line-h2 { top: 66.666%; }
+  .thirds-overlay .dot {
+    position: absolute; width: 10px; height: 10px; border-radius: 50%;
+    border: 2px solid #E04F2E; background: rgba(255,253,248,0.92); transform: translate(-50%,-50%);
+  }
+  .thirds-overlay .d1 { left: 33.333%; top: 33.333%; }
+  .thirds-overlay .d2 { left: 66.666%; top: 33.333%; }
+  .thirds-overlay .d3 { left: 33.333%; top: 66.666%; }
+  .thirds-overlay .d4 { left: 66.666%; top: 66.666%; }
+
+  .mock-content { position: relative; z-index: 5; width: 100%; height: 100%; padding: 14px 20px; }
+  .mock-topbar {
+    display: flex; align-items: center; justify-content: space-between; font-size: 9px; color: var(--ink-muted); margin-bottom: 10px;
+  }
+  .mock-tabs {
+    display: inline-flex; border: 1px solid rgba(224,79,46,0.75); border-radius: 6px; overflow: hidden; font-size: 8.5px; font-weight: 700;
+  }
+  .mock-tabs span { padding: 3px 9px; background: rgba(255,253,248,0.7); }
+  .mock-tabs span.on { background: #FFFDF8; color: var(--ink); }
+  .mock-h1 { font-family: Georgia, serif; font-size: 21px; line-height: 1.05; color: var(--ink); }
+  .mock-h1 em { font-style: italic; }
+  .mock-h1 i { color: var(--terracotta); font-style: normal; }
+  .mock-bar {
+    margin-top: 8px; height: 24px; border-radius: 8px; background: rgba(255,252,245,0.82);
+    border: 1px solid rgba(208,196,176,0.8); display: flex; align-items: center; gap: 7px; padding: 0 9px;
+    font-size: 8.5px; color: var(--ink);
+  }
+  .mock-diamond { width: 6px; height: 6px; background: var(--terracotta); transform: rotate(45deg); flex-shrink: 0; }
+  .mock-dial {
+    width: 112px; height: 112px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF, #F4EFE5 78%);
+    border: 1.5px solid rgba(190,174,148,0.75);
+    box-shadow: 0 12px 26px rgba(42,30,20,0.09), inset 0 1px 0 #FFFFFF;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .mock-dial .t { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -0.02em; }
+  .mock-dial .s { font-size: 7.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  .mock-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: #1E1815; color: #FBF8F2; border-radius: 999px; font-size: 9.5px; font-weight: 700;
+    padding: 8px 22px; box-shadow: 0 6px 14px rgba(30,24,21,0.22);
+  }
+  .mock-sq-pill {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 8px; font-weight: 700;
+    background: rgba(255,253,248,0.85); border: 1px solid rgba(200,186,162,0.7); border-radius: 999px; padding: 3px 8px;
+  }
+  .mock-sq-dot { width: 10px; height: 10px; border-radius: 50%; background: #D94B27; display: inline-block; }
+
+  .hero-meta { padding: 16px 20px 18px; }
+  .hero-meta .code { font-size: 11px; font-weight: 800; color: var(--terracotta); letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero-meta h3 { font-family: Georgia, serif; font-size: 20px; font-weight: 400; margin: 3px 0 5px; }
+  .hero-meta p { font-size: 12.5px; line-height: 1.45; color: var(--ink-muted); }
+
+  /* ===== SECTION B: Interactive Control Playground ===== */
+  .playground-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; }
+  .lab-box {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px;
+    padding: 24px 26px; box-shadow: var(--shadow);
+  }
+  .lab-box h3 { font-family: Georgia, serif; font-size: 21px; font-weight: 400; margin-bottom: 5px; }
+  .lab-box .sub { font-size: 12.5px; color: var(--ink-muted); margin-bottom: 18px; }
+
+  .cta-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cta-slot {
+    border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    background: linear-gradient(160deg, #FAF7F0, #F2ECE0);
+    display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 162px; justify-content: space-between;
+  }
+  .cta-slot .slot-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bronze); align-self: flex-start; }
+  .cta-slot .slot-note { font-size: 11.5px; color: var(--ink-muted); text-align: center; line-height: 1.35; }
+
+  /* CTA-1: Liquid Venom / Gooey Ferrofluid Morph */
+  .goo-wrap { position: relative; width: 230px; height: 54px; filter: url(#gooey-venom); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .goo-core {
+    position: absolute; height: 44px; width: 210px; border-radius: 999px; background: #1E1815;
+    transition: width 460ms cubic-bezier(0.34,1.56,0.64,1), background 340ms ease;
+  }
+  .goo-drop {
+    position: absolute; width: 30px; height: 30px; border-radius: 50%; background: #1E1815; left: 100px;
+    transition: transform 520ms cubic-bezier(0.34,1.56,0.64,1), background 340ms ease;
+  }
+  .goo-wrap.active .goo-core { width: 176px; background: #E04F2E; }
+  .goo-wrap.active .goo-drop.l { transform: translateX(-88px) scale(0.92); background: #E04F2E; }
+  .goo-wrap.active .goo-drop.r { transform: translateX(88px) scale(0.76); background: #1E1815; }
+  .goo-label-layer {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    pointer-events: none; color: #FBF8F2; font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+  }
+
+  /* CTA-2: Hold-to-Ignite & Hold-to-End */
+  .hold-btn {
+    position: relative; width: 214px; height: 46px; border-radius: 999px; border: 1.5px solid #1E1815;
+    background: #1E1815; color: #FBF8F2; font-size: 13px; font-weight: 700; cursor: pointer;
+    overflow: hidden; user-select: none; transition: transform 140ms ease, background 220ms ease, color 220ms ease;
+  }
+  .hold-btn:active { transform: scale(0.968); }
+  .hold-btn .hold-fill {
+    position: absolute; inset: 0; background: var(--terracotta); transform-origin: left center; transform: scaleX(0);
+    pointer-events: none;
+  }
+  .hold-btn.running { background: #FFFDF8; color: #B83A1D; border-color: rgba(224,79,46,0.75); }
+  .hold-btn.running .hold-fill { background: rgba(224,79,46,0.22); }
+  .hold-btn span { position: relative; z-index: 2; }
+
+  /* CTA-3: Editorial Silk Crossfade Morph */
+  .silk-btn {
+    position: relative; width: 214px; height: 46px; border-radius: 999px; border: 1px solid #1E1815;
+    background: #1E1815; color: #FBF8F2; font-size: 13px; font-weight: 700; cursor: pointer;
+    overflow: hidden; transition: all 380ms cubic-bezier(0.22,1,0.36,1);
+  }
+  .silk-btn .rim-glow {
+    position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; background: var(--terracotta);
+    transform: scaleX(0); transition: transform 420ms ease;
+  }
+  .silk-btn.running {
+    width: 178px; background: #FFFDF8; color: #1E1815; border-color: rgba(224,79,46,0.65);
+  }
+  .silk-btn.running .rim-glow { transform: scaleX(1); }
+
+  /* Toggle Squash Switches */
+  .toggle-list { display: flex; flex-direction: column; gap: 14px; }
+  .sq-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); background: #FAF7F0;
+  }
+  .sq-row .sq-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .sq-row .sq-desc { font-size: 11.5px; color: var(--ink-muted); }
+
+  .squash-toggle {
+    position: relative; width: 66px; height: 34px; border-radius: 999px; border: 1px solid rgba(30,24,21,0.18);
+    background: #E8E1D3; cursor: pointer; flex-shrink: 0; padding: 0;
+    transition: background 260ms ease, border-color 260ms ease;
+    box-shadow: inset 0 2px 4px rgba(30,24,21,0.08);
+  }
+  .squash-toggle.on {
+    background: #1E1815; border-color: #1E1815;
+  }
+  .squash-toggle.on.sage { background: #2E6B4F; border-color: #2E6B4F; }
+  .squash-toggle .thumb {
+    position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #F2724E, #D54B27 72%, #A63419 100%);
+    box-shadow: 0 3px 8px rgba(42,20,12,0.28), inset 0 1px 1px rgba(255,255,255,0.45);
+    display: flex; align-items: center; justify-content: center;
+    transform-origin: center center;
+    transition: left 360ms cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .squash-toggle.on .thumb { left: 35px; }
+  .squash-toggle .thumb.m5-dots::before, .squash-toggle .thumb.m5-dots::after {
+    content: ""; width: 3.2px; height: 3.2px; border-radius: 50%; background: #2A1B14; margin: 0 2.2px;
+  }
+  @keyframes dropletSquash {
+    0%   { transform: scaleX(1) scaleY(1); }
+    32%  { transform: scaleX(1.42) scaleY(0.72); }
+    66%  { transform: scaleX(0.84) scaleY(1.16); }
+    100% { transform: scaleX(1) scaleY(1); }
+  }
+  .squash-toggle.popping .thumb { animation: dropletSquash 380ms cubic-bezier(0.22,1,0.36,1); }
+
+  /* ===== SECTION C: 10/10 Liquid Glass Mini-HUD Studio ===== */
+  .hud-studio {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px;
+    padding: 26px 30px; box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: center;
+  }
+  .hud-canvas {
+    position: relative; height: 226px; border-radius: 18px; overflow: hidden;
+    background:
+      linear-gradient(145deg, rgba(240,236,228,0.85), rgba(226,220,210,0.92)),
+      url("../assets/backgrounds/bg_champagne_silk.jpg") center / cover;
+    border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  }
+  /* True 10/10 Optical Rim-Progress HUD */
+  .hud10 {
+    --rim: #C85630;
+    --glaze: rgba(255,250,242,0.36);
+    --prog: 62%;
+    position: relative; width: 326px; height: 86px; border-radius: 24px;
+    background:
+      linear-gradient(160deg, var(--glaze), rgba(255,253,249,0.18)),
+      url("../assets/backgrounds/bg_liquid_glass.jpg") center / 145% no-repeat;
+    border: 1px solid rgba(255,255,255,0.78);
+    box-shadow:
+      0 22px 44px -18px rgba(32,22,14,0.38),
+      0 0 0 1.5px color-mix(in srgb, var(--rim) 48%, transparent),
+      inset 0 1px 0 rgba(255,255,255,0.96),
+      inset 0 -1px 0 rgba(168,148,120,0.30);
+    display: flex; align-items: center; padding: 0 16px; gap: 14px;
+    overflow: hidden; transition: box-shadow 260ms ease, transform 200ms ease;
+  }
+  .hud10:hover { transform: translateY(-2px); }
+  .hud10 .rim-prog-bar {
+    position: absolute; left: 0; bottom: 0; height: 3px; width: var(--prog);
+    background: linear-gradient(90deg, var(--rim), color-mix(in srgb, var(--rim) 70%, #FFF));
+    box-shadow: 0 0 10px var(--rim); transition: width 360ms ease, background 260ms ease;
+  }
+  .hud10 .h-avatar {
+    width: 48px; height: 48px; flex-shrink: 0; object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(30,20,12,0.22));
+    transition: transform 280ms cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .hud10:hover .h-avatar { transform: scale(1.08) rotate(-3deg); }
+  .hud10 .h-mid { flex: 1; min-width: 0; }
+  .hud10 .h-time { font-family: Georgia, serif; font-size: 29px; font-weight: 400; color: #1A1511; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hud10 .h-sub { font-size: 11px; color: #4A3F35; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .hud10 .h-cta {
+    opacity: 0.25; transform: translateX(6px); transition: all 180ms ease;
+    border: none; border-radius: 999px; background: #1E1815; color: #FBF8F2;
+    font-size: 11px; font-weight: 700; padding: 7px 14px; cursor: pointer;
+  }
+  .hud10:hover .h-cta, .hud10.show-cta .h-cta { opacity: 1; transform: translateX(0); }
+
+  /* Editorial Floating Micro-Ticker */
+  .hud-ticker {
+    background: rgba(30,24,21,0.92); color: #FBF8F2; font-size: 12px; font-weight: 500;
+    padding: 7px 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 10px 24px -8px rgba(30,24,21,0.38);
+    transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22,1,0.36,1);
+  }
+  .hud-ticker i { width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); display: inline-block; }
+
+  .hud-stage-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip-btn {
+    border: 1px solid var(--border-strong); background: #FFFDF9; color: var(--ink);
+    padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 140ms ease;
+  }
+  .chip-btn.active, .chip-btn:hover { background: #1E1815; color: #FBF8F2; border-color: #1E1815; }
+
+  /* ===== SECTION D: Offline Personalized Behavioral Companion Engine ===== */
+  .companion-shell {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px;
+    padding: 26px 30px; box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: stretch;
+  }
+  .comp-output {
+    border-radius: 18px; padding: 24px; border: 1px solid var(--border);
+    background: radial-gradient(circle at 80% 30%, #FFFDF9, #F2ECE0 85%);
+    display: flex; align-items: center; gap: 22px;
+  }
+  .comp-output img {
+    width: 118px; height: 118px; object-fit: contain; flex-shrink: 0;
+    filter: drop-shadow(0 12px 18px rgba(42,24,16,0.16));
+  }
+  .comp-quote { font-family: Georgia, serif; font-size: 24px; line-height: 1.28; color: var(--ink); margin-bottom: 10px; }
+  .pred-pill {
+    display: inline-flex; align-items: center; gap: 6px; font-family: Consolas, monospace; font-size: 11px;
+    background: rgba(30,24,21,0.06); color: #3D332B; border: 1px solid rgba(30,24,21,0.14);
+    border-radius: 8px; padding: 4px 10px;
+  }
+  .comp-controls { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .comp-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 5px; }
+  .comp-select {
+    width: 100%; border: 1px solid var(--border-strong); background: #FFFDF9; color: var(--ink);
+    border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+  }
+  .comp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .board-footer {
+    margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+  <!-- Inline SVG Filter for CTA-1 Liquid Venom / Gooey Morph -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="gooey-venom">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="board-header">
+    <div>
+      <div class="eyebrow">Flow Engine &middot; Design Lab &middot; Board 07 of 07</div>
+      <h1>Focus Hero Rule-of-Thirds, Morph Controls, 10/10 HUD &amp; Companion Engine</h1>
+      <p class="subtitle">
+        Realigns the Focus hero dial to true <strong>Rule-of-Thirds</strong> composition on your signature <strong>Warm Champagne Silk</strong> canvas, replaces crowded buttons with a single morphing CTA, introduces personalized <strong>M5 Toggle-Squash</strong> physics, elevates the liquid-glass Mini-HUD to 10/10, and previews the <strong>264-line 100% offline</strong> truth-gated companion engine.
+      </p>
+    </div>
+    <button type="button" class="pill-action" id="thirdsToggleBtn" onclick="toggleThirds()">Show 3&times;3 Rule-of-Thirds Grid</button>
+  </header>
+
+  <!-- SECTION A: Focus Hero Rule-of-Thirds Compositions -->
+  <div class="section-head">
+    <h2>Section A &mdash; Focus Hero Page: 3 Rule-of-Thirds Compositions (F1&ndash;F3)</h2>
+    <div class="meta">Warm Champagne Silk Locked &middot; Single Morphing CTA &middot; Click Grid Button Above</div>
+  </div>
+
+  <section class="hero-grid" id="heroGrid">
+    <!-- F1 -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <div class="thirds-overlay">
+          <div class="line-v1"></div><div class="line-v2"></div><div class="line-h1"></div><div class="line-h2"></div>
+          <div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><div class="dot d4"></div>
+        </div>
+        <div class="mock-content" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="mock-topbar"><strong>Flow</strong><span class="mock-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></span><span>— ×</span></div>
+            <div class="mock-h1">Time in <em>flow</em><i>.</i></div>
+            <div class="mock-bar"><span class="mock-diamond"></span><span>Probability Distribution &mdash; Pomodoro #7</span></div>
+          </div>
+          <div style="display:flex;justify-content:center;align-items:center;"><div class="mock-dial"><span class="t">45:00</span><span class="s">standby</span></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mock-sq-pill"><i class="mock-sq-dot"></i> Shield · 0</span>
+            <span class="mock-cta">Start Sprint</span>
+            <span class="mock-sq-pill">Mini-HUD <i class="mock-sq-dot"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F1 &middot; Balanced Vertical Thirds</div>
+        <h3>Header / Dial / Dock Harmony</h3>
+        <p>Compact top rail sits cleanly inside the upper third, the enlarged Swiss dial anchors the middle third, and the single morphing CTA rests on the lower-third horizon.</p>
+      </div>
+    </article>
+
+    <!-- F2 -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <div class="thirds-overlay">
+          <div class="line-v1"></div><div class="line-v2"></div><div class="line-h1"></div><div class="line-h2"></div>
+          <div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><div class="dot d4"></div>
+        </div>
+        <div class="mock-content" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="mock-topbar"><strong>Flow</strong><span class="mock-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></span><span>— ×</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:center;flex:1;">
+            <div>
+              <div class="mock-h1" style="font-size:24px;">Time in<br><em>flow</em><i>.</i></div>
+              <div class="mock-bar" style="margin-top:12px;"><span class="mock-diamond"></span><span>Design Review #3</span></div>
+              <div style="margin-top:12px;display:flex;gap:5px;flex-wrap:wrap;">
+                <span class="mock-sq-pill">25m</span><span class="mock-sq-pill" style="background:#1E1815;color:#FBF8F2;">45m</span><span class="mock-sq-pill">90m</span>
+              </div>
+              <div style="margin-top:14px;"><span class="mock-cta">Hold to Start</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <div class="mock-dial" style="width:146px;height:146px;"><span class="t" style="font-size:30px;">45:00</span><span class="s">deep flow</span></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mock-sq-pill"><i class="mock-sq-dot"></i> Sound · Brown</span>
+            <span class="mock-sq-pill">Mini-HUD <i class="mock-sq-dot"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F2 &middot; Asymmetric Studio Split (Recommended)</div>
+        <h3>Left 1/3 Intent &middot; Right 2/3 Power Dial</h3>
+        <p>Editorial typography commands the left power line while a monumental Swiss chronometer owns the right intersection — instantly feels intentional, calm, and museum-grade.</p>
+      </div>
+    </article>
+
+    <!-- F3 -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <div class="thirds-overlay">
+          <div class="line-v1"></div><div class="line-v2"></div><div class="line-h1"></div><div class="line-h2"></div>
+          <div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><div class="dot d4"></div>
+        </div>
+        <div class="mock-content" style="display:flex;flex-direction:column;justify-content:space-between;align-items:center;">
+          <div class="mock-topbar" style="width:100%;"><strong>Flow</strong><span class="mock-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></span><span>— ×</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:-6px;">
+            <div class="mock-dial" style="width:128px;height:128px;"><span class="t" style="font-size:26px;">25:00</span><span class="s">active focus</span></div>
+            <span style="font-family:Georgia,serif;font-size:12px;color:var(--ink);">Write landing headline &mdash; Pomodoro #4</span>
+          </div>
+          <div style="width:92%;height:42px;border-radius:999px;background:rgba(255,253,248,0.88);border:1px solid rgba(208,196,176,0.85);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 14px;box-shadow:0 10px 24px -10px rgba(42,30,20,0.16);">
+            <span style="font-size:9px;font-weight:700;color:var(--ink-muted);">45m · Shield On</span>
+            <span class="mock-cta" style="padding:7px 18px;">Start Sprint</span>
+            <span class="mock-sq-pill" style="border:none;background:transparent;">HUD <i class="mock-sq-dot"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F3 &middot; Lower-Third Sanctuary Dock</div>
+        <h3>Maximum Champagne Silk Breathing Room</h3>
+        <p>Unifies the morphing CTA, objective summary, and Mini-HUD squash toggle into one single floating porcelain dock along the lower third — radical minimalism.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION B: Interactive Morph CTAs & Personalized Toggle Squash -->
+  <div class="section-head">
+    <h2>Section B &mdash; Interactive Control Playground (Click &amp; Hold Live!)</h2>
+    <div class="meta">CTA-1..3 Single Morph Buttons &middot; TS-1..2 M5 Droplet Toggle-Squash</div>
+  </div>
+
+  <section class="playground-grid">
+    <div class="lab-box">
+      <h3>Single Morphing Sprint Button (Start &harr; Stop/Finish)</h3>
+      <p class="sub">Replaces the 3 crowded bottom buttons with <strong>one</strong> unmistakable focal control. Complete Day moves cleanly into the Ledger/Profile ritual.</p>
+      <div class="cta-trio">
+        <!-- CTA-1 -->
+        <div class="cta-slot">
+          <span class="slot-tag">CTA-1 &middot; Liquid Venom</span>
+          <div style="position:relative;width:230px;height:54px;">
+            <div class="goo-wrap" id="gooWrap" onclick="toggleGoo()">
+              <div class="goo-core"></div>
+              <div class="goo-drop l"></div>
+              <div class="goo-drop r"></div>
+            </div>
+            <div class="goo-label-layer" id="gooLabel">Start Sprint</div>
+          </div>
+          <span class="slot-note">Click to trigger SVG gooey ferrofluid split &amp; morph (zero JS loop at rest).</span>
+        </div>
+
+        <!-- CTA-2 -->
+        <div class="cta-slot">
+          <span class="slot-tag">CTA-2 &middot; Hold to Confirm</span>
+          <button type="button" class="hold-btn" id="holdBtn">
+            <div class="hold-fill" id="holdFill"></div>
+            <span id="holdLabel">Hold to Start</span>
+          </button>
+          <span class="slot-note">Press &amp; hold ~480ms to ignite (or end early). Prevents accidental clicks!</span>
+        </div>
+
+        <!-- CTA-3 -->
+        <div class="cta-slot">
+          <span class="slot-tag">CTA-3 &middot; Silk Crossfade</span>
+          <button type="button" class="silk-btn" id="silkBtn" onclick="toggleSilk()">
+            <span id="silkLabel">Start Sprint</span>
+            <i class="rim-glow"></i>
+          </button>
+          <span class="slot-note">Editorial width contraction + terracotta progress hairline rim.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-box">
+      <h3>Personalized M5 Toggle-Squash Physics</h3>
+      <p class="sub">The switch thumb is a miniature bottom-heavy terracotta clay drop that stretches mid-flight &amp; squashes cleanly on landing.</p>
+      <div class="toggle-list">
+        <div class="sq-row">
+          <div>
+            <div class="sq-title">TS-1 &middot; Mini-HUD Companion</div>
+            <div class="sq-desc" id="hudToggleStatus">Parked &mdash; click to pop floating glass HUD</div>
+          </div>
+          <button type="button" class="squash-toggle" id="sqHud" aria-label="Toggle Mini-HUD" onclick="toggleSquash(this, 'hud')">
+            <span class="thumb m5-dots"></span>
+          </button>
+        </div>
+        <div class="sq-row">
+          <div>
+            <div class="sq-title">TS-2 &middot; Auto-Loop Cadence</div>
+            <div class="sq-desc" id="loopToggleStatus">Manual pacing between sprints</div>
+          </div>
+          <button type="button" class="squash-toggle on" id="sqLoop" aria-label="Toggle Auto-Loop" onclick="toggleSquash(this, 'loop')">
+            <span class="thumb m5-dots"></span>
+          </button>
+        </div>
+        <div class="sq-row">
+          <div>
+            <div class="sq-title">TS-3 &middot; Attention Shield</div>
+            <div class="sq-desc" id="shieldToggleStatus">Watching distracting windows quietly</div>
+          </div>
+          <button type="button" class="squash-toggle on sage" id="sqShield" aria-label="Toggle Shield" onclick="toggleSquash(this, 'shield')">
+            <span class="thumb m5-dots"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION C: 10/10 Liquid Glass Mini-HUD Studio -->
+  <div class="section-head">
+    <h2>Section C &mdash; Elevating Liquid-Glass Mini-HUD (7/10 &rarr; 10/10)</h2>
+    <div class="meta">HUD-10 &middot; Optical Rim Progress &middot; Hover-Reveal CTA &middot; Editorial Floating Ticker</div>
+  </div>
+
+  <section class="hud-studio">
+    <div class="hud-canvas">
+      <div class="hud10 show-cta" id="hud10">
+        <img class="h-avatar" id="hudAvatar" src="../assets/mascots/m5_e11_curious_tilt.png" alt="M5">
+        <div class="h-mid">
+          <div class="h-time" id="hudTime">25:00</div>
+          <div class="h-sub" id="hudSub">Ready &middot; Probability Distribution</div>
+        </div>
+        <button type="button" class="h-cta" id="hudCta">Start</button>
+        <div class="rim-prog-bar" id="hudRimBar"></div>
+      </div>
+      <div class="hud-ticker" id="hudTicker"><i id="tickerDot"></i><span id="tickerText">Editorial micro-ticker glides out ~4s on meaningful events only.</span></div>
+    </div>
+
+    <div>
+      <h3 style="font-family:Georgia,serif;font-size:22px;font-weight:400;margin-bottom:8px;">What jumps it from 7/10 to 10/10:</h3>
+      <ul style="font-size:13px;color:var(--ink-muted);line-height:1.65;padding-left:18px;">
+        <li><strong>Rim-woven progress hairline:</strong> Time remaining reads in peripheral vision — zero noisy circle chart clutter.</li>
+        <li><strong>Hover-reveal controls:</strong> Whisper-quiet optical glass while in deep flow; action pill glides in only when hovered.</li>
+        <li><strong>Full-clarity caustics:</strong> Real <code>bg_liquid_glass.jpg</code> at sharp optical refraction with 1px specular top edge.</li>
+        <li><strong>Gliding event ticker:</strong> Replaces clunky cartoon speech bubbles with a sleek 4s pill on state transitions.</li>
+      </ul>
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:16px;">Click a Time Stage to Preview Live:</div>
+      <div class="hud-stage-btns" id="hudStageBtns">
+        <button type="button" class="chip-btn active" onclick="setHudStage('idle',this)">Idle</button>
+        <button type="button" class="chip-btn" onclick="setHudStage('flow',this)">Flow</button>
+        <button type="button" class="chip-btn" onclick="setHudStage('5m',this)">5m Left</button>
+        <button type="button" class="chip-btn" onclick="setHudStage('1m',this)">1m Crunch</button>
+        <button type="button" class="chip-btn" onclick="setHudStage('done',this)">Completed</button>
+        <button type="button" class="chip-btn" onclick="setHudStage('break',this)">Break</button>
+        <button type="button" class="chip-btn" onclick="setHudStage('leak',this)">Shield Leak</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION D: 100% Offline Personalized Behavioral Companion Engine -->
+  <div class="section-head">
+    <h2>Section D &mdash; 100% Offline Personalized Behavioral Companion Engine (CE-1)</h2>
+    <div class="meta">264 Handcrafted Lines &middot; 4 Voices &middot; 3 User Tiers &middot; Strictly Truth-Gated</div>
+  </div>
+
+  <section class="companion-shell">
+    <div class="comp-output">
+      <img id="compMascot" src="../assets/mascots/m5_e12_side_eye.png" alt="Companion expression">
+      <div style="flex:1;">
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracotta);margin-bottom:6px;" id="compMeta">Dry British Wit &middot; Flow Veteran &middot; E12</div>
+        <div class="comp-quote" id="compQuote">&ldquo;Still reorganizing tabs? Sprint #178 isn&rsquo;t going to start itself.&rdquo;</div>
+        <div class="pred-pill" id="compPred">IF state === "IDLE" &amp;&amp; idle_secs &gt;= 180</div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--ink-soft);">100% offline local lookup in Rust/TS &mdash; zero cloud, zero hallucination, never nags about events that didn&rsquo;t happen.</div>
+      </div>
+    </div>
+
+    <div class="comp-controls">
+      <div class="comp-row">
+        <div>
+          <div class="comp-label">Personality Voice</div>
+          <select id="compVoice" class="comp-select" onchange="updateCompanion()">
+            <option value="minimal">Luxury Minimal</option>
+            <option value="witty" selected>Dry British Wit</option>
+            <option value="spicy">Playful Unhinged (Opt-in)</option>
+            <option value="ghibli">Cozy Ghibli Companion</option>
+          </select>
+        </div>
+        <div>
+          <div class="comp-label">User Maturity Tier</div>
+          <select id="compTier" class="comp-select" onchange="updateCompanion()">
+            <option value="newcomer">Newcomer (0&ndash;5 sprints)</option>
+            <option value="building">Building Rhythm (6&ndash;30)</option>
+            <option value="veteran" selected>Flow Veteran (30+)</option>
+          </select>
+        </div>
+      </div>
+      <div class="comp-row">
+        <div>
+          <div class="comp-label">Real Local Telemetry Trigger</div>
+          <select id="compTrigger" class="comp-select" onchange="updateCompanion()"></select>
+        </div>
+        <div>
+          <div class="comp-label">Sample Leaked App ({app})</div>
+          <select id="compApp" class="comp-select" onchange="updateCompanion()">
+            <option>YouTube</option><option>Reddit</option><option>Discord</option><option>Steam</option><option>X / Twitter</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+        <span style="font-size:11.5px;color:var(--ink-muted);" id="compStatsLine">Simulating: 177 sprints &middot; 5d streak &middot; 4/8 today</span>
+        <button type="button" class="chip-btn" onclick="updateCompanion(true)">Shuffle Variant &#x21bb;</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="board-footer">
+    <span>Flow Engine Design Lab &middot; Local-Only Interactive Prototype (Zero uploads, zero live app edits)</span>
+    <span>Palette: Warm Champagne Silk #F6F4EE &middot; Siena Terracotta #E04F2E &middot; Espresso #1E1815</span>
+  </footer>
+
+  <script src="../assets/companion_bank.js"></script>
+  <script>
+    // Rule-of-Thirds Overlay
+    let thirdsOn = false;
+    function toggleThirds() {
+      thirdsOn = !thirdsOn;
+      document.getElementById('heroGrid').classList.toggle('show-thirds', thirdsOn);
+      const btn = document.getElementById('thirdsToggleBtn');
+      btn.classList.toggle('active', thirdsOn);
+      btn.textContent = thirdsOn ? 'Hide 3×3 Rule-of-Thirds Grid' : 'Show 3×3 Rule-of-Thirds Grid';
+    }
+
+    // CTA-1 Liquid Venom Morph
+    let gooOn = false;
+    function toggleGoo() {
+      gooOn = !gooOn;
+      document.getElementById('gooWrap').classList.toggle('active', gooOn);
+      document.getElementById('gooLabel').textContent = gooOn ? 'In Flow · End' : 'Start Sprint';
+    }
+
+    // CTA-2 Hold to Ignite / Hold to End
+    (function () {
+      const btn = document.getElementById('holdBtn');
+      const fill = document.getElementById('holdFill');
+      const label = document.getElementById('holdLabel');
+      let running = false, raf = null, startT = 0;
+      const HOLD_MS = 480;
+
+      function cancelHold() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = null;
+        fill.style.transition = 'transform 160ms ease';
+        fill.style.transform = 'scaleX(0)';
+      }
+      btn.addEventListener('pointerdown', () => {
+        startT = performance.now();
+        fill.style.transition = 'none';
+        function step(now) {
+          const p = Math.min(1, (now - startT) / HOLD_MS);
+          fill.style.transform = `scaleX(${p})`;
+          if (p < 1) {
+            raf = requestAnimationFrame(step);
+          } else {
+            running = !running;
+            btn.classList.toggle('running', running);
+            label.textContent = running ? 'Hold to Finish Early' : 'Hold to Start';
+            fill.style.transform = 'scaleX(0)';
+            raf = null;
+          }
+        }
+        raf = requestAnimationFrame(step);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, cancelHold));
+    })();
+
+    // CTA-3 Silk Crossfade Morph
+    let silkOn = false;
+    function toggleSilk() {
+      silkOn = !silkOn;
+      document.getElementById('silkBtn').classList.toggle('running', silkOn);
+      document.getElementById('silkLabel').textContent = silkOn ? 'In Flow · Stop' : 'Start Sprint';
+    }
+
+    // Personalized M5 Toggle Squash
+    function toggleSquash(el, kind) {
+      el.classList.toggle('on');
+      el.classList.remove('popping');
+      void el.offsetWidth;
+      el.classList.add('popping');
+      const on = el.classList.contains('on');
+      if (kind === 'hud') {
+        document.getElementById('hudToggleStatus').textContent = on ? 'Floating glass Mini-HUD active on top' : 'Parked — click to pop floating glass HUD';
+      } else if (kind === 'loop') {
+        document.getElementById('loopToggleStatus').textContent = on ? 'Auto-advancing Focus → Break → Focus' : 'Manual pacing between sprints';
+      } else if (kind === 'shield') {
+        document.getElementById('shieldToggleStatus').textContent = on ? 'Watching distracting windows quietly' : 'Shield paused — zero tracking';
+      }
+    }
+
+    // 10/10 Mini-HUD Stage Preview
+    const HUD_STAGES = {
+      idle:  { time:'25:00', sub:'Ready · Probability Distribution', cta:'Start', rim:'#C8AE86', glaze:'rgba(255,250,242,0.34)', prog:'0%',   img:'../assets/mascots/m5_e11_curious_tilt.png',     r:'0',    ticker:'Ready when you are. Hover reveals action controls.' },
+      flow:  { time:'18:42', sub:'Deep Flow · Clean Focus',          cta:'End',   rim:'#E04F2E', glaze:'rgba(255,244,235,0.38)', prog:'26%',  img:'../assets/mascots/m5_e14_warm_forgiveness.png', r:'0',    ticker:'Quiet focus mode — eyes stay dots & chrome stays whisper-soft.' },
+      '5m':  { time:'05:00', sub:'5m Left · Lock In',                cta:'End',   rim:'#2563EB', glaze:'rgba(222,236,255,0.40)', prog:'80%',  img:'../assets/mascots/mascot_serious_lockin.png',   r:'0',    ticker:'Five minutes remaining. Phone stays face down.' },
+      '1m':  { time:'00:54', sub:'Final Stretch · Empty the tank',   cta:'End',   rim:'#D9480F', glaze:'rgba(255,226,202,0.44)', prog:'96%',  img:'../assets/mascots/mascot_hype_final.png',       r:'0',    ticker:'60 seconds! Seal the thought, not a new tab.' },
+      done:  { time:'25:00', sub:'Completed · Sprint #178',          cta:'Log ↗', rim:'#C48F2E', glaze:'rgba(255,247,220,0.46)', prog:'100%', img:'../assets/mascots/m5_e17_starry_record.png',    r:'0',    ticker:'New deepest block logged! Click Log ↗ to debrief.' },
+      break: { time:'05:00', sub:'Break · Step away for tea',        cta:'Skip',  rim:'#2E7D5A', glaze:'rgba(222,244,232,0.44)', prog:'40%',  img:'../assets/mascots/m5_e15_big_stretch_yawn.png', r:'0',    ticker:'Shield paused automatically. Shoulders down.' },
+      leak:  { time:'14:12', sub:'Caught: YouTube (Leak #1)',        cta:'Back',  rim:'#C42838', glaze:'rgba(255,224,228,0.44)', prog:'44%',  img:'../assets/mascots/m5_e13_playful_betrayal.png', r:'0',    ticker:'Caught opening YouTube — 14m left to save this block.' }
+    };
+    function setHudStage(key, btn) {
+      const s = HUD_STAGES[key];
+      const hud = document.getElementById('hud10');
+      hud.style.setProperty('--rim', s.rim);
+      hud.style.setProperty('--glaze', s.glaze);
+      hud.style.setProperty('--prog', s.prog);
+      document.getElementById('hudTime').textContent = s.time;
+      document.getElementById('hudSub').textContent = s.sub;
+      document.getElementById('hudCta').textContent = s.cta;
+      const av = document.getElementById('hudAvatar');
+      av.src = s.img;
+      av.style.borderRadius = s.r;
+      document.getElementById('tickerText').textContent = s.ticker;
+      document.getElementById('tickerDot').style.background = s.rim;
+      document.querySelectorAll('#hudStageBtns .chip-btn').forEach(b => b.classList.toggle('active', b === btn));
+    }
+
+    // 100% Offline Companion Simulator
+    let variantIdx = 0;
+    function populateTriggers() {
+      const sel = document.getElementById('compTrigger');
+      const db = window.FLOW_COMPANION_DB;
+      Object.entries(db.triggers).forEach(([k, v]) => {
+        const opt = document.createElement('option');
+        opt.value = k; opt.textContent = v.label;
+        sel.appendChild(opt);
+      });
+      sel.value = 'sentinel_leak';
+    }
+    function updateCompanion(shuffle) {
+      if (shuffle) variantIdx++;
+      const db = window.FLOW_COMPANION_DB;
+      const voice = document.getElementById('compVoice').value;
+      const tier = document.getElementById('compTier').value;
+      const trig = document.getElementById('compTrigger').value;
+      const app = document.getElementById('compApp').value;
+      const t = db.triggers[trig];
+      const pool = t.lines[voice][tier];
+      const raw = pool[variantIdx % pool.length];
+      const sample = {
+        newcomer: { total_sprints: 2, next_num: 3, today_done: 1, target: 4, streak: 1, dur: 25, last_dur: 25, elapsed: 14, leaks: 1, consecutive: 3, gap_days: 3, delta: 10, idle_min: 4, local_time: '01:42 AM', work_date: '2026-12-22', app },
+        building: { total_sprints: 18, next_num: 19, today_done: 3, target: 6, streak: 3, dur: 45, last_dur: 45, elapsed: 22, leaks: 1, consecutive: 3, gap_days: 2, delta: 15, idle_min: 5, local_time: '02:08 AM', work_date: '2026-12-22', app },
+        veteran:  { total_sprints: 177, next_num: 178, today_done: 4, target: 8, streak: 5, dur: 90, last_dur: 45, elapsed: 31, leaks: 1, consecutive: 4, gap_days: 4, delta: 20, idle_min: 6, local_time: '02:14 AM', work_date: '2026-12-22', app }
+      }[tier];
+      const line = raw.replace(/\{(\w+)\}/g, (_, k) => (sample[k] !== undefined ? sample[k] : k));
+      document.getElementById('compMascot').src = `../assets/mascots/${t.expr}`;
+      document.getElementById('compMeta').textContent = `${db.voices[voice].label} · ${db.tiers[tier].label} · ${t.exprCode}`;
+      document.getElementById('compQuote').textContent = `“${line}”`;
+      document.getElementById('compPred').textContent = `IF ${t.predicate}`;
+      document.getElementById('compStatsLine').textContent = `Simulating: ${sample.total_sprints} sprints · ${sample.streak}d streak · ${sample.today_done}/${sample.target} today`;
+    }
+    populateTriggers();
+    updateCompanion();
+  </script>
+</body>
+</html>

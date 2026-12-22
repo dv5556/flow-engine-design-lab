@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="70" viewBox="0 0 140 70">
+  <title>Sclera Eyes — Serious Lock-In</title>
+  <!-- Left sclera eye -->
+  <g id="sclera-left">
+    <path d="M14 30 C14 54, 58 58, 58 34 L14 26 Z" fill="#FFFFFF" stroke="#2A1610" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="38" cy="39" r="9.5" fill="#1F100B"/>
+    <circle cx="34.5" cy="35.5" r="2.6" fill="#FFFFFF"/>
+  </g>
+  <!-- Right sclera eye -->
+  <g id="sclera-right">
+    <path d="M126 30 C126 54, 82 58, 82 34 L126 26 Z" fill="#FFFFFF" stroke="#2A1610" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="102" cy="39" r="9.5" fill="#1F100B"/>
+    <circle cx="98.5" cy="35.5" r="2.6" fill="#FFFFFF"/>
+  </g>
+  <!-- Determined angled brows -->
+  <path id="brow-left" d="M10 14 L60 28 L57 36 L8 22 Z" fill="#2A1610"/>
+  <path id="brow-right" d="M130 14 L80 28 L83 36 L132 22 Z" fill="#2A1610"/>
+</svg>

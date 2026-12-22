@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100">
+  <title>Twin Crown Sprout Leaves</title>
+  <!-- Left leaf originating directly from the tomato crown -->
+  <path id="leaf-left" d="M77 90 C54 88, 22 76, 14 48 C38 38, 66 52, 78 86 Z" fill="#8BC359" stroke="#568230" stroke-width="4.5" stroke-linejoin="round"/>
+  <path id="leaf-left-shade" d="M76 87 C55 85, 29 74, 18 52 C36 56, 56 67, 77 83 Z" fill="#6B9E3E" opacity="0.58"/>
+  <path id="leaf-left-highlight" d="M26 52 C40 48, 55 54, 66 67" fill="none" stroke="#B4E082" stroke-width="3.8" stroke-linecap="round"/>
+  <path id="leaf-left-vein" d="M72 82 C57 72, 42 63, 28 57" fill="none" stroke="#568230" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Right leaf originating directly from the tomato crown -->
+  <path id="leaf-right" d="M83 90 C106 88, 138 76, 146 48 C122 38, 94 52, 82 86 Z" fill="#8BC359" stroke="#568230" stroke-width="4.5" stroke-linejoin="round"/>
+  <path id="leaf-right-shade" d="M84 87 C105 85, 131 74, 142 52 C124 56, 104 67, 83 83 Z" fill="#6B9E3E" opacity="0.58"/>
+  <path id="leaf-right-highlight" d="M134 52 C120 48, 105 54, 94 67" fill="none" stroke="#B4E082" stroke-width="3.8" stroke-linecap="round"/>
+  <path id="leaf-right-vein" d="M88 82 C103 72, 118 63, 132 57" fill="none" stroke="#568230" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Short stubby stem tucked neatly between both crown leaves -->
+  <path id="stem-fill" d="M75 91 C75 76, 78 60, 82 48 L90 50 C86 62, 85 76, 85 91 Z" fill="#6B9E3E" stroke="#568230" stroke-width="4" stroke-linejoin="round"/>
+</svg>

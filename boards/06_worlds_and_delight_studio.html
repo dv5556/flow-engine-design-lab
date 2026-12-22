@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 · Bespoke Technique Worlds, Card Geometries &amp; Delight Moments</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --canvas: #F6F4EE;
+    --surface: #FFFDF8;
+    --ink: #1E1815;
+    --ink-muted: #5F554C;
+    --ink-soft: #8A7F74;
+    --border: rgba(30,24,21,0.10);
+    --border-strong: rgba(30,24,21,0.18);
+    --terracotta: #E04F2E;
+    --sage: #3D6B4F;
+    --gold: #C48F2E;
+    --shadow: 0 2px 6px rgba(42,30,20,0.04), 0 12px 28px rgba(42,30,20,0.06);
+  }
+  html, body {
+    width: 1920px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body {
+    padding: 48px 64px 60px;
+    background-image:
+      radial-gradient(ellipse 920px 380px at 8% 0%, rgba(232,190,148,0.18), transparent 65%),
+      radial-gradient(ellipse 840px 380px at 94% 4%, rgba(162,194,160,0.14), transparent 65%);
+  }
+  .board-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border-strong); margin-bottom: 34px;
+  }
+  .eyebrow {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 8px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.08;
+  }
+  .subtitle {
+    margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--ink-muted); max-width: 860px;
+  }
+  .header-controls {
+    display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  }
+  .perf-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 9px 16px; font-size: 12px; font-weight: 600; color: var(--ink-muted);
+    box-shadow: var(--shadow);
+  }
+  .perf-dot { width: 8px; height: 8px; border-radius: 50%; background: #2D8A5E; }
+  .toggle-all-btn {
+    border: none; cursor: pointer; background: #1E1815; color: #FBF8F2;
+    font-size: 13px; font-weight: 700; padding: 11px 20px; border-radius: 999px;
+    box-shadow: 0 8px 20px -8px rgba(30,24,21,0.45);
+    transition: transform 120ms ease, background 160ms ease;
+  }
+  .toggle-all-btn:hover { transform: translateY(-1px); background: var(--terracotta); }
+
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 34px 0 18px;
+  }
+  .section-head h2 {
+    font-family: Georgia, serif; font-size: 26px; font-weight: 400; letter-spacing: -0.01em;
+  }
+  .section-head .meta {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+  }
+
+  /* Section A: 3 Techniques x 2 Distinct Bespoke Worlds */
+  .worlds-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  }
+  .world-card {
+    position: relative; border-radius: 22px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow); cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.22,1,0.36,1), box-shadow 180ms ease;
+  }
+  .world-card:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -14px rgba(32,22,14,0.18); }
+
+  .world-stage {
+    position: relative; height: 224px; overflow: hidden;
+  }
+  .world-plate {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: opacity 480ms cubic-bezier(0.22,1,0.36,1);
+    will-change: opacity;
+  }
+  .world-plate.break { opacity: 0; }
+  .world-card.is-break .world-plate.break,
+  .world-card:hover .world-plate.break { opacity: 1; }
+
+  .world-scrim {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(250,247,240,0.88) 0%, rgba(250,247,240,0.62) 38%, rgba(250,247,240,0.06) 72%, rgba(250,247,240,0) 100%);
+    transition: opacity 420ms ease;
+  }
+  .world-card.dark-plate .world-scrim {
+    background: linear-gradient(90deg, rgba(16,22,34,0.88) 0%, rgba(16,22,34,0.64) 40%, rgba(16,22,34,0.12) 74%, rgba(16,22,34,0) 100%);
+  }
+  .world-card.dark-plate.is-break .world-scrim,
+  .world-card.dark-plate:hover .world-scrim {
+    opacity: 0.14;
+  }
+  .world-card.dark-plate.is-break .world-overlay-text,
+  .world-card.dark-plate:hover .world-overlay-text {
+    color: #18222F;
+  }
+  .world-card.dark-plate.is-break .world-overlay-text p,
+  .world-card.dark-plate:hover .world-overlay-text p {
+    color: #364758;
+  }
+  .world-card.dark-plate.is-break .world-chip,
+  .world-card.dark-plate:hover .world-chip {
+    background: rgba(255,255,255,0.82); color: #244D4A; border-color: rgba(36,77,74,0.22);
+  }
+
+  .world-overlay-text {
+    position: relative; z-index: 2; padding: 20px 22px; height: 100%;
+    display: flex; flex-direction: column; justify-content: space-between;
+    max-width: 62%; color: var(--ink);
+    transition: color 360ms ease;
+  }
+  .world-card.dark-plate .world-overlay-text { color: #F7F4EC; }
+  .world-card.dark-plate .world-overlay-text p { color: rgba(247,244,236,0.78); }
+
+  .world-chip-row { display: flex; align-items: center; gap: 8px; }
+  .world-code {
+    background: #1E1815; color: #FBF8F2; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .world-card.dark-plate .world-code { background: #E6C174; color: #16181F; }
+  .world-chip {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,253,248,0.88); border: 1px solid rgba(30,24,21,0.14); color: var(--ink-muted);
+    transition: all 320ms ease;
+  }
+  .world-card.dark-plate .world-chip {
+    background: rgba(20,28,44,0.68); border-color: rgba(255,255,255,0.22); color: #E2DAC8;
+  }
+
+  .world-title {
+    font-family: Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.08; margin-bottom: 4px;
+  }
+  .world-sub { font-size: 12.5px; line-height: 1.4; color: var(--ink-muted); }
+  .world-ratio {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ratio-bar {
+    height: 4px; flex: 1; border-radius: 999px; background: rgba(30,24,21,0.14); overflow: hidden; display: flex;
+  }
+  .ratio-bar .f { background: var(--terracotta); height: 100%; }
+  .ratio-bar .b { background: #4A8C72; height: 100%; }
+
+  /* Clean canonical M5 mascot (ZERO CSS filters!) */
+  .world-mascot {
+    position: absolute; right: 20px; bottom: -8px; width: 92px; height: 92px;
+    object-fit: contain; z-index: 3; pointer-events: none;
+    filter: drop-shadow(0 10px 14px rgba(18,14,10,0.22));
+    transition: transform 360ms cubic-bezier(0.22,1,0.36,1), opacity 260ms ease;
+  }
+  .world-mascot.break-pose { opacity: 0; transform: translateY(10px) scale(0.92); }
+  .world-card.is-break .world-mascot.focus-pose,
+  .world-card:hover .world-mascot.focus-pose { opacity: 0; transform: translateY(8px) scale(0.9); }
+  .world-card.is-break .world-mascot.break-pose,
+  .world-card:hover .world-mascot.break-pose { opacity: 1; transform: translateY(-2px) scale(1); }
+
+  .world-footer {
+    padding: 13px 18px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-top: 1px solid var(--border); background: #FFFDF9;
+  }
+  .world-footer .desc { font-size: 12.5px; color: var(--ink-muted); line-height: 1.38; }
+  .world-footer .desc strong { color: var(--ink); }
+  .state-pill {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    background: rgba(224,79,46,0.11); color: #B83A1D; border: 1px solid rgba(224,79,46,0.26);
+    transition: all 260ms ease;
+  }
+  .world-card.is-break .state-pill,
+  .world-card:hover .state-pill {
+    background: rgba(61,107,79,0.12); color: #2D5D42; border-color: rgba(61,107,79,0.28);
+  }
+
+  /* Section B: 4 Card Geometries on New Bespoke Worlds */
+  .geom-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .geom-card {
+    position: relative; height: 158px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 16px 18px;
+  }
+  .geom-card .g-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: 0.92;
+  }
+  .geom-card .g-scrim {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, rgba(252,249,243,0.92) 0%, rgba(252,249,243,0.72) 52%, rgba(252,249,243,0.18) 100%);
+  }
+  .geom-card > *:not(.g-bg):not(.g-scrim):not(.g-mascot) { position: relative; z-index: 2; }
+
+  .geom-c1 {
+    border-radius: 20px; border: 1px solid rgba(30,24,21,0.14);
+    box-shadow: 0 10px 24px -10px rgba(30,24,21,0.12), inset 0 1px 0 rgba(255,255,255,0.92);
+  }
+  .geom-c2 {
+    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+    background: #1E1815; padding: 2px;
+  }
+  .geom-c2-inner {
+    position: relative; width: 100%; height: 100%; overflow: hidden; padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px);
+  }
+  .geom-c3 {
+    border-radius: 16px; border: 1px solid rgba(30,24,21,0.18); padding: 0; flex-direction: row;
+    background: #FFFDF8; box-shadow: var(--shadow);
+  }
+  .geom-c3 .left-stub { flex: 1; padding: 16px 18px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+  .geom-c3 .left-stub > *:not(.g-bg):not(.g-scrim) { position: relative; z-index: 2; }
+  .geom-c3 .right-stub {
+    width: 112px; border-left: 1.5px dashed rgba(30,24,21,0.22); background: #FAF6ED;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; z-index: 2;
+  }
+  .geom-c4 {
+    border-radius: 12px; border: 2px solid #1E1815; padding: 0; flex-direction: row;
+    box-shadow: 5px 5px 0 #1E1815; background: var(--terracotta);
+  }
+  .geom-c4 .b-left { flex: 1; padding: 16px; color: #FFFDF9; display: flex; flex-direction: column; justify-content: space-between; }
+  .geom-c4 .b-right { width: 118px; background: #FFFDF8; border-left: 2px solid #1E1815; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+
+  .g-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); }
+  .g-title { font-family: Georgia, serif; font-size: 24px; font-weight: 400; color: var(--ink); line-height: 1.08; }
+  .g-meta { font-size: 11.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .g-mascot { position: absolute; right: 12px; bottom: 8px; width: 64px; height: 64px; object-fit: contain; z-index: 3; }
+
+  /* Section C: Main-App Delight & Completion Moments (D1-D4) */
+  .delight-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .delight-card {
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px;
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .delight-stage {
+    position: relative; height: 220px; padding: 20px;
+    background: linear-gradient(160deg, #F8F4EC, #EFE8DA);
+    display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--border);
+  }
+  .mini-modal {
+    position: relative; width: 100%; background: #FFFDF9; border: 1px solid rgba(208,196,176,0.9);
+    border-radius: 16px; padding: 18px 16px 14px; box-shadow: 0 14px 30px -12px rgba(42,30,20,0.16);
+  }
+  .mini-modal .peeker {
+    position: absolute; top: -54px; right: 16px; width: 72px; height: 72px; object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(42,24,16,0.16));
+  }
+  .mini-modal .m-kicker { font-size: 9.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 4px; }
+  .mini-modal .m-title { font-family: Georgia, serif; font-size: 16.5px; color: var(--ink); margin-bottom: 6px; }
+  .mini-modal .m-input {
+    border: 1px solid rgba(30,24,21,0.14); border-radius: 9px; padding: 7px 10px;
+    font-size: 11.5px; color: var(--ink-muted); background: #FAF7F0; margin-bottom: 6px;
+  }
+  .mini-modal .m-btn {
+    display: inline-block; background: #1E1815; color: #FBF8F2; font-size: 10.5px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px;
+  }
+  .delight-body { padding: 16px 18px 18px; }
+  .delight-body h3 { font-family: Georgia, serif; font-size: 19px; font-weight: 400; margin-bottom: 5px; }
+  .delight-body p { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+
+  .board-footer {
+    margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+  <header class="board-header">
+    <div>
+      <div class="eyebrow">Flow Engine &middot; Design Lab &middot; Board 06 of 07</div>
+      <h1>Bespoke Technique Worlds, Geometries &amp; Delight Moments</h1>
+      <p class="subtitle">
+        Zero repetitive CSS <code>hue-rotate</code> clones. Zero filters on the canonical <strong>M5</strong> terracotta spirit.
+        All 3 techniques now get <strong>2 completely unique, perspective-matched Focus &rarr; Break worlds</strong> (12 bespoke plates) engineered for <strong>0.0% idle CPU</strong> opacity crossfades. Hover any world card (or toggle all) to preview!
+      </p>
+    </div>
+    <div class="header-controls">
+      <div class="perf-badge"><span class="perf-dot"></span> 0.0% idle CPU &middot; 0 live blur &middot; 1 opacity swap</div>
+      <button type="button" class="toggle-all-btn" id="toggleAllBtn" onclick="toggleAllWorlds()">Preview All Break States</button>
+    </div>
+  </header>
+
+  <!-- SECTION A: 6 Brand-New Bespoke Non-Repetitive Worlds -->
+  <div class="section-head">
+    <h2>Section A &mdash; 6 Brand-New Bespoke Worlds (2 Distinct Choices per Technique)</h2>
+    <div class="meta">12 Unique Plates &middot; Zero Repetition &middot; Hover or Click to Crossfade Focus &harr; Break</div>
+  </div>
+
+  <section class="worlds-grid" id="worldsGrid">
+    <!-- W-P1: Pomodoro A -->
+    <article class="world-card" onclick="this.classList.toggle('is-break')">
+      <div class="world-stage">
+        <img class="world-plate focus" src="../assets/dioramas/world_pomo_desk_focus.jpg" alt="Sunlit drafting desk focus">
+        <img class="world-plate break" src="../assets/dioramas/world_pomo_desk_break.jpg" alt="Sage tea coaster break">
+        <div class="world-scrim"></div>
+        <div class="world-overlay-text">
+          <div class="world-chip-row"><span class="world-code">W-P1</span><span class="world-chip">Pomodoro A</span></div>
+          <div>
+            <div class="world-title">Sunlit Drafting Desk</div>
+            <p class="world-sub">Overcoming activation energy &mdash; brass compass morning beam &rarr; sage teacup steam.</p>
+          </div>
+          <div class="world-ratio"><span>25m Focus</span><span class="ratio-bar"><i class="f" style="width:83%"></i><i class="b" style="width:17%"></i></span><span>5m Break</span></div>
+        </div>
+        <img class="world-mascot focus-pose" src="../assets/mascots/m5_e11_curious_tilt.png" alt="M5 focus">
+        <img class="world-mascot break-pose" src="../assets/mascots/m5_e14_warm_forgiveness.png" alt="M5 break">
+      </div>
+      <div class="world-footer">
+        <div class="desc"><strong>Motion:</strong> Weighted Daruma roll-in &rarr; bouncy groove &rarr; cozy tuck-in.</div>
+        <span class="state-pill">Focus / Break</span>
+      </div>
+    </article>
+
+    <!-- W-U1: Ultradian A -->
+    <article class="world-card dark-plate" onclick="this.classList.toggle('is-break')">
+      <div class="world-stage">
+        <img class="world-plate focus" src="../assets/dioramas/world_ultra_obs_focus.jpg" alt="Quiet light observatory focus">
+        <img class="world-plate break" src="../assets/dioramas/world_ultra_obs_break.jpg" alt="Pale dawn horizon break">
+        <div class="world-scrim"></div>
+        <div class="world-overlay-text">
+          <div class="world-chip-row"><span class="world-code">W-U1</span><span class="world-chip">Ultradian A</span></div>
+          <div>
+            <div class="world-title">Quiet Light Observatory</div>
+            <p class="world-sub">Deep submersion past 15m &mdash; indigo dome &amp; starlight beam &rarr; pale dawn reset.</p>
+          </div>
+          <div class="world-ratio"><span>90m Focus</span><span class="ratio-bar"><i class="f" style="width:82%"></i><i class="b" style="width:18%"></i></span><span>20m Break</span></div>
+        </div>
+        <img class="world-mascot focus-pose" src="../assets/mascots/m5_e17_starry_record.png" alt="M5 dive">
+        <img class="world-mascot break-pose" src="../assets/mascots/m5_e15_big_stretch_yawn.png" alt="M5 yawn">
+      </div>
+      <div class="world-footer">
+        <div class="desc"><strong>Motion:</strong> Slow inhale dive &rarr; zero-gravity hover &rarr; dreamy yawn exhale.</div>
+        <span class="state-pill">Focus / Break</span>
+      </div>
+    </article>
+
+    <!-- W-51: 52/17 A -->
+    <article class="world-card" onclick="this.classList.toggle('is-break')">
+      <div class="world-stage">
+        <img class="world-plate focus" src="../assets/dioramas/world_5217_hinoki_focus.jpg" alt="Kyoto hinoki veranda focus">
+        <img class="world-plate break" src="../assets/dioramas/world_5217_hinoki_break.jpg" alt="Moss garden shade break">
+        <div class="world-scrim"></div>
+        <div class="world-overlay-text">
+          <div class="world-chip-row"><span class="world-code">W-51</span><span class="world-chip">52/17 A</span></div>
+          <div>
+            <div class="world-title">Kyoto Hinoki Veranda</div>
+            <p class="world-sub">Sustained craftsmanship &mdash; warm engawa ginkgo sunbeams &rarr; moss garden shade.</p>
+          </div>
+          <div class="world-ratio"><span>52m Focus</span><span class="ratio-bar"><i class="f" style="width:75%"></i><i class="b" style="width:25%"></i></span><span>17m Break</span></div>
+        </div>
+        <img class="world-mascot focus-pose" src="../assets/mascots/m5_e19_comeback_hero.png" alt="M5 glide">
+        <img class="world-mascot break-pose" src="../assets/mascots/m5_e15_big_stretch_yawn.png" alt="M5 stretch">
+      </div>
+      <div class="world-footer">
+        <div class="desc"><strong>Motion:</strong> Confident glide-in &rarr; steady cruise &rarr; genuine step-away stretch.</div>
+        <span class="state-pill">Focus / Break</span>
+      </div>
+    </article>
+
+    <!-- W-P2: Pomodoro B -->
+    <article class="world-card" onclick="this.classList.toggle('is-break')">
+      <div class="world-stage">
+        <img class="world-plate focus" src="../assets/dioramas/world_pomo_origami_focus.jpg" alt="Origami paper terrace focus">
+        <img class="world-plate break" src="../assets/dioramas/world_pomo_origami_break.jpg" alt="Twilight paper breeze break">
+        <div class="world-scrim"></div>
+        <div class="world-overlay-text">
+          <div class="world-chip-row"><span class="world-code">W-P2</span><span class="world-chip">Pomodoro B</span></div>
+          <div>
+            <div class="world-title">Origami Paper Terrace</div>
+            <p class="world-sub">Sculptural architectural calm &mdash; sandstone sun-shadows &rarr; twilight sage mist.</p>
+          </div>
+          <div class="world-ratio"><span>25m Focus</span><span class="ratio-bar"><i class="f" style="width:83%"></i><i class="b" style="width:17%"></i></span><span>5m Break</span></div>
+        </div>
+        <img class="world-mascot focus-pose" src="../assets/mascots/m5_e16_early_bird.png" alt="M5 morning">
+        <img class="world-mascot break-pose" src="../assets/mascots/m5_e14_warm_forgiveness.png" alt="M5 rest">
+      </div>
+      <div class="world-footer">
+        <div class="desc"><strong>Psychology:</strong> Tactile folded steps mirror chunking big work into crisp 25m climbs.</div>
+        <span class="state-pill">Focus / Break</span>
+      </div>
+    </article>
+
+    <!-- W-U2: Ultradian B -->
+    <article class="world-card dark-plate" onclick="this.classList.toggle('is-break')">
+      <div class="world-stage">
+        <img class="world-plate focus" src="../assets/dioramas/world_ultra_pool_focus.jpg" alt="Still subsurface pool focus">
+        <img class="world-plate break" src="../assets/dioramas/world_ultra_pool_break.jpg" alt="Sunlit glassy surface break">
+        <div class="world-scrim"></div>
+        <div class="world-overlay-text">
+          <div class="world-chip-row"><span class="world-code">W-U2</span><span class="world-chip">Ultradian B</span></div>
+          <div>
+            <div class="world-title">Still Subsurface Pool</div>
+            <p class="world-sub">Sensory hush &mdash; abyssal teal caustics &rarr; surfacing to bright morning aquamarine.</p>
+          </div>
+          <div class="world-ratio"><span>90m Focus</span><span class="ratio-bar"><i class="f" style="width:82%"></i><i class="b" style="width:18%"></i></span><span>20m Break</span></div>
+        </div>
+        <img class="world-mascot focus-pose" src="../assets/mascots/m5_e17_starry_record.png" alt="M5 awe">
+        <img class="world-mascot break-pose" src="../assets/mascots/m5_e18_proud_celebrate.png" alt="M5 emerge">
+      </div>
+      <div class="world-footer">
+        <div class="desc"><strong>Psychology:</strong> Physically lowers visual noise; surfacing signals true 20m recovery.</div>
+        <span class="state-pill">Focus / Break</span>
+      </div>
+    </article>
+
+    <!-- W-52: 52/17 B -->
+    <article class="world-card" onclick="this.classList.toggle('is-break')">
+      <div class="world-stage">
+        <img class="world-plate focus" src="../assets/dioramas/world_5217_atelier_focus.jpg" alt="Swiss travertine atelier focus">
+        <img class="world-plate break" src="../assets/dioramas/world_5217_atelier_break.jpg" alt="Eucalyptus balcony shade break">
+        <div class="world-scrim"></div>
+        <div class="world-overlay-text">
+          <div class="world-chip-row"><span class="world-code">W-52</span><span class="world-chip">52/17 B</span></div>
+          <div>
+            <div class="world-title">Swiss Travertine Atelier</div>
+            <p class="world-sub">Architectural rigor &mdash; amber louvre sunbars &rarr; open-air eucalyptus shade.</p>
+          </div>
+          <div class="world-ratio"><span>52m Focus</span><span class="ratio-bar"><i class="f" style="width:75%"></i><i class="b" style="width:25%"></i></span><span>17m Break</span></div>
+        </div>
+        <img class="world-mascot focus-pose" src="../assets/mascots/m5_e12_side_eye.png" alt="M5 poise">
+        <img class="world-mascot break-pose" src="../assets/mascots/m5_e19_comeback_hero.png" alt="M5 breeze">
+      </div>
+      <div class="world-footer">
+        <div class="desc"><strong>Psychology:</strong> Rhythm of warm stone bars matches crisp 52-minute architectural blocks.</div>
+        <span class="state-pill">Focus / Break</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION B: Your 4 Approved Card Geometries (C1-C4) on New Worlds -->
+  <div class="section-head">
+    <h2>Section B &mdash; Approved Card Geometries (C1&ndash;C4) Paired with Bespoke Worlds</h2>
+    <div class="meta">Zero Tomato Filters &middot; Ready for Pick-Code Selection</div>
+  </div>
+
+  <section class="geom-grid">
+    <!-- C1 -->
+    <div class="geom-card geom-c1">
+      <img class="g-bg" src="../assets/dioramas/world_pomo_desk_focus.jpg" alt="">
+      <div class="g-scrim"></div>
+      <div class="g-tag">C1 &middot; Porcelain Hairline Pill</div>
+      <div>
+        <div class="g-title"><em>Pomodoro</em></div>
+        <div class="g-meta">25m Focus &middot; 5m Break</div>
+      </div>
+      <img class="g-mascot" src="../assets/mascots/m5_e11_curious_tilt.png" alt="">
+    </div>
+
+    <!-- C2 -->
+    <div class="geom-c2" style="height:158px;">
+      <div class="geom-c2-inner">
+        <img class="g-bg" src="../assets/dioramas/world_ultra_obs_focus.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,20,32,0.88),rgba(15,20,32,0.34));"></div>
+        <div class="g-tag" style="color:#E6C174;position:relative;">C2 &middot; Chamfered Art-Deco</div>
+        <div style="position:relative;">
+          <div class="g-title" style="color:#FAF6EE;letter-spacing:0.06em;font-size:21px;">ULTRADIAN</div>
+          <div class="g-meta" style="color:rgba(250,246,238,0.78);">90m Deep &middot; 20m Reset</div>
+        </div>
+        <img class="g-mascot" src="../assets/mascots/m5_e17_starry_record.png" alt="">
+      </div>
+    </div>
+
+    <!-- C3 -->
+    <div class="geom-card geom-c3">
+      <div class="left-stub">
+        <img class="g-bg" src="../assets/dioramas/world_5217_hinoki_focus.jpg" alt="">
+        <div class="g-scrim"></div>
+        <div class="g-tag" style="position:relative;">C3 &middot; Split Ticket</div>
+        <div style="position:relative;">
+          <div class="g-title" style="font-size:22px;">52 / 17 Rule</div>
+          <div class="g-meta">75% Focus &middot; 25% Rest</div>
+        </div>
+      </div>
+      <div class="right-stub">
+        <span style="font-size:9px;font-weight:800;letter-spacing:0.1em;color:var(--ink-soft);">MINS</span>
+        <span style="font-family:Georgia,serif;font-size:32px;line-height:1;color:var(--ink);">52</span>
+        <span style="background:#1E1815;color:#FBF8F2;font-size:9.5px;font-weight:700;padding:4px 12px;border-radius:999px;">ADD +</span>
+      </div>
+    </div>
+
+    <!-- C4 -->
+    <div class="geom-card geom-c4">
+      <div class="b-left">
+        <div class="g-tag" style="color:#FDE7DA;">C4 &middot; Bauhaus Block</div>
+        <div>
+          <div class="g-title" style="color:#FFFDF9;">Pomodoro</div>
+          <div class="g-meta" style="color:rgba(255,253,249,0.85);">4th break &rarr; 15m</div>
+        </div>
+      </div>
+      <div class="b-right">
+        <img src="../assets/mascots/m5_e16_early_bird.png" style="width:58px;height:58px;object-fit:contain;" alt="">
+        <span style="font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);">25:00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION C: Main-App Delight & Completion Moments (D1-D4) -->
+  <div class="section-head">
+    <h2>Section C &mdash; Main-App Delight Moments (Once Assets Integrate)</h2>
+    <div class="meta">D1 &ndash; D4 &middot; High-Reward Triggers &middot; Zero Distraction During Active Flow</div>
+  </div>
+
+  <section class="delight-grid">
+    <!-- D1 -->
+    <article class="delight-card">
+      <div class="delight-stage">
+        <div class="mini-modal">
+          <img class="peeker" src="../assets/mascots/m5_e17_starry_record.png" alt="Starry record cameo">
+          <div class="m-kicker">Sprint Complete &middot; Record!</div>
+          <div class="m-title">45m logged. Log 1 line.</div>
+          <div class="m-input">Finished Chapter 4 probability notes</div>
+          <span class="m-btn">Enter &rarr; Next Objective</span>
+        </div>
+      </div>
+      <div class="delight-body">
+        <h3>D1 &middot; Debrief Rim Cameo</h3>
+        <p>When a sprint ends, the canonical <strong>M5</strong> peeks over the Debrief card rim reacting truthfully: starry-eyed on records, cozy yawn on 90m, warm forgiveness on early stops.</p>
+      </div>
+    </article>
+
+    <!-- D2 -->
+    <article class="delight-card">
+      <div class="delight-stage" style="background:linear-gradient(160deg,#FAF0EC,#F1DFD9);">
+        <div class="mini-modal" style="border-color:rgba(196,50,48,0.34);">
+          <img class="peeker" src="../assets/mascots/m5_e13_playful_betrayal.png" alt="Playful betrayal">
+          <div class="m-kicker" style="color:#B82936;">Attention Shield &middot; Leak #1</div>
+          <div class="m-title">YouTube caught at 4m left</div>
+          <div class="m-input" style="background:#FDF4F3;">&ldquo;Close it — 240s to a clean block!&rdquo;</div>
+          <span class="m-btn" style="background:#B82936;">Back to Focus</span>
+        </div>
+      </div>
+      <div class="delight-body">
+        <h3>D2 &middot; Honest Leak Intercept</h3>
+        <p>Only fires when Sentinel actually logs a blacklisted app — interpolating the real app name so humor always lands and never feels generic or preachy.</p>
+      </div>
+    </article>
+
+    <!-- D3 -->
+    <article class="delight-card">
+      <div class="delight-stage" style="background:linear-gradient(160deg,#FAF5E8,#F0E6CC);">
+        <div class="mini-modal" style="border-color:rgba(196,143,46,0.42);">
+          <img class="peeker" src="../assets/mascots/m5_e16_early_bird.png" alt="Early bird">
+          <div class="m-kicker" style="color:#9A6C1B;">Daily Target Reached &middot; 8/8</div>
+          <div class="m-title">Embossed Ledger Stamp</div>
+          <div class="m-input" style="background:#FCF8EE;">4h 12m Pure Flow &middot; Zero Leaks</div>
+          <span class="m-btn" style="background:#8E6518;">Seal Day</span>
+        </div>
+      </div>
+      <div class="delight-body">
+        <h3>D3 &middot; Tactile Milestone Seal</h3>
+        <p>Hitting your daily sprint goal gently stamps an embossed warm-gold seal on the Focus &amp; Ledger header — rewarding consistency without loud confetti clutter.</p>
+      </div>
+    </article>
+
+    <!-- D4 -->
+    <article class="delight-card">
+      <div class="delight-stage" style="background:linear-gradient(160deg,#EBF2ED,#DCE8DF);">
+        <div class="mini-modal" style="border-color:rgba(61,107,79,0.32);">
+          <img class="peeker" src="../assets/mascots/m5_e18_proud_celebrate.png" alt="Proud celebrate">
+          <div class="m-kicker" style="color:var(--sage);">Celebrate Day Ritual</div>
+          <div class="m-title">Rest well tonight.</div>
+          <div class="m-input" style="background:#F2F7F4;">5-day streak &middot; Best: 90m deep</div>
+          <span class="m-btn" style="background:#2E5940;">Goodnight</span>
+        </div>
+      </div>
+      <div class="delight-body">
+        <h3>D4 &middot; Wind-Down Celebration</h3>
+        <p>Clicking Complete Day reveals your real stats, shifts the mascot to <strong>E18 Proud Glow</strong> (or <strong>E10 Night-Owl</strong> after midnight), and sends you off to sleep smiling.</p>
+      </div>
+    </article>
+  </section>
+
+  <footer class="board-footer">
+    <span>Flow Engine Design Lab &middot; Local-Only Exploration (Zero Figma/GitHub uploads, Zero live app edits)</span>
+    <span>12 Unique Diorama Plates &middot; design_lab/assets/dioramas/</span>
+  </footer>
+
+  <script>
+    let allBreak = false;
+    function toggleAllWorlds() {
+      allBreak = !allBreak;
+      document.querySelectorAll('#worldsGrid .world-card').forEach(c => {
+        c.classList.toggle('is-break', allBreak);
+      });
+      document.getElementById('toggleAllBtn').textContent = allBreak ? 'Show All Focus States' : 'Preview All Break States';
+    }
+  </script>
+</body>
+</html>

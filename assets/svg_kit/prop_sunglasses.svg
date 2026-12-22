@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="56" viewBox="0 0 140 56">
+  <title>Gold-Rimmed CEO Shades</title>
+  <!-- Left temple tip -->
+  <path d="M8 14 L18 16" stroke="#B68A45" stroke-width="5" stroke-linecap="round"/>
+  <!-- Right temple tip -->
+  <path d="M132 14 L122 16" stroke="#B68A45" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bridge -->
+  <path d="M62 20 C67 14, 73 14, 78 20" fill="none" stroke="#C99C52" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Top gold brow bar -->
+  <path d="M22 13 L118 13" stroke="#D9B066" stroke-width="3" stroke-linecap="round"/>
+  <!-- Left lens -->
+  <g id="lens-left">
+    <path d="M14 14 L63 14 L60 35 C58 45, 49 48, 38 48 C25 48, 17 44, 15 33 Z" fill="#1F1916" stroke="#C99C52" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M24 19 L34 19 L22 41 L18 37 Z" fill="#FFFFFF" opacity="0.22"/>
+    <path d="M39 19 L43 19 L31 42 L28 42 Z" fill="#FFFFFF" opacity="0.14"/>
+  </g>
+  <!-- Right lens -->
+  <g id="lens-right">
+    <path d="M77 14 L126 14 L125 33 C123 44, 115 48, 102 48 C91 48, 82 45, 80 35 Z" fill="#1F1916" stroke="#C99C52" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M87 19 L97 19 L85 41 L81 37 Z" fill="#FFFFFF" opacity="0.22"/>
+    <path d="M102 19 L106 19 L94 42 L91 42 Z" fill="#FFFFFF" opacity="0.14"/>
+  </g>
+</svg>

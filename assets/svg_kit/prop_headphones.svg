@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="140" viewBox="0 0 200 140">
+  <title>Studio Headphones — Warm Cream and Bronze</title>
+  <!-- Outer headband arc -->
+  <path id="headband-outer" d="M28 84 C28 24, 172 24, 172 84" fill="none" stroke="#6E4E34" stroke-width="16" stroke-linecap="round"/>
+  <path id="headband-cream" d="M28 84 C28 24, 172 24, 172 84" fill="none" stroke="#E9DFCE" stroke-width="10" stroke-linecap="round"/>
+  <!-- Top bronze cushion trim -->
+  <path id="headband-crown" d="M64 33 C84 24, 116 24, 136 33" fill="none" stroke="#B68A57" stroke-width="7" stroke-linecap="round"/>
+  <!-- Left earcup yoke -->
+  <rect x="23" y="64" width="10" height="22" rx="4" fill="#9E7344" stroke="#5A3D24" stroke-width="3"/>
+  <!-- Right earcup yoke -->
+  <rect x="167" y="64" width="10" height="22" rx="4" fill="#9E7344" stroke="#5A3D24" stroke-width="3"/>
+  <!-- Left earcup -->
+  <g id="earcup-left">
+    <rect x="14" y="74" width="28" height="50" rx="13" fill="#EFE7D8" stroke="#5A3D24" stroke-width="4"/>
+    <rect x="31" y="79" width="12" height="40" rx="6" fill="#C49A68" stroke="#5A3D24" stroke-width="3.5"/>
+    <rect x="19" y="83" width="6" height="24" rx="3" fill="#FFFFFF" opacity="0.65"/>
+  </g>
+  <!-- Right earcup -->
+  <g id="earcup-right">
+    <rect x="158" y="74" width="28" height="50" rx="13" fill="#EFE7D8" stroke="#5A3D24" stroke-width="4"/>
+    <rect x="157" y="79" width="12" height="40" rx="6" fill="#C49A68" stroke="#5A3D24" stroke-width="3.5"/>
+    <rect x="175" y="83" width="6" height="24" rx="3" fill="#FFFFFF" opacity="0.65"/>
+  </g>
+</svg>
