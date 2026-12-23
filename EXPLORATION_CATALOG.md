@@ -88,8 +88,38 @@
 - **`HUD-10`:** Rim-woven progress hairline + hover-reveal controls + full-clarity `bg_liquid_glass.jpg` + gliding 4s editorial event ticker.
 - **`CE-1` Offline Companion Engine (`design_lab/assets/companion_bank.js`):** 264 strictly truth-gated offline lines (4 voices × 3 maturity tiers × 11 real telemetry triggers from `models.rs`).
 
+### Board 08 — Dark Flow Mode Canvases (`boards/08_dark_mode_flow_canvases.html`)
+- **4 zero-grain 1600×900 dark wallpapers** (procedurally synthesized & pre-baked as frosted dark WebPs in `flow-engine-tauri/src/assets/`, **LIVE inside the desktop app via Flow Studio / Moon icon!**):
+  - **`DM-1` Nocturne Champagne Silk** *(Default Dark)* — Exact sweeping Day silk ribbons mapped to molten gold over matte obsidian-espresso (`#0D0C0B`).
+  - **`DM-2` Laminar Flow Streamlines** — Fluid-dynamics potential flow streamlines parting serenely around a calm center.
+  - **`DM-3` Kintsugi Quiet Void** — Japanese *urushi* charcoal lacquer mended by delicate molten gold-leaf seams.
+  - **`DM-4` Nocturnal Karesansui Zen Sand** — Moonlit concentric dry-garden ripples evoking meditative stillness.
+
+### Stage 2 Additions (`E20–E43`, `F4–F9`, 10/10 Morph Controls & Live App Integration)
+- **Mascot Dramatic Props (`E20–E27` generated + `E28–E43` queued blueprint):** `E20` Chef Cook · `E21` Deep-Flow Archmage · `E22` 40 Hz Cyber-Alchemist · `E23` Brass-Watch Architect · `E24` Overruled Judge · `E25` Focus-Shield Knight · `E26` Tiny-Violin Critic · `E27` Tab-Sweeper Custodian (+ **11 live SVG props** in Board 01 rig).
+- **Researched Focus Hero Compositions (`F4–F9`, live in app!):** `F4` Fibonacci Golden Spiral · `F5` Dynamic Symmetry Baroque Diagonal · `F6` Horizon-Weighted Thirds · `F7` Swiss 12×8 Dieter Rams Instrument · `F8` Japanese *Ma* + Golden Triangle · `F9` Gutenberg Z-Pattern Funnel — all with exact inline SVG math overlays.
+- **10/10 Controls (live in app!):** `Silk Crossfade` (slot-roll + specular sweep + progress hairline), `Liquid Venom` (5-droplet viscoelastic ferrofluid coalescence), `Hold to Confirm` (480ms liquid charge), and personalized `M5` droplet `Toggle-Squash` switches.
+
+### Board 09 — Dark Mode Surface Materialities (`boards/09_dark_surface_materials.html`)
+- **Live parity in `flow-engine-tauri/` (`Flow Studio → Dark Surface Materiality`):** Zero whitish bleed across `Plan` (including canvas-drawn Technique pills), `Ledger`, `Debrief`, `Celebrate Day` Step 1 & 2, `Analytics`, `Reflections`, `Focus Shield`, `Avatar Studio`, and popovers.
+- **3 switchable dark finishes:** `DM-S1` Smoked Obsidian Glass (`#151311`, default) · `DM-S2` Velvet Espresso Ceramic (`#1D1916`, low glare) · `DM-S3` High-Contrast Noir Lacquer (`#0B0A0A`, luminous gold/Siena).
+
+### Board 10 — Radical Focus Hero Compositions v2 (`boards/10_hero_compositions_v2.html`)
+- **Focus:** Dramatic **Standby → In-Flow metamorphosis** + **living spatial depth & `M5` companion presence**, with interactive per-card + global state toggles and Day / Obsidian / Espresso / Noir preview switching:
+  - `F10` **Rack-Focus Sanctuary** (Cinematic depth-of-field fade; dial glides 1.24× to center)
+  - `F11` **Shakkei Horizon Portal** (Kyoto architectural aperture; left spine collapses 280px → 58px)
+  - `F12` **Horological Astrolabe** (Watch-plate orbital rings + `M5` moonphase complication)
+  - `F13` **Notan Split-Ink Monolith** (38/62 chiaroscuro plinth narrows to 17% for 83% silk stage)
+  - `F14` **Kinetic Watermark & Floating Bezel** (Broadsheet serif watermark + golden-third horizon line)
+  - `F15` **Living Stage & Console Dock** (76% pure upper stage + sleek dock folding to 44px bar)
+
+### Stage 3 Complete — 47-Sprite `M5` Cast (`E1–E47`), Gym Flex Pack & Dot vs. Sclera A/B Lab
+- **Dramatic Props (`E28–E43` complete):** Espresso Jitter, Firefighter, Heavyweight Grinder, Coach Megaphone, Rain Parasol, Confetti Cannon, Streak Monarch Crown, Silk Wind-Down, Proof Archivist, Noir Auditor, Tax Accountant, Quill Diarist, Incense Monk, White-Flag Truce, Undo Time-Traveler, Paper-Plane Auto-Loop.
+- **Gym & Iron-Discipline Pack (`E44–E47` live):** `E44` Double-Bicep Front Flex · `E45` Colossal Bicep *"The Rock"* Warning (`💢`) · `E46` Olympic Barbell Deadlift PR · `E47` Post-Workout Protein Shaker & Towel *(dot-eye recovery showcase)*.
+- **Dot vs. Sclera Eye A/B Lab (Board 01 Row 8):** Side-by-side comparison for `E36–E39` (`*_dot.png` vs. sclera) refining the eye standard into an **Emotion-Adaptive + Scale-Adaptive Eye Rule**.
+
 ---
 
 ### How to Pick
 Just reply with something like:
-> *"Go with `F2 + CTA-2 + TS-1`, `W-P1 / W-U1 / W-51` with `C1` cards, `HUD-10`, and `CE-1` Dry British Wit — also keep `D1–D4` cameos!"*
+> *"Go with `DM-S1 Obsidian` and `F10 Rack-Focus` (or combine `F13` plinth + `F15` dock)!"*

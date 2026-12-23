@@ -1168,6 +1168,154 @@
     </article>
   </section>
 
+  <!-- EXTENDED ANIMATION & MOTION PSYCHOLOGY RESEARCH LAB -->
+  <div class="section-head" style="display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 18px;">
+    <h2 style="font-family:Georgia,serif;font-size:26px;font-weight:400;">Live Storyboard Theater &amp; Extended Motion Research (S4&ndash;S7)</h2>
+    <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);">Disney 12 Principles &times; Duolingo Rive State Machines &times; 0% Idle CPU</span>
+  </div>
+
+  <!-- Live Interactive 4-Beat Theater -->
+  <section style="background:var(--surface);border:1px solid var(--border-strong);border-radius:24px;padding:24px 28px;margin-bottom:24px;box-shadow:var(--shadow-card);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--coral);margin-bottom:4px;">Interactive Playback &middot; Click Beats to Scrub Live</div>
+        <div style="font-family:Georgia,serif;font-size:22px;">Canonical M5 4-Beat Storyboard Player</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="th-btn active" onclick="scrubTheater(0,this)">Beat 1 · Entry</button>
+        <button type="button" class="th-btn" onclick="scrubTheater(1,this)">Beat 2 · Flow</button>
+        <button type="button" class="th-btn" onclick="scrubTheater(2,this)">Beat 3 · Break</button>
+        <button type="button" class="th-btn" onclick="scrubTheater(3,this)">Beat 4 · Loop</button>
+        <button type="button" class="th-btn play" id="thPlayBtn" onclick="toggleTheaterPlay()">&#9654; Play Cycle</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div class="th-card" id="th-pomo">
+        <img class="th-bg focus" src="../assets/dioramas/world_pomo_desk_focus.jpg" alt="">
+        <img class="th-bg break" src="../assets/dioramas/world_pomo_desk_break.jpg" alt="">
+        <div class="th-scrim"></div>
+        <div class="th-copy"><strong>Pomodoro &middot; 25m+5m</strong><span id="th-pomo-cap">Beat 1: Somersault roll-in</span></div>
+        <img class="th-actor" id="th-pomo-img" src="../assets/mascots/m5_e11_curious_tilt.png" alt="">
+        <span class="th-fx" id="th-pomo-fx"></span>
+      </div>
+      <div class="th-card dark" id="th-ultra">
+        <img class="th-bg focus" src="../assets/dioramas/world_ultra_obs_focus.jpg" alt="">
+        <img class="th-bg break" src="../assets/dioramas/world_ultra_obs_break.jpg" alt="">
+        <div class="th-scrim dark"></div>
+        <div class="th-copy dark"><strong>Ultradian &middot; 90m+20m</strong><span id="th-ultra-cap">Beat 1: Deep breath &amp; dive</span></div>
+        <img class="th-actor" id="th-ultra-img" src="../assets/mascots/m5_e11_curious_tilt.png" alt="">
+        <span class="th-fx" id="th-ultra-fx"></span>
+      </div>
+      <div class="th-card" id="th-5217">
+        <img class="th-bg focus" src="../assets/dioramas/world_5217_hinoki_focus.jpg" alt="">
+        <img class="th-bg break" src="../assets/dioramas/world_5217_hinoki_break.jpg" alt="">
+        <div class="th-scrim"></div>
+        <div class="th-copy"><strong>52/17 Rule &middot; 52m+17m</strong><span id="th-5217-cap">Beat 1: Confident stride</span></div>
+        <img class="th-actor" id="th-5217-img" src="../assets/mascots/m5_e23_watch_architect.png" alt="">
+        <span class="th-fx" id="th-5217-fx"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Research Principles Grid -->
+  <section style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px;">
+    <article style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-card);">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--coral);margin-bottom:6px;">01 &middot; Anticipation &amp; Arcs</div>
+      <h3 style="font-family:Georgia,serif;font-size:18px;font-weight:400;margin-bottom:6px;">Prepare the Brain</h3>
+      <p style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;">Duolingo&rsquo;s Duo tilts/winds up before popping out. On Flow cards, a subtle 80ms squash before jumping prevents abrupt visual surprises and feels alive rather than robotic.</p>
+    </article>
+    <article style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-card);">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--indigo);margin-bottom:6px;">02 &middot; Follow-Through</div>
+      <h3 style="font-family:Georgia,serif;font-size:18px;font-weight:400;margin-bottom:6px;">Crown-Leaf Lag (80&ndash;140ms)</h3>
+      <p style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;">In Disney&rsquo;s <em>Illusion of Life</em>, appendages settle <em>after</em> the core body. Our weighted Daruma clay drop stops first while twin crown sprout leaves sway cleanly behind.</p>
+    </article>
+    <article style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-card);">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--bronze);margin-bottom:6px;">03 &middot; Secondary Action</div>
+      <h3 style="font-family:Georgia,serif;font-size:18px;font-weight:400;margin-bottom:6px;">Props Tell the Story Fast</h3>
+      <p style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;"><strong>Z z z</strong> sleep pips, <strong>orbit dots</strong>, <strong>rim paws</strong>, <strong>tea steam</strong>, and <strong>gold shades</strong> communicate 25/5 vs. 90/20 vs. 52/17 in under 300ms with zero explanatory paragraphs.</p>
+    </article>
+    <article style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-card);">
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--mint);margin-bottom:6px;">04 &middot; Rive State Machine</div>
+      <h3 style="font-family:Georgia,serif;font-size:18px;font-weight:400;margin-bottom:6px;">Event-Driven = 0% Idle CPU</h3>
+      <p style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;">Instead of burning CPU with infinite background loops during deep work, our state machine wakes <em>only</em> on hover, click, warning (&le;5m), leak, or completion &mdash; then sleeps back to 0.0%.</p>
+    </article>
+  </section>
+
+  <!-- 4 New Motion Systems (S4-S7) -->
+  <section style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px;">
+    <article class="sys-card"><span class="sys-code">S4 &middot; LIVE IN APP</span><h3>Parabolic Tumble + Props</h3><p>Full Board 02 storytelling: rolling momentum, rim paws, Zzz sleep pips, orbit dots, tea steam &amp; gold shades cameo on <strong>Plan tab hover</strong>.</p></article>
+    <article class="sys-card"><span class="sys-code">S5 &middot; BREATH PACE</span><h3>4s Inhale / 6s Exhale</h3><p>Subtle luminous breath aura synced to Ultradian 90m Beat 1 to physically down-regulate nervous-system arousal before deep dives.</p></article>
+    <article class="sys-card"><span class="sys-code">S6 &middot; CURSOR PERCH</span><h3>Side-Eye Hover Lean</h3><p>Mascot perches calmly with curious tilt and reacts instantaneously on pointer enter with a one-shot side-eye spring + whisper pill (live on Focus tab!).</p></article>
+    <article class="sys-card"><span class="sys-code">S7 &middot; CINEMA LIGHT</span><h3>Zero-Motion Lighting Shift</h3><p>Executive option: mascot remains completely serene while pure GPU opacity crossfades sunlight &rarr; twilight &rarr; moss shade.</p></article>
+  </section>
+
+  <style>
+    .th-btn { border:1px solid var(--border-strong); background:#FFFDF9; color:var(--ink); padding:7px 14px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; }
+    .th-btn.active { background:#1E1815; color:#FBF8F2; border-color:#1E1815; }
+    .th-btn.play { background:var(--coral); color:#FFF; border-color:var(--coral); }
+    .th-card { position:relative; height:118px; border-radius:16px; overflow:hidden; border:1px solid var(--border-strong); display:flex; align-items:center; padding:0 18px; }
+    .th-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity 450ms ease; }
+    .th-bg.break { opacity:0; }
+    .th-card.is-break .th-bg.break { opacity:1; }
+    .th-scrim { position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,253,249,0.94) 0%, rgba(255,253,249,0.78) 62%, transparent 100%); z-index:1; }
+    .th-scrim.dark { background:linear-gradient(90deg, rgba(16,18,28,0.88) 0%, rgba(16,18,28,0.62) 62%, transparent 100%); }
+    .th-card.dark.is-break .th-scrim.dark { opacity:0.2; }
+    .th-copy { position:relative; z-index:2; display:flex; flex-direction:column; gap:3px; color:#1E1815; }
+    .th-copy.dark { color:#FAF6EE; }
+    .th-card.dark.is-break .th-copy.dark { color:#1B2432; }
+    .th-copy strong { font-family:Georgia,serif; font-size:19px; font-weight:400; }
+    .th-copy span { font-size:12px; font-weight:600; opacity:0.8; }
+    .th-actor { position:absolute; right:24px; bottom:10px; width:82px; height:82px; object-fit:contain; z-index:3; filter:drop-shadow(0 8px 14px rgba(24,16,10,0.22)); transition:transform 420ms cubic-bezier(0.34,1.56,0.64,1); }
+    .th-fx { position:absolute; right:18px; top:14px; font-size:18px; font-weight:800; color:var(--mint); z-index:4; }
+    .sys-card { background:var(--surface); border:1px solid var(--border-strong); border-radius:18px; padding:16px 18px; box-shadow:var(--shadow-card); }
+    .sys-code { display:inline-block; font-size:9.5px; font-weight:800; letter-spacing:0.1em; color:#FFF; background:#1E1815; padding:3px 9px; border-radius:999px; margin-bottom:8px; }
+    .sys-card h3 { font-family:Georgia,serif; font-size:18px; font-weight:400; margin-bottom:5px; }
+    .sys-card p { font-size:12px; color:var(--ink-muted); line-height:1.48; }
+  </style>
+  <script>
+    const TH_DATA = {
+      pomo: [
+        { img:'../assets/mascots/m5_e11_curious_tilt.png', cap:'Beat 1: Somersault roll-in', tr:'translateX(-34px) rotate(-18deg)', fx:'\u21b7', brk:false },
+        { img:'../assets/mascots/m5_e20_chef_cook.png',    cap:'Beat 2: Bouncing focus hustle', tr:'translateY(-10px) scale(1.04)', fx:'\u2726', brk:false },
+        { img:'../assets/mascots/mascot_cozy_break.png',   cap:'Beat 3: Cozy catnap tuck-in', tr:'translateY(6px) scale(1.06,0.92)', fx:'z z z', brk:true },
+        { img:'../assets/mascots/m5_e18_proud_celebrate.png', cap:'Beat 4: Snap-back loop!', tr:'translateX(-12px) rotate(12deg)', fx:'\u2726', brk:false }
+      ],
+      ultra: [
+        { img:'../assets/mascots/m5_e11_curious_tilt.png', cap:'Beat 1: Deep breath & dive-in', tr:'translateY(4px) scale(0.96)', fx:'\u25ef', brk:false },
+        { img:'../assets/mascots/m5_e21_archmage.png',     cap:'Beat 2: Levitation & orbit', tr:'translateY(-12px)', fx:'\u2726 \u00b7', brk:false },
+        { img:'../assets/mascots/comedy_melted_ultradian.png', cap:'Beat 3: Melted puddle rest', tr:'translateY(10px) scale(1.18,0.82)', fx:'~ ~', brk:true },
+        { img:'../assets/mascots/m5_e18_proud_celebrate.png', cap:'Beat 4: Refreshed leaf perk', tr:'translateY(-6px) scale(1.04)', fx:'\u2726', brk:false }
+      ],
+      '5217': [
+        { img:'../assets/mascots/m5_e23_watch_architect.png', cap:'Beat 1: Confident stride-in', tr:'translateX(-24px) rotate(6deg)', fx:'\u2192', brk:false },
+        { img:'../assets/mascots/m5_e12_side_eye.png',        cap:'Beat 2: Slipstream glide', tr:'translateX(-6px) translateY(-4px)', fx:'\u2248', brk:false },
+        { img:'../assets/mascots/m5_e15_big_stretch_yawn.png', cap:'Beat 3: Walk-away tea stretch', tr:'translateY(-2px) scale(0.96,1.08)', fx:'\u2668', brk:true },
+        { img:'../assets/mascots/comedy_ceo_nb.png',          cap:'Beat 4: Gold-shades bounce back!', tr:'translateY(-8px) scale(1.05)', fx:'\u2726', brk:false }
+      ]
+    };
+    let thBeat = 0, thTimer = null;
+    function scrubTheater(idx, btn) {
+      thBeat = idx;
+      if (btn) document.querySelectorAll('.th-btn:not(.play)').forEach((b, i) => b.classList.toggle('active', i === idx));
+      ['pomo','ultra','5217'].forEach(k => {
+        const d = TH_DATA[k][idx];
+        document.getElementById(`th-${k}`).classList.toggle('is-break', d.brk);
+        const im = document.getElementById(`th-${k}-img`);
+        im.src = d.img; im.style.transform = d.tr;
+        document.getElementById(`th-${k}-cap`).textContent = d.cap;
+        document.getElementById(`th-${k}-fx`).textContent = d.fx;
+      });
+    }
+    function toggleTheaterPlay() {
+      const btn = document.getElementById('thPlayBtn');
+      if (thTimer) { clearInterval(thTimer); thTimer = null; btn.textContent = '\u25b6 Play Cycle'; return; }
+      btn.textContent = '\u23f8 Pause';
+      thTimer = setInterval(() => scrubTheater((thBeat + 1) % 4, document.querySelectorAll('.th-btn:not(.play)')[(thBeat + 1) % 4]), 1400);
+    }
+    scrubTheater(1, document.querySelectorAll('.th-btn:not(.play)')[1]);
+  </script>
+
   <footer class="board-footer">
     <span>Flow Engine Design Lab &middot; Diorama Worlds: Pomodoro &middot; Ultradian &middot; 52/17</span>
     <span>Recommended: Pair S1 core motion + S2 subtle rest shift + S3 rare hover quips</span>

@@ -1090,12 +1090,20 @@
           </div>
         </div>
         <div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">3. Swappable Micro-Props (Layer 4)</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">3. Swappable Micro-Props (Layer 4 &mdash; 11 Props!)</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
             <button type="button" class="rig-btn active" data-prop="none" onclick="setRigProp('none')">None</button>
-            <button type="button" class="rig-btn" data-prop="tea" onclick="setRigProp('tea')">Warm Teacup</button>
-            <button type="button" class="rig-btn" data-prop="magnifier" onclick="setRigProp('magnifier')">Leak Magnifier</button>
-            <button type="button" class="rig-btn" data-prop="shades" onclick="setRigProp('shades')">CEO Gold Shades</button>
+            <button type="button" class="rig-btn" data-prop="tea" onclick="setRigProp('tea')">Teacup</button>
+            <button type="button" class="rig-btn" data-prop="magnifier" onclick="setRigProp('magnifier')">Magnifier</button>
+            <button type="button" class="rig-btn" data-prop="shades" onclick="setRigProp('shades')">CEO Shades</button>
+            <button type="button" class="rig-btn" data-prop="crown" onclick="setRigProp('crown')">Crown</button>
+            <button type="button" class="rig-btn" data-prop="wizard" onclick="setRigProp('wizard')">Wizard Hat</button>
+            <button type="button" class="rig-btn" data-prop="gavel" onclick="setRigProp('gavel')">Judge Gavel</button>
+            <button type="button" class="rig-btn" data-prop="toque" onclick="setRigProp('toque')">Chef Toque</button>
+            <button type="button" class="rig-btn" data-prop="espresso" onclick="setRigProp('espresso')">Espresso</button>
+            <button type="button" class="rig-btn" data-prop="umbrella" onclick="setRigProp('umbrella')">Parasol</button>
+            <button type="button" class="rig-btn" data-prop="sweatband" onclick="setRigProp('sweatband')">Sweatband</button>
+            <button type="button" class="rig-btn" data-prop="monocle" onclick="setRigProp('monocle')">Monocle</button>
           </div>
         </div>
         <div style="font-size:12px;color:var(--ink-muted);padding-top:6px;border-top:1px dashed rgba(30,24,21,0.12);">
@@ -1206,6 +1214,22 @@
             propHtml = `<g transform="translate(96,95)"><circle cx="17" cy="14" r="15" fill="rgba(220,240,255,0.28)" stroke="#C79A3F" stroke-width="3.5"/><line x1="28" y1="25" x2="41" y2="39" stroke="#5A3B22" stroke-width="4.5" stroke-linecap="round"/></g>`;
           } else if (!isSmall && state.prop === 'shades') {
             propHtml = `<g><rect x="53" y="99" width="32" height="19" rx="5" fill="#1E1815" stroke="#D4AF37" stroke-width="2.4"/><rect x="99" y="99" width="32" height="19" rx="5" fill="#1E1815" stroke="#D4AF37" stroke-width="2.4"/><line x1="85" y1="106" x2="99" y2="106" stroke="#D4AF37" stroke-width="2.6"/><line x1="59" y1="103" x2="66" y2="112" stroke="rgba(255,255,255,0.28)" stroke-width="2.2" stroke-linecap="round"/></g>`;
+          } else if (!isSmall && state.prop === 'crown') {
+            propHtml = `<g transform="translate(92,37) rotate(-8)"><path d="M-21 10 L-24 -8 L-10 1 L0 -12 L10 1 L24 -8 L21 10 Z" fill="#E6BE53" stroke="#2A1B14" stroke-width="2.2" stroke-linejoin="round"/><rect x="-21" y="7" width="42" height="5" rx="2" fill="#D4AF37" stroke="#2A1B14" stroke-width="2"/><circle cx="0" cy="-13" r="2.6" fill="#FBF6EE" stroke="#2A1B14" stroke-width="1.6"/></g>`;
+          } else if (!isSmall && state.prop === 'wizard') {
+            propHtml = `<g transform="translate(96,38) rotate(10)"><ellipse cx="0" cy="14" rx="34" ry="8" fill="#2E3659" stroke="#2A1B14" stroke-width="2.2"/><path d="M-20 13 L-4 -26 Q2 -32 10 -24 L20 13 Z" fill="#3B4573" stroke="#2A1B14" stroke-width="2.2" stroke-linejoin="round"/><path d="M-18 11 Q0 16 18 11" fill="none" stroke="#E6BE53" stroke-width="3.6" stroke-linecap="round"/><polygon points="2,-10 3.5,-6.5 7,-5 3.5,-3.5 2,0 0.5,-3.5 -3,-5 0.5,-6.5" fill="#F5C451"/></g>`;
+          } else if (!isSmall && state.prop === 'gavel') {
+            propHtml = `<g transform="translate(138,118) rotate(-28)"><rect x="-3" y="4" width="7" height="32" rx="3" fill="#9C6B3F" stroke="#2A1B14" stroke-width="2.2"/><rect x="-15" y="-12" width="31" height="17" rx="4" fill="#7D4F2A" stroke="#2A1B14" stroke-width="2.2"/><line x1="-10" y1="-12" x2="-10" y2="5" stroke="#E6BE53" stroke-width="2.6"/><line x1="11" y1="-12" x2="11" y2="5" stroke="#E6BE53" stroke-width="2.6"/><path d="M-22 10 L-28 14 M-18 17 L-23 23 M-10 20 L-12 27" stroke="#D54B27" stroke-width="2.2" stroke-linecap="round"/></g>`;
+          } else if (!isSmall && state.prop === 'toque') {
+            propHtml = `<g transform="translate(92,34) rotate(-5)"><path d="M-22 12 C-32 4 -28 -14 -14 -14 C-10 -26 10 -26 14 -14 C28 -14 32 4 22 12 Z" fill="#FBF8F2" stroke="#2A1B14" stroke-width="2.2" stroke-linejoin="round"/><rect x="-21" y="9" width="42" height="10" rx="3" fill="#F2ECE0" stroke="#2A1B14" stroke-width="2.2"/><path d="M-9 -6 L-7 8 M0 -10 L0 8 M9 -6 L7 8" stroke="#D9D0C1" stroke-width="1.8" stroke-linecap="round"/></g>`;
+          } else if (!isSmall && state.prop === 'espresso') {
+            propHtml = `<g transform="translate(120,126)"><ellipse cx="13" cy="24" rx="17" ry="4.5" fill="#EDE4D5" stroke="#2A1B14" stroke-width="2"/><path d="M2 8 H24 V18 C24 23 19 25 13 25 C7 25 2 23 2 18 Z" fill="#FFFDF9" stroke="#2A1B14" stroke-width="2.2"/><path d="M24 11 C31 11 31 19 24 19" fill="none" stroke="#2A1B14" stroke-width="2.2"/><ellipse cx="13" cy="8.5" rx="9.5" ry="2.2" fill="#4A2B18"/><path d="M9 3 Q11 -3 9 -8 M16 3 Q18 -3 16 -8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M-3 10 Q-6 15 -3 20 M33 10 Q36 15 33 20" fill="none" stroke="#2A1B14" stroke-width="1.8" stroke-linecap="round"/></g>`;
+          } else if (!isSmall && state.prop === 'umbrella') {
+            propHtml = `<g><line x1="128" y1="36" x2="144" y2="128" stroke="#8C6239" stroke-width="3" stroke-linecap="round"/><path d="M144 128 C145 136 135 137 134 131" fill="none" stroke="#8C6239" stroke-width="3" stroke-linecap="round"/><g transform="translate(126,38) rotate(14)"><path d="M-40 8 C-34 -18 34 -18 40 8 Q26 2 13 8 Q0 2 -13 8 Q-26 2 -40 8 Z" fill="#FBF5E6" fill-opacity="0.92" stroke="#2A1B14" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 -11 L-13 7 M0 -11 L13 7 M0 -11 L0 4" stroke="#D9C7A3" stroke-width="1.5"/><circle cx="-18" cy="-8" r="2.2" fill="#7CC4E8"/><circle cx="19" cy="-4" r="2" fill="#7CC4E8"/></g></g>`;
+          } else if (!isSmall && state.prop === 'sweatband') {
+            propHtml = `<g><path d="M51 82 Q92 72 133 82 L136 91 Q92 81 48 91 Z" fill="#FBF6EE" stroke="#2A1B14" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 86.5 Q92 76.5 134 86.5" fill="none" stroke="#D54B27" stroke-width="3.2"/><path d="M138 92 Q144 97 141 103 Q136 101 138 92 Z" fill="#7CC4E8" stroke="#2A1B14" stroke-width="1.6"/></g>`;
+          } else if (!isSmall && state.prop === 'monocle') {
+            propHtml = `<g><circle cx="113" cy="108" r="14.5" fill="rgba(225,242,255,0.22)" stroke="#D4AF37" stroke-width="3"/><path d="M105 100 L111 106" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75"/><path d="M127.5 110 C138 116 144 129 140 144" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="2.5 2" stroke-linecap="round"/><circle cx="140" cy="145" r="2.2" fill="#D4AF37"/></g>`;
           }
 
           eyes.innerHTML = eyeHtml;
@@ -1232,10 +1256,180 @@
     </script>
   </section>
 
-  <!-- Compact 12-part SVG Kit Inventory -->
+  <!-- Row 5: Dramatic Props Expansion (E20-E27) -->
+  <div class="section-head" style="margin-top: 26px;">
+    <h2>Row 5 &mdash; Dramatic Props &amp; Satirical Theater (E20&ndash;E27)</h2>
+    <div class="meta">Canonical M5 Lock &middot; Zero Tomato Drift &middot; Integrated Into Live App Cameos</div>
+  </div>
+
+  <section class="grid-comedy">
+    <article class="card"><div class="card-stage stage-warm"><span class="code-badge coral">E20</span><span class="tag-pill">Chef</span><img class="art-img" src="../assets/mascots/m5_e20_chef_cook.png" alt="Let Him Cook Chef"></div><div class="card-body"><div class="card-title">&ldquo;Let Him Cook&rdquo; Chef</div><div class="card-quote">&ldquo;Don&rsquo;t interrupt the seasoning.&rdquo;</div><div class="card-use"><b>Trigger:</b> 50%+ through a leak-free sprint or 3rd+ block in the same tag.</div></div></article>
+    <article class="card"><div class="card-stage stage-cool"><span class="code-badge">E21</span><span class="tag-pill">Archmage</span><img class="art-img" src="../assets/mascots/m5_e21_archmage.png" alt="Deep-Flow Archmage"></div><div class="card-body"><div class="card-title">Deep-Flow Archmage</div><div class="card-quote">&ldquo;Time dilation unlocked.&rdquo;</div><div class="card-use"><b>Trigger:</b> 45m+ uninterrupted inside an Ultradian or long block.</div></div></article>
+    <article class="card"><div class="card-stage stage-cool"><span class="code-badge">E22</span><span class="tag-pill">40 Hz</span><img class="art-img" src="../assets/mascots/m5_e22_cyber_alchemist.png" alt="40 Hz Cyber-Alchemist"></div><div class="card-body"><div class="card-title">40 Hz Cyber-Alchemist</div><div class="card-quote">&ldquo;Brainwaves officially overclocked.&rdquo;</div><div class="card-use"><b>Trigger:</b> Enabling Binaural 40 Hz Gamma soundscape while running.</div></div></article>
+    <article class="card"><div class="card-stage stage-gold"><span class="code-badge">E23</span><span class="tag-pill">Horology</span><img class="art-img" src="../assets/mascots/m5_e23_watch_architect.png" alt="Brass-Watch Architect"></div><div class="card-body"><div class="card-title">Brass-Watch Architect</div><div class="card-quote">&ldquo;Worthy of a Swiss timepiece.&rdquo;</div><div class="card-use"><b>Trigger:</b> Architecting a 3+ block sprint sequence on Plan tab.</div></div></article>
+    <article class="card"><div class="card-stage stage-warm"><span class="code-badge coral">E24</span><span class="tag-pill">Courtroom</span><img class="art-img" src="../assets/mascots/m5_e24_judge_overruled.png" alt="Overruled Judge"></div><div class="card-body"><div class="card-title">&ldquo;Overruled!&rdquo; Judge</div><div class="card-quote">&ldquo;Just one tab? Overruled.&rdquo;</div><div class="card-use"><b>Trigger:</b> Adding to Shield blacklist or dismissing a leak under 5s.</div></div></article>
+    <article class="card"><div class="card-stage stage-mint"><span class="code-badge sage">E25</span><span class="tag-pill">Shield</span><img class="art-img" src="../assets/mascots/m5_e25_shield_knight.png" alt="Focus-Shield Knight"></div><div class="card-body"><div class="card-title">Focus-Shield Knight</div><div class="card-quote">&ldquo;None shall pass. Especially Reddit.&rdquo;</div><div class="card-use"><b>Trigger:</b> Arming Attention Shield right before launching a sprint.</div></div></article>
+    <article class="card"><div class="card-stage stage-gold"><span class="code-badge">E26</span><span class="tag-pill">Satire</span><img class="art-img" src="../assets/mascots/m5_e26_tiny_violin.png" alt="Tiny-Violin Critic"></div><div class="card-body"><div class="card-title">Tiny-Violin Critic</div><div class="card-quote">&ldquo;Tell the court about that ping.&rdquo;</div><div class="card-use"><b>Trigger:</b> Aborting early (&lt;25%) or ultra-short debrief note.</div></div></article>
+    <article class="card"><div class="card-stage stage-mint"><span class="code-badge">E27</span><span class="tag-pill">Cleanup</span><img class="art-img" src="../assets/mascots/m5_e27_tab_sweeper.png" alt="Tab-Sweeper Custodian"></div><div class="card-body"><div class="card-title">Tab-Sweeper Custodian</div><div class="card-quote">&ldquo;Sweeping 14 open tabs away.&rdquo;</div><div class="card-use"><b>Trigger:</b> Clearing the queue or starting clean after a 3-leak block.</div></div></article>
+  </section>
+
+  <!-- Row 6: Dramatic Props Wave 2 & 3 (E28-E43 COMPLETE!) -->
+  <div class="section-head" style="margin-top: 26px;">
+    <h2>Row 6 &mdash; Complete Dramatic Props Expansion (E28&ndash;E43)</h2>
+    <div class="meta">Canonical M5 Lock &middot; Zero Tomato Drift &middot; All 43 Live Sprites Ready in Flow Studio</div>
+  </div>
+
+  <section class="grid-comedy">
+    <article class="card"><div class="card-stage stage-warm"><span class="code-badge coral">E28</span><span class="tag-pill">Caffeine</span><img class="art-img" src="../assets/mascots/m5_e28_espresso_jitter.png" alt="Espresso Jitter"></div><div class="card-body"><div class="card-title">Espresso Jitter</div><div class="card-quote">&ldquo;Fourth sprint. Heartbeat at 120 BPM.&rdquo;</div><div class="card-use"><b>Trigger:</b> Starting 4th+ consecutive focus block without a break.</div></div></article>
+    <article class="card"><div class="card-stage stage-warm"><span class="code-badge coral">E29</span><span class="tag-pill">Rescue</span><img class="art-img" src="../assets/mascots/m5_e29_firefighter.png" alt="Crunch-Rescue Firefighter"></div><div class="card-body"><div class="card-title">Crunch-Rescue Firefighter</div><div class="card-quote">&ldquo;Containment deployed.&rdquo;</div><div class="card-use"><b>Trigger:</b> Returning cleanly right after a leak or overrun alert.</div></div></article>
+    <article class="card"><div class="card-stage stage-gold"><span class="code-badge">E30</span><span class="tag-pill">Grit</span><img class="art-img" src="../assets/mascots/m5_e30_heavyweight.png" alt="Heavyweight Kettlebell Grinder"></div><div class="card-body"><div class="card-title">Heavyweight Grinder</div><div class="card-quote">&ldquo;Heavy block. Clean form.&rdquo;</div><div class="card-use"><b>Trigger:</b> Locking into a 90m+ Ultradian deep work sprint.</div></div></article>
+    <article class="card"><div class="card-stage stage-mint"><span class="code-badge sage">E31</span><span class="tag-pill">Rally</span><img class="art-img" src="../assets/mascots/m5_e31_megaphone.png" alt="Coach Megaphone"></div><div class="card-body"><div class="card-title">Coach Megaphone</div><div class="card-quote">&ldquo;One block from daily target!&rdquo;</div><div class="card-use"><b>Trigger:</b> Reaching <code>daily_target &minus; 1</code> completed sprints.</div></div></article>
+    <article class="card"><div class="card-stage stage-mint"><span class="code-badge sage">E32</span><span class="tag-pill">Ambient</span><img class="art-img" src="../assets/mascots/m5_e32_rain_parasol.png" alt="Rain-Sanctuary Parasol"></div><div class="card-body"><div class="card-title">Rain-Sanctuary Parasol</div><div class="card-quote">&ldquo;Dry desk. Soft rainfall.&rdquo;</div><div class="card-use"><b>Trigger:</b> Enabling Warm Rain procedural soundscape.</div></div></article>
+    <article class="card"><div class="card-stage stage-gold"><span class="code-badge">E33</span><span class="tag-pill">Milestone</span><img class="art-img" src="../assets/mascots/m5_e33_confetti_cannon.png" alt="Confetti-Cannon Champion"></div><div class="card-body"><div class="card-title">Confetti-Cannon Champion</div><div class="card-quote">&ldquo;Personal best sealed.&rdquo;</div><div class="card-use"><b>Trigger:</b> Setting a new daily focus minutes record.</div></div></article>
+    <article class="card"><div class="card-stage stage-gold"><span class="code-badge">E34</span><span class="tag-pill">Royalty</span><img class="art-img" src="../assets/mascots/m5_e34_streak_monarch.png" alt="Streak Monarch Crown"></div><div class="card-body"><div class="card-title">Streak Monarch</div><div class="card-quote">&ldquo;Seven days unbroken.&rdquo;</div><div class="card-use"><b>Trigger:</b> Celebrating a 7-day+ consecutive focus streak.</div></div></article>
+    <article class="card"><div class="card-stage stage-cool"><span class="code-badge">E35</span><span class="tag-pill">Wind-Down</span><img class="art-img" src="../assets/mascots/m5_e35_silk_winddown.png" alt="Silk-Mask Wind-Down"></div><div class="card-body"><div class="card-title">Silk-Mask Wind-Down</div><div class="card-quote">&ldquo;Chamomile poured. Rest well.&rdquo;</div><div class="card-use"><b>Trigger:</b> Sealing the evening inside Celebrate Day Step 2.</div></div></article>
+    <article class="card"><div class="card-stage stage-mint"><span class="code-badge sage">E36</span><span class="tag-pill">Archive</span><img class="art-img" src="../assets/mascots/m5_e36_proof_archivist.png" alt="Proof-Stamp Archivist"></div><div class="card-body"><div class="card-title">Proof-Stamp Archivist</div><div class="card-quote">&ldquo;Logged &amp; wax-sealed.&rdquo;</div><div class="card-use"><b>Trigger:</b> Submitting a thorough sprint debrief in Ledger.</div></div></article>
+    <article class="card"><div class="card-stage stage-cool"><span class="code-badge">E37</span><span class="tag-pill">Audit</span><img class="art-img" src="../assets/mascots/m5_e37_noir_auditor.png" alt="Noir Trenchcoat Auditor"></div><div class="card-body"><div class="card-title">Noir Trenchcoat Auditor</div><div class="card-quote">&ldquo;That tab wasn&rsquo;t research.&rdquo;</div><div class="card-use"><b>Trigger:</b> Reviewing a high-leak session inside Analytics.</div></div></article>
+    <article class="card"><div class="card-stage stage-mint"><span class="code-badge sage">E38</span><span class="tag-pill">Ledger</span><img class="art-img" src="../assets/mascots/m5_e38_ledger_accountant.png" alt="Ledger Tax-Accountant"></div><div class="card-body"><div class="card-title">Ledger Tax-Accountant</div><div class="card-quote">&ldquo;Every minute accounted for.&rdquo;</div><div class="card-use"><b>Trigger:</b> Exporting CSV or Markdown focus reports.</div></div></article>
+    <article class="card"><div class="card-stage stage-warm"><span class="code-badge coral">E39</span><span class="tag-pill">Journal</span><img class="art-img" src="../assets/mascots/m5_e39_quill_diarist.png" alt="Quill &amp; Wax-Seal Diarist"></div><div class="card-body"><div class="card-title">Quill &amp; Wax-Seal Diarist</div><div class="card-quote">&ldquo;Honest lines only.&rdquo;</div><div class="card-use"><b>Trigger:</b> Writing evening reflections inside the Velvet Journal.</div></div></article>
+    <article class="card"><div class="card-stage stage-gold"><span class="code-badge">E40</span><span class="tag-pill">Zen</span><img class="art-img" src="../assets/mascots/m5_e40_incense_monk.png" alt="Incense &amp; Lotus Monk"></div><div class="card-body"><div class="card-title">Incense &amp; Lotus Monk</div><div class="card-quote">&ldquo;Still mind. Clear horizon.&rdquo;</div><div class="card-use"><b>Trigger:</b> Completing a full day with zero distraction leaks.</div></div></article>
+    <article class="card"><div class="card-stage stage-warm"><span class="code-badge coral">E41</span><span class="tag-pill">Truce</span><img class="art-img" src="../assets/mascots/m5_e41_white_flag_truce.png" alt="White-Flag Truce"></div><div class="card-body"><div class="card-title">White-Flag Truce</div><div class="card-quote">&ldquo;Calling it early. Fair enough.&rdquo;</div><div class="card-use"><b>Trigger:</b> Choosing Finish Early with an honest wrap-up note.</div></div></article>
+    <article class="card"><div class="card-stage stage-gold"><span class="code-badge">E42</span><span class="tag-pill">Undo</span><img class="art-img" src="../assets/mascots/m5_e42_undo_traveler.png" alt="Undo Time-Traveler"></div><div class="card-body"><div class="card-title">Undo Time-Traveler</div><div class="card-quote">&ldquo;Rewinding that plan change.&rdquo;</div><div class="card-use"><b>Trigger:</b> Clicking Undo or pressing <code>Ctrl+Z</code> on Plan tab.</div></div></article>
+    <article class="card"><div class="card-stage stage-mint"><span class="code-badge sage">E43</span><span class="tag-pill">Auto-Loop</span><img class="art-img" src="../assets/mascots/m5_e43_paper_plane_loop.png" alt="Paper-Plane Auto-Loop"></div><div class="card-body"><div class="card-title">Paper-Plane Auto-Loop</div><div class="card-quote">&ldquo;Next block departing automatically.&rdquo;</div><div class="card-use"><b>Trigger:</b> Toggling Auto-Loop ON for seamless break→focus transitions.</div></div></article>
+  </section>
+
+  <!-- Row 7: Gym & Iron-Discipline Pack (E44-E47) -->
+  <div class="section-head" style="margin-top: 26px;">
+    <h2>Row 7 &mdash; Gym &amp; Iron-Discipline Pack (E44&ndash;E47)</h2>
+    <div class="meta">Canonical M5 Lock &middot; Bicep/Tricep Flex Comedy &middot; Sclera (Peak Effort) + Dot Eyes (Recovery)</div>
+  </div>
+
+  <section class="grid-comedy">
+    <article class="card"><div class="card-stage stage-warm"><span class="code-badge coral">E44</span><span class="tag-pill">Flex</span><img class="art-img" src="../assets/mascots/m5_e44_bicep_flex.png" alt="Double-Bicep Front Flex"></div><div class="card-body"><div class="card-title">Double-Bicep Front Flex</div><div class="card-quote">&ldquo;Two hours of pure deep work. Feel that pump.&rdquo;</div><div class="card-use"><b>Trigger:</b> Completing 2+ back-to-back focus sprints with zero leaks.</div></div></article>
+    <article class="card"><div class="card-stage stage-gold"><span class="code-badge">E45</span><span class="tag-pill">Warning</span><img class="art-img" src="../assets/mascots/m5_e45_tricep_flex.png" alt="Angry Colossal Bicep Warning"></div><div class="card-body"><div class="card-title">&ldquo;The Rock&rdquo; Colossal Bicep</div><div class="card-quote">&ldquo;You opened YouTube again. Explain.&rdquo;</div><div class="card-use"><b>Trigger:</b> Second+ distraction leak in the same sprint (satirical flex!).</div></div></article>
+    <article class="card"><div class="card-stage stage-warm"><span class="code-badge coral">E46</span><span class="tag-pill">PR Lift</span><img class="art-img" src="../assets/mascots/m5_e46_barbell_deadlift.png" alt="Olympic Barbell Deadlift PR"></div><div class="card-body"><div class="card-title">Olympic Barbell Deadlift PR</div><div class="card-quote">&ldquo;Personal record locked out.&rdquo;</div><div class="card-use"><b>Trigger:</b> Breaking your longest daily focus minutes personal best.</div></div></article>
+    <article class="card"><div class="card-stage stage-mint"><span class="code-badge sage">E47</span><span class="tag-pill">Recovery</span><img class="art-img" src="../assets/mascots/m5_e47_protein_shaker.png" alt="Post-Workout Protein Shaker"></div><div class="card-body"><div class="card-title">Post-Workout Shaker &amp; Towel</div><div class="card-quote">&ldquo;Hydrate &amp; recover. (Dot-eye cozy win!)&rdquo;</div><div class="card-use"><b>Trigger:</b> Entering a 15m/20m Long Break after a heavy sprint.</div></div></article>
+  </section>
+
+  <!-- Row 8: Interactive Dot Eyes vs. White Sclera A/B Experiment Lab -->
+  <section id="eye-ab-lab" style="background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;padding:22px 24px;margin:26px 0 28px;box-shadow:0 10px 28px -18px rgba(28,22,16,0.18);">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#D94B27;margin-bottom:4px;">Interactive Experiment &middot; Emotion-Adaptive + Scale-Adaptive Eyes</div>
+        <h3 style="font-family:Georgia,serif;font-size:24px;font-weight:400;margin:0;">Row 8 &mdash; Glossy <em>Dot Eyes</em> vs. Expressive <em>White Sclera</em> A/B Lab</h3>
+        <p style="font-size:12.5px;color:var(--ink-muted);margin:5px 0 0;max-width:780px;">
+          Click either version below on each identical artwork pair to pick your winning eye style. <strong>Guiding insight:</strong> Glossy solid dot eyes amplify <em>warmth, charm, &amp; calm</em> (archival, literary, recovery), while white sclera + brows amplify <em>side-eye, intensity, &amp; punchlines</em> (audit, accounting, gym flex).
+        </p>
+      </div>
+      <div id="eye-ab-summary" style="font-family:Consolas,monospace;font-size:11.5px;font-weight:700;padding:8px 14px;border-radius:999px;background:#F3EDE2;border:1px solid rgba(28,24,20,0.12);color:#1E1815;white-space:nowrap;">
+        Recommended: 2 Dot (E36, E39) &middot; 2 Sclera (E37, E38)
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;" id="eye-ab-grid">
+      <div class="ab-pair" data-code="E36" data-rec="dot" style="background:#FAF7F1;border:1px solid rgba(28,24,20,0.1);border-radius:16px;padding:12px;">
+        <div style="font-size:11px;font-weight:800;color:#1E1815;margin-bottom:8px;display:flex;justify-content:space-between;"><span>E36 · Proof Archivist</span><span style="color:#2E6B4F;">★ Dot Rec</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="ab-btn active" data-pick="dot" style="cursor:pointer;border:2px solid #2E6B4F;background:#FFFFFF;border-radius:12px;padding:6px;text-align:center;">
+            <img src="../assets/mascots/m5_e36_proof_archivist_dot.png" alt="E36 Dot" style="width:100%;aspect-ratio:1;object-fit:contain;">
+            <div style="font-size:10px;font-weight:700;color:#2E6B4F;margin-top:3px;">Dot Eyes</div>
+          </button>
+          <button type="button" class="ab-btn" data-pick="sclera" style="cursor:pointer;border:1px solid rgba(28,24,20,0.14);background:#FFFFFF;border-radius:12px;padding:6px;text-align:center;">
+            <img src="../assets/mascots/m5_e36_proof_archivist.png" alt="E36 Sclera" style="width:100%;aspect-ratio:1;object-fit:contain;">
+            <div style="font-size:10px;font-weight:700;color:#6B6257;margin-top:3px;">Sclera</div>
+          </button>
+        </div>
+        <div style="font-size:10.5px;color:#6B6257;margin-top:8px;line-height:1.35;">Dots feel warmer, cuter &amp; more stamp-seal peaceful than big sclera.</div>
+      </div>
+
+      <div class="ab-pair" data-code="E37" data-rec="sclera" style="background:#FAF7F1;border:1px solid rgba(28,24,20,0.1);border-radius:16px;padding:12px;">
+        <div style="font-size:11px;font-weight:800;color:#1E1815;margin-bottom:8px;display:flex;justify-content:space-between;"><span>E37 · Noir Auditor</span><span style="color:#D94B27;">★ Sclera Rec</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="ab-btn" data-pick="dot" style="cursor:pointer;border:1px solid rgba(28,24,20,0.14);background:#FFFFFF;border-radius:12px;padding:6px;text-align:center;">
+            <img src="../assets/mascots/m5_e37_noir_auditor_dot.png" alt="E37 Dot" style="width:100%;aspect-ratio:1;object-fit:contain;">
+            <div style="font-size:10px;font-weight:700;color:#6B6257;margin-top:3px;">Dot Eyes</div>
+          </button>
+          <button type="button" class="ab-btn active" data-pick="sclera" style="cursor:pointer;border:2px solid #D94B27;background:#FFFFFF;border-radius:12px;padding:6px;text-align:center;">
+            <img src="../assets/mascots/m5_e37_noir_auditor.png" alt="E37 Sclera" style="width:100%;aspect-ratio:1;object-fit:contain;">
+            <div style="font-size:10px;font-weight:700;color:#D94B27;margin-top:3px;">Sclera</div>
+          </button>
+        </div>
+        <div style="font-size:10.5px;color:#6B6257;margin-top:8px;line-height:1.35;">Half-lidded white sclera nails the skeptical courtroom detective side-eye!</div>
+      </div>
+
+      <div class="ab-pair" data-code="E38" data-rec="sclera" style="background:#FAF7F1;border:1px solid rgba(28,24,20,0.1);border-radius:16px;padding:12px;">
+        <div style="font-size:11px;font-weight:800;color:#1E1815;margin-bottom:8px;display:flex;justify-content:space-between;"><span>E38 · Tax Accountant</span><span style="color:#D94B27;">★ Sclera Rec</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="ab-btn" data-pick="dot" style="cursor:pointer;border:1px solid rgba(28,24,20,0.14);background:#FFFFFF;border-radius:12px;padding:6px;text-align:center;">
+            <img src="../assets/mascots/m5_e38_ledger_accountant_dot.png" alt="E38 Dot" style="width:100%;aspect-ratio:1;object-fit:contain;">
+            <div style="font-size:10px;font-weight:700;color:#6B6257;margin-top:3px;">Dot Eyes</div>
+          </button>
+          <button type="button" class="ab-btn active" data-pick="sclera" style="cursor:pointer;border:2px solid #D94B27;background:#FFFFFF;border-radius:12px;padding:6px;text-align:center;">
+            <img src="../assets/mascots/m5_e38_ledger_accountant.png" alt="E38 Sclera" style="width:100%;aspect-ratio:1;object-fit:contain;">
+            <div style="font-size:10px;font-weight:700;color:#D94B27;margin-top:3px;">Sclera</div>
+          </button>
+        </div>
+        <div style="font-size:10.5px;color:#6B6257;margin-top:8px;line-height:1.35;">Spectacles + sclera reads intensely focused down at the ledger strip.</div>
+      </div>
+
+      <div class="ab-pair" data-code="E39" data-rec="dot" style="background:#FAF7F1;border:1px solid rgba(28,24,20,0.1);border-radius:16px;padding:12px;">
+        <div style="font-size:11px;font-weight:800;color:#1E1815;margin-bottom:8px;display:flex;justify-content:space-between;"><span>E39 · Quill Diarist</span><span style="color:#2E6B4F;">★ Dot Rec</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="ab-btn active" data-pick="dot" style="cursor:pointer;border:2px solid #2E6B4F;background:#FFFFFF;border-radius:12px;padding:6px;text-align:center;">
+            <img src="../assets/mascots/m5_e39_quill_diarist_dot.png" alt="E39 Dot" style="width:100%;aspect-ratio:1;object-fit:contain;">
+            <div style="font-size:10px;font-weight:700;color:#2E6B4F;margin-top:3px;">Dot Eyes</div>
+          </button>
+          <button type="button" class="ab-btn" data-pick="sclera" style="cursor:pointer;border:1px solid rgba(28,24,20,0.14);background:#FFFFFF;border-radius:12px;padding:6px;text-align:center;">
+            <img src="../assets/mascots/m5_e39_quill_diarist.png" alt="E39 Sclera" style="width:100%;aspect-ratio:1;object-fit:contain;">
+            <div style="font-size:10px;font-weight:700;color:#6B6257;margin-top:3px;">Sclera</div>
+          </button>
+        </div>
+        <div style="font-size:10.5px;color:#6B6257;margin-top:8px;line-height:1.35;">Pure cozy literary warmth — dots feel soulful, calm &amp; poetic.</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12px;color:#574F46;background:#F5F0E6;border-radius:12px;padding:12px 16px;">
+      <div><strong style="color:#2E6B4F;">● When Glossy Dot Eyes Win:</strong> Gentle, cozy, literary, serene, or recovery moods (<code>E36</code>, <code>E39</code>, <code>E40</code>, <code>E43</code>, <code>E47</code>) — plus all small UI icons <code>&le; 32px</code>.</div>
+      <div><strong style="color:#D94B27;">◉ When Expressive White Sclera Wins:</strong> Comedy, skepticism, intense grit, side-eye, or peak flex (<code>E37</code>, <code>E38</code>, <code>E44</code>, <code>E45</code>, <code>E46</code>) — maximum eyebrow/gaze acting!</div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const grid = document.getElementById('eye-ab-grid');
+      const sum = document.getElementById('eye-ab-summary');
+      if (!grid || !sum) return;
+      function update() {
+        const dot = [], scl = [];
+        grid.querySelectorAll('.ab-pair').forEach(p => {
+          const code = p.dataset.code;
+          const act = p.querySelector('.ab-btn.active');
+          (act && act.dataset.pick === 'dot' ? dot : scl).push(code);
+        });
+        sum.textContent = `Selected: ${dot.length} Dot (${dot.join(', ') || 'none'}) · ${scl.length} Sclera (${scl.join(', ') || 'none'})`;
+      }
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.ab-btn');
+        if (!btn) return;
+        const pair = btn.closest('.ab-pair');
+        pair.querySelectorAll('.ab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.style.border = '1px solid rgba(28,24,20,0.14)';
+          const l = b.querySelector('div'); if (l) l.style.color = '#6B6257';
+        });
+        btn.classList.add('active');
+        const col = btn.dataset.pick === 'dot' ? '#2E6B4F' : '#D94B27';
+        btn.style.border = `2px solid ${col}`;
+        const l = btn.querySelector('div'); if (l) l.style.color = col;
+        update();
+      });
+    })();
+  </script>
+
+  <!-- Compact 16-part SVG Kit Inventory -->
   <section class="kit-strip">
     <div class="kit-strip-head">
-      <h3>Modular Vector Kit &mdash; 12 Editable Figma-Ready SVG Parts</h3>
+      <h3>Modular Vector Kit &mdash; 16 Editable Figma-Ready SVG Parts</h3>
       <span>design_lab/assets/svg_kit/ &middot; explicit width, height &amp; viewBox</span>
     </div>
     <div class="kit-grid">

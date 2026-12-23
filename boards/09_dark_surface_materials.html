@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>09 · Dark Surface Materialities (Obsidian · Espresso · Noir)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    width: 1920px;
+    background: #0A0908;
+    color: #F2ECE0;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body { padding: 44px 56px 58px; }
+
+  .board-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+    padding-bottom: 22px; border-bottom: 1px solid rgba(214,184,130,0.22); margin-bottom: 26px;
+  }
+  .eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #EC633E; margin-bottom: 8px;
+  }
+  h1 { font-family: Georgia, serif; font-size: 42px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; }
+  h1 em { font-style: italic; color: #E2C17E; }
+  .subtitle { margin-top: 9px; font-size: 15px; line-height: 1.5; color: #B4A895; max-width: 900px; }
+
+  .bg-switcher {
+    display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
+    background: #151311; border: 1px solid rgba(214,184,130,0.24);
+    padding: 6px; border-radius: 999px;
+  }
+  .bg-btn {
+    border: none; background: transparent; color: #B4A895;
+    font-size: 11.5px; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    white-space: nowrap; transition: all 140ms ease;
+  }
+  .bg-btn:hover { color: #F2ECE0; }
+  .bg-btn.active { background: #F2ECE0; color: #141210; }
+
+  /* 3-Column Materiality Showcase */
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .mat-col {
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid var(--m-border);
+    background-color: #0D0C0B;
+    background-image: var(--active-bg);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 28px 60px rgba(0,0,0,0.58);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mat-col.obsidian {
+    --m-card: rgba(21, 19, 17, 0.88);
+    --m-panel: rgba(21, 19, 17, 0.78);
+    --m-elev: #191614;
+    --m-input: rgba(16, 14, 12, 0.92);
+    --m-chip: rgba(34, 30, 26, 0.92);
+    --m-border: rgba(214, 184, 130, 0.28);
+    --m-border-soft: rgba(214, 184, 130, 0.18);
+    --m-ink: #F2ECE0;
+    --m-muted: #B6AA97;
+    --m-faint: #7E7466;
+    --m-accent: #EC633E;
+    --m-gold: #D6B26E;
+    --m-sage: #57B58A;
+    --m-sage-bg: rgba(87, 181, 138, 0.16);
+    --m-amber: #E8A646;
+    --m-amber-bg: rgba(214, 158, 46, 0.14);
+    --m-glow: radial-gradient(circle at 18% 0%, rgba(214, 178, 110, 0.08), transparent 62%);
+    --m-sheen: inset 0 1px 0 rgba(255, 236, 200, 0.12);
+  }
+
+  .mat-col.espresso {
+    --m-card: #1E1A16;
+    --m-panel: rgba(29, 25, 22, 0.90);
+    --m-elev: #241F1B;
+    --m-input: rgba(30, 25, 21, 0.95);
+    --m-chip: #2C2620;
+    --m-border: rgba(204, 174, 128, 0.24);
+    --m-border-soft: rgba(204, 174, 128, 0.16);
+    --m-ink: #F4EEE2;
+    --m-muted: #BFB29F;
+    --m-faint: #897D6E;
+    --m-accent: #E56A46;
+    --m-gold: #D4B47B;
+    --m-sage: #57B58A;
+    --m-sage-bg: rgba(87, 181, 138, 0.14);
+    --m-amber: #E2AA52;
+    --m-amber-bg: rgba(214, 158, 46, 0.15);
+    --m-glow: radial-gradient(circle at 22% 0%, rgba(204, 174, 128, 0.06), transparent 68%);
+    --m-sheen: inset 0 1px 0 rgba(244, 232, 210, 0.07);
+  }
+
+  .mat-col.noir {
+    --m-card: rgba(11, 10, 10, 0.94);
+    --m-panel: rgba(12, 11, 11, 0.90);
+    --m-elev: #121111;
+    --m-input: rgba(9, 8, 8, 0.97);
+    --m-chip: #1A1717;
+    --m-border: rgba(232, 194, 122, 0.36);
+    --m-border-soft: rgba(232, 194, 122, 0.22);
+    --m-ink: #FAF6EE;
+    --m-muted: #B8AE9E;
+    --m-faint: #787066;
+    --m-accent: #F26440;
+    --m-gold: #E8C27A;
+    --m-sage: #57C392;
+    --m-sage-bg: rgba(87, 195, 146, 0.16);
+    --m-amber: #F0B654;
+    --m-amber-bg: rgba(232, 178, 56, 0.16);
+    --m-glow: radial-gradient(circle at 18% 0%, rgba(242, 100, 64, 0.09), transparent 55%), radial-gradient(circle at 86% 100%, rgba(232, 194, 122, 0.07), transparent 55%);
+    --m-sheen: inset 0 1px 0 rgba(255, 232, 184, 0.15);
+  }
+
+  .mat-head {
+    background: linear-gradient(180deg, rgba(8,7,6,0.88), rgba(8,7,6,0.62));
+    padding: 20px 22px 18px;
+    border-bottom: 1px solid var(--m-border-soft);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .mat-code {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--m-accent);
+    text-transform: uppercase;
+  }
+  .mat-title { font-family: Georgia, serif; font-size: 25px; font-weight: 400; color: var(--m-ink); margin-top: 2px; }
+  .mat-title em { font-style: italic; color: var(--m-gold); }
+  .mat-desc { font-size: 12.2px; color: var(--m-muted); margin-top: 4px; line-height: 1.42; }
+  .swatch-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+  .sw-row { display: flex; gap: 4px; }
+  .sw { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--m-border); }
+  .hex-tag { font-family: Consolas, monospace; font-size: 10px; color: var(--m-gold); }
+
+  .mat-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: linear-gradient(180deg, rgba(8,7,6,0.16), rgba(8,7,6,0.34));
+  }
+
+  .surface-box {
+    position: relative;
+    border-radius: 16px;
+    padding: 14px 16px;
+    background: var(--m-card);
+    border: 1px solid var(--m-border);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.44), var(--m-sheen);
+    overflow: hidden;
+  }
+  .surface-box::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: var(--m-glow);
+    pointer-events: none;
+  }
+  .surface-box > * { position: relative; z-index: 1; }
+
+  .sec-label {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--m-gold);
+    text-transform: uppercase; margin-bottom: 9px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sec-label span:last-child { color: var(--m-faint); font-weight: 700; }
+
+  /* Mini Plan UI */
+  .plan-composer {
+    display: flex; gap: 6px; align-items: center; margin-bottom: 9px;
+  }
+  .mock-input {
+    flex: 1; height: 32px; border-radius: 9px; padding: 0 11px;
+    background: var(--m-input); border: 1px solid var(--m-border);
+    color: var(--m-ink); font-size: 11.5px; display: flex; align-items: center;
+  }
+  .mock-input.placeholder { color: var(--m-faint); }
+  .mock-btn {
+    height: 30px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--m-border-soft);
+    background: var(--m-chip); color: var(--m-ink); font-size: 10.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  }
+  .mock-btn.terra { background: var(--m-accent); border-color: var(--m-accent); color: #FFFFFF; }
+  .mock-btn.ivory { background: var(--m-ink); border-color: var(--m-ink); color: #12100E; border-radius: 999px; }
+
+  .tech-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 9px; }
+  .tech-chip {
+    height: 28px; border-radius: 8px; padding: 0 8px;
+    background: var(--m-elev); border: 1px solid var(--m-border-soft);
+    display: flex; align-items: center; gap: 5px; font-size: 10.2px; font-weight: 600; color: var(--m-ink);
+  }
+  .tech-gem { width: 6px; height: 6px; transform: rotate(45deg); background: var(--m-accent); flex-shrink: 0; }
+  .tech-gem.sage { background: var(--m-sage); }
+  .tech-gem.gold { background: var(--m-gold); }
+
+  .q-row {
+    height: 38px; border-radius: 10px; padding: 0 10px; margin-bottom: 5px;
+    background: var(--m-panel); border: 1px solid var(--m-border-soft);
+    display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--m-ink);
+  }
+  .q-row.brk {
+    background: linear-gradient(135deg, rgba(64,132,98,0.16), rgba(16,28,22,0.48));
+    border-color: rgba(87,181,138,0.30);
+    color: var(--m-sage);
+  }
+  .q-badge {
+    padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700;
+    background: var(--m-chip); border: 1px solid var(--m-border-soft); color: var(--m-ink);
+  }
+  .q-row.brk .q-badge { background: var(--m-sage-bg); border-color: rgba(87,181,138,0.34); color: var(--m-sage); }
+  .q-time { margin-left: auto; font-size: 9.8px; color: var(--m-muted); font-variant-numeric: tabular-nums; }
+
+  /* Mini Ledger UI */
+  .ledger-top { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+  .date-pill {
+    padding: 4px 10px; border-radius: 8px; background: var(--m-elev);
+    border: 1px solid var(--m-border); font-size: 10.5px; font-weight: 700; color: var(--m-ink);
+  }
+  .tot-pill {
+    padding: 4px 8px; border-radius: 999px; background: var(--m-chip);
+    border: 1px solid var(--m-border-soft); font-size: 9.8px; color: var(--m-muted);
+  }
+  .ledger-row {
+    display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 9px;
+    background: var(--m-panel); border: 1px solid var(--m-border-soft); font-size: 11px; margin-bottom: 5px;
+  }
+  .status-pill {
+    font-size: 8.8px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 999px;
+    background: var(--m-sage-bg); border: 1px solid rgba(87,181,138,0.34); color: var(--m-sage);
+  }
+  .status-pill.early {
+    background: var(--m-amber-bg); border-color: rgba(232,166,70,0.38); color: var(--m-amber);
+  }
+
+  /* Mini Debrief Modal */
+  .debrief-ta {
+    height: 46px; border-radius: 10px; padding: 8px 10px;
+    background: var(--m-input); border: 1.3px solid var(--m-sage);
+    font-size: 11px; color: var(--m-ink); margin-bottom: 7px;
+  }
+  .debrief-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .hint { font-size: 9.5px; color: var(--m-faint); }
+
+  /* Mini Celebrate Day Step 2 */
+  .cel-head { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+  .cel-av {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--m-chip);
+    border: 1.5px solid var(--m-border); display: grid; place-items: center; flex-shrink: 0;
+  }
+  .cel-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+  .stat-tile {
+    padding: 8px 10px; border-radius: 10px; background: var(--m-panel); border: 1px solid var(--m-border-soft);
+  }
+  .stat-tile .k { font-size: 8.5px; letter-spacing: 0.1em; color: var(--m-muted); font-weight: 700; }
+  .stat-tile .v { font-size: 16px; font-weight: 700; color: var(--m-ink); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .stat-tile .v.sage { color: var(--m-sage); }
+  .stat-tile .v.terra { color: var(--m-accent); }
+  .wind-down {
+    padding: 8px 11px; border-radius: 10px;
+    background: var(--m-amber-bg); border: 1px solid rgba(232,166,70,0.34);
+    font-size: 10.6px; color: var(--m-ink); line-height: 1.38;
+  }
+  .wind-down strong { color: var(--m-amber); font-size: 9px; letter-spacing: 0.1em; display: block; margin-bottom: 2px; }
+
+  .vel-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 44px; margin-top: 4px; }
+  .vel-col { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .vel-track { width: 14px; height: 28px; border-radius: 4px; background: rgba(214,184,130,0.12); position: relative; overflow: hidden; }
+  .vel-fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px; background: var(--m-sage); }
+  .vel-fill.today { background: var(--m-accent); }
+  .vel-lbl { font-size: 8.5px; color: var(--m-muted); }
+
+  .verdict-row {
+    padding: 13px 18px 16px;
+    background: rgba(8,7,6,0.84);
+    border-top: 1px solid var(--m-border-soft);
+    font-size: 11.5px; color: var(--m-muted); line-height: 1.45;
+  }
+  .verdict-row strong { color: var(--m-ink); }
+  .pick-tag {
+    display: inline-block; margin-left: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
+    padding: 2px 7px; border-radius: 999px; background: rgba(236,99,62,0.18); color: var(--m-accent);
+  }
+  .footer-note {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(214,184,130,0.18);
+    display: flex; justify-content: space-between; font-size: 12px; color: #8A7F70;
+  }
+</style>
+</head>
+<body style="--active-bg: url('../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg');">
+  <header class="board-header">
+    <div>
+      <div class="eyebrow">Flow Engine · Design Lab · Board 09 · Live App Parity</div>
+      <h1>Dark Mode Surface <em>Materialities</em></h1>
+      <p class="subtitle">
+        Zero whitish bleed across <strong>Plan</strong>, <strong>Ledger</strong>, <strong>Debrief</strong>, <strong>Celebrate Day Step 2</strong>, and <strong>Analytics</strong>. Switch backgrounds on the right — and toggle all 3 finishes live inside <strong>Flow Studio → Dark Surface Materiality</strong>.
+      </p>
+    </div>
+    <div class="bg-switcher" role="group" aria-label="Preview Dark Canvas">
+      <button class="bg-btn active" data-bg="../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg">NB-1 Silk</button>
+      <button class="bg-btn" data-bg="../assets/backgrounds/bg_nb_dark_laminar_ink.jpg">NB-2 Laminar</button>
+      <button class="bg-btn" data-bg="../assets/backgrounds/bg_nb_dark_kintsugi_obsidian.jpg">NB-3 Kintsugi</button>
+      <button class="bg-btn" data-bg="../assets/backgrounds/bg_nb_dark_observatory_dusk.jpg">NB-4 Dusk</button>
+    </div>
+  </header>
+
+  <main class="cols" id="grid">
+    <!-- Column injected by tiny data template so all 3 finishes render identical UI -->
+  </main>
+
+  <footer class="footer-note">
+    <span>Pre-baked frosted WebPs · Zero live CSS backdrop-filter · 0.0% idle CPU · Light Mode untouched</span>
+    <span>Pick your permanent winner by code: <strong>DM-S1 Obsidian</strong> · <strong>DM-S2 Espresso</strong> · <strong>DM-S3 Noir</strong></span>
+  </footer>
+
+<script>
+const SURFACES = [
+  {
+    cls: 'obsidian',
+    code: 'DM-S1 · DEFAULT LIVE',
+    title: 'Smoked <em>Obsidian</em>',
+    desc: 'Balanced deep charcoal glass with champagne-gold hairlines and soft sheen — blends naturally over NB-1..NB-4 silk waves.',
+    swatches: ['#151311', '#191614', '#D6B26E', '#EC633E'],
+    hex: '#151311',
+    bestFor: 'All-day dark default',
+    verdict: '<strong>Best overall harmony.</strong> Feels like smoked architectural glass floating over champagne satin without crushing depth.',
+    badge: 'RECOMMENDED'
+  },
+  {
+    cls: 'espresso',
+    code: 'DM-S2 · LOW GLARE',
+    title: 'Velvet <em>Espresso</em>',
+    desc: 'Warmer matte dark-umber ceramic cards with muted bronze borders and soft warm-ivory ink for calm late-night reading.',
+    swatches: ['#1E1A16', '#2C2620', '#D4B47B', '#E56A46'],
+    hex: '#1D1916',
+    bestFor: 'Long writing & night planning',
+    verdict: '<strong>Lowest eye fatigue.</strong> Matte tactile warmth pairs effortlessly with Georgia italic reflections and NB-4 Dusk.',
+    badge: 'COZY ATELIER'
+  },
+  {
+    cls: 'noir',
+    code: 'DM-S3 · HIGH CONTRAST',
+    title: 'Noir <em>Lacquer</em>',
+    desc: 'Near-pure urushi obsidian slabs with crisp luminous gold rims and vivid Siena accents for maximum SaaS drama.',
+    swatches: ['#0B0A0A', '#1A1717', '#E8C27A', '#F26440'],
+    hex: '#0B0A0A',
+    bestFor: 'OLED & dramatic presentation',
+    verdict: '<strong>Highest luxury drama.</strong> Like a Leica lens barrel or lacquer watch box — ultra-crisp hierarchy on OLED displays.',
+    badge: 'OLED DRAMA'
+  }
+];
+
+function cardMarkup(s) {
+  return `
+  <section class="mat-col ${s.cls}">
+    <div class="mat-head">
+      <div>
+        <div class="mat-code">${s.code} <span class="pick-tag">${s.badge}</span></div>
+        <div class="mat-title">${s.title}</div>
+        <div class="mat-desc">${s.desc}</div>
+      </div>
+      <div class="swatch-stack">
+        <div class="sw-row">
+          ${s.swatches.map(c => `<span class="sw" style="background:${c}"></span>`).join('')}
+        </div>
+        <span class="hex-tag">${s.hex}</span>
+      </div>
+    </div>
+
+    <div class="mat-body">
+      <!-- Plan Tab -->
+      <div class="surface-box">
+        <div class="sec-label"><span>Plan · Architect your day</span><span>04 Blocks</span></div>
+        <div class="plan-composer">
+          <div class="mock-input placeholder">Write sprint objective...</div>
+          <div class="mock-btn">25m</div>
+          <div class="mock-btn terra">+ Add</div>
+        </div>
+        <div class="tech-strip">
+          <div class="tech-chip"><span class="tech-gem"></span>Pomodoro</div>
+          <div class="tech-chip"><span class="tech-gem gold"></span>Ultradian</div>
+          <div class="tech-chip"><span class="tech-gem sage"></span>52/17 Rule</div>
+        </div>
+        <div class="q-row">
+          <span style="color:var(--m-gold);font-weight:700">01</span>
+          <span class="q-badge">25m</span>
+          <span>Refine Dark Mode Tokens</span>
+          <span class="q-time">06:00 – 06:25</span>
+        </div>
+        <div class="q-row brk">
+          <span style="font-weight:700">02</span>
+          <span class="q-badge">5m</span>
+          <span>Recovery Break · Tea</span>
+          <span class="q-time">06:25 – 06:30</span>
+        </div>
+      </div>
+
+      <!-- Ledger Tab -->
+      <div class="surface-box">
+        <div class="sec-label"><span>Ledger · Execution Archive</span><span>2h 15m</span></div>
+        <div class="ledger-top">
+          <span class="date-pill">2026-12-23 ▾</span>
+          <span class="tot-pill">Morn: 50m</span>
+          <span class="tot-pill">Aft: 85m</span>
+          <span class="tot-pill">Eve: 0m</span>
+        </div>
+        <div class="ledger-row">
+          <span class="status-pill">COMPLETED</span>
+          <span style="flex:1;color:var(--m-ink)">Shipped Swiss 60-tick dial</span>
+          <span style="color:var(--m-muted);font-size:10px">52m</span>
+        </div>
+        <div class="ledger-row">
+          <span class="status-pill early">EARLY</span>
+          <span style="flex:1;color:var(--m-ink)">Reviewed M5 sprite silhouettes</span>
+          <span style="color:var(--m-muted);font-size:10px">33m</span>
+        </div>
+      </div>
+
+      <!-- Debrief Modal -->
+      <div class="surface-box">
+        <div class="sec-label"><span style="color:var(--m-sage)">● Sprint Complete · 52 Min</span><span>0 Leaks</span></div>
+        <div class="debrief-ta">Completed all 3 dark surface systems with zero white bleed.</div>
+        <div class="mock-input" style="height:30px">Next: Capture side-by-side QA screenshots</div>
+        <div class="debrief-foot">
+          <span class="hint">Enter log · Tab next</span>
+          <span class="mock-btn ivory" style="height:26px;padding:0 14px">Log sprint ↵</span>
+        </div>
+      </div>
+
+      <!-- Celebrate Day Step 2 + Analytics -->
+      <div class="surface-box">
+        <div class="sec-label"><span style="color:var(--m-sage)">✦ Celebrate Day · Step 2</span><span>Analytics</span></div>
+        <div class="cel-head">
+          <div class="cel-av">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8.4" r="3.9" fill="${s.swatches[2]}"/>
+              <path d="M4.8 19.8c0-3.7 3.2-6.2 7.2-6.2s7.2 2.5 7.2 6.2" fill="${s.swatches[2]}"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-family:Georgia,serif;font-size:16px;color:var(--m-ink)">Well Done <em>Today</em><span style="color:var(--m-accent)">.</span></div>
+            <div style="font-size:10px;color:var(--m-muted)">2026-12-23 sealed · Zero harsh glare</div>
+          </div>
+        </div>
+        <div class="cel-stats">
+          <div class="stat-tile"><div class="k">FOCUS TODAY</div><div class="v">2h 15m</div></div>
+          <div class="stat-tile"><div class="k">PURE FLOW</div><div class="v sage">100%</div></div>
+          <div class="stat-tile"><div class="k">STREAK</div><div class="v terra">5 Days</div></div>
+          <div class="stat-tile"><div class="k">DEEPEST</div><div class="v" style="color:var(--m-amber)">52m</div></div>
+        </div>
+        <div class="vel-bars">
+          ${[['M',25],['T',45],['W',62],['T',30],['F',78],['S',18],['S',92,1]].map(([d,p,t]) => `
+            <div class="vel-col">
+              <div class="vel-track"><div class="vel-fill${t?' today':''}" style="height:${p}%"></div></div>
+              <span class="vel-lbl" style="${t?'color:var(--m-accent);font-weight:700':''}">${d}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="wind-down" style="margin-top:9px">
+          <strong>☾ WIND DOWN &amp; SLEEP WELL</strong>
+          Tomorrow's anchor is safely captured. Rest deeply for clear morning momentum.
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict-row">
+      ${s.verdict} <span style="color:var(--m-faint)">· Best for: ${s.bestFor}</span>
+    </div>
+  </section>`;
+}
+
+document.getElementById('grid').innerHTML = SURFACES.map(cardMarkup).join('');
+
+document.querySelectorAll('.bg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.body.style.setProperty('--active-bg', `url('${btn.dataset.bg}')`);
+  });
+});
+</script>
+</body>
+</html>

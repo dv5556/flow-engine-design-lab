@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08 · Dark Flow Mode Canvases (DM-1..DM-4)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; background: #0B0A09; color: #F2ECE0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body { padding: 48px 64px 60px; }
+  .board-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+    padding-bottom: 24px; border-bottom: 1px solid rgba(214,184,130,0.22); margin-bottom: 34px;
+  }
+  .eyebrow {
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #EC633E; margin-bottom: 8px;
+  }
+  h1 { font-family: Georgia, serif; font-size: 44px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; }
+  h1 em { font-style: italic; color: #E2C17E; }
+  .subtitle { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: #B4A895; max-width: 880px; }
+  .meta-pill {
+    background: rgba(214,178,110,0.12); border: 1px solid rgba(214,178,110,0.34); color: #E6C886;
+    font-size: 12px; font-weight: 700; padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .dm-card {
+    background: #141311; border: 1px solid rgba(214,184,130,0.24); border-radius: 24px; overflow: hidden;
+    box-shadow: 0 24px 52px rgba(0,0,0,0.55);
+  }
+  .dm-stage {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; padding: 28px 34px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .dm-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .dm-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,9,8,0.34), rgba(10,9,8,0.06) 50%, rgba(10,9,8,0.38)); }
+  .dm-ui { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+  .dm-top { display: flex; align-items: center; justify-content: space-between; }
+  .dm-code {
+    background: rgba(214,178,110,0.18); border: 1px solid rgba(214,178,110,0.52); color: #F0D495;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.1em; padding: 5px 12px; border-radius: 999px;
+  }
+  .dm-contrast {
+    background: rgba(20,18,16,0.72); border: 1px solid rgba(87,181,138,0.44); color: #8AD7B3;
+    font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+  }
+  .dm-center { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .dm-glass {
+    flex: 1; padding: 18px 22px; border-radius: 18px;
+    background: rgba(20,18,16,0.68); border: 1px solid rgba(214,184,130,0.28);
+    box-shadow: inset 0 1px 0 rgba(255,240,210,0.14), 0 16px 36px rgba(0,0,0,0.42);
+  }
+  .dm-glass .ey { font-size: 9.5px; font-weight: 800; letter-spacing: 0.14em; color: #D6B26E; margin-bottom: 6px; }
+  .dm-glass .tt { font-family: Georgia, serif; font-size: 26px; color: #F6F0E4; }
+  .dm-glass .tt em { font-style: italic; }
+  .dm-glass .tt i { color: #EC633E; font-style: normal; }
+  .dm-dial {
+    width: 148px; height: 148px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle at 35% 30%, #24211D, #12110F 78%);
+    border: 1.5px solid rgba(214,184,130,0.42);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.56), inset 0 1px 0 rgba(255,238,200,0.16);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .dm-dial .time { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; color: #F6F0E4; letter-spacing: -0.02em; }
+  .dm-dial .lbl { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: #EC633E; margin-top: 2px; }
+  .dm-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .dm-cta {
+    background: #F2ECE0; color: #141210; font-size: 12px; font-weight: 800; padding: 9px 24px; border-radius: 999px;
+  }
+  .dm-meta-row { padding: 20px 26px 22px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(214,184,130,0.14); }
+  .dm-meta-row h2 { font-family: Georgia, serif; font-size: 24px; font-weight: 400; color: #F6F0E4; margin-bottom: 5px; }
+  .dm-meta-row p { font-size: 13.5px; color: #B4A895; line-height: 1.5; max-width: 610px; }
+  .swatches { display: flex; gap: 7px; flex-shrink: 0; padding-top: 4px; }
+  .sw { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); }
+  .board-footer {
+    margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(214,184,130,0.18);
+    display: flex; justify-content: space-between; font-size: 12.5px; color: #8A7F70;
+  }
+</style>
+</head>
+<body>
+  <header class="board-header">
+    <div>
+      <div class="eyebrow">Flow Engine &middot; Design Lab &middot; Board 08 of 08</div>
+      <h1>Dark <em>Flow</em> Mode Canvases</h1>
+      <p class="subtitle">
+        Four zero-grain, mathematically smooth 1600&times;900 dark wallpapers &mdash; led by <strong>DM-1 Nocturne Champagne Silk</strong> (derived directly from your Day silk wave geometry) alongside true visual metaphors for the Flow State. All 4 ship live inside <strong>Flow Studio</strong> with pre-baked frosted dark WebPs (0.0% idle CPU, zero live blur).
+      </p>
+    </div>
+    <div class="meta-pill">4 Live Canvases &middot; Pre-Baked Dark Glass WebPs</div>
+  </header>
+
+  <section class="grid" style="margin-bottom:26px;">
+    <article class="dm-card"><div class="dm-stage"><img class="dm-bg" src="../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg" alt="NB-1"><div class="dm-scrim"></div><div class="dm-ui"><div class="dm-top"><span class="dm-code">NB-1 &middot; NANO BANANA &starf;</span><span class="dm-contrast">36 KB WebP</span></div><div class="dm-center"><div class="dm-glass"><div class="ey">COUTURE SATIN &middot; FLAGSHIP DARK</div><div class="tt">Time in <em>flow</em><i>.</i></div></div><div class="dm-dial"><span class="time">45:00</span><span class="lbl">IN FLOW</span></div></div><div class="dm-bottom"><span class="dm-cta">Start Sprint</span></div></div></div><div class="dm-meta-row"><div><h2>NB-1 &middot; Nocturne Champagne Silk (Nano Banana)</h2><p>Real sculptural champagne-gold satin folding gracefully across velvet obsidian — leaves the upper-left calm matte pocket wide open for <strong>F2 Studio Split</strong>.</p></div></div></article>
+    <article class="dm-card"><div class="dm-stage"><img class="dm-bg" src="../assets/backgrounds/bg_nb_dark_laminar_ink.jpg" alt="NB-2"><div class="dm-scrim"></div><div class="dm-ui"><div class="dm-top"><span class="dm-code">NB-2 &middot; NANO BANANA &starf;</span><span class="dm-contrast">39 KB WebP</span></div><div class="dm-center"><div class="dm-glass"><div class="ey">LIQUID OBSIDIAN FLOW</div><div class="tt">Zero <em>turbulence</em><i>.</i></div></div><div class="dm-dial"><span class="time">90:00</span><span class="lbl">ULTRADIAN</span></div></div><div class="dm-bottom"><span class="dm-cta">Start Sprint</span></div></div></div><div class="dm-meta-row"><div><h2>NB-2 &middot; Sumi-e Laminar Flow (Nano Banana)</h2><p>Painterly liquid silver-indigo and pale-gold currents gliding around an open serene center.</p></div></div></article>
+    <article class="dm-card"><div class="dm-stage"><img class="dm-bg" src="../assets/backgrounds/bg_nb_dark_kintsugi_obsidian.jpg" alt="NB-3"><div class="dm-scrim"></div><div class="dm-ui"><div class="dm-top"><span class="dm-code">NB-3 &middot; NANO BANANA &starf;</span><span class="dm-contrast">29 KB WebP</span></div><div class="dm-center"><div class="dm-glass"><div class="ey">GOLD-LEAF URUSHI</div><div class="tt">Mended in <em>gold</em><i>.</i></div></div><div class="dm-dial"><span class="time">52:00</span><span class="lbl">52 / 17</span></div></div><div class="dm-bottom"><span class="dm-cta">Start Sprint</span></div></div></div><div class="dm-meta-row"><div><h2>NB-3 &middot; Kintsugi Lacquer Sanctuary (Nano Banana)</h2><p>Hammered molten gold-leaf river over deep charcoal porcelain — honoring focus recovery with beauty.</p></div></div></article>
+    <article class="dm-card"><div class="dm-stage"><img class="dm-bg" src="../assets/backgrounds/bg_nb_dark_observatory_dusk.jpg" alt="NB-4"><div class="dm-scrim"></div><div class="dm-ui"><div class="dm-top"><span class="dm-code">NB-4 &middot; NANO BANANA &starf;</span><span class="dm-contrast">16 KB WebP</span></div><div class="dm-center"><div class="dm-glass"><div class="ey">ARCHITECTURAL STILLNESS</div><div class="tt">Quiet <em>dusk</em><i>.</i></div></div><div class="dm-dial"><span class="time">25:00</span><span class="lbl">POMODORO</span></div></div><div class="dm-bottom"><span class="dm-cta">Start Sprint</span></div></div></div><div class="dm-meta-row"><div><h2>NB-4 &middot; Quiet Observatory Dusk (Nano Banana)</h2><p>Pure slate-indigo calm washed by one warm amber sunbeam — lowest visual noise in the entire suite.</p></div></div></article>
+  </section>
+  <h2 style="font-family:Georgia,serif;font-size:24px;font-weight:400;margin:0 0 18px;color:#D6B26E;">Procedural Classics Kept for Comparison (DM-1..DM-4)</h2>
+  <section class="grid">
+    <!-- DM-1 -->
+    <article class="dm-card">
+      <div class="dm-stage">
+        <img class="dm-bg" src="../assets/backgrounds/bg_dark_nocturne_silk.jpg" alt="DM-1 Nocturne Champagne Silk">
+        <div class="dm-scrim"></div>
+        <div class="dm-ui">
+          <div class="dm-top"><span class="dm-code">DM-1 &middot; DEFAULT DARK</span><span class="dm-contrast">Contrast 15.8:1 &middot; AAA</span></div>
+          <div class="dm-center">
+            <div class="dm-glass"><div class="ey">ACTIVE FOCUS &middot; CHAMPAGNE NOCTURNE</div><div class="tt">Time in <em>flow</em><i>.</i></div></div>
+            <div class="dm-dial"><span class="time">45:00</span><span class="lbl">IN FLOW</span></div>
+          </div>
+          <div class="dm-bottom"><span class="dm-cta">Start Sprint</span><img src="../assets/mascots/m5_e21_archmage.png" style="width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,0.5));" alt=""></div>
+        </div>
+      </div>
+      <div class="dm-meta-row">
+        <div>
+          <h2>Nocturne Champagne Silk</h2>
+          <p><strong>100% geometric sibling of your Day canvas:</strong> maps the exact sweeping champagne silk ribbons into molten gold filaments gliding across deep matte obsidian-espresso. Instant brand recognition after sunset.</p>
+        </div>
+        <div class="swatches"><span class="sw" style="background:#0D0C0B"></span><span class="sw" style="background:#846032"></span><span class="sw" style="background:#E0BE78"></span><span class="sw" style="background:#EC633E"></span></div>
+      </div>
+    </article>
+
+    <!-- DM-2 -->
+    <article class="dm-card">
+      <div class="dm-stage">
+        <img class="dm-bg" src="../assets/backgrounds/bg_dark_laminar_flow.jpg" alt="DM-2 Laminar Flow Streamlines">
+        <div class="dm-scrim"></div>
+        <div class="dm-ui">
+          <div class="dm-top"><span class="dm-code">DM-2 &middot; PHYSICS METAPHOR</span><span class="dm-contrast">Contrast 16.4:1 &middot; AAA</span></div>
+          <div class="dm-center">
+            <div class="dm-glass"><div class="ey">POTENTIAL FLUID STREAMLINES</div><div class="tt">Zero <em>turbulence</em><i>.</i></div></div>
+            <div class="dm-dial"><span class="time">90:00</span><span class="lbl">ULTRADIAN</span></div>
+          </div>
+          <div class="dm-bottom"><span class="dm-cta">Start Sprint</span><img src="../assets/mascots/m5_e22_cyber_alchemist.png" style="width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,0.5));" alt=""></div>
+        </div>
+      </div>
+      <div class="dm-meta-row">
+        <div>
+          <h2>Laminar Flow Streamlines</h2>
+          <p><strong>Literal physics of the Flow State:</strong> exact potential-flow streamlines (zero turbulence, zero friction) parting smoothly around a calm center. Pairs naturally with 40 Hz Binaural Beats and deep coding blocks.</p>
+        </div>
+        <div class="swatches"><span class="sw" style="background:#0B0E14"></span><span class="sw" style="background:#4B5A70"></span><span class="sw" style="background:#DCB26C"></span><span class="sw" style="background:#57B58A"></span></div>
+      </div>
+    </article>
+
+    <!-- DM-3 -->
+    <article class="dm-card">
+      <div class="dm-stage">
+        <img class="dm-bg" src="../assets/backgrounds/bg_dark_kintsugi_void.jpg" alt="DM-3 Kintsugi Quiet Void">
+        <div class="dm-scrim"></div>
+        <div class="dm-ui">
+          <div class="dm-top"><span class="dm-code">DM-3 &middot; URUSHI &amp; GOLD</span><span class="dm-contrast">Contrast 16.1:1 &middot; AAA</span></div>
+          <div class="dm-center">
+            <div class="dm-glass"><div class="ey">KINTSUGI RESILIENCE</div><div class="tt">Mended in <em>gold</em><i>.</i></div></div>
+            <div class="dm-dial"><span class="time">52:00</span><span class="lbl">52 / 17</span></div>
+          </div>
+          <div class="dm-bottom"><span class="dm-cta">Start Sprint</span><img src="../assets/mascots/m5_e23_watch_architect.png" style="width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,0.5));" alt=""></div>
+        </div>
+      </div>
+      <div class="dm-meta-row">
+        <div>
+          <h2>Kintsugi Quiet Void</h2>
+          <p><strong>Honor interruptions instead of fearing them:</strong> deep matte Japanese charcoal lacquer traversed by a delicate glowing gold-leaf seam. Symbolizes returning gently back into focus after every leak or pause.</p>
+        </div>
+        <div class="swatches"><span class="sw" style="background:#100F11"></span><span class="sw" style="background:#2A2624"></span><span class="sw" style="background:#EECA76"></span><span class="sw" style="background:#EC633E"></span></div>
+      </div>
+    </article>
+
+    <!-- DM-4 -->
+    <article class="dm-card">
+      <div class="dm-stage">
+        <img class="dm-bg" src="../assets/backgrounds/bg_dark_zen_sand.jpg" alt="DM-4 Nocturnal Zen Sand">
+        <div class="dm-scrim"></div>
+        <div class="dm-ui">
+          <div class="dm-top"><span class="dm-code">DM-4 &middot; KARESANSUI</span><span class="dm-contrast">Contrast 15.2:1 &middot; AAA</span></div>
+          <div class="dm-center">
+            <div class="dm-glass"><div class="ey">STILL DRY GARDEN</div><div class="tt">Quiet the <em>ripples</em><i>.</i></div></div>
+            <div class="dm-dial"><span class="time">25:00</span><span class="lbl">POMODORO</span></div>
+          </div>
+          <div class="dm-bottom"><span class="dm-cta">Start Sprint</span><img src="../assets/mascots/m5_e14_warm_forgiveness.png" style="width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,0.5));" alt=""></div>
+        </div>
+      </div>
+      <div class="dm-meta-row">
+        <div>
+          <h2>Nocturnal Karesansui Zen Sand</h2>
+          <p><strong>Meditative stillness for late-night writing:</strong> moonlit concentric dry-garden ripples softly lit from upper-left with warm bronze crest highlights &mdash; virtually zero visual noise to soothe tired eyes.</p>
+        </div>
+        <div class="swatches"><span class="sw" style="background:#141618"></span><span class="sw" style="background:#3E3830"></span><span class="sw" style="background:#9A7A4A"></span><span class="sw" style="background:#F2ECE0"></span></div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="board-footer">
+    <span>Flow Engine Design Lab &middot; Procedurally synthesized zero-grain 1600&times;900 dark wallpapers</span>
+    <span>Live inside flow-engine-tauri &rarr; click the Moon/Sun icon or Flow Studio in the top bar!</span>
+  </footer>
+</body>
+</html>

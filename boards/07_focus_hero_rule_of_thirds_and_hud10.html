@@ -361,7 +361,10 @@
         Realigns the Focus hero dial to true <strong>Rule-of-Thirds</strong> composition on your signature <strong>Warm Champagne Silk</strong> canvas, replaces crowded buttons with a single morphing CTA, introduces personalized <strong>M5 Toggle-Squash</strong> physics, elevates the liquid-glass Mini-HUD to 10/10, and previews the <strong>264-line 100% offline</strong> truth-gated companion engine.
       </p>
     </div>
-    <button type="button" class="pill-action" id="thirdsToggleBtn" onclick="toggleThirds()">Show 3&times;3 Rule-of-Thirds Grid</button>
+    <div style="display:flex;gap:10px;align-items:center;flex-shrink:0;">
+      <button type="button" class="pill-action" id="darkModeBtn" onclick="toggleHeroDark()">Preview Dark Nocturne</button>
+      <button type="button" class="pill-action" id="thirdsToggleBtn" onclick="toggleThirds()">Show Math Overlays</button>
+    </div>
   </header>
 
   <!-- SECTION A: Focus Hero Rule-of-Thirds Compositions -->
@@ -462,6 +465,178 @@
     </article>
   </section>
 
+  <!-- SECTION A2: 6 Researched Mathematical Compositions (F4-F9) -->
+  <div class="section-head" style="margin-top:26px;">
+    <h2>Section A2 &mdash; 6 Researched Compositions: Fibonacci, Dynamic Symmetry, Swiss Braun, Ma &amp; Z-Funnel (F4&ndash;F9)</h2>
+    <div class="meta">Toggle &ldquo;Show Math Overlays&rdquo; &amp; &ldquo;Preview Dark Nocturne&rdquo; Above</div>
+  </div>
+
+  <style>
+    .hero-grid.dark-preview .hero-frame {
+      background: #0D0C0B url("../assets/backgrounds/bg_dark_nocturne_silk.jpg") center / cover no-repeat !important;
+    }
+    .hero-grid.dark-preview .hero-frame::before {
+      background: linear-gradient(180deg, rgba(10,9,8,0.34), rgba(10,9,8,0.10) 50%, rgba(10,9,8,0.38)) !important;
+    }
+    .hero-grid.dark-preview .mock-h1,
+    .hero-grid.dark-preview .mock-topbar,
+    .hero-grid.dark-preview .mock-bar { color: #F2ECE0 !important; }
+    .hero-grid.dark-preview .mock-bar {
+      background: rgba(24,22,19,0.78) !important; border-color: rgba(214,184,130,0.32) !important;
+    }
+    .hero-grid.dark-preview .mock-dial {
+      background: radial-gradient(circle at 35% 30%, #24211D, #12110F 78%) !important;
+      border-color: rgba(214,184,130,0.42) !important;
+    }
+    .hero-grid.dark-preview .mock-dial .t { color: #F6F0E4 !important; }
+    .hero-grid.dark-preview .mock-cta { background: #F2ECE0 !important; color: #141210 !important; }
+    .hero-grid.dark-preview .mock-sq-pill {
+      background: rgba(24,22,19,0.82) !important; border-color: rgba(214,184,130,0.28) !important; color: #F2ECE0 !important;
+    }
+    .hero-grid.dark-preview .mock-tabs span { background: rgba(20,18,16,0.72) !important; color: #B8AC99 !important; }
+    .hero-grid.dark-preview .mock-tabs span.on { background: #26221E !important; color: #F2ECE0 !important; }
+    .math-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; opacity: 0; transition: opacity 220ms ease; }
+    .show-thirds .math-svg { opacity: 1; }
+    .hero-grid.dark-preview .math-svg g { stroke: rgba(232,201,155,0.68) !important; }
+    /* Upgraded 10/10 5-droplet Liquid Venom on Board 07 */
+    .goo-wrap .goo-drop.d3 { width: 18px; height: 18px; left: 106px; }
+    .goo-wrap .goo-drop.d4 { width: 15px; height: 15px; left: 108px; }
+    .goo-wrap.active .goo-drop.d3 { transform: translate(-74px, 13px) scale(0.85); background: #E04F2E; transition-delay: 75ms; }
+    .goo-wrap.active .goo-drop.d4 { transform: translate(76px, -12px) scale(0.82); background: #F26440; transition-delay: 55ms; }
+  </style>
+
+  <section class="hero-grid" id="heroGrid2">
+    <!-- F4: Fibonacci Golden Spiral -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <svg class="math-svg" viewBox="0 0 1600 1000" preserveAspectRatio="none"><g fill="none" stroke="rgba(224,79,46,0.58)" stroke-width="2.4"><rect x="0" y="6" width="1600" height="988" stroke-opacity="0.4"/><path d="M 988 6 L 988 994 M 988 618 L 1600 618 M 1224 618 L 1224 994 M 988 758 L 1224 758" stroke-opacity="0.45"/><path d="M 0 994 A 988 988 0 0 1 988 6 A 612 612 0 0 1 1600 618 A 376 376 0 0 1 1224 994 A 236 236 0 0 1 988 758 A 140 140 0 0 1 1128 618" stroke-width="4"/><circle cx="1158" cy="721" r="14" fill="#E04F2E"/></g></svg>
+        <div class="mock-content" style="display:grid;grid-template-columns:1.58fr 1fr;gap:14px;align-items:center;">
+          <div style="display:flex;justify-content:center;align-items:center;"><div class="mock-dial" style="width:154px;height:154px;"><span class="t" style="font-size:32px;">45:00</span><span class="s">golden square</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="mock-h1" style="font-size:24px;">Time in<br><em>flow</em><i>.</i></div>
+            <div style="display:flex;gap:4px;"><span class="mock-sq-pill">25m</span><span class="mock-sq-pill" style="background:#1E1815;color:#FBF8F2;">45m</span><span class="mock-sq-pill">90m</span></div>
+            <div class="mock-bar"><span class="mock-diamond"></span><span>Chapter 4</span></div>
+            <div><span class="mock-cta">Start Sprint</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F4 &middot; Fibonacci Golden Spiral (&phi; = 1.618)</div>
+        <h3>Dial-Left Tondo &middot; Spiral-Eye Ignition</h3>
+        <p>Logarithmic curvature mirrors foveal comfort — monumental dial commands the 1:1 Golden Square while reading gravity pulls smoothly into the CTA on the spiral eye.</p>
+      </div>
+    </article>
+
+    <!-- F5: Dynamic Symmetry Baroque Diagonal -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <svg class="math-svg" viewBox="0 0 1600 1000" preserveAspectRatio="none"><g fill="none" stroke="rgba(224,79,46,0.58)" stroke-width="2.2"><line x1="0" y1="1000" x2="1600" y2="0" stroke-width="3.6"/><line x1="0" y1="0" x2="1600" y2="1000" stroke-opacity="0.38"/><line x1="0" y1="0" x2="625" y2="1000" stroke-opacity="0.45"/><line x1="975" y1="0" x2="1600" y2="1000" stroke-opacity="0.45"/><circle cx="449" cy="719" r="13" fill="#E04F2E"/><circle cx="1151" cy="281" r="13" fill="#E04F2E"/><circle cx="1151" cy="719" r="13" fill="#E04F2E"/></g></svg>
+        <div class="mock-content" style="display:grid;grid-template-columns:1fr 1fr;height:100%;">
+          <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding-bottom:14px;">
+            <div style="display:flex;gap:4px;"><span class="mock-sq-pill">25m</span><span class="mock-sq-pill">45m</span><span class="mock-sq-pill">90m</span></div>
+            <div class="mock-h1" style="font-size:28px;">Time in <em>flow</em><i>.</i></div>
+            <div class="mock-bar"><span class="mock-diamond"></span><span>Architecture Memo</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;">
+            <div class="mock-dial" style="width:136px;height:136px;"><span class="t" style="font-size:28px;">45:00</span><span class="s">baroque eye</span></div>
+            <span class="mock-cta">Start Sprint</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F5 &middot; Dynamic Symmetry Baroque Diagonal</div>
+        <h3>Watchmaking Ascent (BL &rarr; TR)</h3>
+        <p>Pure empty silk in the upper-left creates instant gallery poise. Bottom-left serif intent ascends diagonally into the hovering timepiece with CTA plumb-aligned below.</p>
+      </div>
+    </article>
+
+    <!-- F6: Horizon-Weighted Rule of Thirds -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <svg class="math-svg" viewBox="0 0 1600 1000" preserveAspectRatio="none"><g fill="none" stroke="rgba(224,79,46,0.58)" stroke-width="2.2"><line x1="533" y1="0" x2="533" y2="1000" stroke-dasharray="10 10" stroke-opacity="0.5"/><line x1="1067" y1="0" x2="1067" y2="1000" stroke-dasharray="10 10" stroke-opacity="0.5"/><line x1="0" y1="667" x2="1600" y2="667" stroke-width="4"/><rect x="0" y="667" width="1600" height="333" fill="rgba(224,79,46,0.08)" stroke="none"/></g></svg>
+        <div class="mock-content" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 18px;">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;"><div class="mock-dial" style="width:142px;height:142px;"><span class="t" style="font-size:28px;">45:00</span><span class="s">sky sanctuary</span></div></div>
+          <div style="border-top:1px solid rgba(182,166,140,0.55);padding-top:10px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;align-items:center;">
+            <div class="mock-h1" style="font-size:16px;">Time in <em>flow</em><i>.</i></div>
+            <div style="display:flex;flex-direction:column;gap:5px;align-items:center;"><div class="mock-bar" style="width:100%;margin:0;height:20px;"><span class="mock-diamond"></span><span>Focus</span></div><span class="mock-cta" style="padding:5px 16px;">Start</span></div>
+            <div style="display:flex;justify-content:flex-end;gap:4px;"><span class="mock-sq-pill">HUD <i class="mock-sq-dot"></i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F6 &middot; Horizon-Weighted Rule of Thirds</div>
+        <h3>Open Sky Dial &middot; Lower-Third Console</h3>
+        <p>Treats the upper 2/3 as pure parasympathetic horizon exclusively for the dial; every control sits physically below desk-level along the 66.7% datum line.</p>
+      </div>
+    </article>
+
+    <!-- F7: Swiss 12x8 Dieter Rams Instrument -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <svg class="math-svg" viewBox="0 0 1600 1000" preserveAspectRatio="none"><g fill="none" stroke="rgba(224,79,46,0.52)" stroke-width="2"><rect x="64" y="48" width="1472" height="904"/><line x1="64" y1="155" x2="1536" y2="155" stroke-width="3"/><line x1="552" y1="155" x2="552" y2="952" stroke-width="3"/><line x1="1296" y1="155" x2="1296" y2="952" stroke-width="3"/></g></svg>
+        <div class="mock-content" style="display:grid;grid-template-columns:1.1fr 1.6fr 0.65fr;gap:10px;align-items:center;padding-top:26px;">
+          <div style="display:flex;flex-direction:column;gap:8px;border-right:1px solid rgba(180,164,140,0.4);padding-right:10px;height:82%;">
+            <div style="font-size:7px;letter-spacing:0.16em;color:var(--ink-soft);">01 · CHRONOMETER</div>
+            <div class="mock-h1" style="font-size:20px;">Time in <em>flow</em><i>.</i></div>
+            <div class="mock-bar"><span class="mock-diamond"></span><span>Task</span></div>
+            <span class="mock-cta" style="width:100%;margin-top:auto;">Start Sprint</span>
+          </div>
+          <div style="display:flex;justify-content:center;align-items:center;"><div class="mock-dial" style="width:154px;height:154px;"><span class="t" style="font-size:32px;">45:00</span><span class="s">braun chamber</span></div></div>
+          <div style="display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(180,164,140,0.4);padding-left:8px;height:82%;justify-content:center;">
+            <span class="mock-sq-pill" style="justify-content:space-between;">HUD <i class="mock-sq-dot"></i></span>
+            <span class="mock-sq-pill" style="justify-content:space-between;">SHD <i class="mock-sq-dot"></i></span>
+            <span class="mock-sq-pill" style="justify-content:space-between;">LOP <i class="mock-sq-dot"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F7 &middot; Swiss 12&times;8 Grid / Dieter Rams (4:6:2)</div>
+        <h3>Physical Braun Horology Instrument</h3>
+        <p>Three crisp orthogonal bays eliminate micro-jitter anxiety — largest dial in the suite (50% canvas height) paired with a dedicated right-hand M5 tactile switchbank.</p>
+      </div>
+    </article>
+
+    <!-- F8: Japanese Ma & Golden Triangle -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <svg class="math-svg" viewBox="0 0 1600 1000" preserveAspectRatio="none"><g fill="none" stroke="rgba(224,79,46,0.58)" stroke-width="2.2"><line x1="0" y1="0" x2="1600" y2="1000" stroke-width="3"/><line x1="0" y1="1000" x2="449" y2="281" stroke-opacity="0.45"/><line x1="1600" y1="0" x2="1151" y2="719" stroke-opacity="0.45"/><rect x="84" y="220" width="720" height="540" rx="24" stroke-dasharray="12 10" stroke-opacity="0.5"/><circle cx="1151" cy="719" r="13" fill="#E04F2E"/></g></svg>
+        <div class="mock-content" style="display:grid;grid-template-columns:1.2fr 0.8fr;height:100%;">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;padding:12px 0;">
+            <div class="mock-h1" style="font-size:16px;opacity:0.86;">Time in <em>flow</em><i>.</i></div>
+            <div class="mock-bar" style="width:88%;border-radius:0;border:none;border-bottom:1px solid rgba(182,166,140,0.7);background:transparent;"><span class="mock-diamond"></span><span>Quiet Focus</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
+            <span style="font-size:8px;letter-spacing:0.2em;color:var(--ink-soft);">25 · 45 · 90</span>
+            <div class="mock-dial" style="width:132px;height:132px;"><span class="t" style="font-size:26px;">45:00</span><span class="s">tokonoma</span></div>
+            <span class="mock-cta">Start Sprint</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F8 &middot; Japanese Ma (間) &amp; Golden Triangle</div>
+        <h3>Active Emptiness Sanctuary (&gt;55% Silk)</h3>
+        <p>Refuses to clutter the left-center field so silk ripples soothe tired eyes between writing strokes — vertical right scroll keeps launch inside 4&deg; of eye movement.</p>
+      </div>
+    </article>
+
+    <!-- F9: Gutenberg & Z-Pattern Funnel -->
+    <article class="hero-card">
+      <div class="hero-frame">
+        <svg class="math-svg" viewBox="0 0 1600 1000" preserveAspectRatio="none"><g fill="none" stroke="rgba(224,79,46,0.62)" stroke-width="3"><line x1="800" y1="0" x2="800" y2="1000" stroke-opacity="0.32"/><line x1="0" y1="500" x2="1600" y2="500" stroke-opacity="0.32"/><polyline points="140,190 1460,190 140,860 1440,860" stroke-width="4.5"/><circle cx="140" cy="190" r="14" fill="#E04F2E"/><circle cx="1460" cy="190" r="14" fill="#E04F2E"/><circle cx="140" cy="860" r="14" fill="#E04F2E"/><circle cx="1440" cy="860" r="14" fill="#E04F2E"/></g></svg>
+        <div class="mock-content" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><div class="mock-h1" style="font-size:19px;">Time in <em>flow</em><i>.</i></div><div style="display:flex;gap:4px;"><span class="mock-sq-pill">25m</span><span class="mock-sq-pill" style="background:#1E1815;color:#FBF8F2;">45m</span><span class="mock-sq-pill">90m</span></div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div class="mock-bar" style="width:76%;margin:0;height:20px;"><span class="mock-diamond"></span><span>Z-3 Focus Target</span></div><div class="mock-dial" style="width:116px;height:116px;"><span class="t" style="font-size:24px;">45:00</span><span class="s">funnel</span></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="mock-sq-pill"><i class="mock-sq-dot"></i> Toggles (BL)</span><span class="mock-cta">Start Sprint</span></div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="code">F9 &middot; Gutenberg &amp; Z-Pattern Reading Funnel</div>
+        <h3>Zero-Backtrack Executive Scan Path</h3>
+        <p>Follows natural Western reading gravity: Title (TL) &rarr; Duration (TR) &rarr; Objective &amp; Dial (center diagonal) &rarr; Toggles (weak BL) &rarr; Primary CTA (terminal BR).</p>
+      </div>
+    </article>
+  </section>
+
   <!-- SECTION B: Interactive Morph CTAs & Personalized Toggle Squash -->
   <div class="section-head">
     <h2>Section B &mdash; Interactive Control Playground (Click &amp; Hold Live!)</h2>
@@ -481,10 +656,12 @@
               <div class="goo-core"></div>
               <div class="goo-drop l"></div>
               <div class="goo-drop r"></div>
+              <div class="goo-drop d3"></div>
+              <div class="goo-drop d4"></div>
             </div>
             <div class="goo-label-layer" id="gooLabel">Start Sprint</div>
           </div>
-          <span class="slot-note">Click to trigger SVG gooey ferrofluid split &amp; morph (zero JS loop at rest).</span>
+          <span class="slot-note">Upgraded 10/10: 5-droplet viscoelastic ferrofluid split &amp; coalescence!</span>
         </div>
 
         <!-- CTA-2 -->
@@ -648,14 +825,24 @@
 
   <script src="../assets/companion_bank.js"></script>
   <script>
-    // Rule-of-Thirds Overlay
+    // Math Overlays + Dark Preview
     let thirdsOn = false;
     function toggleThirds() {
       thirdsOn = !thirdsOn;
       document.getElementById('heroGrid').classList.toggle('show-thirds', thirdsOn);
+      document.getElementById('heroGrid2').classList.toggle('show-thirds', thirdsOn);
       const btn = document.getElementById('thirdsToggleBtn');
       btn.classList.toggle('active', thirdsOn);
-      btn.textContent = thirdsOn ? 'Hide 3×3 Rule-of-Thirds Grid' : 'Show 3×3 Rule-of-Thirds Grid';
+      btn.textContent = thirdsOn ? 'Hide Math Overlays' : 'Show Math Overlays';
+    }
+    let heroDark = false;
+    function toggleHeroDark() {
+      heroDark = !heroDark;
+      document.getElementById('heroGrid').classList.toggle('dark-preview', heroDark);
+      document.getElementById('heroGrid2').classList.toggle('dark-preview', heroDark);
+      const btn = document.getElementById('darkModeBtn');
+      btn.classList.toggle('active', heroDark);
+      btn.textContent = heroDark ? 'Preview Day Silk' : 'Preview Dark Nocturne';
     }
 
     // CTA-1 Liquid Venom Morph
