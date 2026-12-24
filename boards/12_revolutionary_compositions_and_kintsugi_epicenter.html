@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" data-bg="nb3" data-mode="standby">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>12 · Revolutionary Compositions &amp; Kintsugi Epicenter (R1–R6)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --page-bg: #0B0A09;
+    --page-surface: #141210;
+    --page-ink: #F2ECE0;
+    --page-muted: #B6AA97;
+    --page-border: rgba(214, 184, 130, 0.22);
+    --bg-img: url("../assets/backgrounds/bg_nb_dark_kintsugi_obsidian.jpg");
+    --s-ink: #F4EEE2;
+    --s-muted: #B8AC99;
+    --s-faint: #7E7466;
+    --s-hair: rgba(214, 184, 130, 0.28);
+    --s-glass: rgba(18, 16, 14, 0.86);
+    --s-slab: rgba(14, 12, 11, 0.94);
+    --s-dial-a: #24201C;
+    --s-dial-b: #100E0C;
+    --s-dial-border: rgba(226, 192, 120, 0.62);
+    --s-dial-glow: 0 0 42px rgba(223, 180, 96, 0.24), 0 18px 40px rgba(0, 0, 0, 0.65);
+    --s-accent: #EC633E;
+    --s-gold: #DFB460;
+    --s-sage: #57B58A;
+    --s-cta-bg: #F2ECE0;
+    --s-cta-fg: #141210;
+    --s-pill-bg: rgba(20, 18, 16, 0.90);
+    --s-scrim: linear-gradient(180deg, rgba(10,9,8,0.22), rgba(10,9,8,0.03) 50%, rgba(10,9,8,0.28));
+    --serif: Georgia, "Book Antiqua", serif;
+    --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  [data-bg="day"] {
+    --page-bg: #F3EFE7;
+    --page-surface: #FCFBF7;
+    --page-ink: #181512;
+    --page-muted: #6A6054;
+    --page-border: rgba(24, 21, 18, 0.14);
+    --bg-img: url("../assets/backgrounds/bg_champagne_silk.jpg");
+    --s-ink: #181512;
+    --s-muted: #5F5549;
+    --s-faint: #8F8476;
+    --s-hair: rgba(24, 21, 18, 0.16);
+    --s-glass: rgba(252, 248, 240, 0.88);
+    --s-slab: rgba(248, 244, 236, 0.94);
+    --s-dial-a: #FFFFFF;
+    --s-dial-b: #F2EBE0;
+    --s-dial-border: rgba(168, 150, 122, 0.64);
+    --s-dial-glow: 0 18px 36px rgba(42, 33, 24, 0.16), inset 0 1px 0 #FFFFFF;
+    --s-accent: #E04F2E;
+    --s-gold: #8A6F43;
+    --s-sage: #1F6F50;
+    --s-cta-bg: #181512;
+    --s-cta-fg: #FAF6EE;
+    --s-pill-bg: rgba(255, 253, 249, 0.92);
+    --s-scrim: linear-gradient(180deg, rgba(246,244,238,0.08), transparent 50%, rgba(246,244,238,0.12));
+  }
+  [data-bg="nb1"] { --bg-img: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg"); }
+  [data-bg="nb2"] { --bg-img: url("../assets/backgrounds/bg_nb_dark_laminar_ink.jpg"); }
+  [data-bg="nb3"] { --bg-img: url("../assets/backgrounds/bg_nb_dark_kintsugi_obsidian.jpg"); }
+  [data-bg="nb4"] { --bg-img: url("../assets/backgrounds/bg_nb_dark_observatory_dusk.jpg"); }
+
+  html, body {
+    background: var(--page-bg); color: var(--page-ink); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 12px 32px; background: var(--page-surface);
+    border-bottom: 1px solid var(--page-border);
+  }
+  .tb-brand { display: flex; align-items: center; gap: 10px; }
+  .tb-badge {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--s-accent); padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--s-accent); background: rgba(224,79,46,0.10);
+  }
+  .tb-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .tb-btn {
+    height: 30px; padding: 0 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    border: 1px solid var(--page-border); background: transparent; color: var(--page-muted);
+    cursor: pointer; transition: all 140ms ease; white-space: nowrap;
+  }
+  .tb-btn:hover { color: var(--page-ink); border-color: var(--s-gold); }
+  .tb-btn.active { background: var(--s-cta-bg); color: var(--s-cta-fg); border-color: var(--s-cta-bg); }
+  .tb-btn.warn.active { background: var(--s-accent); color: #FFF; border-color: var(--s-accent); }
+
+  .wrap { max-width: 1580px; margin: 0 auto; padding: 34px 32px 64px; }
+  .hero-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--page-border); }
+  .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--s-accent); margin-bottom: 6px; }
+  h1 { font-family: var(--serif); font-size: 40px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.06; }
+  h1 em { font-style: italic; color: var(--s-gold); }
+  .sub { margin-top: 8px; font-size: 14px; color: var(--page-muted); max-width: 780px; line-height: 1.5; }
+  .shortlist-chip {
+    font-size: 11.5px; font-weight: 700; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--page-border); background: var(--page-surface); color: var(--s-gold);
+    white-space: nowrap;
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .concept-card {
+    background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 22px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .concept-card.featured { grid-column: 1 / -1; border-color: rgba(223, 180, 96, 0.50); box-shadow: 0 22px 54px rgba(0,0,0,0.42); }
+  .concept-top {
+    padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 1px solid var(--page-border);
+  }
+  .c-code { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--s-accent); text-transform: uppercase; }
+  .c-best { font-size: 10px; font-weight: 700; color: var(--s-gold); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--s-hair); }
+  .pick-btn {
+    height: 26px; padding: 0 11px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    border: 1px solid var(--page-border); background: transparent; color: var(--page-muted); cursor: pointer;
+  }
+  .pick-btn.picked { background: var(--s-accent); color: #FFF; border-color: var(--s-accent); }
+
+  /* Stage canvas */
+  .stage {
+    position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden;
+    background-image: var(--bg-img); background-size: cover; background-position: center;
+    color: var(--s-ink);
+  }
+  .stage.force-kintsugi { background-image: url("../assets/backgrounds/bg_nb_dark_kintsugi_obsidian.jpg"); }
+  .stage::after {
+    content: ""; position: absolute; inset: 0; background: var(--s-scrim); pointer-events: none; z-index: 1;
+  }
+  .stage-inner { position: relative; z-index: 2; width: 100%; height: 100%; }
+
+  /* Shared mock UI atoms */
+  .m-nav {
+    position: absolute; top: 14px; left: 22px; right: 22px;
+    display: flex; align-items: center; justify-content: space-between; z-index: 5; pointer-events: none;
+  }
+  .m-brand { display: flex; align-items: center; gap: 6px; font-family: var(--serif); font-size: 13px; font-weight: 700; }
+  .m-tabs {
+    display: flex; border: 1px solid var(--s-accent); border-radius: 6px; overflow: hidden;
+    background: var(--s-pill-bg); font-size: 9.5px; font-weight: 700;
+  }
+  .m-tabs span { padding: 4px 12px; color: var(--s-muted); }
+  .m-tabs span.on { background: var(--s-cta-bg); color: var(--s-cta-fg); }
+  .m-av {
+    width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--s-hair);
+    background: var(--s-pill-bg); display: grid; place-items: center;
+  }
+
+  .m-title { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; color: var(--s-ink); }
+  .m-title em { font-style: italic; }
+  .m-title .dot { color: var(--s-accent); }
+  .m-obj {
+    display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px;
+    border-radius: 10px; background: var(--s-glass); border: 1px solid var(--s-hair);
+    font-family: var(--serif); font-size: 12.5px; color: var(--s-ink);
+  }
+  .m-obj .tag { font-family: var(--sans); font-size: 7.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--s-gold); white-space: nowrap; }
+  .m-obj .dia { width: 6px; height: 6px; background: var(--s-accent); transform: rotate(45deg); flex-shrink: 0; }
+  .m-presets { display: flex; gap: 5px; flex-wrap: wrap; }
+  .m-chip {
+    height: 23px; padding: 0 9px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
+    border: 1px solid var(--s-hair); background: var(--s-pill-bg); color: var(--s-ink);
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+  .m-chip.on { background: var(--s-cta-bg); color: var(--s-cta-fg); border-color: var(--s-cta-bg); }
+  .m-chip.sage { border-color: rgba(87,181,138,0.48); color: var(--s-sage); }
+  .m-chip.amber { border-color: rgba(214,178,110,0.52); color: var(--s-gold); }
+  .m-chip.sound-fixed { width: 112px; justify-content: center; overflow: hidden; text-overflow: ellipsis; }
+  .m-cta {
+    height: 33px; padding: 0 22px; border-radius: 999px; border: none; font-size: 10.5px; font-weight: 800;
+    background: var(--s-cta-bg); color: var(--s-cta-fg); display: inline-flex; align-items: center; justify-content: center;
+    white-space: nowrap; transition: all 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-mode="running"] .m-cta {
+    background: var(--s-pill-bg); color: var(--s-accent); border: 1.5px solid var(--s-accent);
+  }
+
+  /* Dial component */
+  .m-dial {
+    position: relative; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--s-dial-a), var(--s-dial-b) 78%);
+    border: 1.5px solid var(--s-dial-border);
+    box-shadow: var(--s-dial-glow);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), left 520ms cubic-bezier(0.22, 1, 0.36, 1), top 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .m-dial .ring-arc {
+    position: absolute; inset: -1.5px; border-radius: 50%; pointer-events: none;
+    border: 2.5px solid transparent; border-top-color: var(--s-accent); border-right-color: var(--s-accent);
+    opacity: 0; transition: opacity 360ms ease;
+  }
+  [data-mode="running"] .m-dial .ring-arc { opacity: 1; }
+  .m-dial .st {
+    font-size: 7.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px; background: rgba(214,178,110,0.14); color: var(--s-gold); margin-bottom: 4px;
+  }
+  [data-mode="running"] .m-dial .st { background: rgba(236,99,62,0.18); color: var(--s-accent); }
+  .m-dial .tm { font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.025em; line-height: 1; color: var(--s-ink); }
+  .m-dial .sub-l { font-size: 8px; color: var(--s-muted); margin-top: 4px; }
+  .m-mascot { position: absolute; object-fit: contain; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.42)); }
+
+  /* Nexus crosshair overlay (proof for R1 Kintsugi Epicenter) */
+  .nexus-cross {
+    position: absolute; left: 64.6%; top: 55.0%; width: 220px; height: 220px;
+    transform: translate(-50%, -50%); pointer-events: none; z-index: 8; opacity: 0; transition: opacity 200ms ease;
+  }
+  .show-nexus .nexus-cross { opacity: 1; }
+  .nexus-cross::before, .nexus-cross::after {
+    content: ""; position: absolute; background: rgba(255, 210, 96, 0.88);
+  }
+  .nexus-cross::before { left: 0; right: 0; top: 50%; height: 1px; }
+  .nexus-cross::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+  .nexus-lbl {
+    position: absolute; left: 50%; top: -18px; transform: translateX(-50%);
+    font-size: 9px; font-weight: 800; letter-spacing: 0.1em; color: #FFD978; white-space: nowrap;
+    background: rgba(0,0,0,0.72); padding: 2px 7px; border-radius: 999px;
+  }
+
+  /* ===== R1: KINTSUGI FRACTURE EPICENTER (64.6%, 55.0%) ===== */
+  .r1-dial {
+    position: absolute; left: 64.6%; top: 55.0%; width: 204px; height: 204px;
+    transform: translate(-50%, -50%); z-index: 4;
+    border: 2px solid rgba(238, 198, 110, 0.88);
+    box-shadow: 0 0 0 6px rgba(223, 180, 96, 0.12), 0 0 58px rgba(223, 180, 96, 0.34), 0 22px 46px rgba(0,0,0,0.72);
+  }
+  .r1-left {
+    position: absolute; left: 52px; top: 50%; transform: translateY(-48%); width: 36%;
+    display: flex; flex-direction: column; gap: 13px; z-index: 4;
+  }
+  .r1-footer {
+    position: absolute; left: 52px; bottom: 18px; display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; z-index: 4;
+  }
+  .r1-gold-pulse {
+    position: absolute; left: 64.6%; top: 55.0%; width: 248px; height: 248px; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(223,180,96,0.22) 0%, rgba(223,180,96,0.04) 55%, transparent 72%);
+    pointer-events: none; z-index: 3;
+  }
+
+  /* ===== R2: KYOTO VERTICAL SCROLL MONOLITH ===== */
+  .r2-spine {
+    position: absolute; left: 18px; top: 52px; bottom: 52px; width: 42px;
+    border-right: 1px solid var(--s-hair); display: flex; align-items: center; justify-content: center;
+  }
+  .r2-spine span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 8.5px; font-weight: 800; letter-spacing: 0.24em; color: var(--s-gold); text-transform: uppercase;
+  }
+  .r2-center {
+    position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .r2-right-rail {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
+  }
+  .r2-bottom {
+    position: absolute; left: 76px; right: 20px; bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  /* ===== R3: CELESTIAL ORBITAL ARC ===== */
+  .r3-arc {
+    position: absolute; left: 52%; top: 50%; width: 320px; height: 320px; border-radius: 50%;
+    transform: translate(-50%, -50%); border: 1px dashed var(--s-hair); pointer-events: none;
+  }
+  .r3-dial { position: absolute; left: 52%; top: 50%; width: 162px; height: 162px; transform: translate(-50%, -50%); }
+  .r3-sat { position: absolute; z-index: 4; }
+  .r3-head { position: absolute; left: 28px; top: 56px; max-width: 30%; }
+  .r3-bottom { position: absolute; left: 28px; bottom: 16px; right: 28px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* ===== R4: ARCHITECTURAL CUTAWAY DIPTYCH (38/62 SEAM STRADDLE) ===== */
+  .r4-slab {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 38%;
+    background: var(--s-slab); border-right: 1px solid var(--s-hair);
+    padding: 58px 46px 18px 26px; display: flex; flex-direction: column; justify-content: space-between; z-index: 3;
+  }
+  .r4-dial {
+    position: absolute; left: 38%; top: 50%; width: 176px; height: 176px;
+    transform: translate(-50%, -50%); z-index: 6;
+  }
+  .r4-caption {
+    position: absolute; right: 22px; bottom: 16px; z-index: 4; display: flex; gap: 6px;
+  }
+
+  /* ===== R5: SOVEREIGN KINETIC MONOLITH (Distinct Altar Standby -> Center Dial!) ===== */
+  .r5-altar {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 11px; text-align: center; padding: 0 22%; transition: opacity 420ms ease, transform 420ms ease;
+  }
+  [data-mode="running"] .r5-altar { opacity: 0; transform: scale(0.94); pointer-events: none; }
+  .r5-flow {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    opacity: 0; pointer-events: none; transform: scale(1.06); transition: opacity 460ms ease, transform 460ms ease;
+  }
+  [data-mode="running"] .r5-flow { opacity: 1; pointer-events: auto; transform: scale(1); }
+  .r5-mini-ring {
+    width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--s-gold);
+    display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--s-gold);
+    background: var(--s-pill-bg);
+  }
+  .r5-foot { position: absolute; left: 22px; right: 22px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+
+  /* ===== R6: SILK-CREST FLOATING HORIZON ===== */
+  .r6-bar {
+    position: absolute; left: 24px; right: 24px; top: 52px; height: 42px; padding: 0 14px;
+    border-radius: 12px; background: var(--s-glass); border: 1px solid var(--s-hair);
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; z-index: 5;
+  }
+  .r6-dial { position: absolute; left: 50%; top: 56%; width: 170px; height: 170px; transform: translate(-50%, -50%); }
+  .r6-dock {
+    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+    padding: 5px 8px; border-radius: 999px; background: var(--s-glass); border: 1px solid var(--s-hair);
+    display: flex; align-items: center; gap: 6px; z-index: 5; white-space: nowrap;
+  }
+
+  /* Meta card body */
+  .concept-body { padding: 16px 20px 18px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+  .concept-body h2 { font-family: var(--serif); font-size: 21px; font-weight: 400; margin-bottom: 4px; }
+  .concept-body h2 em { font-style: italic; }
+  .concept-body p { font-size: 12.5px; color: var(--page-muted); line-height: 1.48; }
+  .specs { border-left: 1px solid var(--page-border); padding-left: 14px; font-size: 11.5px; color: var(--page-muted); line-height: 1.55; }
+  .specs strong { color: var(--page-ink); }
+  .footer-note { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--page-border); display: flex; justify-content: space-between; font-size: 12px; color: var(--page-muted); }
+</style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="tb-brand">
+      <span class="tb-badge">Board 12 · Revolutionary</span>
+      <span style="font-family:var(--serif);font-size:17px;">6 Unconventional Compositions <em>(incl. Kintsugi Epicenter)</em></span>
+    </div>
+    <div class="tb-group" id="bgSwitch">
+      <button class="tb-btn active" data-bg="nb3">NB-3 Kintsugi ★</button>
+      <button class="tb-btn" data-bg="day">Day Silk</button>
+      <button class="tb-btn" data-bg="nb1">NB-1 Obsidian</button>
+      <button class="tb-btn" data-bg="nb2">NB-2 Laminar</button>
+      <button class="tb-btn" data-bg="nb4">NB-4 Observatory</button>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn" id="modeBtn">Standby → Run</button>
+      <button class="tb-btn" id="soundBtn">0 Sounds → 3 Active</button>
+      <button class="tb-btn warn" id="nexusBtn">Nexus Crosshair</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-head">
+      <div>
+        <div class="eyebrow">Radical Differentiation · Zero Clone Standby Layouts · 0.0% Idle CPU</div>
+        <h1>Unconventional <em>Focus</em> Architectures.</h1>
+        <p class="sub">
+          Unlike U1 &amp; U2 (which looked nearly identical in Standby), every single concept below owns a <strong>radically unmistakable silhouette from frame zero</strong> — led by <strong>R1 Kintsugi Fracture Epicenter</strong>, mathematically locked onto NB-3&rsquo;s exact gold river convergence (<code>64.6%, 55.0%</code>) so the molten gold radiates outward in both directions behind the chronometer.
+        </p>
+      </div>
+      <div class="shortlist-chip" id="shortlistReadout">Shortlist: none picked yet</div>
+    </section>
+
+    <section class="grid" id="grid">
+      <!-- R1: FEATURED KINTSUGI FRACTURE EPICENTER -->
+      <article class="concept-card featured">
+        <div class="concept-top">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="c-code">R1 · Signature Hero ★ User Request</span>
+            <span class="c-best">Tailored for NB-3 Kintsugi Gold (64.6%, 55.0%)</span>
+          </div>
+          <button class="pick-btn" data-pick="R1">★ Shortlist R1</button>
+        </div>
+        <div class="stage force-kintsugi" id="r1Stage">
+          <div class="stage-inner">
+            <div class="m-nav">
+              <div class="m-brand"><img src="../assets/mascots/m5_e51_galaxy_brain.png" width="18" height="18" alt=""> Flow</div>
+              <div class="m-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></div>
+              <div class="m-av"></div>
+            </div>
+
+            <div class="r1-gold-pulse"></div>
+            <div class="nexus-cross"><span class="nexus-lbl">NEXUS · 64.6%, 55.0%</span></div>
+
+            <!-- Left matte urushi editorial sanctuary -->
+            <div class="r1-left">
+              <div style="font-size:8.5px;font-weight:800;letter-spacing:0.2em;color:var(--s-gold);">◆ MENDED IN GOLD · ULTRADIAN</div>
+              <div class="m-title" style="font-size:40px;">Time in <em>flow</em><span class="dot">.</span></div>
+              <div class="m-presets">
+                <span class="m-chip">25m</span><span class="m-chip on">90m</span><span class="m-chip">5m</span><span class="m-chip">Custom</span>
+              </div>
+              <div class="m-obj" style="max-width:340px;"><span class="dia"></span><span class="tag">ACTIVE</span><span>Deep Synthesis &amp; Architecture</span></div>
+              <div><button class="m-cta" style="min-width:160px;">Start Sprint</button></div>
+            </div>
+
+            <!-- Chronometer locked onto exact Kintsugi gold nexus -->
+            <div class="m-dial r1-dial">
+              <div class="ring-arc"></div>
+              <span class="st" data-st>STANDBY</span>
+              <span class="tm" style="font-size:44px;">90:00</span>
+              <span class="sub-l" data-sub>gold radiates outward</span>
+              <img class="m-mascot" src="../assets/mascots/m5_e51_galaxy_brain.png" width="52" height="52" style="right:-18px;bottom:-12px;" alt="Galaxy Brain M5">
+            </div>
+
+            <div class="r1-footer">
+              <span class="m-chip">Auto-Loop</span>
+              <span class="m-chip sound-fixed" data-sound>Soundscape: Off</span>
+              <span class="m-chip sage">Shield: On · 0</span>
+              <span class="m-chip amber">Complete Day</span>
+              <span class="m-chip">Mini-HUD</span>
+            </div>
+          </div>
+        </div>
+        <div class="concept-body">
+          <div>
+            <h2>R1 · <em>Kintsugi Fracture</em> Epicenter</h2>
+            <p>The dial doesn&rsquo;t sit <em>near</em> the art — it becomes the <strong>literal energy origin</strong> of the 4K *urushi* gold river. Pixel-mapped via NumPy luminance clustering to <code>(64.6%, 55.0%)</code>, the dial&rsquo;s chamfered 24k halo sits dead-center on the gold accumulation so both molten branches erupt radially outward behind the bezel while every piece of UI rests quietly in the matte black left sanctuary.</p>
+          </div>
+          <div class="specs">
+            <div><strong>Dial Scale:</strong> 1.26&times; (302px live) · Nexus-pinned</div>
+            <div><strong>Control Parity:</strong> 100% · Grounded bottom-left strip</div>
+            <div><strong>3-Sound Safety:</strong> Fixed-width pill (0.0px shift)</div>
+            <div><strong>Why Unforgettable:</strong> Canvas &amp; hardware fuse into one sculpture.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- R2: KYOTO VERTICAL SCROLL MONOLITH -->
+      <article class="concept-card">
+        <div class="concept-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="c-code">R2 · Architectural Scroll</span>
+            <span class="c-best">Best: NB-3 · NB-4 · Day</span>
+          </div>
+          <button class="pick-btn" data-pick="R2">★ Shortlist R2</button>
+        </div>
+        <div class="stage">
+          <div class="stage-inner">
+            <div class="m-nav">
+              <div class="m-brand">Flow</div>
+              <div class="m-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></div>
+              <div class="m-av"></div>
+            </div>
+            <div class="r2-spine"><span>01 · Deep Work Sanctuary · Flow Engine</span></div>
+            <div class="r2-center">
+              <div class="m-title" style="font-size:24px;">Time in <em>flow</em><span class="dot">.</span></div>
+              <div class="m-dial" style="width:158px;height:158px;">
+                <div class="ring-arc"></div>
+                <span class="st" data-st>STANDBY</span>
+                <span class="tm" style="font-size:34px;">52:00</span>
+                <span class="sub-l" data-sub>centered ma</span>
+                <img class="m-mascot" src="../assets/mascots/m5_e40_incense_monk.png" width="44" height="44" style="right:-18px;bottom:-10px;" alt="M5 Monk">
+              </div>
+              <div class="m-obj" style="width:270px;height:29px;"><span class="dia"></span><span style="font-size:11px;">Morning Monograph Draft</span></div>
+              <button class="m-cta" style="height:28px;font-size:9.5px;">Start Sprint</button>
+            </div>
+            <div class="r2-right-rail">
+              <span class="m-chip">25m</span>
+              <span class="m-chip on">52m</span>
+              <span class="m-chip">90m</span>
+              <span class="m-chip">Custom</span>
+            </div>
+            <div class="r2-bottom">
+              <div style="display:flex;gap:5px;"><span class="m-chip">Auto-Loop</span><span class="m-chip sound-fixed" data-sound>Soundscape: Off</span><span class="m-chip sage">Shield: On</span></div>
+              <div style="display:flex;gap:5px;"><span class="m-chip amber">Complete Day</span><span class="m-chip">Mini-HUD</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="concept-body">
+          <div>
+            <h2>R2 · <em>Kyoto Scroll</em> Monolith</h2>
+            <p>Turns the desktop into a traditional vertical hanging scroll (*kakemono*): rotated typography anchors the left spine, duration pills notch cleanly down the right margin, and the chronometer hovers serenely along the central axis.</p>
+          </div>
+          <div class="specs">
+            <div><strong>Silhouette:</strong> Rotated vertical spine + right notches</div>
+            <div><strong>Control Parity:</strong> 100% · Zero boxed clutter</div>
+            <div><strong>Psychology:</strong> Ritual stillness &amp; book-like reverence</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- R3: CELESTIAL ORBITAL ARC -->
+      <article class="concept-card">
+        <div class="concept-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="c-code">R3 · Zero-Box Horology</span>
+            <span class="c-best">Best: NB-2 · NB-1 · Day</span>
+          </div>
+          <button class="pick-btn" data-pick="R3">★ Shortlist R3</button>
+        </div>
+        <div class="stage">
+          <div class="stage-inner">
+            <div class="m-nav">
+              <div class="m-brand">Flow</div>
+              <div class="m-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></div>
+              <div class="m-av"></div>
+            </div>
+            <div class="r3-head">
+              <div class="m-title" style="font-size:28px;">Time in <em>flow</em><span class="dot">.</span></div>
+              <div style="margin-top:8px;border-bottom:1px solid var(--s-accent);padding-bottom:4px;font-family:var(--serif);font-size:11.5px;color:var(--s-ink);">Frameless underlined intention…</div>
+            </div>
+            <div class="r3-arc"></div>
+            <div class="m-dial r3-dial">
+              <div class="ring-arc"></div>
+              <span class="st" data-st>STANDBY</span>
+              <span class="tm" style="font-size:34px;">45:00</span>
+              <span class="sub-l" data-sub>orbital arc</span>
+              <img class="m-mascot" src="../assets/mascots/m5_e23_watch_architect.png" width="44" height="44" style="left:-24px;bottom:-10px;" alt="Watchmaker">
+            </div>
+            <!-- Orbiting satellite pills -->
+            <span class="m-chip r3-sat" style="left:52%;top:calc(50% - 118px);transform:translateX(-50%);">25m</span>
+            <span class="m-chip on r3-sat" style="left:calc(52% + 98px);top:calc(50% - 62px);">45m</span>
+            <span class="m-chip r3-sat" style="left:calc(52% + 114px);top:50%;transform:translateY(-50%);">90m</span>
+            <span class="m-chip r3-sat" style="left:calc(52% + 86px);top:calc(50% + 66px);">Custom</span>
+            <span class="m-chip r3-sat sound-fixed" data-sound style="left:calc(52% - 196px);top:calc(50% + 42px);">Soundscape: Off</span>
+            <div class="r3-bottom">
+              <div style="display:flex;gap:5px;"><span class="m-chip sage">Shield: On</span><span class="m-chip">Auto-Loop</span><span class="m-chip amber">Complete Day</span><span class="m-chip">Mini-HUD</span></div>
+              <button class="m-cta" style="height:30px;">Start Sprint</button>
+            </div>
+          </div>
+        </div>
+        <div class="concept-body">
+          <div>
+            <h2>R3 · <em>Celestial Orbital</em> Arc</h2>
+            <p>Duration presets physically <strong>orbit the chronometer</strong> like horological subdials around a tourbillon while the objective sits frameless and underlined top-left — breaking completely away from stacked SaaS forms.</p>
+          </div>
+          <div class="specs">
+            <div><strong>Silhouette:</strong> Radial orbiting satellites + hairline arc</div>
+            <div><strong>Control Parity:</strong> 100% · Zero rectangular cards</div>
+            <div><strong>Psychology:</strong> Swiss watchmaker curiosity &amp; delight</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- R4: ARCHITECTURAL CUTAWAY DIPTYCH (38/62 SEAM STRADDLE) -->
+      <article class="concept-card">
+        <div class="concept-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="c-code">R4 · 38/62 Threshold Straddle</span>
+            <span class="c-best">Best: NB-1 · Day · NB-4</span>
+          </div>
+          <button class="pick-btn" data-pick="R4">★ Shortlist R4</button>
+        </div>
+        <div class="stage">
+          <div class="stage-inner">
+            <div class="m-nav">
+              <div class="m-brand">Flow</div>
+              <div class="m-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></div>
+              <div class="m-av"></div>
+            </div>
+            <div class="r4-slab">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="font-size:8px;font-weight:800;letter-spacing:0.18em;color:var(--s-gold);">THRESHOLD · 38 / 62</div>
+                <div class="m-title" style="font-size:30px;">Time in <em>flow</em><span class="dot">.</span></div>
+                <div class="m-presets"><span class="m-chip">25m</span><span class="m-chip on">90m</span><span class="m-chip">Custom</span></div>
+                <div class="m-obj" style="height:30px;font-size:11px;"><span class="dia"></span><span>System Spec Narrative</span></div>
+                <div><button class="m-cta" style="height:30px;">Start Sprint</button></div>
+              </div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <span class="m-chip">Loop</span>
+                <span class="m-chip sound-fixed" data-sound>Soundscape: Off</span>
+                <span class="m-chip sage">Shield</span>
+              </div>
+            </div>
+            <div class="m-dial r4-dial">
+              <div class="ring-arc"></div>
+              <span class="st" data-st>STANDBY</span>
+              <span class="tm" style="font-size:38px;">90:00</span>
+              <span class="sub-l" data-sub>straddles seam</span>
+              <img class="m-mascot" src="../assets/mascots/m5_e49_cosmic_rage.png" width="46" height="46" style="right:-18px;top:-14px;" alt="M5">
+            </div>
+            <div class="r4-caption">
+              <span class="m-chip amber">Complete Day</span>
+              <span class="m-chip">Mini-HUD</span>
+            </div>
+          </div>
+        </div>
+        <div class="concept-body">
+          <div>
+            <h2>R4 · <em>Cutaway Diptych</em> (Seam Straddle)</h2>
+            <p>A crisp matte architectural slab occupies the left 38%; the raw 4K artwork fills the right 62% untouched. The Swiss chronometer <strong>physically bisects the threshold</strong> — bridging calm intention into deep work.</p>
+          </div>
+          <div class="specs">
+            <div><strong>Silhouette:</strong> Architectural 38/62 vertical threshold</div>
+            <div><strong>Control Parity:</strong> 100% · Highest text contrast</div>
+            <div><strong>Psychology:</strong> Crossing a physical door into sanctuary</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- R5: SOVEREIGN KINETIC MONOLITH (Distinct Altar Standby -> Running Dial) -->
+      <article class="concept-card">
+        <div class="concept-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="c-code">R5 · U2 Evolved (Distinct Standby!)</span>
+            <span class="c-best">Best: Universal · All 5</span>
+          </div>
+          <button class="pick-btn" data-pick="R5">★ Shortlist R5</button>
+        </div>
+        <div class="stage">
+          <div class="stage-inner">
+            <div class="m-nav">
+              <div class="m-brand">Flow</div>
+              <div class="m-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></div>
+              <div class="m-av"></div>
+            </div>
+            <!-- Standby Altar: Radically different from Gallery! -->
+            <div class="r5-altar">
+              <div class="r5-mini-ring">90</div>
+              <div class="m-title" style="font-size:38px;">Time in <em>flow</em><span class="dot">.</span></div>
+              <div class="m-obj" style="width:320px;justify-content:center;"><span class="dia"></span><span>Name today&rsquo;s single decisive block</span></div>
+              <div class="m-presets"><span class="m-chip">25m</span><span class="m-chip">52m</span><span class="m-chip on">90m</span><span class="m-chip">Custom</span></div>
+              <button class="m-cta" style="min-width:170px;margin-top:4px;">Enter Focus Theater</button>
+            </div>
+            <!-- Running Mode: Sovereign Giant Dead-Center Dial -->
+            <div class="r5-flow">
+              <div class="m-dial" style="width:194px;height:194px;">
+                <div class="ring-arc"></div>
+                <span class="st">IN FLOW</span>
+                <span class="tm" style="font-size:44px;">90:00</span>
+                <span class="sub-l">sanctuary engaged</span>
+                <img class="m-mascot" src="../assets/mascots/m5_e48_waterfall_cry.png" width="46" height="46" style="right:-20px;bottom:-10px;" alt="M5 Waterfall">
+              </div>
+              <div class="m-obj" style="height:30px;padding:0 16px;gap:12px;"><span class="dia"></span><span>Single decisive block</span><button class="m-cta" style="height:22px;padding:0 12px;font-size:9px;">Finish Early</button></div>
+            </div>
+            <div class="r5-foot">
+              <div style="display:flex;gap:5px;"><span class="m-chip">Auto-Loop</span><span class="m-chip sound-fixed" data-sound>Soundscape: Off</span><span class="m-chip sage">Shield: On</span></div>
+              <div style="display:flex;gap:5px;"><span class="m-chip amber">Complete Day</span><span class="m-chip">Mini-HUD</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="concept-body">
+          <div>
+            <h2>R5 · <em>Sovereign Kinetic</em> Monolith</h2>
+            <p>Solves your exact U1/U2 complaint! In <strong>Standby</strong>, R5 is a dramatic centered typographic altar (no big watch competing with your objective). Click <strong>Standby → Run</strong> above to watch the altar dissolve into a massive dead-center sovereign dial!</p>
+          </div>
+          <div class="specs">
+            <div><strong>Silhouette:</strong> Centered Altar (Standby) &rarr; Giant Dial (Run)</div>
+            <div><strong>Control Parity:</strong> 100% · Zero clone of U1</div>
+            <div><strong>Psychology:</strong> Commit to words first; surrender to time second</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- R6: SILK-CREST FLOATING HORIZON -->
+      <article class="concept-card" style="grid-column: 1 / -1;">
+        <div class="concept-top">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="c-code">R6 · Panoramic Floating Console</span>
+            <span class="c-best">Best: NB-2 Laminar · NB-4 Observatory · Day Silk</span>
+          </div>
+          <button class="pick-btn" data-pick="R6">★ Shortlist R6</button>
+        </div>
+        <div class="stage">
+          <div class="stage-inner">
+            <div class="m-nav">
+              <div class="m-brand">Flow</div>
+              <div class="m-tabs"><span class="on">Focus</span><span>Plan</span><span>Ledger</span></div>
+              <div class="m-av"></div>
+            </div>
+            <div class="r6-bar">
+              <div class="m-title" style="font-size:18px;white-space:nowrap;">Time in <em>flow</em><span class="dot">.</span></div>
+              <div style="flex:1;display:flex;align-items:center;gap:8px;justify-content:center;min-width:0;">
+                <span style="width:6px;height:6px;background:var(--s-accent);transform:rotate(45deg);"></span>
+                <span style="font-family:var(--serif);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ultradian Core Architecture &amp; Proof Review</span>
+              </div>
+              <div class="m-presets" style="flex-wrap:nowrap;">
+                <span class="m-chip">25m</span><span class="m-chip on">90m</span><span class="m-chip">5m</span><span class="m-chip">Custom</span>
+              </div>
+            </div>
+            <div class="m-dial r6-dial">
+              <div class="ring-arc"></div>
+              <span class="st" data-st>STANDBY</span>
+              <span class="tm" style="font-size:38px;">90:00</span>
+              <span class="sub-l" data-sub>floating horizon</span>
+              <img class="m-mascot" src="../assets/mascots/m5_e50_soul_leave.png" width="52" height="52" style="right:-22px;top:-12px;" alt="M5 Soul Leave">
+            </div>
+            <div class="r6-dock">
+              <span class="m-chip">Auto-Loop</span>
+              <span class="m-chip sound-fixed" data-sound>Soundscape: Off</span>
+              <span class="m-chip sage">Shield: On · 0</span>
+              <button class="m-cta" style="height:26px;padding:0 18px;">Start Sprint</button>
+              <span class="m-chip amber">Complete Day</span>
+              <span class="m-chip">Mini-HUD</span>
+            </div>
+          </div>
+        </div>
+        <div class="concept-body">
+          <div>
+            <h2>R6 · <em>Silk-Crest</em> Floating Horizon</h2>
+            <p>Compresses title, intention, and presets into one razor-slim top command bar floating across the calm upper sky — leaving <strong>over 82% of the 4K canvas unobstructed</strong> for sweeping silk, laminar silver waves, or dusk light while one sleek pill-dock anchors every control center-bottom.</p>
+          </div>
+          <div class="specs">
+            <div><strong>Silhouette:</strong> Top command bar + centered sky dial + floating pill dock</div>
+            <div><strong>Control Parity:</strong> 100% · Zero corner clutter</div>
+            <div><strong>Why Unforgettable:</strong> Feels like a $400 hardware desk instrument.</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-note">
+      <span>Flow Engine Design Lab · Board 12 · R1–R6 Unconventional Compositions</span>
+      <span>Zero live backdrop-filter · Zero idle CPU · Default silhouette avatar only</span>
+    </footer>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const picked = new Set();
+    let isRunning = false;
+    let sound3 = false;
+
+    document.getElementById('bgSwitch').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tb-btn');
+      if (!btn) return;
+      document.querySelectorAll('#bgSwitch .tb-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      html.dataset.bg = btn.dataset.bg;
+      // Keep R1 on Kintsugi when NB-3 selected, or let users test other bgs cleanly
+      document.getElementById('r1Stage').classList.toggle('force-kintsugi', btn.dataset.bg === 'nb3');
+    });
+
+    document.getElementById('modeBtn').addEventListener('click', (e) => {
+      isRunning = !isRunning;
+      html.dataset.mode = isRunning ? 'running' : 'standby';
+      e.currentTarget.classList.toggle('active', isRunning);
+      e.currentTarget.textContent = isRunning ? '● Running — Back' : 'Standby → Run';
+      document.querySelectorAll('[data-st]').forEach(el => el.textContent = isRunning ? 'IN FLOW' : 'STANDBY');
+      document.querySelectorAll('[data-sub]').forEach(el => el.textContent = isRunning ? 'unbroken focus' : 'ready to focus');
+      document.querySelectorAll('.m-cta').forEach(el => {
+        if (!el.closest('.r5-flow')) el.textContent = isRunning ? 'Finish Early' : (el.closest('.r5-altar') ? 'Enter Focus Theater' : 'Start Sprint');
+      });
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', (e) => {
+      sound3 = !sound3;
+      e.currentTarget.classList.toggle('active', sound3);
+      e.currentTarget.textContent = sound3 ? '● 3 Sounds Active (0px Δ)' : '0 Sounds → 3 Active';
+      document.querySelectorAll('[data-sound]').forEach(el => {
+        el.textContent = sound3 ? 'Sound: 3 Active' : 'Soundscape: Off';
+        el.style.borderColor = sound3 ? 'var(--s-accent)' : '';
+        el.style.color = sound3 ? 'var(--s-accent)' : '';
+      });
+    });
+
+    document.getElementById('nexusBtn').addEventListener('click', (e) => {
+      const on = html.classList.toggle('show-nexus');
+      e.currentTarget.classList.toggle('active', on);
+    });
+
+    document.getElementById('grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pick-btn');
+      if (!btn) return;
+      const code = btn.dataset.pick;
+      if (picked.has(code)) { picked.delete(code); btn.classList.remove('picked'); btn.textContent = `★ Shortlist ${code}`; }
+      else { picked.add(code); btn.classList.add('picked'); btn.textContent = `✓ Shortlisted ${code}`; }
+      document.getElementById('shortlistReadout').textContent = picked.size ? `Shortlist: ${[...picked].join(' · ')}` : 'Shortlist: none picked yet';
+    });
+  </script>
+</body>
+</html>

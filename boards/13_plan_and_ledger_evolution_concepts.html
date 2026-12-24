@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>13 · Plan &amp; Ledger Evolution Concepts (P1–P4 &amp; L1–L5)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F3EFE7;
+    --card: #FCFBF7;
+    --well: #F4EFE5;
+    --ink: #181512;
+    --muted: #665C50;
+    --faint: #968B7D;
+    --border: rgba(24, 21, 18, 0.14);
+    --terra: #E04F2E;
+    --sage: #1F6F50;
+    --sage-bg: #E8F3EC;
+    --amber: #B87314;
+    --gold: #8A6F43;
+    --serif: Georgia, "Book Antiqua", serif;
+    --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #0C0B0A;
+    --card: #151311;
+    --well: #1C1916;
+    --ink: #F2ECE0;
+    --muted: #B6AA97;
+    --faint: #7E7466;
+    --border: rgba(214, 184, 130, 0.22);
+    --terra: #EC633E;
+    --sage: #57B58A;
+    --sage-bg: rgba(87, 181, 138, 0.14);
+    --amber: #E8A646;
+    --gold: #D6B26E;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 32px; background: var(--card); border-bottom: 1px solid var(--border);
+  }
+  .tb-btn {
+    height: 30px; padding: 0 13px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .tb-btn.active { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  .wrap { max-width: 1520px; margin: 0 auto; padding: 34px 32px 64px; }
+  .eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra); margin-bottom: 6px; }
+  h1 { font-family: var(--serif); font-size: 38px; font-weight: 400; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .sub { margin-top: 8px; font-size: 14px; color: var(--muted); max-width: 780px; line-height: 1.5; }
+  .sec-head {
+    margin: 34px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: baseline; justify-content: space-between;
+  }
+  .sec-head h2 { font-family: var(--serif); font-size: 26px; font-weight: 400; }
+  .sec-head span { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .code { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--terra); text-transform: uppercase; }
+  .title { font-family: var(--serif); font-size: 20px; font-weight: 400; margin-top: 2px; }
+  .desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .tag {
+    font-size: 9.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--border); color: var(--gold); white-space: nowrap;
+  }
+  .stage {
+    background: var(--well); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; min-height: 196px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card); font-size: 10px; font-weight: 700;
+  }
+  .bar { height: 7px; border-radius: 999px; background: rgba(128,118,104,0.22); overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 999px; }
+  .pick-btn {
+    align-self: flex-start; height: 26px; padding: 0 11px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .pick-btn.on { background: var(--terra); color: #FFF; border-color: var(--terra); }
+  .stone {
+    border-radius: 10px; padding: 8px 12px; border: 1px solid var(--border); background: var(--card);
+    display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 600;
+  }
+  .stone.brk { background: var(--sage-bg); color: var(--sage); border-color: rgba(87,181,138,0.34); }
+</style>
+</head>
+<body>
+  <header class="toolbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="font-size:10px;font-weight:800;letter-spacing:0.14em;color:var(--terra);border:1px solid var(--terra);padding:4px 10px;border-radius:999px;">BOARD 13</span>
+      <span style="font-family:var(--serif);font-size:17px;">Plan &amp; Ledger <em>Evolution</em> Concepts</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="tb-btn active" id="dayBtn">Day Silk</button>
+      <button class="tb-btn" id="darkBtn">Dark Obsidian</button>
+      <span id="pickedOut" style="font-size:11px;color:var(--gold);font-weight:700;margin-left:10px;">Shortlist: none</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="eyebrow">Beyond Tactical Chronometer &amp; Split Editorial Ticket (Both Already Live in Plan!)</div>
+    <h1>Next-Gen <em>Plan</em> &amp; <em>Ledger</em> Ideas.</h1>
+    <p class="sub">
+      The live app now ships a working <strong>Tactical Chronometer &harr; Split Editorial Ticket</strong> switcher inside Plan. Below are 4 fresh Plan concepts (<code>P1–P4</code>) and 5 elevated Ledger concepts (<code>L1–L5</code>) designed strictly in dual-mode semantic tokens — toggle <strong>Day Silk &harr; Dark Obsidian</strong> above to test both surfaces.
+    </p>
+
+    <!-- PLAN SECTION -->
+    <div class="sec-head">
+      <h2>Section A · Plan Tab Concepts (P1–P4)</h2>
+      <span>4 Architectural Directions</span>
+    </div>
+    <section class="grid-2">
+      <!-- P1 -->
+      <article class="card">
+        <div class="card-head">
+          <div><div class="code">P1 · Horological Arc</div><h3 class="title">Sun-Arc Day Ring</h3></div>
+          <span class="tag">Visual Time</span>
+        </div>
+        <div class="stage" style="align-items:center;flex-direction:row;gap:20px;">
+          <svg width="150" height="150" viewBox="0 0 150 150" aria-label="Sun arc ring">
+            <circle cx="75" cy="75" r="56" fill="none" stroke="rgba(128,118,104,0.2)" stroke-width="14" />
+            <circle cx="75" cy="75" r="56" fill="none" stroke="var(--terra)" stroke-width="14" stroke-dasharray="115 240" stroke-linecap="round" transform="rotate(-90 75 75)" />
+            <circle cx="75" cy="75" r="56" fill="none" stroke="var(--sage)" stroke-width="14" stroke-dasharray="18 337" stroke-dashoffset="-122" stroke-linecap="round" transform="rotate(-90 75 75)" />
+            <circle cx="75" cy="75" r="56" fill="none" stroke="var(--gold)" stroke-width="14" stroke-dasharray="86 269" stroke-dashoffset="-148" stroke-linecap="round" transform="rotate(-90 75 75)" />
+            <text x="75" y="72" text-anchor="middle" fill="var(--ink)" font-family="Georgia,serif" font-size="22">3h 40m</text>
+            <text x="75" y="88" text-anchor="middle" fill="var(--muted)" font-size="9" font-weight="700" letter-spacing="1.2">PLANNED</text>
+          </svg>
+          <div style="flex:1;display:flex;flex-direction:column;gap:7px;">
+            <div class="row"><span><b style="color:var(--terra);">●</b> Ultradian #1</span><span>90m</span></div>
+            <div class="row"><span><b style="color:var(--sage);">●</b> Tea Break</span><span>20m</span></div>
+            <div class="row"><span><b style="color:var(--gold);">●</b> 52/17 Polish</span><span>52m</span></div>
+            <div class="row"><span><b style="color:var(--sage);">●</b> Walk Reset</span><span>17m</span></div>
+          </div>
+        </div>
+        <p class="desc">Turns your day budget into a miniature horological watch bezel so you literally <em>feel</em> whether you overbooked Focus versus Recovery before hitting Start.</p>
+        <button class="pick-btn" data-p="P1">★ Shortlist P1</button>
+      </article>
+
+      <!-- P2 -->
+      <article class="card">
+        <div class="card-head">
+          <div><div class="code">P2 · Biological Rhythm</div><h3 class="title">Ultradian Energy-Wave Swimlanes</h3></div>
+          <span class="tag">Science-Led</span>
+        </div>
+        <div class="stage">
+          <svg width="100%" height="96" viewBox="0 0 420 96" preserveAspectRatio="none">
+            <path d="M0,74 C55,14 115,14 168,72 C220,26 280,20 336,74 C370,50 400,48 420,66" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 4" />
+            <rect x="24" y="18" width="122" height="28" rx="8" fill="var(--terra)" opacity="0.88" />
+            <text x="85" y="36" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="700">90m Deep Peak</text>
+            <rect x="152" y="54" width="38" height="22" rx="7" fill="var(--sage)" opacity="0.88" />
+            <text x="171" y="69" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">20m</text>
+            <rect x="198" y="26" width="108" height="28" rx="8" fill="var(--amber)" opacity="0.88" />
+            <text x="252" y="44" text-anchor="middle" fill="#FFF" font-size="10.5" font-weight="700">52m Build</text>
+            <rect x="314" y="56" width="34" height="22" rx="7" fill="var(--sage)" opacity="0.88" />
+            <text x="331" y="71" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">17m</text>
+          </svg>
+          <div class="row" style="font-size:10.5px;color:var(--muted);"><span>09:00 Peak Focus</span><span>11:30 Trough Recovery</span><span>14:00 Second Wave</span></div>
+        </div>
+        <p class="desc">Overlays a soft dashed circadian/ultradian curve behind horizontal queue blocks so deep marathons align automatically with high-energy peaks and breaks land in natural troughs.</p>
+        <button class="pick-btn" data-p="P2">★ Shortlist P2</button>
+      </article>
+
+      <!-- P3 -->
+      <article class="card">
+        <div class="card-head">
+          <div><div class="code">P3 · Proportional Gravity</div><h3 class="title">Zen Stone-Stack Queue</h3></div>
+          <span class="tag">Tactile Scale</span>
+        </div>
+        <div class="stage" style="gap:6px;">
+          <div class="stone" style="height:68px;border-left:4px solid var(--terra);"><div><div style="font-family:var(--serif);font-size:15px;">Core Engine Synthesis</div><div style="font-size:10px;color:var(--muted);">Ultradian Marathon</div></div><b>90m</b></div>
+          <div class="stone brk" style="height:26px;"><span>Tea &amp; Distant Horizon</span><b>17m</b></div>
+          <div class="stone" style="height:40px;border-left:4px solid var(--amber);"><div><div style="font-family:var(--serif);font-size:13.5px;">Case Calibration</div></div><b>45m</b></div>
+          <div class="stone" style="height:28px;border-left:4px solid var(--gold);"><span>Email Triage Sprint</span><b>25m</b></div>
+        </div>
+        <p class="desc">Card height scales linearly with block duration — a 90m stone feels unmistakably heavier than a 25m pebble, triggering instant planning intuition without reading a single number.</p>
+        <button class="pick-btn" data-p="P3">★ Shortlist P3</button>
+      </article>
+
+      <!-- P4 -->
+      <article class="card">
+        <div class="card-head">
+          <div><div class="code">P4 · Dual-Pane Flow</div><h3 class="title">Command Outline &amp; Live Folio</h3></div>
+          <span class="tag">Keyboard-First</span>
+        </div>
+        <div class="stage" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:6px;border-right:1px dashed var(--border);padding-right:10px;">
+            <div style="font-size:9px;font-weight:800;letter-spacing:0.12em;color:var(--gold);">OUTLINE (↑/↓ · ENTER)</div>
+            <div class="row"><span>01 Valuation Deck</span><b>90m</b></div>
+            <div class="row" style="color:var(--sage);"><span>02 Recovery Break</span><b>20m</b></div>
+            <div class="row"><span>03 Formula Audit</span><b>52m</b></div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="font-size:9px;font-weight:800;letter-spacing:0.12em;color:var(--gold);">ENERGY RATIO</div>
+            <div class="bar"><i style="width:76%;background:var(--terra);"></i></div>
+            <div style="font-family:var(--serif);font-size:18px;">Ends 11:42 AM</div>
+            <div style="font-size:10px;color:var(--sage);">Optimal 88% / 12% rest</div>
+          </div>
+        </div>
+        <p class="desc">Separates fast text-first sequencing on the left from a quiet live summary folio on the right — zero clutter for power users who plan 8+ blocks with keyboard shortcuts.</p>
+        <button class="pick-btn" data-p="P4">★ Shortlist P4</button>
+      </article>
+    </section>
+
+    <!-- LEDGER SECTION -->
+    <div class="sec-head">
+      <h2>Section B · Ledger Tab Concepts (L1–L5)</h2>
+      <span>5 Archive &amp; Reflection Directions</span>
+    </div>
+    <section class="grid-3">
+      <!-- L1 -->
+      <article class="card">
+        <div class="card-head">
+          <div><div class="code">L1 · Editorial Print</div><h3 class="title">Swiss Broadsheet</h3></div>
+          <span class="tag">Minimal</span>
+        </div>
+        <div class="stage" style="gap:10px;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+            <div style="padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--card);"><div style="font-size:8.5px;color:var(--muted);">MORNING</div><div style="font-family:var(--serif);font-size:18px;">1h 45m</div></div>
+            <div style="padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--card);"><div style="font-size:8.5px;color:var(--muted);">AFTERNOON</div><div style="font-family:var(--serif);font-size:18px;">2h 10m</div></div>
+            <div style="padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--card);"><div style="font-size:8.5px;color:var(--muted);">EVENING</div><div style="font-family:var(--serif);font-size:18px;">52m</div></div>
+          </div>
+          <div style="font-family:var(--serif);font-style:italic;font-size:11.5px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;">“Clean 4h 47m day — zero context drift before noon.”</div>
+        </div>
+        <p class="desc">Newspaper-grade 3-column rhythm with serif marginalia and one unified Export menu.</p>
+        <button class="pick-btn" data-p="L1">★ Shortlist L1</button>
+      </article>
+
+      <!-- L2 -->
+      <article class="card">
+        <div class="card-head">
+          <div><div class="code">L2 · Time Tape</div><h3 class="title">Thermal Flow Strip</h3></div>
+          <span class="tag">Chronological</span>
+        </div>
+        <div class="stage">
+          <div style="font-size:9px;font-weight:800;color:var(--gold);letter-spacing:0.1em;">06:00 → 02:00 NIGHT-OWL TAPE</div>
+          <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:44px;">
+            <span style="border-radius:4px;background:rgba(128,118,104,0.14);"></span>
+            <span style="border-radius:4px;background:rgba(128,118,104,0.14);"></span>
+            <span style="border-radius:4px;background:var(--terra);opacity:0.9;"></span>
+            <span style="border-radius:4px;background:var(--terra);opacity:0.75;"></span>
+            <span style="border-radius:4px;background:var(--sage);opacity:0.7;"></span>
+            <span style="border-radius:4px;background:rgba(128,118,104,0.14);"></span>
+            <span style="border-radius:4px;background:var(--gold);opacity:0.88;"></span>
+            <span style="border-radius:4px;background:var(--gold);opacity:0.6;"></span>
+            <span style="border-radius:4px;background:rgba(128,118,104,0.14);"></span>
+            <span style="border-radius:4px;background:var(--terra);opacity:0.65;"></span>
+            <span style="border-radius:4px;background:rgba(128,118,104,0.14);"></span>
+            <span style="border-radius:4px;background:rgba(128,118,104,0.14);"></span>
+          </div>
+          <div class="row" style="font-size:10px;color:var(--muted);"><span>Click any lit hour to expand debrief</span><span>3 peaks</span></div>
+        </div>
+        <p class="desc">Instantly reveals your personal peak-hour fingerprint across the full night-owl workday.</p>
+        <button class="pick-btn" data-p="L2">★ Shortlist L2</button>
+      </article>
+
+      <!-- L3 -->
+      <article class="card">
+        <div class="card-head">
+          <div><div class="code">L3 · Proof Seal</div><h3 class="title">Horological Receipt</h3></div>
+          <span class="tag">Tactile</span>
+        </div>
+        <div class="stage" style="gap:6px;border-style:dashed;">
+          <div class="row"><img src="../assets/mascots/m5_e38_ledger_accountant_dot.png" width="28" height="28" alt=""><b>RECEIPT #2026-12-24</b><span class="pill" style="color:var(--sage);">100% PURE</span></div>
+          <div class="row" style="font-family:monospace;font-size:10.5px;"><span>09:00 Architecture</span><span>90m ✓</span></div>
+          <div class="row" style="font-family:monospace;font-size:10.5px;"><span>11:15 Valuation</span><span>52m ✓</span></div>
+          <div class="row" style="border-top:1px dashed var(--border);padding-top:6px;font-weight:700;"><span>SEALED TOTAL</span><span>2h 22m</span></div>
+        </div>
+        <p class="desc">Turns finished sprints into a collectible wax-sealed receipt curated by E38 Accountant.</p>
+        <button class="pick-btn" data-p="L3">★ Shortlist L3</button>
+      </article>
+
+      <!-- L4 -->
+      <article class="card" style="grid-column: span 2;">
+        <div class="card-head">
+          <div><div class="code">L4 · Recommended Pairing</div><h3 class="title">Split Monograph (Timeline Left &middot; Velvet Journal Right)</h3></div>
+          <span class="tag">High Utility ★</span>
+        </div>
+        <div class="stage" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px;">
+          <div style="display:flex;flex-direction:column;gap:7px;border-right:1px solid var(--border);padding-right:14px;">
+            <div style="font-size:9px;font-weight:800;letter-spacing:0.12em;color:var(--gold);">COMPLETED SPRINTS</div>
+            <div class="row" style="padding:7px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);"><span>09:00 · Deep Synthesis</span><span class="pill" style="color:var(--sage);">90m · Clean</span></div>
+            <div class="row" style="padding:7px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);"><span>11:05 · Proof Verification</span><span class="pill" style="color:var(--amber);">52m · Early</span></div>
+            <div class="row" style="padding:7px 10px;border-radius:10px;background:var(--card);border:1px solid var(--border);"><span>14:30 · Balance Sheet Audit</span><span class="pill" style="color:var(--sage);">25m · Clean</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;"><img src="../assets/mascots/m5_e39_quill_diarist.png" width="30" height="30" alt=""><span style="font-size:9px;font-weight:800;letter-spacing:0.12em;color:var(--gold);">EVENING REFLECTION · VELVET</span></div>
+            <p style="font-family:var(--serif);font-style:italic;font-size:13.5px;line-height:1.5;color:var(--ink);">“Stayed inside the single objective through the hard middle stretch. Tomorrow begins with the synthesis summary — zero carry-over clutter.”</p>
+            <div class="row" style="font-size:10.5px;color:var(--gold);"><span>Mood: Deep Flow</span><span>Edit reflection →</span></div>
+          </div>
+        </div>
+        <p class="desc">Stops hiding evening reflections inside a modal — keeps your sprint record and velvet italic reflection journal visible side-by-side so every day reads like a finished book spread.</p>
+        <button class="pick-btn" data-p="L4">★ Shortlist L4</button>
+      </article>
+
+      <!-- L5 -->
+      <article class="card">
+        <div class="card-head">
+          <div><div class="code">L5 · Telemetry</div><h3 class="title">Rhythm Bento</h3></div>
+          <span class="tag">Analytics</span>
+        </div>
+        <div class="stage" style="gap:8px;">
+          <div style="display:flex;align-items:flex-end;gap:6px;height:52px;">
+            <i style="flex:1;height:40%;background:var(--sage);border-radius:4px;"></i>
+            <i style="flex:1;height:75%;background:var(--sage);border-radius:4px;"></i>
+            <i style="flex:1;height:55%;background:var(--sage);border-radius:4px;"></i>
+            <i style="flex:1;height:95%;background:var(--terra);border-radius:4px;"></i>
+            <i style="flex:1;height:30%;background:var(--gold);border-radius:4px;"></i>
+            <i style="flex:1;height:68%;background:var(--sage);border-radius:4px;"></i>
+            <i style="flex:1;height:82%;background:var(--terra);border-radius:4px;"></i>
+          </div>
+          <div class="row" style="font-size:10.5px;"><span>Deepest: <b>90m</b></span><span>Streak: <b style="color:var(--terra);">5d</b></span><span>Leaks: <b style="color:var(--sage);">0</b></span></div>
+        </div>
+        <p class="desc">Brings 7-day velocity, deepest block trophy, and leak trends directly onto the Ledger header.</p>
+        <button class="pick-btn" data-p="L5">★ Shortlist L5</button>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const picked = new Set();
+    document.getElementById('dayBtn').addEventListener('click', () => {
+      html.dataset.theme = 'day';
+      dayBtn.classList.add('active'); darkBtn.classList.remove('active');
+    });
+    document.getElementById('darkBtn').addEventListener('click', () => {
+      html.dataset.theme = 'dark';
+      darkBtn.classList.add('active'); dayBtn.classList.remove('active');
+    });
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pick-btn');
+      if (!btn) return;
+      const p = btn.dataset.p;
+      if (picked.has(p)) { picked.delete(p); btn.classList.remove('on'); btn.textContent = `★ Shortlist ${p}`; }
+      else { picked.add(p); btn.classList.add('on'); btn.textContent = `✓ Shortlisted ${p}`; }
+      document.getElementById('pickedOut').textContent = picked.size ? `Shortlist: ${[...picked].join(' · ')}` : 'Shortlist: none';
+    });
+  </script>
+</body>
+</html>
