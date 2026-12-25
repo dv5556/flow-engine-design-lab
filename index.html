@@ -597,6 +597,7 @@
         <button class="pill-btn active" data-view="overview" onclick="showOverview()">Overview</button>
         <span class="nav-sep" aria-hidden="true"></span>
         <span class="nav-grp-tag">Pick</span>
+        <button class="pill-btn" data-view="14" onclick="openBoard('14')"><span class="pill-num">14</span>HUD Dark ★</button>
         <button class="pill-btn" data-view="12" onclick="openBoard('12')"><span class="pill-num">12</span>R1–R6 ★</button>
         <button class="pill-btn" data-view="13" onclick="openBoard('13')"><span class="pill-num">13</span>Plan/Ledger ★</button>
         <button class="pill-btn" data-view="11" onclick="openBoard('11')"><span class="pill-num">11</span>Matrix</button>
@@ -630,7 +631,7 @@
         </div>
         <h1>A quiet studio for every decision, live system, and archived exploration.</h1>
         <p>
-          All 13 editorial boards organized clearly: <strong>Active Decisions</strong> waiting for your pick,
+          All 14 editorial boards organized clearly: <strong>Active Decisions</strong> waiting for your pick,
           <strong>Approved &amp; Shipped</strong> references running live in the app (including all <strong>51/51 Canonical M5 sprites</strong>),
           and a <strong>collapsed Archive</strong> keeping historical explorations safe without visual noise.
         </p>
@@ -661,7 +662,7 @@
     </section>
 
     <section class="stats-row" aria-label="Studio Inventory">
-      <div class="stat-tile"><span class="stat-val">13</span><span class="stat-lbl">Boards (3 Tiers)</span></div>
+      <div class="stat-tile"><span class="stat-val">14</span><span class="stat-lbl">Boards (3 Tiers)</span></div>
       <div class="stat-tile"><span class="stat-val">51</span><span class="stat-lbl">Live M5 Sprites</span></div>
       <div class="stat-tile"><span class="stat-val">5</span><span class="stat-lbl">4K Canvases</span></div>
       <div class="stat-tile"><span class="stat-val">264</span><span class="stat-lbl">Offline Lines</span></div>
@@ -671,10 +672,33 @@
     <!-- ═══════════ SECTION 1: ACTIVE DECISIONS ═══════════ -->
     <div class="section-head">
       <h2>Active Decisions <span class="section-pill active-t">Needs Your Pick</span></h2>
-      <span class="section-sub">4 boards · ← / → keys step while previewing · Esc returns here</span>
+      <span class="section-sub">5 boards · ← / → keys step while previewing · Esc returns here</span>
     </div>
 
     <section class="boards-grid-2">
+      <!-- Board 14 -->
+      <article class="board-card is-star">
+        <div class="card-preview preview-grid-3" style="background:#0E0B09;">
+          <span class="card-badge gold">Board 14 · New Pick ★</span>
+          <div class="tex-slice" style="background-image:url('assets/backgrounds/bg_nb_dark_nocturne_silk.jpg');"><span>Nocturne</span></div>
+          <div class="tex-slice" style="background-image:url('assets/hud_dark/hud_dark_1_smoked_obsidian.webp');"><span>HUD-DARK-1</span></div>
+          <div class="tex-slice" style="background-image:url('assets/hud_dark/hud_dark_2_velvet_espresso.webp');"><span>HUD-DARK-2</span></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Dark Nocturne Silk Liquid-Glass Mini-HUD</h3>
+          <p class="card-desc">Two Nano Banana dark glass twins (<code>HUD-DARK-1</code> Smoked Obsidian Caustics &amp; <code>HUD-DARK-2</code> Velvet Espresso Satin-Glass) tested live over Nocturne Silk across all 6 stages.</p>
+          <div class="card-tags">
+            <span class="card-tag">Nano Banana</span>
+            <span class="card-tag">Nocturne Silk</span>
+            <span class="card-tag">6-Stage Matrix</span>
+          </div>
+          <div class="card-footer">
+            <button class="card-btn" onclick="openBoard('14')">Preview Here</button>
+            <a class="card-open-link" href="boards/14_dark_nocturne_liquid_glass_hud.html" target="_blank" rel="noopener">Open standalone ↗</a>
+          </div>
+        </div>
+      </article>
+
       <!-- Board 12 -->
       <article class="board-card is-star">
         <div class="card-preview preview-sprites" style="background:linear-gradient(135deg,#0C0B0A 0%,#1B1612 65%,#2A2016 100%);gap:16px;">
@@ -985,7 +1009,7 @@
 
     <footer class="portal-footer">
       <span>Flow Engine Design Lab · Zero live backdrop-filter · Default silhouette avatar only</span>
-      <span>13 boards intact on disk · Pure HTML/CSS/SVG + self-contained assets</span>
+      <span>14 boards intact on disk · Pure HTML/CSS/SVG + self-contained assets</span>
     </footer>
   </main>
 
@@ -1016,6 +1040,7 @@
   <script>
     const BOARDS = [
       // Section 1: Active Decisions
+      { id: '14', code: 'BOARD 14', title: 'Dark Nocturne Silk Liquid-Glass Mini-HUD (HUD-DARK-1 & 2)', file: 'boards/14_dark_nocturne_liquid_glass_hud.html' },
       { id: '12', code: 'BOARD 12', title: 'Revolutionary Compositions & Kintsugi Epicenter (R1–R6)', file: 'boards/12_revolutionary_compositions_and_kintsugi_epicenter.html' },
       { id: '13', code: 'BOARD 13', title: 'Plan & Ledger Evolution Concepts (P1–P4 & L1–L5)', file: 'boards/13_plan_and_ledger_evolution_concepts.html' },
       { id: '11', code: 'BOARD 11', title: '40-Permutation Composition Matrix & Ultimate Four (U1–U4)', file: 'boards/11_composition_matrix_and_ultimate_four.html' },

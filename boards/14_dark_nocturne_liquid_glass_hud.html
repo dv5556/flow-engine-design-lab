@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>14 · Dark Nocturne Silk Liquid-Glass Mini-HUD Textures</title>
+  <style>
+    :root {
+      --void: #100D0A;
+      --canvas: #14110D;
+      --surface: #1B1612;
+      --surface-2: #221B15;
+      --ink: #F5EFE4;
+      --ink-2: #C9BFAE;
+      --ink-3: #8F8474;
+      --line: rgba(223, 199, 169, 0.14);
+      --line-strong: rgba(223, 199, 169, 0.28);
+      --champagne: #DFC7A9;
+      --bronze: #8F7358;
+      --terracotta: #E05A37;
+      --sapphire: #5B8FEF;
+      --crunch: #F07335;
+      --sage: #4BB386;
+      --crimson: #E05260;
+
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--void);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    .artboard {
+      width: 1920px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 1100px 480px at 88% 0%, rgba(143, 115, 88, 0.16), transparent 65%),
+        radial-gradient(ellipse 900px 400px at 10% 8%, rgba(223, 199, 169, 0.06), transparent 62%),
+        var(--canvas);
+      padding: 50px 68px 66px;
+    }
+
+    .header-silk {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 250px;
+      background-image: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
+      background-size: cover;
+      background-position: center 48%;
+      opacity: 0.34;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.35) 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.35) 68%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .board-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 38px;
+      gap: 32px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4BB386;
+      box-shadow: 0 0 0 3px rgba(75, 179, 134, 0.24);
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+      color: var(--ink);
+    }
+    h1 em { color: var(--champagne); font-style: italic; }
+    .subtitle {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      max-width: 780px;
+      line-height: 1.52;
+    }
+    .palette-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .palette-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .swatch-row { display: flex; gap: 10px; }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      background: rgba(27, 22, 18, 0.9);
+      border: 1px solid var(--line);
+    }
+    .swatch-chip {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .swatch span {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
+    }
+
+    /* Section headings */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 2;
+    }
+    .sec-head h2 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .sec-head .num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--champagne);
+      letter-spacing: 0.14em;
+      margin-right: 12px;
+      text-transform: uppercase;
+    }
+    .sec-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      letter-spacing: 0.05em;
+    }
+
+    /* Section 1: Raw 16:9 Texture Strip */
+    .tex-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .tex-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .tex-card.pick {
+      border-color: rgba(223, 199, 169, 0.42);
+      box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.72);
+    }
+    .tex-img-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0D0A08;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .tex-img-box img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tex-tag {
+      position: absolute;
+      top: 10px; left: 10px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(16, 13, 10, 0.86);
+      color: var(--champagne);
+      border: 1px solid rgba(223, 199, 169, 0.34);
+    }
+    .tex-tag.ref { color: #D8CFC0; border-color: rgba(255,255,255,0.22); }
+    .tex-tag.nb { color: #7EE0B5; border-color: rgba(75, 179, 134, 0.42); }
+    .tex-body {
+      padding: 14px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tex-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .tex-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+    .tex-spec {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+    }
+
+    .pending-bar {
+      margin-top: 14px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px dashed rgba(223, 199, 169, 0.28);
+      background: rgba(27, 22, 18, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .pending-bar code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--champagne);
+      background: rgba(223, 199, 169, 0.08);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .pending-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(224, 90, 55, 0.14);
+      color: #F4A68E;
+      border: 1px solid rgba(224, 90, 55, 0.34);
+      white-space: nowrap;
+    }
+
+    /* Section 2: Floating Mini-HUD over Nocturne Silk */
+    .nocturne-mat {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 36px 40px 40px;
+      border: 1px solid var(--line-strong);
+      background: #0F0C09;
+      isolation: isolate;
+      box-shadow: 0 24px 60px -24px rgba(0,0,0,0.8);
+    }
+    .nocturne-mat::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.92;
+      z-index: -2;
+    }
+    .nocturne-mat::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12,9,7,0.42) 0%, rgba(12,9,7,0.12) 55%, rgba(12,9,7,0.28) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hud-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .hud-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+    }
+    .hud-col-head {
+      width: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 13, 10, 0.78);
+      border: 1px solid rgba(223, 199, 169, 0.24);
+    }
+    .hud-col-head .name {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .hud-col-head .badge {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--champagne);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .hud-state-note {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 228, 0.72);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      margin-bottom: -10px;
+      width: 380px;
+      padding-left: 8px;
+    }
+
+    /* EXACT 380x86 Floating Mini-HUD Pill (Zero live backdrop-filter!) */
+    .hud-pill {
+      position: relative;
+      width: 380px;
+      height: 86px;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px 0 12px;
+      isolation: isolate;
+      box-shadow:
+        0 20px 38px -12px rgba(0, 0, 0, 0.72),
+        0 4px 12px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(243, 230, 211, 0.34),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      border: 1.5px solid var(--hud-rim, rgba(223, 199, 169, 0.38));
+      background-color: #16110D;
+    }
+    .hud-pill.light-pill {
+      background-color: #F6EFE2;
+      border-color: rgba(200, 174, 134, 0.78);
+      box-shadow:
+        0 20px 38px -12px rgba(0, 0, 0, 0.62),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+        inset 0 -1px 0 rgba(160, 140, 110, 0.25);
+    }
+
+    .hud-tex-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -3;
+      pointer-events: none;
+    }
+    .hud-tex-layer.zoom-light {
+      transform: scale(1.26);
+    }
+    .hud-tex-layer.zoom-d1 {
+      transform: scale(1.18);
+      filter: contrast(1.06) brightness(0.96);
+    }
+    .hud-tex-layer.zoom-d2 {
+      transform: scale(1.08);
+      filter: contrast(1.08) brightness(0.98);
+    }
+
+    .hud-glaze {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: linear-gradient(
+        128deg,
+        rgba(243, 230, 211, 0.14) 0%,
+        rgba(18, 14, 11, 0.14) 42%,
+        rgba(16, 12, 9, 0.28) 100%
+      );
+    }
+    .hud-pill.light-pill .hud-glaze {
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0.04) 40%,
+        rgba(255, 250, 238, 0.14) 100%
+      );
+    }
+    .hud-glaze.g-break {
+      background: linear-gradient(128deg, rgba(46, 133, 96, 0.26) 0%, rgba(16, 26, 21, 0.22) 55%, rgba(10, 18, 14, 0.36) 100%);
+    }
+    .hud-glaze.g-lockin {
+      background: linear-gradient(128deg, rgba(59, 115, 214, 0.24) 0%, rgba(16, 20, 30, 0.22) 55%, rgba(11, 14, 22, 0.38) 100%);
+    }
+    .hud-glaze.g-crunch {
+      background: linear-gradient(128deg, rgba(224, 96, 40, 0.28) 0%, rgba(28, 16, 12, 0.20) 55%, rgba(16, 10, 8, 0.36) 100%);
+    }
+    .hud-glaze.g-leak {
+      background: linear-gradient(128deg, rgba(208, 56, 70, 0.30) 0%, rgba(28, 12, 14, 0.24) 55%, rgba(16, 8, 9, 0.40) 100%);
+    }
+
+    .hud-mascot {
+      width: 44px; height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.52));
+    }
+    .hud-pill.light-pill .hud-mascot {
+      filter: drop-shadow(0 4px 6px rgba(28, 18, 10, 0.22));
+    }
+    .hud-copy {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .hud-status {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: rgba(245, 239, 228, 0.88);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+    }
+    .hud-pill.light-pill .hud-status {
+      color: #2A221B;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.72);
+    }
+    .hud-time {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--hud-ink, #F5EFE4);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    }
+    .hud-pill.light-pill .hud-time {
+      color: #181512;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.78);
+    }
+
+    .hud-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .h-ico {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 199, 169, 0.28);
+      background: rgba(24, 19, 15, 0.72);
+      color: #DFC7A9;
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .h-ico.on {
+      border-color: rgba(224, 90, 55, 0.75);
+      background: rgba(224, 90, 55, 0.18);
+      color: #FFAE94;
+    }
+    .h-cta {
+      height: 28px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: #14110D;
+      background: #F3E6D3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.42);
+    }
+    .hud-pill.light-pill .h-ico {
+      border-color: rgba(42, 33, 24, 0.2);
+      background: rgba(255, 253, 248, 0.8);
+      color: #5C5348;
+    }
+    .hud-pill.light-pill .h-ico.on {
+      border-color: #E04F2E;
+      color: #E04F2E;
+      background: rgba(253, 243, 238, 0.92);
+    }
+    .hud-pill.light-pill .h-cta {
+      background: #141416;
+      color: #FFF;
+    }
+
+    .hud-rim-bar {
+      position: absolute;
+      left: 0; bottom: 0;
+      height: 3px;
+      background: var(--hud-bar, linear-gradient(90deg, #E05A37, #F2B56B));
+      box-shadow: 0 0 10px var(--hud-glow, rgba(224, 90, 55, 0.75));
+      z-index: 3;
+    }
+
+    /* Section 3: 6-Stage Dark Matrix */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .stage-meta-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .stage-meta-top .dot-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+    .stage-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .stage-cap {
+      width: 100%;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Compact HUD-DARK-2 Spot-Check Row */
+    .d2-row {
+      margin-top: 20px;
+      padding: 20px 24px;
+      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(135deg, rgba(27,22,18,0.92), rgba(20,17,13,0.96));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .d2-row-label {
+      max-width: 560px;
+    }
+    .d2-row-label h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--champagne);
+      margin-bottom: 5px;
+    }
+    .d2-row-label p {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.48;
+    }
+    .d2-pills { display: flex; gap: 20px; flex-shrink: 0; }
+
+    .board-footer {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <main class="artboard">
+    <div class="header-silk" aria-hidden="true"></div>
+
+    <header class="board-header">
+      <div>
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          <span>Board 14 · Nano Banana Active &amp; Verified</span>
+          <span>·</span>
+          <span>Mini-HUD Dark Glass Exploration</span>
+        </div>
+        <h1>Smoked Liquid Glass for <em>Nocturne Silk</em>.</h1>
+        <p class="subtitle">
+          Exploration-first dark twins for the floating Mini-HUD’s <code>texture_liquid_glass.jpg</code>,
+          generated via <strong>Nano Banana 3</strong> with zero grain, zero blue/cyan cast, and zero live CSS blur —
+          ready to pick by code before integrating into <code>MiniHudView.tsx</code>.
+        </p>
+      </div>
+      <div class="palette-cluster">
+        <span class="palette-label">Nocturne Silk Harmony Lock</span>
+        <div class="swatch-row">
+          <div class="swatch"><span class="swatch-chip" style="background:#14110D;"></span><span>#14110D</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:#2B2018;"></span><span>#2B2018</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:#8F7358;"></span><span>#8F7358</span></div>
+          <div class="swatch"><span class="swatch-chip" style="background:#DFC7A9;"></span><span>#DFC7A9</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══════════ SECTION 1 ══════════ -->
+    <div class="sec-head">
+      <h2><span class="num">01</span>Raw 16:9 Texture Comparison &amp; Palette Harmony</h2>
+      <span class="sec-meta">1344×756 WebP (q=92) · Zero grain · Broad legible valleys for ivory tabular numerals</span>
+    </div>
+
+    <section class="tex-grid">
+      <article class="tex-card">
+        <div class="tex-img-box">
+          <span class="tex-tag ref">Current Light</span>
+          <img src="../assets/backgrounds/bg_liquid_glass.jpg" alt="Current light liquid glass texture" />
+        </div>
+        <div class="tex-body">
+          <h3 class="tex-title">Champagne Liquid Glass</h3>
+          <p class="tex-desc">Existing daytime Mini-HUD caustic ripple texture — diagonal water-wave geometry used as the structural lock for Option 1.</p>
+          <span class="tex-spec">bg_liquid_glass.jpg · Daytime reference</span>
+        </div>
+      </article>
+
+      <article class="tex-card">
+        <div class="tex-img-box">
+          <span class="tex-tag ref">Companion Canvas</span>
+          <img src="../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg" alt="Nocturne Silk dark wallpaper" />
+        </div>
+        <div class="tex-body">
+          <h3 class="tex-title">Nocturne Silk (NB-1)</h3>
+          <p class="tex-desc">Target dark-mode app wallpaper. Warm obsidian shadows and antique champagne S-curve drapery establish the mood &amp; temperature.</p>
+          <span class="tex-spec">bg_nb_dark_nocturne_silk.jpg · Color master</span>
+        </div>
+      </article>
+
+      <article class="tex-card pick">
+        <div class="tex-img-box">
+          <span class="tex-tag nb">HUD-DARK-1 · Nano Banana</span>
+          <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="HUD-DARK-1 Smoked Obsidian Caustics" />
+        </div>
+        <div class="tex-body">
+          <h3 class="tex-title">Smoked Obsidian Caustics</h3>
+          <p class="tex-desc">Exact dark twin of <code>texture_liquid_glass.jpg</code>: identical diagonal water-ripple caustics forged in smoked espresso &amp; champagne bronze.</p>
+          <span class="tex-spec">hud_dark_1_smoked_obsidian.webp · 1344×756 · 62.3 KB</span>
+        </div>
+      </article>
+
+      <article class="tex-card pick">
+        <div class="tex-img-box">
+          <span class="tex-tag nb">HUD-DARK-2 · Nano Banana</span>
+          <img src="../assets/hud_dark/hud_dark_2_velvet_espresso.webp" alt="HUD-DARK-2 Velvet Espresso Satin-Glass" />
+        </div>
+        <div class="tex-body">
+          <h3 class="tex-title">Velvet Espresso Satin-Glass</h3>
+          <p class="tex-desc">S-curve silk-glass fusion: deep velvety espresso negative space on the left (digit zone) with poured amber-obsidian ribbons sweeping right.</p>
+          <span class="tex-spec">hud_dark_2_velvet_espresso.webp · 1344×756 · 97.8 KB</span>
+        </div>
+      </article>
+    </section>
+
+    <div class="pending-bar">
+      <div>
+        <strong>Option 3 queued (transparent status):</strong> <code>HUD-DARK-3 · Warm Amber-Smoked Crystal</code> (low edge-lit espresso-umber glass with warmer luminous crests) hit a temporary Nano Banana capacity limit — <strong>not retried</strong> and <strong>no procedural substitute</strong> inserted.
+      </div>
+      <span class="pending-pill">HTTP 503 · Pending Capacity</span>
+    </div>
+
+    <!-- ══════════ SECTION 2 ══════════ -->
+    <div class="sec-head">
+      <h2><span class="num">02</span>Live 380×86 Floating Mini-HUD Over Nocturne Silk</h2>
+      <span class="sec-meta">Simulated desktop float · Zero live backdrop-filter · Real M5 mascot sprites (E11 &amp; E20)</span>
+    </div>
+
+    <section class="nocturne-mat">
+      <div class="hud-compare-grid">
+        <!-- Column 1: Current Light HUD -->
+        <div class="hud-col">
+          <div class="hud-col-head">
+            <span class="name">Current Light HUD</span>
+            <span class="badge">High contrast glare</span>
+          </div>
+
+          <div class="hud-state-note">Idle · Standby</div>
+          <div class="hud-pill light-pill">
+            <img src="../assets/backgrounds/bg_liquid_glass.jpg" alt="" class="hud-tex-layer zoom-light" />
+            <span class="hud-glaze"></span>
+            <img src="../assets/mascots/m5_e11_curious_tilt.png" alt="E11 Curious" class="hud-mascot" />
+            <div class="hud-copy">
+              <div class="hud-status">Architecture Spec · Draft</div>
+              <div class="hud-time">45:00</div>
+            </div>
+            <div class="hud-btns">
+              <span class="h-ico on">↻</span>
+              <span class="h-cta">Start</span>
+              <span class="h-ico">↗</span>
+            </div>
+          </div>
+
+          <div class="hud-state-note">Running · Deep Focus</div>
+          <div class="hud-pill light-pill" style="--hud-rim: rgba(224,79,46,0.72);">
+            <img src="../assets/backgrounds/bg_liquid_glass.jpg" alt="" class="hud-tex-layer zoom-light" />
+            <span class="hud-glaze"></span>
+            <img src="../assets/mascots/m5_e20_chef_cook.png" alt="E20 Chef" class="hud-mascot" />
+            <div class="hud-copy">
+              <div class="hud-status">Ship Auth API · Flow</div>
+              <div class="hud-time">28:14</div>
+            </div>
+            <div class="hud-btns">
+              <span class="h-ico on">↻</span>
+              <span class="h-cta">Finish</span>
+              <span class="h-ico">↗</span>
+            </div>
+            <span class="hud-rim-bar" style="width: 44%;"></span>
+          </div>
+        </div>
+
+        <!-- Column 2: HUD-DARK-1 -->
+        <div class="hud-col">
+          <div class="hud-col-head" style="border-color: rgba(223,199,169,0.52);">
+            <span class="name" style="color:#F5EFE4;">HUD-DARK-1 · Smoked Obsidian</span>
+            <span class="badge" style="color:#7EE0B5;">1:1 Ripple Twin</span>
+          </div>
+
+          <div class="hud-state-note">Idle · Standby</div>
+          <div class="hud-pill" style="--hud-rim: rgba(223,199,169,0.42);">
+            <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="" class="hud-tex-layer zoom-d1" />
+            <span class="hud-glaze"></span>
+            <img src="../assets/mascots/m5_e11_curious_tilt.png" alt="E11 Curious" class="hud-mascot" />
+            <div class="hud-copy">
+              <div class="hud-status">Architecture Spec · Draft</div>
+              <div class="hud-time">45:00</div>
+            </div>
+            <div class="hud-btns">
+              <span class="h-ico on">↻</span>
+              <span class="h-cta">Start</span>
+              <span class="h-ico">↗</span>
+            </div>
+          </div>
+
+          <div class="hud-state-note">Running · Deep Focus</div>
+          <div class="hud-pill" style="--hud-rim: rgba(224,90,55,0.68); --hud-bar: linear-gradient(90deg, #E05A37, #F2B56B); --hud-glow: rgba(224,90,55,0.75);">
+            <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="" class="hud-tex-layer zoom-d1" />
+            <span class="hud-glaze"></span>
+            <img src="../assets/mascots/m5_e20_chef_cook.png" alt="E20 Chef" class="hud-mascot" />
+            <div class="hud-copy">
+              <div class="hud-status">Ship Auth API · Flow</div>
+              <div class="hud-time">28:14</div>
+            </div>
+            <div class="hud-btns">
+              <span class="h-ico on">↻</span>
+              <span class="h-cta" style="background:#E05A37; color:#FFF;">Finish</span>
+              <span class="h-ico">↗</span>
+            </div>
+            <span class="hud-rim-bar" style="width: 44%;"></span>
+          </div>
+        </div>
+
+        <!-- Column 3: HUD-DARK-2 -->
+        <div class="hud-col">
+          <div class="hud-col-head" style="border-color: rgba(223,199,169,0.52);">
+            <span class="name" style="color:#F5EFE4;">HUD-DARK-2 · Velvet Espresso</span>
+            <span class="badge" style="color:#DFC7A9;">Silk-Glass Fusion</span>
+          </div>
+
+          <div class="hud-state-note">Idle · Standby</div>
+          <div class="hud-pill" style="--hud-rim: rgba(223,199,169,0.46);">
+            <img src="../assets/hud_dark/hud_dark_2_velvet_espresso.webp" alt="" class="hud-tex-layer zoom-d2" />
+            <span class="hud-glaze"></span>
+            <img src="../assets/mascots/m5_e11_curious_tilt.png" alt="E11 Curious" class="hud-mascot" />
+            <div class="hud-copy">
+              <div class="hud-status">Architecture Spec · Draft</div>
+              <div class="hud-time">45:00</div>
+            </div>
+            <div class="hud-btns">
+              <span class="h-ico on">↻</span>
+              <span class="h-cta">Start</span>
+              <span class="h-ico">↗</span>
+            </div>
+          </div>
+
+          <div class="hud-state-note">Running · Deep Focus</div>
+          <div class="hud-pill" style="--hud-rim: rgba(223,199,169,0.58); --hud-bar: linear-gradient(90deg, #E05A37, #DFC7A9); --hud-glow: rgba(223,199,169,0.72);">
+            <img src="../assets/hud_dark/hud_dark_2_velvet_espresso.webp" alt="" class="hud-tex-layer zoom-d2" />
+            <span class="hud-glaze"></span>
+            <img src="../assets/mascots/m5_e20_chef_cook.png" alt="E20 Chef" class="hud-mascot" />
+            <div class="hud-copy">
+              <div class="hud-status">Ship Auth API · Flow</div>
+              <div class="hud-time">28:14</div>
+            </div>
+            <div class="hud-btns">
+              <span class="h-ico on">↻</span>
+              <span class="h-cta" style="background:#F3E6D3; color:#14110D;">Finish</span>
+              <span class="h-ico">↗</span>
+            </div>
+            <span class="hud-rim-bar" style="width: 44%;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SECTION 3 ══════════ -->
+    <div class="sec-head">
+      <h2><span class="num">03</span>Full 6-Stage Dark HUD Matrix (Rendered on HUD-DARK-1)</h2>
+      <span class="sec-meta">Dark-tuned optical edge glazes · Crisp ivory numerals across every sprint phase</span>
+    </div>
+
+    <section class="stage-grid">
+      <!-- 1. Idle -->
+      <article class="stage-card">
+        <div class="stage-meta-top">
+          <span class="dot-wrap"><span class="stage-dot" style="background:#DFC7A9;"></span>01 · Idle / Standby</span>
+          <span>E11 · Curious</span>
+        </div>
+        <div class="hud-pill" style="--hud-rim: rgba(223,199,169,0.42);">
+          <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="" class="hud-tex-layer zoom-d1" />
+          <span class="hud-glaze"></span>
+          <img src="../assets/mascots/m5_e11_curious_tilt.png" alt="E11" class="hud-mascot" />
+          <div class="hud-copy">
+            <div class="hud-status">Q4 Financial Model</div>
+            <div class="hud-time">45:00</div>
+          </div>
+          <div class="hud-btns">
+            <span class="h-ico on">↻</span>
+            <span class="h-cta">Start</span>
+            <span class="h-ico">↗</span>
+          </div>
+        </div>
+        <p class="stage-cap">Calm smoked obsidian glass with warm champagne rim edge; zero visual urgency.</p>
+      </article>
+
+      <!-- 2. Running -->
+      <article class="stage-card">
+        <div class="stage-meta-top">
+          <span class="dot-wrap"><span class="stage-dot" style="background:#E05A37;"></span>02 · Active Flow</span>
+          <span>E20 · Chef Cook</span>
+        </div>
+        <div class="hud-pill" style="--hud-rim: rgba(224,90,55,0.68); --hud-bar: linear-gradient(90deg, #E05A37, #F2B56B); --hud-glow: rgba(224,90,55,0.75);">
+          <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="" class="hud-tex-layer zoom-d1" />
+          <span class="hud-glaze"></span>
+          <img src="../assets/mascots/m5_e20_chef_cook.png" alt="E20" class="hud-mascot" />
+          <div class="hud-copy">
+            <div class="hud-status">Ship Auth API</div>
+            <div class="hud-time">31:40</div>
+          </div>
+          <div class="hud-btns">
+            <span class="h-ico on">↻</span>
+            <span class="h-cta" style="background:#E05A37; color:#FFF;">Finish</span>
+            <span class="h-ico">↗</span>
+          </div>
+          <span class="hud-rim-bar" style="width: 38%;"></span>
+        </div>
+        <p class="stage-cap">Warm terracotta optical hairline carries sprint progress quietly at the bottom rim.</p>
+      </article>
+
+      <!-- 3. 5m Lock-In -->
+      <article class="stage-card">
+        <div class="stage-meta-top">
+          <span class="dot-wrap"><span class="stage-dot" style="background:#5B8FEF;"></span>03 · 5m Lock-In</span>
+          <span>E29 · Clutch</span>
+        </div>
+        <div class="hud-pill" style="--hud-rim: rgba(91,143,239,0.72); --hud-ink: #DCE8FF; --hud-bar: linear-gradient(90deg, #3B82F6, #93C5FD); --hud-glow: rgba(91,143,239,0.75);">
+          <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="" class="hud-tex-layer zoom-d1" />
+          <span class="hud-glaze g-lockin"></span>
+          <img src="../assets/mascots/m5_e29_firefighter.png" alt="E29" class="hud-mascot" />
+          <div class="hud-copy">
+            <div class="hud-status" style="color:#CFE0FF;">5m left · Lock in</div>
+            <div class="hud-time">04:18</div>
+          </div>
+          <div class="hud-btns">
+            <span class="h-ico on">↻</span>
+            <span class="h-cta" style="background:#3B82F6; color:#FFF;">Finish</span>
+            <span class="h-ico">↗</span>
+          </div>
+          <span class="hud-rim-bar" style="width: 82%;"></span>
+        </div>
+        <p class="stage-cap">Subtle cool cobalt glass glaze cools the obsidian caustics during final 5 minutes.</p>
+      </article>
+
+      <!-- 4. 1m Crunch -->
+      <article class="stage-card">
+        <div class="stage-meta-top">
+          <span class="dot-wrap"><span class="stage-dot" style="background:#F07335;"></span>04 · 1m Crunch</span>
+          <span>E8 · Hyped</span>
+        </div>
+        <div class="hud-pill" style="--hud-rim: rgba(240,115,53,0.82); --hud-ink: #FFE2CE; --hud-bar: linear-gradient(90deg, #EA580C, #FDBA74); --hud-glow: rgba(240,115,53,0.85);">
+          <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="" class="hud-tex-layer zoom-d1" />
+          <span class="hud-glaze g-crunch"></span>
+          <img src="../assets/mascots/mascot_hype_final.png" alt="E8" class="hud-mascot" />
+          <div class="hud-copy">
+            <div class="hud-status" style="color:#FFD6BC;">Final minute · Push</div>
+            <div class="hud-time">00:46</div>
+          </div>
+          <div class="hud-btns">
+            <span class="h-ico on">↻</span>
+            <span class="h-cta" style="background:#EA580C; color:#FFF;">Finish</span>
+            <span class="h-ico">↗</span>
+          </div>
+          <span class="hud-rim-bar" style="width: 96%;"></span>
+        </div>
+        <p class="stage-cap">Burnished ember tint illuminates diagonal glass crests cleanly without clutter.</p>
+      </article>
+
+      <!-- 5. Break -->
+      <article class="stage-card">
+        <div class="stage-meta-top">
+          <span class="dot-wrap"><span class="stage-dot" style="background:#4BB386;"></span>05 · Recovery Break</span>
+          <span>E4 · Cozy Tea</span>
+        </div>
+        <div class="hud-pill" style="--hud-rim: rgba(75,179,134,0.68); --hud-ink: #D8F5E7; --hud-bar: linear-gradient(90deg, #2D8E67, #7CE0B6); --hud-glow: rgba(75,179,134,0.7);">
+          <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="" class="hud-tex-layer zoom-d1" />
+          <span class="hud-glaze g-break"></span>
+          <img src="../assets/mascots/mascot_cozy_break.png" alt="E4" class="hud-mascot" />
+          <div class="hud-copy">
+            <div class="hud-status" style="color:#C6EEDB;">Break · Tea &amp; Stretch</div>
+            <div class="hud-time">04:52</div>
+          </div>
+          <div class="hud-btns">
+            <span class="h-ico on">↻</span>
+            <span class="h-cta" style="background:#2A8762; color:#FFF;">Finish</span>
+            <span class="h-ico">↗</span>
+          </div>
+          <span class="hud-rim-bar" style="width: 22%;"></span>
+        </div>
+        <p class="stage-cap">Deep moss-sage tint over smoked crystal calms the eye between deep sprints.</p>
+      </article>
+
+      <!-- 6. 3+ Leaks -->
+      <article class="stage-card">
+        <div class="stage-meta-top">
+          <span class="dot-wrap"><span class="stage-dot" style="background:#E05260;"></span>06 · 3+ Leaks / Reset</span>
+          <span>E49 · Cosmic Rage</span>
+        </div>
+        <div class="hud-pill" style="--hud-rim: rgba(224,82,96,0.82); --hud-ink: #FFD9DD; --hud-bar: linear-gradient(90deg, #BE123C, #FB7185); --hud-glow: rgba(224,82,96,0.85);">
+          <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="" class="hud-tex-layer zoom-d1" />
+          <span class="hud-glaze g-leak"></span>
+          <img src="../assets/mascots/m5_e49_cosmic_rage.png" alt="E49" class="hud-mascot" />
+          <div class="hud-copy">
+            <div class="hud-status" style="color:#FFC8CE;">3 leaks · Cosmic reset</div>
+            <div class="hud-time">18:05</div>
+          </div>
+          <div class="hud-btns">
+            <span class="h-ico on">↻</span>
+            <span class="h-cta" style="background:#BE123C; color:#FFF;">Finish</span>
+            <span class="h-ico">↗</span>
+          </div>
+          <span class="hud-rim-bar" style="width: 58%;"></span>
+        </div>
+        <p class="stage-cap">Smoked garnet glass flags attention drift firmly while keeping typography ultra-legible.</p>
+      </article>
+    </section>
+
+    <!-- Compact Spot-Check on HUD-DARK-2 -->
+    <section class="d2-row">
+      <div class="d2-row-label">
+        <h3>HUD-DARK-2 Stage Tint Spot-Check</h3>
+        <p>
+          How the S-curve silk-glass fusion handles colored stage glazes — left-side dark espresso valley keeps
+          tabular numerals razor-clean while sweeping bronze ribbons catch cobalt &amp; sage stage lighting on the right.
+        </p>
+      </div>
+      <div class="d2-pills">
+        <div class="hud-pill" style="--hud-rim: rgba(91,143,239,0.72); --hud-ink: #DCE8FF; --hud-bar: linear-gradient(90deg, #3B82F6, #93C5FD); --hud-glow: rgba(91,143,239,0.75);">
+          <img src="../assets/hud_dark/hud_dark_2_velvet_espresso.webp" alt="" class="hud-tex-layer zoom-d2" />
+          <span class="hud-glaze g-lockin"></span>
+          <img src="../assets/mascots/m5_e29_firefighter.png" alt="E29" class="hud-mascot" />
+          <div class="hud-copy">
+            <div class="hud-status" style="color:#CFE0FF;">5m left · Lock in</div>
+            <div class="hud-time">04:18</div>
+          </div>
+          <div class="hud-btns">
+            <span class="h-ico on">↻</span>
+            <span class="h-cta" style="background:#3B82F6; color:#FFF;">Finish</span>
+            <span class="h-ico">↗</span>
+          </div>
+          <span class="hud-rim-bar" style="width: 82%;"></span>
+        </div>
+
+        <div class="hud-pill" style="--hud-rim: rgba(75,179,134,0.68); --hud-ink: #D8F5E7; --hud-bar: linear-gradient(90deg, #2D8E67, #7CE0B6); --hud-glow: rgba(75,179,134,0.7);">
+          <img src="../assets/hud_dark/hud_dark_2_velvet_espresso.webp" alt="" class="hud-tex-layer zoom-d2" />
+          <span class="hud-glaze g-break"></span>
+          <img src="../assets/mascots/mascot_cozy_break.png" alt="E4" class="hud-mascot" />
+          <div class="hud-copy">
+            <div class="hud-status" style="color:#C6EEDB;">Break · Tea &amp; Stretch</div>
+            <div class="hud-time">04:52</div>
+          </div>
+          <div class="hud-btns">
+            <span class="h-ico on">↻</span>
+            <span class="h-cta" style="background:#2A8762; color:#FFF;">Finish</span>
+            <span class="h-ico">↗</span>
+          </div>
+          <span class="hud-rim-bar" style="width: 22%;"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="board-footer">
+      <span>Flow Engine Design Lab · Board 14 · Exploration-first (live app NOT modified yet)</span>
+      <span>Pick by code: HUD-DARK-1 (Smoked Obsidian Caustics) or HUD-DARK-2 (Velvet Espresso Satin-Glass)</span>
+    </footer>
+  </main>
+</body>
+</html>
