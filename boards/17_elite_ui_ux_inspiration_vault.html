@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>17 · Elite UI/UX Inspiration Vault · Interactive Chrome Edition</title>
+  <style>
+    :root,
+    html[data-theme="dark"] {
+      --void: #100D0A;
+      --canvas: #14110D;
+      --surface: #1B1612;
+      --surface-2: #221C16;
+      --surface-3: #2B231C;
+      --frame-bg: #0B0907;
+      --telemetry-bg: #14100C;
+      --ink: #F5EFE4;
+      --ink-2: #CFC5B5;
+      --ink-3: #998E7E;
+      --line: rgba(223, 199, 169, 0.13);
+      --line-strong: rgba(223, 199, 169, 0.28);
+      --champagne: #DFC7A9;
+      --terracotta: #E04F2E;
+      --terracotta-soft: rgba(224, 79, 46, 0.15);
+      --terracotta-line: rgba(224, 79, 46, 0.44);
+      --sage: #58BA8F;
+      --sage-soft: rgba(88, 186, 143, 0.14);
+      --sapphire: #6D9EF0;
+      --sapphire-soft: rgba(109, 158, 240, 0.14);
+      --amber: #E4A84E;
+      --amber-soft: rgba(228, 168, 78, 0.14);
+      --plum: #B88AE8;
+      --plum-soft: rgba(184, 138, 232, 0.14);
+      --rose: #E06B7A;
+      --rose-soft: rgba(224, 107, 122, 0.14);
+      --silk-img: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
+      --silk-opacity: 0.30;
+      --artboard-glow: radial-gradient(ellipse 1200px 520px at 88% 0%, rgba(224, 79, 46, 0.11), transparent 62%),
+                       radial-gradient(ellipse 980px 440px at 12% 4%, rgba(223, 199, 169, 0.08), transparent 60%);
+      --steal-grad: linear-gradient(135deg, rgba(224, 79, 46, 0.10) 0%, rgba(27, 22, 18, 0.92) 100%);
+      --card-grad: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 100%);
+      --dial-face: #120F0C;
+      --dial-ring: rgba(223, 199, 169, 0.22);
+      --pill-count-bg: rgba(0, 0, 0, 0.24);
+      --cmdk-backdrop: rgba(10, 8, 6, 0.80);
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+
+    html[data-theme="day"] {
+      --void: #E8E1D5;
+      --canvas: #F4EFE6;
+      --surface: #FCF9F4;
+      --surface-2: #F6F1E8;
+      --surface-3: #ECE5D8;
+      --frame-bg: #E9E2D5;
+      --telemetry-bg: #EFE9DE;
+      --ink: #1D1814;
+      --ink-2: #4D453D;
+      --ink-3: #7A7064;
+      --line: rgba(29, 24, 20, 0.11);
+      --line-strong: rgba(29, 24, 20, 0.22);
+      --champagne: #8F6C42;
+      --terracotta: #CE4425;
+      --terracotta-soft: rgba(206, 68, 37, 0.10);
+      --terracotta-line: rgba(206, 68, 37, 0.36);
+      --sage: #267858;
+      --sage-soft: rgba(38, 120, 88, 0.12);
+      --sapphire: #2F5FB0;
+      --sapphire-soft: rgba(47, 95, 176, 0.12);
+      --amber: #9E6A1A;
+      --amber-soft: rgba(158, 106, 26, 0.12);
+      --plum: #6F45A3;
+      --plum-soft: rgba(111, 69, 163, 0.12);
+      --rose: #A93848;
+      --rose-soft: rgba(169, 56, 72, 0.12);
+      --silk-img: url("../assets/backgrounds/bg_champagne_silk.jpg");
+      --silk-opacity: 0.42;
+      --artboard-glow: radial-gradient(ellipse 1200px 520px at 88% 0%, rgba(206, 68, 37, 0.08), transparent 62%),
+                       radial-gradient(ellipse 980px 440px at 12% 4%, rgba(255, 251, 244, 0.90), transparent 60%);
+      --steal-grad: linear-gradient(135deg, rgba(206, 68, 37, 0.08) 0%, #FCF9F4 100%);
+      --card-grad: linear-gradient(160deg, #FDFBF7 0%, #F4EFE6 100%);
+      --dial-face: #FAF6EF;
+      --dial-ring: rgba(29, 24, 20, 0.20);
+      --pill-count-bg: rgba(29, 24, 20, 0.09);
+      --cmdk-backdrop: rgba(29, 24, 20, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--void);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    .artboard {
+      width: 1920px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--artboard-glow), var(--canvas);
+      padding: 46px 64px 72px;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    .header-silk {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 300px;
+      background-image: var(--silk-img);
+      background-size: cover;
+      background-position: center 46%;
+      opacity: var(--silk-opacity);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.36) 66%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.36) 66%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Header */
+    .board-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 34px;
+      gap: 32px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 0 3px var(--terracotta-soft);
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: 48px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+      color: var(--ink);
+    }
+    h1 em { color: var(--champagne); font-style: italic; }
+    .subtitle {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      max-width: 860px;
+      line-height: 1.56;
+    }
+    .subtitle code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--surface-3);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hdr-btn {
+      appearance: none;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 7px 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 140ms cubic-bezier(0.23, 1, 0.32, 1), border-color 140ms ease;
+    }
+    .hdr-btn:hover { background: var(--surface-3); border-color: var(--champagne); }
+    .hdr-btn.accent {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFF9F4;
+      font-weight: 600;
+    }
+    .hdr-btn.accent:hover { opacity: 0.92; }
+
+    .stat-cluster {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .stat-pill {
+      padding: 9px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 108px;
+    }
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 18.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .stat-val.accent { color: var(--terracotta); }
+    .stat-val.sage { color: var(--sage); }
+    .stat-lbl {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 24px;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 5px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .section-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top 6 High-ROI Strip */
+    .top-strip {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 44px;
+    }
+    .roi-card {
+      background: var(--card-grad);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--terracotta);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .roi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .roi-num { font-family: var(--serif); font-style: italic; font-size: 25px; color: var(--terracotta); line-height: 1; }
+    .roi-badges { display: flex; align-items: center; gap: 6px; }
+    .effort-tag {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      color: var(--champagne);
+      background: var(--surface-3);
+      text-transform: uppercase;
+    }
+    .effort-tag.s { color: var(--sage); border-color: rgba(88, 186, 143, 0.35); background: var(--sage-soft); }
+    .effort-tag.m { color: var(--amber); border-color: rgba(228, 168, 78, 0.35); background: var(--amber-soft); }
+    .surface-tag {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      letter-spacing: 0.05em;
+      color: var(--ink-2);
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+    }
+    .roi-title { font-family: var(--serif); font-size: 19.5px; font-weight: 400; color: var(--ink); line-height: 1.24; }
+    .roi-desc { font-size: 12.8px; line-height: 1.52; color: var(--ink-2); flex: 1; }
+    .roi-desc code { font-family: var(--mono); font-size: 11px; color: var(--ink); background: var(--surface-3); padding: 1px 4px; border-radius: 3px; }
+    .roi-source {
+      font-family: var(--mono);
+      font-size: 10.3px;
+      color: var(--ink-3);
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+    }
+    .roi-source strong { color: var(--champagne); font-weight: 500; }
+
+    /* Live Interactive Playground Grid */
+    .playground-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 46px;
+    }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+    .lab-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lab-kicker {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+    .lab-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .idle-badge {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid rgba(88, 186, 143, 0.35);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    /* Demo 1: Caliper + Orbital Watch */
+    .caliper-stage {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .orbital-dial {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+    .caliper-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .caliper-readout {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .caliper-min {
+      font-family: var(--serif);
+      font-size: 36px;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .caliper-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .caliper-track {
+      position: relative;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--dial-face);
+      border: 1px solid var(--line);
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+    .caliper-ticks {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 14px 6px;
+      pointer-events: none;
+    }
+    .ctick { width: 1px; height: 10px; background: var(--line-strong); }
+    .ctick.maj { height: 20px; background: var(--champagne); opacity: 0.72; }
+    .caliper-needle {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--terracotta);
+      pointer-events: none;
+      left: 23.5%;
+    }
+    .caliper-dot {
+      position: absolute;
+      top: 7px;
+      left: -4.5px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 0 3px var(--terracotta-soft);
+    }
+
+    /* Demo 2: Inline Ctrl+K Launcher Preview */
+    .cmdk-demo-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cmdk-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--dial-face);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 140ms ease;
+    }
+    .cmdk-trigger:hover { border-color: var(--terracotta); color: var(--ink); }
+    .kbd-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--champagne);
+      background: var(--surface-3);
+      border: 1px solid var(--line-strong);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .cmdk-mini-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .cmdk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background 120ms cubic-bezier(0.23, 1, 0.32, 1), border-color 120ms ease;
+    }
+    .cmdk-row:hover { background: var(--surface-3); border-color: var(--terracotta-line); color: var(--ink); }
+    .cmdk-row code { font-family: var(--mono); font-size: 10px; color: var(--champagne); }
+
+    /* Demo 3: Family Emergent Single-Action Tray */
+    .tray-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 20px;
+      min-height: 142px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tray-anchor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tray-btn {
+      appearance: none;
+      cursor: pointer;
+      background: var(--terracotta);
+      color: #FFF9F4;
+      border: none;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      transition: opacity 120ms ease, transform 160ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .tray-btn:hover { opacity: 0.92; }
+    .tray-btn:active { transform: scale(0.97); }
+    .tray-btn.ghost {
+      background: var(--surface);
+      color: var(--ink-2);
+      border: 1px solid var(--line-strong);
+      font-weight: 500;
+    }
+    .tray-btn.ghost:hover { border-color: var(--champagne); color: var(--ink); }
+    .emergent-tray {
+      background: var(--dial-face);
+      border: 1px solid var(--terracotta-line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transform-origin: top left;
+      transition: opacity 220ms cubic-bezier(0.19, 1, 0.22, 1),
+                  transform 240ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .emergent-tray.collapsed {
+      opacity: 0;
+      transform: scale(0.94) translateY(-6px);
+      pointer-events: none;
+      display: none;
+    }
+    .tray-note-input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12.5px;
+    }
+    .tray-note-input:focus { outline: none; border-color: var(--terracotta); }
+
+    /* Demo 4: Klack Audio + iA Writer Focus Mode */
+    .delight-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 14px;
+    }
+    .audio-col, .ia-col {
+      background: var(--dial-face);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mini-lbl {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .detent-modes {
+      display: flex;
+      gap: 5px;
+    }
+    .mode-chip {
+      flex: 1;
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 5px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+    }
+    .mode-chip.active {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+    .keycap-pad {
+      appearance: none;
+      cursor: pointer;
+      width: 100%;
+      padding: 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      border-bottom: 3px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      transition: transform 90ms ease;
+    }
+    .keycap-pad:active { transform: translateY(2px); }
+    .ia-excerpt p {
+      font-family: var(--serif);
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink);
+      transition: opacity 180ms ease;
+      margin-bottom: 4px;
+    }
+    .ia-excerpt.focused p:not(.ia-active) { opacity: 0.24; }
+    .ia-excerpt p.ia-active { color: var(--ink); }
+
+    /* Live Chrome Scroll Filmstrips Section */
+    .filmstrip-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 46px;
+    }
+    .strip-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    .strip-head {
+      padding: 13px 20px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .strip-title-grp {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .strip-name {
+      font-family: var(--serif);
+      font-size: 21px;
+      color: var(--ink);
+    }
+    .strip-finding {
+      font-size: 12.8px;
+      color: var(--ink-2);
+    }
+    .strip-finding strong { color: var(--terracotta); font-weight: 600; }
+    .strip-img-wrap {
+      background: #100D0A;
+      padding: 12px 18px;
+      display: block;
+    }
+    .strip-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid rgba(223, 199, 169, 0.14);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+    .pill-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 140ms cubic-bezier(0.23, 1, 0.32, 1),
+                  color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+                  border-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .filter-pill:hover { background: var(--surface-3); color: var(--ink); border-color: var(--champagne); }
+    .filter-pill.active { background: var(--terracotta); border-color: var(--terracotta); color: #FFF9F4; font-weight: 600; }
+    .pill-count { font-size: 10px; font-variant-numeric: tabular-nums; opacity: 0.80; padding: 1px 6px; border-radius: 999px; background: var(--pill-count-bg); }
+    .filter-status { font-family: var(--mono); font-size: 11.5px; color: var(--champagne); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Site Cards Grid */
+    .cards-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+    .site-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .site-card:hover { border-color: var(--line-strong); }
+    .site-card.is-hidden { display: none; }
+    .site-card.chrome-new { border-top: 2px solid var(--champagne); }
+
+    .card-topbar {
+      padding: 13px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-id-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .card-idx { font-family: var(--mono); font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .card-name { font-family: var(--serif); font-size: 21.5px; font-weight: 400; color: var(--ink); line-height: 1.1; }
+    .card-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--champagne);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--line-strong);
+      white-space: nowrap;
+    }
+    .card-link:hover { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+    .new-pill {
+      font-family: var(--mono);
+      font-size: 8.8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      background: var(--surface-3);
+      border: 1px solid var(--line-strong);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .card-top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .cat-badge {
+      font-family: var(--mono);
+      font-size: 9.8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .cat-spatial { color: var(--sapphire); background: var(--sapphire-soft); border-color: rgba(109, 158, 240, 0.32); }
+    .cat-motion { color: var(--terracotta); background: var(--terracotta-soft); border-color: var(--terracotta-line); }
+    .cat-editorial { color: var(--champagne); background: var(--surface-3); border-color: var(--line-strong); }
+    .cat-horology { color: var(--amber); background: var(--amber-soft); border-color: rgba(228, 168, 78, 0.35); }
+    .cat-delight { color: var(--sage); background: var(--sage-soft); border-color: rgba(88, 186, 143, 0.35); }
+    .cat-nav { color: var(--plum); background: var(--plum-soft); border-color: rgba(184, 138, 232, 0.35); }
+    .swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line-strong); flex-shrink: 0; }
+
+    .shot-frame {
+      background: var(--frame-bg);
+      padding: 16px 20px 0;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid var(--line-strong);
+      border-bottom: none;
+    }
+
+    .telemetry-bar {
+      padding: 8px 18px;
+      background: var(--telemetry-bg);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 10.4px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .telemetry-bar span strong { color: var(--ink-2); font-weight: 500; }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .insight-block h3 {
+      font-family: var(--mono);
+      font-size: 9.6px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 4px;
+    }
+    .insight-block p { font-size: 12.9px; line-height: 1.52; color: var(--ink-2); }
+    .insight-block code { font-family: var(--mono); font-size: 11.2px; color: var(--ink); background: var(--surface-3); padding: 1px 4px; border-radius: 3px; }
+
+    .steal-box {
+      margin-top: auto;
+      padding: 13px 15px;
+      background: var(--steal-grad);
+      border: 1px solid var(--terracotta-line);
+      border-left: 3px solid var(--terracotta);
+      border-radius: 8px;
+    }
+    .steal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 10px; }
+    .steal-kicker { font-family: var(--mono); font-size: 9.8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); font-weight: 600; }
+    .steal-meta { display: flex; align-items: center; gap: 6px; }
+    .steal-box p { font-size: 12.6px; line-height: 1.5; color: var(--ink); }
+
+    /* Appendix Table */
+    .appendix {
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 32px;
+    }
+    .appendix-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .curve-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 14px 15px;
+    }
+    .curve-name { font-family: var(--serif); font-size: 16.5px; color: var(--ink); margin-bottom: 4px; }
+    .curve-val { font-family: var(--mono); font-size: 10.6px; color: var(--terracotta); margin-bottom: 6px; word-break: break-word; }
+    .curve-note { font-size: 11.8px; line-height: 1.46; color: var(--ink-2); }
+
+    /* Footer */
+    .audit-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line-strong);
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 1.05fr 0.95fr;
+      gap: 28px;
+    }
+    .footer-col h4 { font-family: var(--mono); font-size: 10.2px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne); margin-bottom: 10px; }
+    .footer-col p, .footer-col li { font-size: 12px; line-height: 1.54; color: var(--ink-3); }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .footer-col li strong { color: var(--ink-2); font-weight: 600; font-family: var(--mono); font-size: 11px; }
+    .zero-blur-chip {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 4px 9px;
+      border-radius: 4px;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid rgba(88, 186, 143, 0.35);
+      text-transform: uppercase;
+    }
+
+    /* Full Ctrl+K Modal (zero blur) */
+    .cmdk-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--cmdk-backdrop);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 140px;
+    }
+    .cmdk-overlay.open { display: flex; }
+    .cmdk-dialog {
+      width: 600px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 2px solid var(--terracotta);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.72);
+    }
+    .cmdk-input-wrap {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cmdk-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+    }
+    .cmdk-input:focus { outline: none; }
+    .cmdk-items {
+      max-height: 440px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cmdk-item {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cmdk-item:hover, .cmdk-item.sel {
+      background: var(--surface-3);
+      border-color: var(--terracotta-line);
+      color: var(--ink);
+    }
+    .cmdk-item code { font-family: var(--mono); font-size: 10.5px; color: var(--champagne); }
+    .cmdk-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      z-index: 250;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--terracotta-line);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .cmdk-toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="artboard">
+    <div class="header-silk"></div>
+
+    <header class="board-header">
+      <div>
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          <span>Design Lab · Board 17 · Interactive Chrome DevTools Edition</span>
+        </div>
+        <h1>Elite UI/UX <em>Inspiration</em> Vault</h1>
+        <p class="subtitle">
+          Expanded from 16 to <strong>24 verified, cookie-wall-free desktop captures</strong> (<code>4 × 6</code> balanced lenses) using a dedicated live <strong>Google Chrome DevTools CDP</strong> pass with polite cookie/geo dismissal, real WebGL scroll teardowns, <strong>6 multi-step motion filmstrips</strong>, and <strong>4 playable zero-idle-CPU prototypes</strong> you can drag, click, hear, and feel right here.
+        </p>
+      </div>
+      <div class="header-right">
+        <div class="controls-row">
+          <button type="button" class="hdr-btn accent" id="openCmdkBtn" aria-haspopup="dialog">⌘K Command Bar</button>
+          <button type="button" class="hdr-btn" id="themeToggleBtn" aria-pressed="false">☀ Champagne Day</button>
+        </div>
+        <div class="stat-cluster">
+          <div class="stat-pill"><span class="stat-val accent">24</span><span class="stat-lbl">Clean Sites</span></div>
+          <div class="stat-pill"><span class="stat-val">6</span><span class="stat-lbl">Scroll Strips</span></div>
+          <div class="stat-pill"><span class="stat-val">4</span><span class="stat-lbl">Live Demos</span></div>
+          <div class="stat-pill"><span class="stat-val sage">0</span><span class="stat-lbl">Live Blur</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TOP 6 HIGH-ROI IDEAS -->
+    <section aria-labelledby="top6-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Actionable Sprint Shortlist · Enriched With Live Chrome Findings</div>
+          <h2 class="section-title" id="top6-title">Top 6 Immediate High-ROI Ideas to Build Next in Flow Engine</h2>
+        </div>
+        <div class="section-meta">Paired with UI_UX_NEW_IDEAS_SUMMARY.json (Top 10 export)</div>
+      </div>
+      <div class="top-strip">
+        <article class="roi-card">
+          <div class="roi-top"><span class="roi-num">01</span><div class="roi-badges"><span class="surface-tag">Focus Tab · Dial</span><span class="effort-tag m">Effort M</span></div></div>
+          <h3 class="roi-title">Orbital Subdial &amp; Day-Quota Arc</h3>
+          <p class="roi-desc">Fuse NOMOS’s nested radial ring with Ressence’s scroll-driven ROCS satellite discs: active sprint sweeps the outer ring while a calm miniature orbital subdial rotates through today’s deep-work quota.</p>
+          <div class="roi-source"><span>Source: <strong>NOMOS + Ressence</strong></span><span>+ MING depth</span></div>
+        </article>
+        <article class="roi-card">
+          <div class="roi-top"><span class="roi-num">02</span><div class="roi-badges"><span class="surface-tag">Dial &amp; Plan Sliders</span><span class="effort-tag s">Effort S</span></div></div>
+          <h3 class="roi-title">Caliper Hairline Scrub Ruler</h3>
+          <p class="roi-desc">Live Chrome revealed Devouring Details drives <code>112</code> caliper/rotary-dial transforms with <strong>0 idle animations</strong>. Replace chunky range sliders with a 1px terracotta axis + dot tracking drag 1:1.</p>
+          <div class="roi-source"><span>Source: <strong>Devouring Details</strong></span><span>0% idle CPU</span></div>
+        </article>
+        <article class="roi-card">
+          <div class="roi-top"><span class="roi-num">03</span><div class="roi-badges"><span class="surface-tag">Global App Shell</span><span class="effort-tag m">Effort M</span></div></div>
+          <h3 class="roi-title">Bracketed Keyboard Command Bar (Ctrl+K)</h3>
+          <p class="roi-desc">Zero-blur smoked-glass launcher blending Raycast previews, Paco’s <code>cmdk</code> speed, and Stripe Press monospace brackets (<code>[ SPACE ]</code> Focus, <code>[ M ]</code> Mini-HUD, <code>[ L ]</code> Log Leak).</p>
+          <div class="roi-source"><span>Source: <strong>Raycast + Paco</strong></span><span>+ Stripe Press</span></div>
+        </article>
+        <article class="roi-card">
+          <div class="roi-top"><span class="roi-num">04</span><div class="roi-badges"><span class="surface-tag">Wrap-Up &amp; Leak Sheet</span><span class="effort-tag s">Effort S</span></div></div>
+          <h3 class="roi-title">Emergent Single-Action Trays</h3>
+          <p class="roi-desc">Morph compact wrap-up and leak-capture drawers directly out of their source button using <code>cubic-bezier(0.19, 1, 0.22, 1)</code> — one calm question per step instead of multi-field centered modals.</p>
+          <div class="roi-source"><span>Source: <strong>Family</strong></span><span>Gradual reveal</span></div>
+        </article>
+        <article class="roi-card">
+          <div class="roi-top"><span class="roi-num">05</span><div class="roi-badges"><span class="surface-tag">Dial &amp; Settings</span><span class="effort-tag s">Effort S</span></div></div>
+          <h3 class="roi-title">Acoustic Detents &amp; Sentence Focus Dim</h3>
+          <p class="roi-desc">Opt-in Web Audio wood/brass detents with ±3% pitch jitter (Klack) paired with iA Writer’s serene Focus Mode dimming inactive reflection/plan lines so only the current intention shines.</p>
+          <div class="roi-source"><span>Source: <strong>Klack + iA Writer</strong></span><span>Opt-in audio</span></div>
+        </article>
+        <article class="roi-card">
+          <div class="roi-top"><span class="roi-num">06</span><div class="roi-badges"><span class="surface-tag">Obsidian Serif &amp; Brief</span><span class="effort-tag m">Effort M</span></div></div>
+          <h3 class="roi-title">Nocturne Serif Brief &amp; Warmth Shift</h3>
+          <p class="roi-desc">Pair Resend’s sculptural <code>Domaine</code> obsidian serif elegance with Dia’s local-telemetry Morning Brief and Daylight DC-1’s optional post-sunset amber warmth drift.</p>
+          <div class="roi-source"><span>Source: <strong>Resend + Dia</strong></span><span>+ Daylight DC-1</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4 LIVE ZERO-IDLE-CPU TACTILE DEMOS -->
+    <section aria-labelledby="demos-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Interactive Playgrounds · Try Them Before Building Into Flow Engine</div>
+          <h2 class="section-title" id="demos-title">4 Live Zero-Idle-CPU Prototypes</h2>
+        </div>
+        <div class="section-meta">No rAF loops · No infinite keyframes · 0% CPU at rest</div>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Demo 1 -->
+        <div class="lab-card">
+          <div class="lab-head">
+            <div>
+              <div class="lab-kicker">Demo A · Devouring Details × Ressence × NOMOS</div>
+              <h3 class="lab-title">Vernier Caliper Scrub Ruler &amp; Orbital Dial</h3>
+            </div>
+            <span class="idle-badge">CPU · 0% Idle</span>
+          </div>
+          <div class="caliper-stage">
+            <svg class="orbital-dial" viewBox="0 0 120 120" aria-label="Interactive orbital dial">
+              <circle cx="60" cy="60" r="54" fill="var(--dial-face)" stroke="var(--dial-ring)" stroke-width="1.2"/>
+              <circle cx="60" cy="60" r="46" fill="none" stroke="var(--line)" stroke-width="6"/>
+              <circle id="dialProgress" cx="60" cy="60" r="46" fill="none" stroke="var(--terracotta)" stroke-width="6"
+                      stroke-dasharray="289.03" stroke-dashoffset="208.7" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <g id="orbitalGroup" transform="rotate(95 60 60)">
+                <circle cx="60" cy="34" r="14" fill="var(--surface-2)" stroke="var(--champagne)" stroke-width="1"/>
+                <line x1="60" y1="34" x2="60" y2="23" stroke="var(--terracotta)" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <circle cx="60" cy="60" r="2.6" fill="var(--champagne)"/>
+            </svg>
+            <div class="caliper-col">
+              <div class="caliper-readout">
+                <span class="caliper-min" id="caliperValue">25m</span>
+                <span class="caliper-sub" id="caliperCommit">committed · drag ruler →</span>
+              </div>
+              <div class="caliper-track" id="caliperTrack" role="slider" tabindex="0" aria-label="Sprint duration in minutes" aria-valuemin="5" aria-valuemax="90" aria-valuenow="25">
+                <div class="caliper-ticks" id="caliperTicks"></div>
+                <div class="caliper-needle" id="caliperNeedle"><div class="caliper-dot"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo 2 -->
+        <div class="lab-card">
+          <div class="lab-head">
+            <div>
+              <div class="lab-kicker">Demo B · Raycast × Stripe Press × Paco cmdk</div>
+              <h3 class="lab-title">Bracketed Keyboard Command Bar</h3>
+            </div>
+            <span class="idle-badge">Press Ctrl+K</span>
+          </div>
+          <div class="cmdk-demo-box">
+            <button type="button" class="cmdk-trigger" id="inlineCmdkTrigger">
+              <span>Search Flow Engine commands…</span>
+              <span class="kbd-chip">[ Ctrl + K ]</span>
+            </button>
+            <div class="cmdk-mini-list">
+              <button type="button" class="cmdk-row" data-cmd="Start 25m Pomodoro"><span>Start Pomodoro</span><code>[ SPACE ]</code></button>
+              <button type="button" class="cmdk-row" data-cmd="Toggle Dark / Day Theme"><span>Toggle Silk Mode</span><code>[ T ]</code></button>
+              <button type="button" class="cmdk-row" data-cmd="Filter Hardware Horology"><span>Lens: Horology</span><code>[ H ]</code></button>
+              <button type="button" class="cmdk-row" data-cmd="Log Distraction Leak"><span>Log Quick Leak</span><code>[ L ]</code></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo 3 -->
+        <div class="lab-card">
+          <div class="lab-head">
+            <div>
+              <div class="lab-kicker">Demo C · Family Gradual Revelation</div>
+              <h3 class="lab-title">Emergent Single-Action Wrap-Up Tray</h3>
+            </div>
+            <span class="idle-badge">cubic-bezier(.19,1,.22,1)</span>
+          </div>
+          <div class="tray-stage">
+            <div class="tray-anchor-row">
+              <span style="font-size:13px;color:var(--ink-2);" id="trayStatus">Session active · <strong>25:00</strong> elapsed</span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="tray-btn ghost" id="trayResetBtn">Reset</button>
+                <button type="button" class="tray-btn" id="trayTriggerBtn">Wrap Up Sprint →</button>
+              </div>
+            </div>
+            <div class="emergent-tray collapsed" id="emergentTray">
+              <div id="trayStep1">
+                <div style="font-family:var(--mono);font-size:10.5px;color:var(--champagne);margin-bottom:8px;">STEP 1 OF 2 · HOW DID THIS BLOCK FEEL?</div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="tray-btn" data-outcome="Deep Flow">Deep Flow</button>
+                  <button type="button" class="tray-btn ghost" data-outcome="Steady">Steady</button>
+                  <button type="button" class="tray-btn ghost" data-outcome="Scattered">Scattered</button>
+                </div>
+              </div>
+              <div id="trayStep2" style="display:none;">
+                <div style="font-family:var(--mono);font-size:10.5px;color:var(--champagne);">STEP 2 OF 2 · ONE-LINE LOG (<span id="chosenOutcome">Deep Flow</span>)</div>
+                <input type="text" class="tray-note-input" id="trayNote" placeholder="e.g., Finished dial SVG layout cleanly…" />
+                <div style="display:flex;justify-content:flex-end;margin-top:8px;gap:8px;">
+                  <button type="button" class="tray-btn ghost" id="traySkipBtn">Skip</button>
+                  <button type="button" class="tray-btn" id="traySaveBtn">Commit Entry</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo 4 -->
+        <div class="lab-card">
+          <div class="lab-head">
+            <div>
+              <div class="lab-kicker">Demo D · Klack Audio × iA Writer Focus Mode</div>
+              <h3 class="lab-title">Tactile Detent Pad &amp; Line Dimming</h3>
+            </div>
+            <span class="idle-badge">Web Audio · Zero Assets</span>
+          </div>
+          <div class="delight-stage">
+            <div class="audio-col">
+              <div class="mini-lbl"><span>Detent Sound</span><span id="audioCount">0 clicks</span></div>
+              <div class="detent-modes">
+                <button type="button" class="mode-chip" data-sound="silent">Silent</button>
+                <button type="button" class="mode-chip active" data-sound="wood">Wood</button>
+                <button type="button" class="mode-chip" data-sound="brass">Brass</button>
+              </div>
+              <button type="button" class="keycap-pad" id="detentPad">Tap Detent Key · ±3% pitch</button>
+            </div>
+            <div class="ia-col">
+              <div class="mini-lbl">
+                <span>iA Focus Mode</span>
+                <button type="button" class="mode-chip active" id="iaToggle" style="flex:0 0 auto;padding:3px 9px;">Focus: ON</button>
+              </div>
+              <div class="ia-excerpt focused" id="iaExcerpt">
+                <p>Yesterday closed at 3h 15m across four sprints.</p>
+                <p class="ia-active">Draft the Swiss subdial tick ratios before checking chat.</p>
+                <p>Keep break transitions gentle so calm momentum carries forward.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE CHROME SCROLL & MOTION FILMSTRIPS -->
+    <section aria-labelledby="strips-title">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Live Google Chrome DevTools Reconnaissance · Real Multi-Step Scroll Audits</div>
+          <h2 class="section-title" id="strips-title">6 Motion &amp; Scroll Filmstrips (What Static Shots Missed)</h2>
+        </div>
+        <div class="section-meta">Real WebGL + getAnimations() + video.currentTime + transform counts</div>
+      </div>
+
+      <div class="filmstrip-grid">
+        <article class="strip-card">
+          <div class="strip-head">
+            <div class="strip-title-grp"><span class="cat-badge cat-horology">Scroll-Scrub Video</span><h3 class="strip-name">Ressence</h3></div>
+            <p class="strip-finding"><strong>Huge discovery:</strong> Cookie declined cleanly; scrolling drives sticky ROCS orbital watch video <code>0.02s → 3.18s → 7.35s → 10.02s</code> while body holds just <code>2</code> transforms.</p>
+          </div>
+          <div class="strip-img-wrap"><img src="../assets/ui_inspiration/teardowns/ressence_strip.webp" width="1560" height="288" alt="Ressence 4-step scroll filmstrip showing orbital discs rotating smoothly" /></div>
+        </article>
+
+        <article class="strip-card">
+          <div class="strip-head">
+            <div class="strip-title-grp"><span class="cat-badge cat-editorial">WebGL Painterly Shelf</span><h3 class="strip-name">Stripe Press</h3></div>
+            <p class="strip-finding"><strong>Huge discovery:</strong> Real Chrome WebGL unlocked <strong>marbled emerald/gold hardcovers floating over misty oil landscapes</strong> — <code>69 → 71</code> live anims, <code>144 → 148</code> transforms.</p>
+          </div>
+          <div class="strip-img-wrap"><img src="../assets/ui_inspiration/teardowns/stripe_press_strip.webp" width="1560" height="369" alt="Stripe Press 3-step scroll filmstrip revealing 3D marbled book over landscape painting" /></div>
+        </article>
+
+        <article class="strip-card">
+          <div class="strip-head">
+            <div class="strip-title-grp"><span class="cat-badge cat-motion">Zero-Idle-CPU Dial</span><h3 class="strip-name">Devouring Details</h3></div>
+            <p class="strip-finding"><strong>Huge discovery:</strong> Scrolling to <code>y=480</code> reveals a <strong>circular rotary tick chronometer dial</strong> with <code>112</code> transform nodes and <strong><code>0</code> idle animations</strong> running.</p>
+          </div>
+          <div class="strip-img-wrap"><img src="../assets/ui_inspiration/teardowns/devouring_details_strip.webp" width="1560" height="369" alt="Devouring Details 3-step scroll filmstrip showing rotary dial at y=480" /></div>
+        </article>
+
+        <article class="strip-card">
+          <div class="strip-head">
+            <div class="strip-title-grp"><span class="cat-badge cat-motion">Bento Vault</span><h3 class="strip-name">Rauno Craft</h3></div>
+            <p class="strip-finding"><strong>Scroll proof:</strong> Reveals <em>Toolbar Morph</em>, <em>Exclusion Tabs</em>, <em>Wheel Input</em> drum picker, and <em>X-Ray Interaction</em> — <strong><code>0</code> CSS idle animations</strong>, videos play smoothly in viewport.</p>
+          </div>
+          <div class="strip-img-wrap"><img src="../assets/ui_inspiration/teardowns/rauno_strip.webp" width="1560" height="369" alt="Rauno Craft 3-step scroll filmstrip showing interactive prototypes" /></div>
+        </article>
+
+        <article class="strip-card">
+          <div class="strip-head">
+            <div class="strip-title-grp"><span class="cat-badge cat-spatial">Luminance Discipline</span><h3 class="strip-name">Linear</h3></div>
+            <p class="strip-finding"><strong>Scroll proof:</strong> Strictly calm dark-slate progression across hero, logo bar, and agent workbench — only <code>3</code> animations and <code>7</code> transform nodes across 2300px.</p>
+          </div>
+          <div class="strip-img-wrap"><img src="../assets/ui_inspiration/teardowns/linear_strip.webp" width="1560" height="369" alt="Linear 3-step scroll filmstrip showing consistent dark luminance ladder" /></div>
+        </article>
+
+        <article class="strip-card">
+          <div class="strip-head">
+            <div class="strip-title-grp"><span class="cat-badge cat-delight">Interactive Menu</span><h3 class="strip-name">Klack</h3></div>
+            <p class="strip-finding"><strong>Scroll proof:</strong> Warm cream <code>oklch</code> canvas transitions straight into a live tactile switch audition list + ultra-clean icon feature grid with just <code>1</code> idle anim.</p>
+          </div>
+          <div class="strip-img-wrap"><img src="../assets/ui_inspiration/teardowns/klack_strip.webp" width="1560" height="530" alt="Klack 2-step scroll filmstrip showing warm cream hero and interactive switch menu" /></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FILTER PILLS -->
+    <section aria-label="Inspiration Vault Gallery">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Balanced 4×6 Reference Matrix · 8 Newly Unlocked Chrome Discoveries Highlighted</div>
+          <h2 class="section-title">24 Verified Elite Interfaces &amp; Flow Engine Blueprints</h2>
+        </div>
+        <div class="section-meta" id="grid-summary">All 6 lenses · Zero cookie walls or bot overlays</div>
+      </div>
+
+      <div class="filter-bar" role="toolbar" aria-label="Category filters">
+        <div class="pill-row">
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All <span class="pill-count">24</span></button>
+          <button type="button" class="filter-pill" data-filter="Spatial Craft" aria-pressed="false">Spatial Craft <span class="pill-count">4</span></button>
+          <button type="button" class="filter-pill" data-filter="Tactile Motion" aria-pressed="false">Tactile Motion <span class="pill-count">4</span></button>
+          <button type="button" class="filter-pill" data-filter="Calm Editorial" aria-pressed="false">Calm Editorial <span class="pill-count">4</span></button>
+          <button type="button" class="filter-pill" data-filter="Hardware Horology" aria-pressed="false">Hardware Horology <span class="pill-count">4</span></button>
+          <button type="button" class="filter-pill" data-filter="Micro-Delight" aria-pressed="false">Micro-Delight <span class="pill-count">4</span></button>
+          <button type="button" class="filter-pill" data-filter="Unconventional Nav" aria-pressed="false">Unconventional Nav <span class="pill-count">4</span></button>
+        </div>
+        <div class="filter-status" id="filter-count">Showing 24 of 24 references</div>
+      </div>
+
+      <div class="cards-grid" id="cards-grid">
+
+        <!-- 01. Ressence (NEW UNBLOCK) -->
+        <article class="site-card chrome-new" data-category="Hardware Horology">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">01</span><h3 class="card-name">Ressence</h3><span class="new-pill">Chrome Unlocked</span><a class="card-link" href="https://ressencewatches.com" target="_blank" rel="noopener noreferrer">ressencewatches.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#050B10"></span><span class="cat-badge cat-horology">Hardware Horology</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/ressence.webp" width="720" height="450" alt="Ressence oil-filled mechanical watch clean hero after declining cookie banner" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Merlo · 30px</strong></span><span>ScrollTimelines: <strong>2</strong></span><span>Curve: <strong>(0.26, 0.54, 0.32, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Ressence throws away traditional stacked watch hands in favor of oil-filled orbital satellite discs sitting flush under sapphire glass — turning time into a calm, hypnotic planetary plane.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Declined cookie notice cleanly. Scrolling binds directly to a sticky ROCS watch video (<code>0.02s → 10.02s</code>), letting your thumb physically wind the dial through <code>TYPE 10</code> reveals.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Focus Tab · Dial</span><span class="effort-tag m">Effort M</span></div></div><p>Experiment with a "Planetary Mode" chronometer skin where elapsed hours and break buffer orbit inside the bezel as flush matte discs rather than floating lines — zero neon glare.</p></div>
+          </div>
+        </article>
+
+        <!-- 02. NOMOS Glashütte -->
+        <article class="site-card" data-category="Hardware Horology">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">02</span><h3 class="card-name">NOMOS Glashütte</h3><a class="card-link" href="https://nomos-glashuette.com/en" target="_blank" rel="noopener noreferrer">nomos-glashuette.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#171A1D"></span><span class="cat-badge cat-horology">Hardware Horology</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/nomos.webp" width="720" height="450" alt="NOMOS Glashütte Club Sport neomatik Worldtimer dark macro dial" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Gotham / Narrow · 43.7px</strong></span><span>Tabular nums: <strong>2 rules</strong></span><span>Curve: <strong>(0.1, 0.9, 0.3, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Bauhaus radial geometry keeps dense world-time info serene: two muted accents (sage-mint + icy slate) carry functional meaning while razor-crisp numerals anchor the dark dial.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Architectural editorial grid with gentle parallax reveal curves (<code>cubic-bezier(0.1, 0.9, 0.3, 1)</code>) and restrained underlines that hand 100% spotlight to macro dial photography.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Focus Tab · Dial</span><span class="effort-tag m">Effort M</span></div></div><p>Add a recessed dual-ring complication: outer bezel tracks active sprint seconds while a nested offset subdial plots daily deep-work quota in warm cream vs. nocturne slate.</p></div>
+          </div>
+        </article>
+
+        <!-- 03. Horologer MING -->
+        <article class="site-card" data-category="Hardware Horology">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">03</span><h3 class="card-name">Horologer MING</h3><a class="card-link" href="https://www.ming.watch" target="_blank" rel="noopener noreferrer">ming.watch ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#101012"></span><span class="cat-badge cat-horology">Hardware Horology</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/ming.webp" width="720" height="450" alt="Horologer MING triple luxury watch macro on dark slate" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Lato · 28.8px</strong></span><span>Surface: <strong>Obsidian Slate</strong></span><span>Focus: <strong>Sapphire &amp; Lume</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Treats material honesty — sapphire depth, brushed titanium, ochre skeleton, oxblood bronze — as quiet sensory luxury without marketing noise.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Crisp monograph cards with understated status tags (<code>IN STOCK</code> / <code>WAITLIST</code>) framed against dramatic directional slate lighting.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Dial Themes</span><span class="effort-tag m">Effort M</span></div></div><p>Ship 3 pure-SVG "Calibre Dial Editions" — <em>Oxblood Bronze</em>, <em>Ochre Skeleton</em>, and <em>Nocturne Sapphire</em> — defined cleanly via bevel highlights and lume index ticks.</p></div>
+          </div>
+        </article>
+
+        <!-- 04. teenage engineering -->
+        <article class="site-card" data-category="Hardware Horology">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">04</span><h3 class="card-name">teenage engineering</h3><a class="card-link" href="https://teenage.engineering" target="_blank" rel="noopener noreferrer">teenage.engineering ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#E6E6E6"></span><span class="cat-badge cat-horology">Hardware Horology</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/teenage_engineering.webp" width="720" height="450" alt="teenage engineering monochrome relief grid and custom geometric icons" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>te-20 Grotesk</strong></span><span>Nav: <strong>Custom SVG Glyphs</strong></span><span>Curve: <strong>(0.3, 0, 0.2, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Pure Swiss industrial grid rigor: matte sculpted relief planes, exposed divisions, lowercase silk-screen labels, zero fluff.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Custom geometric vector navigation glyphs snap crisply along <code>cubic-bezier(0.3, 0, 0.2, 1)</code> like rotary hardware encoder detents.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Mini-HUD</span><span class="effort-tag m">Effort M</span></div></div><p>Introduce minimalist single-stroke technique glyphs + silk-screened lowercase hardware tags (<code>pomodoro · 25/5</code>, <code>idle · 0%</code>) across the smoked-glass Mini-HUD.</p></div>
+          </div>
+        </article>
+
+        <!-- 05. Resend (NEW WILDCARD) -->
+        <article class="site-card chrome-new" data-category="Spatial Craft">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">05</span><h3 class="card-name">Resend</h3><span class="new-pill">Chrome New</span><a class="card-link" href="https://resend.com" target="_blank" rel="noopener noreferrer">resend.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#000000"></span><span class="cat-badge cat-spatial">Spatial Craft</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/resend.webp" width="720" height="450" alt="Resend obsidian hero featuring massive 96px Domaine editorial serif typography" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Domaine · 96px Serif</strong></span><span>ScrollTimelines: <strong>3</strong></span><span>Curve: <strong>(0.23, 1, 0.32, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Flow Engine’s exact Nocturne Silk typographic twin: sculptural high-contrast <strong>96px editorial serif</strong> floating over obsidian darkness proves technical tools feel iconic when given book-grade voice.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p><code>1</code> WebGL canvas rotating a dark glass prism, <code>2</code> live <code>tabular-nums</code> rules, <code>3</code> native scroll timelines, and ultra-quiet hairline buttons beside crisp copy-prompt chips.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Focus Hero &amp; Celebrate</span><span class="effort-tag s">Effort S</span></div></div><p>Scale daily-summary and sprint-complete celebration headlines into monumental serif display type on pure Nocturne matte void — zero celebratory confetti spam, pure quiet prestige.</p></div>
+          </div>
+        </article>
+
+        <!-- 06. Cosmos (NEW WILDCARD) -->
+        <article class="site-card chrome-new" data-category="Spatial Craft">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">06</span><h3 class="card-name">Cosmos</h3><span class="new-pill">Chrome New</span><a class="card-link" href="https://www.cosmos.so" target="_blank" rel="noopener noreferrer">cosmos.so ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#FAF8F5"></span><span class="cat-badge cat-spatial">Spatial Craft</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/cosmos.webp" width="720" height="450" alt="Cosmos spatial moodboard hero with orbiting cards and warm alabaster search" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>cosmosOracle · 72px</strong></span><span>Tabular nums: <strong>5 rules</strong></span><span>Curve: <strong>(0.66, 0, 0, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Replaces intimidating folder trees with a calm orbiting spatial constellation around one single search invitation — even offers a respectful <code>Show / Blur / Hide AI</code> content toggle.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Only <code>1</code> backdrop-filter across the whole page, paused offscreen marquee loops, crisp <code>scale-in</code> 200ms entrances, and warm OKLCH/LAB neutral surfaces.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Mascot &amp; Vault Gallery</span><span class="effort-tag m">Effort M</span></div></div><p>Offer a tasteful 3-state toggle for mascot/companion intensity (<code>Show · Subtle · Hidden</code>) in Focus Mode so minimalist deep-workers get pure dial serenity whenever needed.</p></div>
+          </div>
+        </article>
+
+        <!-- 07. Linear -->
+        <article class="site-card" data-category="Spatial Craft">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">07</span><h3 class="card-name">Linear</h3><a class="card-link" href="https://linear.app" target="_blank" rel="noopener noreferrer">linear.app ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#08090A"></span><span class="cat-badge cat-spatial">Spatial Craft</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/linear.webp" width="720" height="450" alt="Linear dark mode precision software workspace hero" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Inter Variable · 44px</strong></span><span>Tabular nums: <strong>32 rules</strong></span><span>Curve: <strong>(0.32, 0.72, 0, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Native obsidian architecture built through thin luminance steps and 1px hairlines rather than drop shadows — instant cockpit clarity across dense views.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Held just <code>3</code> active animations and <code>7</code> transform nodes across 2300px of scroll, proving disciplined calm outclasses restless motion.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Ledger &amp; Plan Rows</span><span class="effort-tag s">Effort S</span></div></div><p>Lock Nocturne Dark cards onto a 3-step matte ramp (<code>#100D0A → #18130F → #221C16</code>) with 1px champagne hairlines and universal <code>tabular-nums</code> durations.</p></div>
+          </div>
+        </article>
+
+        <!-- 08. Endel -->
+        <article class="site-card" data-category="Spatial Craft">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">08</span><h3 class="card-name">Endel</h3><a class="card-link" href="https://endel.io" target="_blank" rel="noopener noreferrer">endel.io ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#000000"></span><span class="cat-badge cat-spatial">Spatial Craft</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/endel.webp" width="720" height="450" alt="Endel obsidian ambient soundscape hardware ecosystem" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Apercu Pro · 60px</strong></span><span>BG: <strong>rgb(0, 0, 0)</strong></span><span>Curve: <strong>(0.22, 1, 0.36, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Frames time as living biology rather than spreadsheets — stark monochrome orbital lines soothe the eye across long 90-minute focus blocks.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Circadian state pills (<em>Focus · Relax · Sleep · Activity</em>) adapt dynamically to time of day with serene out-quint fades.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Focus Setup</span><span class="effort-tag m">Effort M</span></div></div><p>Show a subtle circadian energy tag driven strictly by local clock + historical completion telemetry to suggest ideal sprint lengths automatically.</p></div>
+          </div>
+        </article>
+
+        <!-- 09. Nothing (NEW UNBLOCK) -->
+        <article class="site-card chrome-new" data-category="Tactile Motion">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">09</span><h3 class="card-name">Nothing</h3><span class="new-pill">Chrome Unlocked</span><a class="card-link" href="https://us.nothing.tech" target="_blank" rel="noopener noreferrer">us.nothing.tech ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#D8D9D9"></span><span class="cat-badge cat-motion">Tactile Motion</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/nothing.webp" width="720" height="450" alt="Nothing US machined aluminum hardware hero after dismissing regional modal" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>NType82-Regular · 48px</strong></span><span>Idle Anims: <strong>0</strong></span><span>Blur: <strong>0 rules</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Dismissed regional modal cleanly to reveal machined aluminum close-ups paired with signature dot-matrix industrial restraint — tactile hardware honesty without clutter.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p><strong><code>0</code> active animations and <code>0</code> backdrop-blur rules</strong> at rest — proof that bold macro framing and crisp monospace hierarchy carry immense presence at 0% CPU.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Mini-HUD Status LED</span><span class="effort-tag s">Effort S</span></div></div><p>Add a tiny dot-matrix micro-indicator inside the Mini-HUD (1–4 lit terracotta pins showing active Pomodoro round) evoking physical industrial hardware without adding text.</p></div>
+          </div>
+        </article>
+
+        <!-- 10. Devouring Details -->
+        <article class="site-card" data-category="Tactile Motion">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">10</span><h3 class="card-name">Devouring Details</h3><a class="card-link" href="https://devouringdetails.com" target="_blank" rel="noopener noreferrer">devouringdetails.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#FCFCFC"></span><span class="cat-badge cat-motion">Tactile Motion</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/devouring_details.webp" width="720" height="450" alt="Devouring Details page with left caliper ruler and terracotta hairline dot" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>DD Sans</strong></span><span>Xforms: <strong>112 nodes</strong></span><span>Idle Anims: <strong>0</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Alabaster drafting-sheet clarity punctuated by one burnt-terracotta dot and a left-margin vernier ruler — turns empty space into a precision instrument.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Scrolling to <code>y=480</code> reveals a circular rotary tick dial with <code>112</code> transform elements and <code>0</code> idle animations — try Demo A above to feel it live.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Duration &amp; Timeline</span><span class="effort-tag s">Effort S</span></div></div><p>Mount a vernier tick caliper rail beside the Focus duration control &amp; Plan timeline with a single 1px terracotta "now" line committing on release/160ms wheel settle.</p></div>
+          </div>
+        </article>
+
+        <!-- 11. Rauno Craft -->
+        <article class="site-card" data-category="Tactile Motion">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">11</span><h3 class="card-name">Rauno Craft</h3><a class="card-link" href="https://rauno.me/craft" target="_blank" rel="noopener noreferrer">rauno.me/craft ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#161616"></span><span class="cat-badge cat-motion">Tactile Motion</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/rauno.webp" width="720" height="450" alt="Rauno Freiberg dark craft bento vault" /></div>
+          <div class="telemetry-bar"><span>Media: <strong>68 Live Demos</strong></span><span>Idle CSS Anims: <strong>0</strong></span><span>Curve: <strong>(0.2, 0.8, 0.2, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Embodies the Frequency vs. Novelty law: reserve expressive motion for rare, high-impact moments so high-frequency actions never cause fatigue.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Scroll filmstrip caught <em>Toolbar Morph</em>, <em>Exclusion Tabs</em>, and the tactile vertical <em>Wheel Input</em> drum with <code>0</code> looping CSS animations.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">HUD Dock &amp; Dial</span><span class="effort-tag s">Effort S</span></div></div><p>Keep tab switches strictly opacity-instant while giving Mini-HUD dragging and wheel duration scrubbing immediate 1:1 millimeter tracking ("feedback first, commit second").</p></div>
+          </div>
+        </article>
+
+        <!-- 12. Family -->
+        <article class="site-card" data-category="Tactile Motion">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">12</span><h3 class="card-name">Family</h3><a class="card-link" href="https://family.co" target="_blank" rel="noopener noreferrer">family.co ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#FFFFFF"></span><span class="cat-badge cat-motion">Tactile Motion</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/family.webp" width="720" height="450" alt="Family wallet playful geometric character hero" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Family · 68px</strong></span><span>Videos: <strong>9 live</strong></span><span>Curve: <strong>(0.19, 1, 0.22, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Makes intimidating technical choices feel warm and approachable through sculpted companion charm and strict gradual revelation.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Emergent contextual trays scale outward directly from their triggering control (<code>cubic-bezier(0.19, 1, 0.22, 1)</code>) — try Demo C above to feel the origin lock.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Wrap-Up &amp; Leak Tray</span><span class="effort-tag s">Effort S</span></div></div><p>Replace heavy centered dialogs with compact emergent trays stepping cleanly: 1) Outcome → 2) Optional 1-line note → Done.</p></div>
+          </div>
+        </article>
+
+        <!-- 13. iA Writer (NEW WILDCARD) -->
+        <article class="site-card chrome-new" data-category="Calm Editorial">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">13</span><h3 class="card-name">iA Writer</h3><span class="new-pill">Chrome New</span><a class="card-link" href="https://ia.net/writer" target="_blank" rel="noopener noreferrer">ia.net/writer ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#F9F9F9"></span><span class="cat-badge cat-editorial">Calm Editorial</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/ia_writer.webp" width="720" height="450" alt="iA Writer Focus Mode editor dimming inactive paragraphs while keeping active sentence dark" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>iASans / Duospace</strong></span><span>Blur: <strong>0 rules</strong></span><span>Hook: <strong>Focus Mode Dim</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>The godfather of calm flow software: <em>"Fast, focused, in flow."</em> Zero chrome, honest paper texture, and surgical dimming of every sentence except the one you’re thinking through right now.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Live caret typing demo (<code>0</code> blur rules!) gently fades past &amp; upcoming paragraphs to muted gray — toggle it live inside Demo D above.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Queue &amp; Reflections</span><span class="effort-tag s">Effort S</span></div></div><p>When a sprint runs, subtly dim non-active Plan queue rows to 32% opacity so the single active task sits calmly in crisp high contrast — pure psychological tunnel vision.</p></div>
+          </div>
+        </article>
+
+        <!-- 14. Stripe Press -->
+        <article class="site-card" data-category="Calm Editorial">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">14</span><h3 class="card-name">Stripe Press</h3><a class="card-link" href="https://stripe.press" target="_blank" rel="noopener noreferrer">stripe.press ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#000000"></span><span class="cat-badge cat-editorial">Calm Editorial</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/stripe_press.webp" width="720" height="450" alt="Stripe Press dark bookshelf with 3D hardcover book" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Cardinal Fruit · 52.6px</strong></span><span>WebGL: <strong>69→71 Anims</strong></span><span>Curve: <strong>(0.22, 1, 0.36, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Frames digital archives as physical clothbound monographs pairing italic editorial serif with stark bracketed monospace metadata (<code>[ CART 0 ]</code>).</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>See the filmstrip above: scrolling unlocks marbled 3D hardcovers hovering over Impressionist landscape paintings tuned to each jacket’s palette.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Ledger &amp; Reflections</span><span class="effort-tag m">Effort M</span></div></div><p>Render daily reflection journals as numbered "Session Volumes" with bracketed headers (<code>[ DAY 14 · 3h 40m ]</code>) and italic serif entry titles.</p></div>
+          </div>
+        </article>
+
+        <!-- 15. Daylight Computer -->
+        <article class="site-card" data-category="Calm Editorial">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">15</span><h3 class="card-name">Daylight Computer</h3><a class="card-link" href="https://daylightcomputer.com" target="_blank" rel="noopener noreferrer">daylightcomputer.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#FAF5F2"></span><span class="cat-badge cat-editorial">Calm Editorial</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/daylight.webp" width="720" height="450" alt="Daylight DC-1 calm computer hero on sunlit desk" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>ABC Arizona Flare · 60px</strong></span><span>BG: <strong>rgb(250, 245, 242)</strong></span><span>Canvas: <strong>3 layers</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Warm paper off-white (<code>#FAF5F2</code>), literary serif, botanical ink sketch, and low-blue amber warmth promise physical relief from harsh LCD glare.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Strips out saturated alert reds and flicker so extended 60-minute deep-reading blocks feel like resting with paper.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Champagne Day Mode</span><span class="effort-tag s">Effort S</span></div></div><p>Offer an optional "Amber Dusk" slider softening Champagne Silk Day tokens toward cozy candlelight amber after 6 PM local time — zero filter cost.</p></div>
+          </div>
+        </article>
+
+        <!-- 16. Craft -->
+        <article class="site-card" data-category="Calm Editorial">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">16</span><h3 class="card-name">Craft</h3><a class="card-link" href="https://www.craft.do" target="_blank" rel="noopener noreferrer">craft.do ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#FCF9F7"></span><span class="cat-badge cat-editorial">Calm Editorial</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/craft.webp" width="720" height="450" alt="Craft documents app hero with Untitled Serif heading" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Untitled Serif · 66px</strong></span><span>BG: <strong>rgb(252, 249, 247)</strong></span><span>Curve: <strong>(0.215, 0.61, 0.355, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Stationery warmth (<code>#FCF9F7</code> + <em>Untitled Serif</em>) paired with layered tinted card decks turns complex note-taking into a calm desk folio.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Stacked sub-page cards glide smoothly on <code>cubic-bezier(0.215, 0.61, 0.355, 1)</code> like sliding heavy rag-paper index cards.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Technique Cards</span><span class="effort-tag s">Effort S</span></div></div><p>Give Pomodoro, Deep 90, and Flowmodoro cards distinct subtle linen-tinted header strips and serif titles paired with crisp tabular badges.</p></div>
+          </div>
+        </article>
+
+        <!-- 17. Granola (NEW WILDCARD) -->
+        <article class="site-card chrome-new" data-category="Micro-Delight">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">17</span><h3 class="card-name">Granola</h3><span class="new-pill">Chrome New</span><a class="card-link" href="https://granola.ai" target="_blank" rel="noopener noreferrer">granola.ai ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#B2C248"></span><span class="cat-badge cat-delight">Micro-Delight</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/granola.webp" width="720" height="450" alt="Granola calm botanical green AI notepad hero after dismissing cookie banner" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Quadrant · 86.4px</strong></span><span>ScrollTimelines: <strong>7</strong></span><span>Curve: <strong>(0.87, 0, 0.13, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Anti-noise philosophy: zero intrusive bots, warm olive-paper notepad tones (<code>#F7F7F2</code> + <code>#B2C248</code>), and human-scale editorial typography that trusts your own thinking first.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Cleanly dismissed cookie notice. Uses <code>7</code> scroll-linked timelines, expressive <code>cubic-bezier(0.87, 0, 0.13, 1)</code> reveals, and a subtle live audio-wave pill.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Debrief Notepad</span><span class="effort-tag s">Effort S</span></div></div><p>Add a lightweight "Bot-Free Session Scratchpad" right under the dial: jot raw fragments during focus, and let wrap-up cleanly append your own words directly into the Ledger.</p></div>
+          </div>
+        </article>
+
+        <!-- 18. Klack -->
+        <article class="site-card" data-category="Micro-Delight">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">18</span><h3 class="card-name">Klack</h3><a class="card-link" href="https://tryklack.com" target="_blank" rel="noopener noreferrer">tryklack.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#FAF6F0"></span><span class="cat-badge cat-delight">Micro-Delight</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/klack.webp" width="720" height="450" alt="Klack warm cream landing page with mechanical switch audio menu" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>UI Sans · 96px</strong></span><span>BG: <strong>oklch(0.98 0.016 74)</strong></span><span>Curve: <strong>(0.3, 1.35, 0.55, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Low-latency acoustic feedback with ±3% pitch jitter tricks the brain into feeling physical key travel beneath flat hardware — pure tactile delight.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Just <code>1</code> idle anim across the page; spring-overshoot chips let visitors audition switches live — try Demo D above for real synthesized wood/brass ticks.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Dial &amp; Settings Audio</span><span class="effort-tag s">Effort S</span></div></div><p>Opt-in Web Audio detent synthesizer (<em>Silent / Muted Wood / Swiss Brass</em>) firing strictly on dial notches and sprint end — zero files, silent &amp; 0% CPU at rest.</p></div>
+          </div>
+        </article>
+
+        <!-- 19. animations.dev -->
+        <article class="site-card" data-category="Micro-Delight">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">19</span><h3 class="card-name">animations.dev</h3><a class="card-link" href="https://animations.dev" target="_blank" rel="noopener noreferrer">animations.dev ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#111110"></span><span class="cat-badge cat-delight">Micro-Delight</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/animations_dev.webp" width="720" height="450" alt="animations.dev dark stage with floating motion icon badges" /></div>
+          <div class="telemetry-bar"><span>Author: <strong>Emil Kowalski</strong></span><span>BG: <strong>rgb(17, 17, 16)</strong></span><span>Rule: <strong>transform + opacity</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Warm near-black canvas (<code>#111110</code>) with quiet monochrome symbols framing one timeless craft question — zero hype, maximum authority.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Sonner/Vaul physics contract: animate solely <code>transform</code> &amp; <code>opacity</code>; prefer interruptible transitions over rigid keyframes; scale duration to physical mass.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Toasts &amp; Sheets</span><span class="effort-tag s">Effort S</span></div></div><p>Standardize stacked percentage-<code>translateY()</code> toast notifications that smoothly reverse mid-flight when dismissed, and zero bounce on high-frequency switches.</p></div>
+          </div>
+        </article>
+
+        <!-- 20. Opal -->
+        <article class="site-card" data-category="Micro-Delight">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">20</span><h3 class="card-name">Opal</h3><a class="card-link" href="https://opalapp.com" target="_blank" rel="noopener noreferrer">opalapp.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#040404"></span><span class="cat-badge cat-delight">Micro-Delight</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/opal.webp" width="720" height="450" alt="Opal dark marble canyon focus sanctuary hero" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>System · 83.7px</strong></span><span>BG: <strong>rgb(4, 4, 4)</strong></span><span>Curve: <strong>(0.175, 0.885, 0.32, 1.275)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Reframes digital restraint from guilt-driven restriction into luxury sanctuary via obsidian marble and dignified messaging.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Collectible milestone "Gems" invert variable-reward dopamine loops beside one calm composite daily Clarity Score.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Ledger &amp; Shield</span><span class="effort-tag m">Effort M</span></div></div><p>Synthesize local focus-to-leak ratio into one dignified Clarity Score + subtle mineral terracotta dial seals unlocked at 7/30/100 completed sessions.</p></div>
+          </div>
+        </article>
+
+        <!-- 21. Paco Coursey (NEW UNBLOCK) -->
+        <article class="site-card chrome-new" data-category="Unconventional Nav">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">21</span><h3 class="card-name">Paco Coursey</h3><span class="new-pill">Chrome Unlocked</span><a class="card-link" href="https://paco.me" target="_blank" rel="noopener noreferrer">paco.me ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#1A1A1A"></span><span class="cat-badge cat-nav">Unconventional Nav</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/paco.webp" width="720" height="450" alt="Paco Coursey dark monochrome portfolio after entrance hydration" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Sohne + Inter · 16px</strong></span><span>Tabular nums: <strong>1 rule</strong></span><span>Anims: <strong>7 enter (600ms)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Home of <code>⌘K</code> (<code>cmdk</code>) and Linear’s webmaster: zero hero illustration, zero CTA banner, pure matte charcoal (<code>#1A1A1A</code>) 3-column typographic serenity.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p>Diagnosed why Edge shot blank earlier: <code>7</code> staggered <code>enter</code> (600ms) reveals hydrate cleanly in Chrome. Extreme restraint makes every link feel intentional.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Settings &amp; Shortcuts</span><span class="effort-tag s">Effort S</span></div></div><p>Redesign the keyboard-shortcut &amp; Settings index as a calm 3-column matte monograph (<code>Focus · Window · System</code>) with instant live keycap search.</p></div>
+          </div>
+        </article>
+
+        <!-- 22. Poolsuite (NEW WILDCARD) -->
+        <article class="site-card chrome-new" data-category="Unconventional Nav">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">22</span><h3 class="card-name">Poolsuite</h3><span class="new-pill">Chrome New</span><a class="card-link" href="https://poolsuite.net" target="_blank" rel="noopener noreferrer">poolsuite.net ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#F6D5D5"></span><span class="cat-badge cat-nav">Unconventional Nav</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/poolsuite.webp" width="720" height="450" alt="Poolsuite retro Mac OS desktop radio window floating over blush pink" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Ishmeria Pixel</strong></span><span>ScrollH: <strong>900px (0 scroll!)</strong></span><span>Blur: <strong>0 rules</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Total rule-breaking anti-SaaS joy: replaces scrolling pages completely with one floating tactile radio desktop (<code>900px</code> single-viewport world!) anchored by an unforgettable mood &amp; live audio player.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction (Chrome Verified)</h3><p><code>0</code> backdrop blur rules! Draggable retro window chrome, playful timestamp (<code>FRI 25 DEC 1997</code>), and instant channel selector turn utility into cultural artifact.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Ambient Focus Radio</span><span class="effort-tag m">Effort M</span></div></div><p>Consider a hidden Easter-egg "1997 Studio Skin" or compact floating ambient audio window beside the Mini-HUD — proof personality beats sterile corporate polish every time.</p></div>
+          </div>
+        </article>
+
+        <!-- 23. Raycast -->
+        <article class="site-card" data-category="Unconventional Nav">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">23</span><h3 class="card-name">Raycast</h3><a class="card-link" href="https://www.raycast.com" target="_blank" rel="noopener noreferrer">raycast.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#07080A"></span><span class="cat-badge cat-nav">Unconventional Nav</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/raycast.webp" width="720" height="450" alt="Raycast dark obsidian launcher hero with crimson diagonal beam" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Inter · 64px</strong></span><span>Tabular nums: <strong>16 rules</strong></span><span>Curve: <strong>(0.23, 1, 0.32, 1)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Warm crimson-terracotta diagonal beam across pure obsidian removes chrome anxiety: every workflow collapses into one deterministic keystroke.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Crisp out-quint highlight motion (<code>cubic-bezier(0.23, 1, 0.32, 1)</code>), split-pane previews, and bottom keycap hints — press <strong>Ctrl+K</strong> right now to feel Demo B.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Global App Shell</span><span class="effort-tag m">Effort M</span></div></div><p>Ship a zero-blur smoked-glass <code>Ctrl+K</code> launcher backed by pre-baked WebP surface noise with instant sprint, technique, leak, and Mini-HUD commands.</p></div>
+          </div>
+        </article>
+
+        <!-- 24. Dia Browser -->
+        <article class="site-card" data-category="Unconventional Nav">
+          <div class="card-topbar">
+            <div class="card-id-group"><span class="card-idx">24</span><h3 class="card-name">Dia Browser</h3><a class="card-link" href="https://www.diabrowser.com" target="_blank" rel="noopener noreferrer">diabrowser.com ↗</a></div>
+            <div class="card-top-right"><span class="swatch" style="background:#FBFAF6"></span><span class="cat-badge cat-nav">Unconventional Nav</span></div>
+          </div>
+          <div class="shot-frame"><img src="../assets/ui_inspiration/diabrowser.webp" width="720" height="450" alt="Dia Browser warm sunlit serif hero showing Morning Brief card" /></div>
+          <div class="telemetry-bar"><span>Type: <strong>Exposure VAR Serif</strong></span><span>Body: <strong>ABC Oracle</strong></span><span>BG: <strong>rgb(251, 250, 246)</strong></span></div>
+          <div class="card-body">
+            <div class="insight-block"><h3>Why It Feels Elite (Psychology)</h3><p>Replaces tab chaos with one serene sunlit ivory morning ritual (<em>"Start your day two steps ahead"</em>) paired with bold editorial serif contrast.</p></div>
+            <div class="insight-block"><h3>Signature Micro-Interaction</h3><p>Morning Brief card condenses fragmented daily context into one calm narrative digest right beside minimal navigation.</p></div>
+            <div class="steal-box"><div class="steal-head"><span class="steal-kicker">Steal for Flow Engine</span><div class="steal-meta"><span class="surface-tag">Today / Plan Tab</span><span class="effort-tag m">Effort M</span></div></div><p>Open each day with an offline editorial Morning Brief built strictly from local telemetry (yesterday’s total, top leak, streak, suggested first sprint).</p></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REAL EXTRACTED TIMING CURVES -->
+    <section class="appendix" aria-labelledby="curves-title">
+      <div class="section-kicker">Combined Edge + Chrome CDP Stylesheet Audit · Extracted Directly From Production Sites</div>
+      <h2 class="section-title" id="curves-title">Borrowed Physics &amp; Easing Reference Sheet</h2>
+      <div class="appendix-grid">
+        <div class="curve-tile"><div class="curve-name">Weighted Sheet</div><div class="curve-val">cubic-bezier(0.32, 0.72, 0, 1)</div><div class="curve-note"><strong>linear.app</strong> &amp; <strong>granola.ai</strong>. Wrap-up sheets &amp; Settings drawers (320–420ms).</div></div>
+        <div class="curve-tile"><div class="curve-name">Crisp Out-Quint UI</div><div class="curve-val">cubic-bezier(0.23, 1, 0.32, 1)</div><div class="curve-note"><strong>raycast.com</strong>, <strong>resend.com</strong> &amp; <strong>cosmos.so</strong>. Ctrl+K selection &amp; hover lifts.</div></div>
+        <div class="curve-tile"><div class="curve-name">Emergent Tray</div><div class="curve-val">cubic-bezier(0.19, 1, 0.22, 1)</div><div class="curve-note"><strong>family.co</strong> &amp; <strong>benji.org</strong>. Long silky settle for anchored single-action trays.</div></div>
+        <div class="curve-tile"><div class="curve-name">Architectural Settle</div><div class="curve-val">cubic-bezier(0.26, 0.54, 0.32, 1)</div><div class="curve-note"><strong>ressencewatches.com</strong> &amp; <strong>cosmos.so</strong> (<code>0.66,0,0,1</code>). Horology &amp; panel reveals.</div></div>
+        <div class="curve-tile"><div class="curve-name">Tactile Overshoot</div><div class="curve-val">cubic-bezier(0.3, 1.35, 0.55, 1)</div><div class="curve-note"><strong>tryklack.com</strong> &amp; <strong>opalapp.com</strong>. Save strictly for rare milestone seals.</div></div>
+      </div>
+    </section>
+
+    <!-- TRANSPARENT AUDIT FOOTER -->
+    <footer class="audit-footer">
+      <div class="footer-col">
+        <h4>Remaining Skips (Honest Chrome Audit)</h4>
+        <ul>
+          <li><strong>mymind.com</strong> — Skipped: TCP <code>ERR_CONNECTION_RESET</code> on this network.</li>
+          <li><strong>fey.com</strong> — Skipped: displays acquired sunset note ("Fey joined Wealthsimple"), no live product UI.</li>
+          <li><strong>screen.studio</strong> — Skipped: bottom cookie consent bar persisted past auto-dismissal check.</li>
+          <li><strong>superhuman.com</strong> — Skipped: cookie banner covered lower hero fold.</li>
+          <li><em>Previously skipped, now unlocked in Chrome:</em> <strong>ressencewatches.com</strong>, <strong>paco.me</strong>, <strong>us.nothing.tech</strong>!</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clean Captures · Honor Roll (Trimmed for 4×6 Balance)</h4>
+        <ul>
+          <li><strong>chroniclehq.com</strong> — Unlocked cleanly in Chrome (<code>19.6KB</code>, <code>Diatype</code> slide showcase).</li>
+          <li><strong>bear.app</strong> — Clean Markdown notes hero (<code>16.1KB</code>, warm minimal polish).</li>
+          <li><strong>culturedcode.com/things/</strong> — Honor roll: "Magic Plus" drag-to-insert choreography.</li>
+          <li><strong>amie.so / notion calendar / benji.org / emilkowal.ski / arc.net</strong> — Captured cleanly; represented by sharper category peers above.</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Interactive Chrome DevTools Methodology</h4>
+        <p>
+          Round 1 used Headless Edge CDP (24+9 probes); Round 2 ran a dedicated <strong>Google Chrome CDP</strong> instance with WebGL enabled, polite first-party cookie/geo dismissal ONLY (zero CAPTCHA/anti-bot evasion!), 14 target probes, and 6 multi-step scroll filmstrips auditing real <code>getAnimations()</code>, <code>video.currentTime</code>, and transform counts.
+        </p>
+        <span class="zero-blur-chip">Zero live backdrop-filter · 0% Idle CPU</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Ctrl+K Modal -->
+  <div class="cmdk-overlay" id="cmdkOverlay" role="dialog" aria-modal="true" aria-label="Flow Engine Command Bar">
+    <div class="cmdk-dialog">
+      <div class="cmdk-input-wrap">
+        <input type="text" class="cmdk-input" id="cmdkInput" placeholder="Type a command, filter lens, or action…" autocomplete="off" />
+        <span class="kbd-chip">[ ESC ]</span>
+      </div>
+      <div class="cmdk-items" id="cmdkItems"></div>
+    </div>
+  </div>
+  <div class="cmdk-toast" id="cmdkToast"></div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const toast = document.getElementById('cmdkToast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+      }
+
+      // Theme Toggle (Dark Nocturne <-> Champagne Day)
+      const themeBtn = document.getElementById('themeToggleBtn');
+      function setTheme(mode) {
+        html.setAttribute('data-theme', mode);
+        const isDay = mode === 'day';
+        themeBtn.textContent = isDay ? '☾ Nocturne Dark' : '☀ Champagne Day';
+        themeBtn.setAttribute('aria-pressed', isDay ? 'true' : 'false');
+      }
+      themeBtn.addEventListener('click', () => {
+        setTheme(html.getAttribute('data-theme') === 'day' ? 'dark' : 'day');
+      });
+
+      // Category Filter Pills
+      const pills = Array.from(document.querySelectorAll('.filter-pill'));
+      const cards = Array.from(document.querySelectorAll('.site-card'));
+      const status = document.getElementById('filter-count');
+      const total = cards.length;
+      function applyFilter(category) {
+        let shown = 0;
+        for (const card of cards) {
+          const match = category === 'all' || card.dataset.category === category;
+          card.classList.toggle('is-hidden', !match);
+          if (match) shown++;
+        }
+        for (const pill of pills) {
+          const active = pill.dataset.filter === category;
+          pill.classList.toggle('active', active);
+          pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        status.textContent = category === 'all'
+          ? `Showing ${shown} of ${total} references`
+          : `Showing ${shown} of ${total} · ${category}`;
+      }
+      pills.forEach(p => p.addEventListener('click', () => applyFilter(p.dataset.filter)));
+
+      // Demo A: Vernier Caliper Ruler + Orbital Dial (0% idle CPU)
+      const ticksEl = document.getElementById('caliperTicks');
+      for (let i = 0; i <= 34; i++) {
+        const d = document.createElement('div');
+        d.className = 'ctick' + (i % 5 === 0 ? ' maj' : '');
+        ticksEl.appendChild(d);
+      }
+      const track = document.getElementById('caliperTrack');
+      const needle = document.getElementById('caliperNeedle');
+      const valEl = document.getElementById('caliperValue');
+      const commitEl = document.getElementById('caliperCommit');
+      const dialProg = document.getElementById('dialProgress');
+      const orbital = document.getElementById('orbitalGroup');
+      const CIRC = 289.03;
+      let minutes = 25;
+      let dragging = false;
+
+      function renderCaliper(min, committed) {
+        minutes = Math.max(5, Math.min(90, Math.round(min)));
+        const pct = (minutes - 5) / 85;
+        needle.style.left = `${(pct * 100).toFixed(2)}%`;
+        valEl.textContent = `${minutes}m`;
+        track.setAttribute('aria-valuenow', String(minutes));
+        dialProg.setAttribute('stroke-dashoffset', (CIRC * (1 - pct)).toFixed(2));
+        orbital.setAttribute('transform', `rotate(${(pct * 360).toFixed(1)} 60 60)`);
+        commitEl.textContent = committed ? 'committed · drag ruler →' : 'tracking 1:1 (no IPC)…';
+      }
+      function minFromClientX(cx) {
+        const r = track.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (cx - r.left) / r.width));
+        return 5 + p * 85;
+      }
+      track.addEventListener('pointerdown', e => {
+        dragging = true;
+        track.setPointerCapture(e.pointerId);
+        renderCaliper(minFromClientX(e.clientX), false);
+      });
+      track.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        renderCaliper(minFromClientX(e.clientX), false);
+      });
+      track.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        renderCaliper(minutes, true);
+        playDetent();
+      });
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); renderCaliper(minutes + 5, true); playDetent(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); renderCaliper(minutes - 5, true); playDetent(); }
+      });
+      renderCaliper(25, true);
+
+      // Demo B: Command Bar (Ctrl+K)
+      const overlay = document.getElementById('cmdkOverlay');
+      const cmdInput = document.getElementById('cmdkInput');
+      const cmdList = document.getElementById('cmdkItems');
+      const commands = [
+        { label: 'Switch Theme: Nocturne Dark ↔ Champagne Day', key: '[ T ]', run: () => themeBtn.click() },
+        { label: 'Filter Lens: Hardware Horology (4)', key: '[ H ]', run: () => { applyFilter('Hardware Horology'); document.getElementById('cards-grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+        { label: 'Filter Lens: Calm Editorial (4)', key: '[ E ]', run: () => { applyFilter('Calm Editorial'); document.getElementById('cards-grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+        { label: 'Show All 24 References', key: '[ A ]', run: () => applyFilter('all') },
+        { label: 'Set Caliper Sprint to 45m Deep Block', key: '[ 4 ]', run: () => { renderCaliper(45, true); showToast('Sprint dial set → 45m'); } },
+        { label: 'Toggle iA Writer Focus Mode', key: '[ F ]', run: () => document.getElementById('iaToggle').click() },
+        { label: 'Trigger Family Wrap-Up Tray', key: '[ W ]', run: () => document.getElementById('trayTriggerBtn').click() },
+        { label: 'Cycle Acoustic Detent (Silent / Wood / Brass)', key: '[ M ]', run: () => cycleSound() },
+      ];
+      let selIdx = 0;
+      let filteredCmds = commands;
+      function renderCmds() {
+        const q = cmdInput.value.trim().toLowerCase();
+        filteredCmds = commands.filter(c => c.label.toLowerCase().includes(q));
+        if (selIdx >= filteredCmds.length) selIdx = 0;
+        cmdList.innerHTML = '';
+        filteredCmds.forEach((c, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cmdk-item' + (idx === selIdx ? ' sel' : '');
+          btn.innerHTML = `<span>${c.label}</span><code>${c.key}</code>`;
+          btn.addEventListener('click', () => { closeCmdk(); c.run(); });
+          cmdList.appendChild(btn);
+        });
+      }
+      function openCmdk() { overlay.classList.add('open'); cmdInput.value = ''; selIdx = 0; renderCmds(); cmdInput.focus(); }
+      function closeCmdk() { overlay.classList.remove('open'); }
+      document.getElementById('openCmdkBtn').addEventListener('click', openCmdk);
+      document.getElementById('inlineCmdkTrigger').addEventListener('click', openCmdk);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeCmdk(); });
+      cmdInput.addEventListener('input', () => { selIdx = 0; renderCmds(); });
+      cmdInput.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeCmdk();
+        if (e.key === 'ArrowDown' && filteredCmds.length) { e.preventDefault(); selIdx = (selIdx + 1) % filteredCmds.length; renderCmds(); }
+        if (e.key === 'ArrowUp' && filteredCmds.length) { e.preventDefault(); selIdx = (selIdx - 1 + filteredCmds.length) % filteredCmds.length; renderCmds(); }
+        if (e.key === 'Enter' && filteredCmds[selIdx]) { const c = filteredCmds[selIdx]; closeCmdk(); c.run(); }
+      });
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); overlay.classList.contains('open') ? closeCmdk() : openCmdk(); }
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closeCmdk();
+      });
+      document.querySelectorAll('.cmdk-row').forEach(btn => btn.addEventListener('click', () => {
+        playDetent();
+        showToast(`[ cmdk ] ${btn.dataset.cmd}`);
+      }));
+
+      // Demo C: Family Emergent Single-Action Tray
+      const tray = document.getElementById('emergentTray');
+      const step1 = document.getElementById('trayStep1');
+      const step2 = document.getElementById('trayStep2');
+      const trayStatus = document.getElementById('trayStatus');
+      const chosenOutcome = document.getElementById('chosenOutcome');
+      const trayNote = document.getElementById('trayNote');
+      document.getElementById('trayTriggerBtn').addEventListener('click', () => {
+        step1.style.display = 'block';
+        step2.style.display = 'none';
+        tray.classList.remove('collapsed');
+        playDetent();
+      });
+      document.getElementById('trayResetBtn').addEventListener('click', () => {
+        tray.classList.add('collapsed');
+        trayNote.value = '';
+        trayStatus.innerHTML = 'Session active · <strong>25:00</strong> elapsed';
+      });
+      document.querySelectorAll('[data-outcome]').forEach(b => b.addEventListener('click', () => {
+        chosenOutcome.textContent = b.dataset.outcome;
+        step1.style.display = 'none';
+        step2.style.display = 'block';
+        trayNote.focus();
+        playDetent();
+      }));
+      function commitTray(withNote) {
+        const note = withNote && trayNote.value.trim() ? ` · “${trayNote.value.trim()}”` : '';
+        trayStatus.innerHTML = `Logged ✓ <strong>${chosenOutcome.textContent}</strong>${note}`;
+        tray.classList.add('collapsed');
+        trayNote.value = '';
+        playDetent();
+      }
+      document.getElementById('traySkipBtn').addEventListener('click', () => commitTray(false));
+      document.getElementById('traySaveBtn').addEventListener('click', () => commitTray(true));
+
+      // Demo D: Klack Web Audio Synthesizer + iA Writer Focus Mode
+      let soundMode = 'wood';
+      let clickCount = 0;
+      let audioCtx = null;
+      const modeBtns = Array.from(document.querySelectorAll('[data-sound]'));
+      function setSound(m) {
+        soundMode = m;
+        modeBtns.forEach(b => b.classList.toggle('active', b.dataset.sound === m));
+      }
+      function cycleSound() {
+        const order = ['silent', 'wood', 'brass'];
+        setSound(order[(order.indexOf(soundMode) + 1) % order.length]);
+        showToast(`Detent audio → ${soundMode}`);
+      }
+      modeBtns.forEach(b => b.addEventListener('click', () => { setSound(b.dataset.sound); playDetent(); }));
+      function playDetent() {
+        if (soundMode === 'silent') return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const jitter = 0.97 + Math.random() * 0.06;
+          osc.type = soundMode === 'wood' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime((soundMode === 'wood' ? 210 : 940) * jitter, now);
+          osc.frequency.exponentialRampToValueAtTime((soundMode === 'wood' ? 68 : 420) * jitter, now + 0.032);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.042);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.046);
+        } catch {}
+      }
+      document.getElementById('detentPad').addEventListener('click', () => {
+        clickCount++;
+        document.getElementById('audioCount').textContent = `${clickCount} clicks`;
+        playDetent();
+      });
+
+      const iaToggle = document.getElementById('iaToggle');
+      const iaExcerpt = document.getElementById('iaExcerpt');
+      iaToggle.addEventListener('click', () => {
+        const on = iaExcerpt.classList.toggle('focused');
+        iaToggle.classList.toggle('active', on);
+        iaToggle.textContent = on ? 'Focus: ON' : 'Focus: OFF';
+      });
+    })();
+  </script>
+</body>
+</html>
