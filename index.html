@@ -51,12 +51,12 @@
     .topbar-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 11px 28px;
+      padding: 9px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 10px;
+      flex-wrap: nowrap;
     }
     .brand {
       display: flex;
@@ -91,28 +91,28 @@
     .nav-pills {
       display: flex;
       align-items: center;
-      gap: 3px;
-      padding: 4px;
+      gap: 2px;
+      padding: 3px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--line);
       overflow-x: auto;
-      max-width: 100%;
+      min-width: 0;
     }
     .nav-sep {
       width: 1px;
-      height: 16px;
+      height: 14px;
       background: var(--line-strong);
-      margin: 0 3px;
+      margin: 0 2.5px;
       flex-shrink: 0;
     }
     .nav-grp-tag {
       font-family: var(--mono);
-      font-size: 8.5px;
+      font-size: 8px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-3);
-      padding: 0 5px 0 6px;
+      padding: 0 3px 0 4px;
       flex-shrink: 0;
     }
     .pill-btn {
@@ -120,36 +120,36 @@
       background: transparent;
       color: var(--ink-2);
       font-family: var(--sans);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 5.5px 11px;
+      padding: 4.5px 7px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 3px;
       white-space: nowrap;
       transition: background 0.16s ease, color 0.16s ease;
     }
     .pill-btn:hover { color: var(--ink); background: rgba(28, 24, 20, 0.05); }
     .pill-btn.active { background: #1E1A16; color: #F7F2E8; }
-    .pill-num { font-family: var(--mono); font-size: 9.5px; opacity: 0.65; }
+    .pill-num { font-family: var(--mono); font-size: 9px; opacity: 0.65; }
     .pill-btn.active .pill-num { color: #E2BE7C; opacity: 1; }
 
-    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .action-link {
       text-decoration: none;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--ink-2);
-      padding: 6.5px 11px;
+      padding: 5.5px 10px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
       background: var(--surface);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
     }
     .action-link:hover { color: var(--ink); border-color: rgba(28, 24, 20, 0.36); }
@@ -301,7 +301,220 @@
     }
     .section-pill.active-t { background: rgba(200, 86, 48, 0.12); color: #9A3B1A; border: 1px solid rgba(200, 86, 48, 0.28); }
     .section-pill.live-t { background: rgba(45, 122, 92, 0.11); color: #1F5B43; border: 1px solid rgba(45, 122, 92, 0.28); }
+    .section-pill.idea-t { background: rgba(182, 136, 44, 0.14); color: #7C5A12; border: 1px solid rgba(182, 136, 44, 0.34); }
     .section-sub { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
+    .section-head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* New Ideas · Elite UI/UX Showcase (zero live backdrop-filter) */
+    .ideas-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .ideas-filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .idea-filter-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5.5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .idea-filter-btn:hover { color: var(--ink); border-color: rgba(28, 24, 20, 0.34); }
+    .idea-filter-btn.active { background: #1E1A16; color: #F7F2E8; border-color: #1E1A16; }
+    .ideas-cta-link {
+      border: none;
+      background: #1E1A16;
+      color: #F7F2E8;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7.5px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .ideas-cta-link:hover { background: var(--terracotta); }
+
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+    .idea-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      box-shadow: 0 4px 16px -14px rgba(28, 22, 16, 0.18), inset 0 1px 0 rgba(255,255,255,0.92);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .idea-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: 0 14px 26px -18px rgba(28, 22, 16, 0.26);
+    }
+    .idea-media {
+      position: relative;
+      background: #14110D;
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 152px;
+    }
+    .idea-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .idea-id-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2.5px 7px;
+      border-radius: 6px;
+      background: rgba(20, 17, 13, 0.88);
+      color: #F4ECE0;
+      border: 1px solid rgba(223, 199, 169, 0.28);
+    }
+    .idea-site-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(252, 251, 248, 0.94);
+      color: var(--ink);
+      border: 1px solid rgba(28, 24, 20, 0.14);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: fit-content;
+      max-width: calc(100% - 16px);
+    }
+    .idea-body {
+      padding: 14px 16px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .idea-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .effort-pill {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6.5px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .effort-pill.s { background: rgba(45, 122, 92, 0.12); color: #1E5A42; border: 1px solid rgba(45, 122, 92, 0.30); }
+    .effort-pill.m { background: rgba(182, 136, 44, 0.14); color: #7C5A12; border: 1px solid rgba(182, 136, 44, 0.34); }
+    .effort-pill.l { background: rgba(200, 86, 48, 0.13); color: #9A3B1A; border: 1px solid rgba(200, 86, 48, 0.30); }
+    .idea-cat {
+      font-family: var(--mono);
+      font-size: 8.8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #F2ECE1;
+      border: 1px solid rgba(28, 24, 20, 0.06);
+    }
+    .idea-title {
+      font-family: var(--serif);
+      font-size: 17.5px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .idea-pitch {
+      font-size: 12px;
+      line-height: 1.46;
+      color: var(--ink-2);
+      flex: 1;
+    }
+    .idea-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      margin-top: 2px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .idea-surface {
+      font-family: var(--mono);
+      font-size: 9.2px;
+      color: var(--terracotta);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 72%;
+    }
+    .idea-source-link {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--ink-3);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .idea-source-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    .ideas-banner-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 18px;
+      margin-bottom: 34px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      flex-wrap: wrap;
+    }
+    .ideas-banner-foot p { font-size: 12.2px; color: var(--ink-2); }
+    .ideas-banner-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Balanced 2x2 Grids for Section 1 & Section 2 */
     .boards-grid-2 {
@@ -462,24 +675,25 @@
       background: #1E1A16;
       color: #F3ECE0;
       border-radius: 20px;
-      padding: 20px 26px;
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
+    .catalog-strip > div:first-child { flex: 1 1 300px; min-width: 240px; }
     .catalog-strip h3 { font-family: var(--serif); font-size: 21px; font-weight: 400; color: #FAF6EE; margin-bottom: 3px; }
-    .catalog-strip p { font-size: 12.5px; color: rgba(243, 236, 224, 0.74); }
-    .catalog-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .catalog-strip p { font-size: 12.2px; color: rgba(243, 236, 224, 0.74); }
+    .catalog-actions { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
     .catalog-btn {
       text-decoration: none;
       background: #F4EDE0;
       color: #1E1A16;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.2px;
       font-weight: 700;
-      padding: 9px 16px;
+      padding: 7.5px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -569,6 +783,12 @@
       gap: 10px;
     }
 
+    @media (max-width: 1240px) {
+      .topbar-inner { flex-wrap: wrap; }
+    }
+    @media (max-width: 1180px) {
+      .ideas-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 1080px) {
       .hero { grid-template-columns: 1fr; }
       .hero-visual { align-items: flex-start; }
@@ -578,6 +798,8 @@
     @media (max-width: 760px) {
       .boards-grid-2, .boards-grid-archive { grid-template-columns: 1fr; }
       .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .idea-card { grid-template-columns: 1fr; }
+      .idea-media { border-right: none; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
     }
   </style>
 </head>
@@ -597,24 +819,28 @@
         <button class="pill-btn active" data-view="overview" onclick="showOverview()">Overview</button>
         <span class="nav-sep" aria-hidden="true"></span>
         <span class="nav-grp-tag">Pick</span>
-        <button class="pill-btn" data-view="14" onclick="openBoard('14')"><span class="pill-num">14</span>HUD Dark ★</button>
-        <button class="pill-btn" data-view="12" onclick="openBoard('12')"><span class="pill-num">12</span>R1–R6 ★</button>
-        <button class="pill-btn" data-view="13" onclick="openBoard('13')"><span class="pill-num">13</span>Plan/Ledger ★</button>
+        <button class="pill-btn" data-view="17" onclick="openBoard('17')"><span class="pill-num">17</span>UX Ideas ★</button>
+        <button class="pill-btn" data-view="16" onclick="openBoard('16')"><span class="pill-num">16</span>274 Tier ★</button>
+        <button class="pill-btn" data-view="15" onclick="openBoard('15')"><span class="pill-num">15</span>Cinema ★</button>
+        <button class="pill-btn" data-view="14" onclick="openBoard('14')"><span class="pill-num">14</span>HUD Dark</button>
+        <button class="pill-btn" data-view="12" onclick="openBoard('12')"><span class="pill-num">12</span>R1–R6</button>
+        <button class="pill-btn" data-view="13" onclick="openBoard('13')"><span class="pill-num">13</span>Plan</button>
         <button class="pill-btn" data-view="11" onclick="openBoard('11')"><span class="pill-num">11</span>Matrix</button>
-        <button class="pill-btn" data-view="01" onclick="openBoard('01')"><span class="pill-num">01</span>51 M5</button>
+        <button class="pill-btn" data-view="01" onclick="openBoard('01')"><span class="pill-num">01</span>M5</button>
         <span class="nav-sep" aria-hidden="true"></span>
         <span class="nav-grp-tag">Live</span>
-        <button class="pill-btn" data-view="02" onclick="openBoard('02')"><span class="pill-num">02</span>Moods</button>
-        <button class="pill-btn" data-view="09" onclick="openBoard('09')"><span class="pill-num">09</span>Surfaces</button>
-        <button class="pill-btn" data-view="08" onclick="openBoard('08')"><span class="pill-num">08</span>4K Dark</button>
-        <button class="pill-btn" data-view="06" onclick="openBoard('06')"><span class="pill-num">06</span>Worlds</button>
+        <button class="pill-btn" data-view="02" onclick="openBoard('02')" title="Board 02 · Mood Animations"><span class="pill-num">02</span></button>
+        <button class="pill-btn" data-view="09" onclick="openBoard('09')" title="Board 09 · Dark Surfaces"><span class="pill-num">09</span></button>
+        <button class="pill-btn" data-view="08" onclick="openBoard('08')" title="Board 08 · 4K Dark Canvases"><span class="pill-num">08</span></button>
+        <button class="pill-btn" data-view="06" onclick="openBoard('06')" title="Board 06 · Technique Worlds"><span class="pill-num">06</span></button>
         <span class="nav-sep" aria-hidden="true"></span>
+        <button class="pill-btn" onclick="jumpToIdeas()">Ideas</button>
         <button class="pill-btn" onclick="jumpToArchive()">Archive (5)</button>
       </nav>
 
       <div class="topbar-actions">
-        <a class="action-link" href="MASCOT_51_UTILIZATION_MAP.md" target="_blank" rel="noopener">51/51 Map ↗</a>
-        <a class="action-link primary" id="topStandaloneBtn" href="boards/12_revolutionary_compositions_and_kintsugi_epicenter.html" target="_blank" rel="noopener">Open Board 12 ↗</a>
+        <a class="action-link" href="MASCOT_PSYCHOLOGY_TIER_STRATEGY.md" target="_blank" rel="noopener">Tier Map ↗</a>
+        <a class="action-link primary" id="topStandaloneBtn" href="boards/17_elite_ui_ux_inspiration_vault.html" target="_blank" rel="noopener">Board 17 ↗</a>
       </div>
     </div>
   </header>
@@ -627,55 +853,130 @@
         <div class="hero-eyebrow">
           <span>Curated Local Studio</span>
           <span>·</span>
-          <span>3 Tiers · Zero Clutter</span>
+          <span>17 Boards · Zero Clutter</span>
         </div>
-        <h1>A quiet studio for every decision, live system, and archived exploration.</h1>
+        <h1>A quiet studio for every decision, live system, and new product idea.</h1>
         <p>
-          All 14 editorial boards organized clearly: <strong>Active Decisions</strong> waiting for your pick,
-          <strong>Approved &amp; Shipped</strong> references running live in the app (including all <strong>51/51 Canonical M5 sprites</strong>),
-          and a <strong>collapsed Archive</strong> keeping historical explorations safe without visual noise.
+          All 17 editorial boards organized cleanly: <strong>Active Decisions</strong> waiting for your pick,
+          <strong>10 New UI/UX Ideas</strong> distilled from 16 live reference captures, <strong>274 Mascots</strong> ranked
+          across <strong>S+ / S / A / B</strong> tiers (<code>18 S+ · 45 S · 80 A · 131 B</code>), and a
+          <strong>collapsed Archive</strong> keeping historical explorations safe without visual noise.
         </p>
         <div class="hero-cta-row">
-          <button class="hero-btn dark" onclick="openBoard('12')">Board 12 · Kintsugi R1–R6 ★</button>
-          <button class="hero-btn light" onclick="openBoard('13')">Board 13 · Plan &amp; Ledger ★</button>
-          <button class="hero-btn light" onclick="openBoard('02')">Board 02 · Mood Animations</button>
+          <button class="hero-btn dark" onclick="openBoard('17')">Board 17 · UX Inspiration ★</button>
+          <button class="hero-btn light" onclick="openBoard('16')">Board 16 · 274 Tier Vault ★</button>
+          <button class="hero-btn light" onclick="openBoard('15')">Board 15 · Living Cinema ★</button>
         </div>
       </div>
 
       <div class="hero-visual">
         <div class="hero-focus-card">
-          <img src="assets/mascots/m5_e51_galaxy_brain.png" alt="M5 Galaxy Brain" />
+          <img src="assets/mascots/m5_e14_warm_forgiveness.png" alt="M5 Warm Forgiveness" />
           <div style="flex:1;">
-            <div style="font-family:var(--mono); font-size:9.5px; letter-spacing:0.12em; color:#E8C27A; text-transform:uppercase;">51 / 51 Active Cast</div>
-            <div style="font-family:var(--serif); font-size:20px; color:#FAF5EC; margin-top:2px;">Every M5 Sprite Live</div>
-            <div style="font-size:11px; color:#B6AA97; margin-top:2px;">Silky 220–240ms crossfade · 0% idle CPU</div>
+            <div style="font-family:var(--mono); font-size:9.5px; letter-spacing:0.12em; color:#E8C27A; text-transform:uppercase;">274 Mascots Tiered</div>
+            <div style="font-family:var(--serif); font-size:20px; color:#FAF5EC; margin-top:2px;">18 S+ · 45 S · 80 A · 131 B</div>
+            <div style="font-size:11px; color:#B6AA97; margin-top:2px;">Top S+ #1: E14 Warm Forgiveness (99/100)</div>
           </div>
         </div>
         <div class="hero-mascot-strip">
-          <img src="assets/mascots/m5_e48_waterfall_cry.png" alt="E48 Waterfall Cry" />
-          <img src="assets/mascots/m5_e49_cosmic_rage.png" alt="E49 Cosmic Rage" />
-          <img src="assets/mascots/m5_e50_soul_leave.png" alt="E50 Soul Leaving" />
-          <img src="assets/mascots/m5_e51_galaxy_brain.png" alt="E51 Galaxy Brain" />
-          <span>New E48–E51 Live</span>
+          <img src="assets/mascots/m5_e14_warm_forgiveness.png" alt="E14 Warm Forgiveness" />
+          <img src="assets/mascots/m5_e11_curious_tilt.png" alt="E11 Curious Tilt" />
+          <img src="assets/mascots/m5_e17_starry_record.png" alt="E17 Starry Record" />
+          <img src="assets/mascots/m5_e66_this_is_fine_tea_fire.png" alt="E66 This-Is-Fine Tea Fire" />
+          <span>Top S+ Soul Icons</span>
         </div>
       </div>
     </section>
 
     <section class="stats-row" aria-label="Studio Inventory">
-      <div class="stat-tile"><span class="stat-val">14</span><span class="stat-lbl">Boards (3 Tiers)</span></div>
-      <div class="stat-tile"><span class="stat-val">51</span><span class="stat-lbl">Live M5 Sprites</span></div>
+      <div class="stat-tile"><span class="stat-val">17</span><span class="stat-lbl">Boards (3 Tiers)</span></div>
+      <div class="stat-tile"><span class="stat-val">274</span><span class="stat-lbl">18 S+ · 45 S · 80 A · 131 B</span></div>
+      <div class="stat-tile"><span class="stat-val">16</span><span class="stat-lbl">UX Refs (10 Ideas)</span></div>
       <div class="stat-tile"><span class="stat-val">5</span><span class="stat-lbl">4K Canvases</span></div>
-      <div class="stat-tile"><span class="stat-val">264</span><span class="stat-lbl">Offline Lines</span></div>
       <div class="stat-tile"><span class="stat-val">0%</span><span class="stat-lbl">Idle CPU / Blur</span></div>
     </section>
 
     <!-- ═══════════ SECTION 1: ACTIVE DECISIONS ═══════════ -->
     <div class="section-head">
       <h2>Active Decisions <span class="section-pill active-t">Needs Your Pick</span></h2>
-      <span class="section-sub">5 boards · ← / → keys step while previewing · Esc returns here</span>
+      <span class="section-sub">8 boards · ← / → keys step while previewing · Esc returns here</span>
     </div>
 
     <section class="boards-grid-2">
+      <!-- Board 17 -->
+      <article class="board-card is-star">
+        <div class="card-preview preview-grid-4" style="background:#100D0A;">
+          <span class="card-badge gold">Board 17 · New Pick ★</span>
+          <div class="tex-slice" style="background-image:url('assets/ui_inspiration/nomos.webp');"><span>NOMOS</span></div>
+          <div class="tex-slice" style="background-image:url('assets/ui_inspiration/devouring_details.webp');"><span>Devouring</span></div>
+          <div class="tex-slice" style="background-image:url('assets/ui_inspiration/raycast.webp');"><span>Raycast</span></div>
+          <div class="tex-slice" style="background-image:url('assets/ui_inspiration/stripe_press.webp');"><span>Stripe</span></div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Elite UI/UX Inspiration Vault (16 Live Sites)</h3>
+          <p class="card-desc">16 verified desktop captures across 6 lenses (Spatial Craft, Tactile Motion, Calm Editorial, Hardware Horology, Micro-Delight, Nav) with live easing audits &amp; 10 Flow Engine blueprints.</p>
+          <div class="card-tags">
+            <span class="card-tag">16 Live Captures</span>
+            <span class="card-tag">10 New Ideas</span>
+            <span class="card-tag">Zero Live Blur</span>
+          </div>
+          <div class="card-footer">
+            <button class="card-btn" onclick="openBoard('17')">Preview Here</button>
+            <a class="card-open-link" href="boards/17_elite_ui_ux_inspiration_vault.html" target="_blank" rel="noopener">Open standalone ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Board 16 -->
+      <article class="board-card is-star">
+        <div class="card-preview preview-sprites" style="background:linear-gradient(135deg,#120F0C 0%,#221A14 100%);gap:8px;">
+          <span class="card-badge gold">Board 16 · New Pick ★</span>
+          <img src="assets/mascots/m5_e14_warm_forgiveness.png" alt="E14 Warm Forgiveness" style="height:82px;" />
+          <img src="assets/mascots/m5_e11_curious_tilt.png" alt="E11 Curious Tilt" style="height:82px;" />
+          <img src="assets/mascots/m5_e17_starry_record.png" alt="E17 Starry Record" style="height:82px;" />
+          <img src="assets/mascots/m5_e66_this_is_fine_tea_fire.png" alt="E66 This-Is-Fine Tea Fire" style="height:82px;" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">274-Mascot Psychology Tier Vault (S+ / S / A / B)</h3>
+          <p class="card-desc">Every sprite ranked across 5 attachment loops: <strong>18 S+</strong> soul icons, <strong>45 S</strong> anchors, <strong>80 A</strong> comedies, and <strong>131 B</strong> vault reserves — with search, filters, dark/day toggle &amp; 8 Wave-2 gaps.</p>
+          <div class="card-tags">
+            <span class="card-tag">18 S+ · 45 S</span>
+            <span class="card-tag">80 A · 131 B</span>
+            <span class="card-tag">Interactive</span>
+          </div>
+          <div class="card-footer">
+            <button class="card-btn" onclick="openBoard('16')">Preview Here</button>
+            <a class="card-open-link" href="boards/16_mascot_psychology_tier_vault.html" target="_blank" rel="noopener">Open standalone ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Board 15 -->
+      <article class="board-card is-star">
+        <div class="card-preview preview-sprites" style="background:linear-gradient(135deg,#120F0C 0%,#221A14 100%);gap:14px;">
+          <span class="card-badge gold">Board 15 · New Pick ★</span>
+          <img src="assets/cel_demo/cel_tea_sip_anim.webp" alt="CEL-1 Animated Tea Sip" style="height:98px;" />
+          <div style="color:#F5EFE4;">
+            <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.12em;color:#7EE0B5;text-transform:uppercase;">4-Act · 8 Real Clips</div>
+            <div style="font-family:var(--serif);font-size:23px;line-height:1.1;">Companion Cinema</div>
+            <div style="font-family:var(--mono);font-size:9.5px;color:#C9BFAE;margin-top:2px;">70 frames · 669.0 KB total</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Living Companion Cinema &amp; 4-Act Flow Storyboard</h3>
+          <p class="card-desc">Interactive 24-second 4-act storyboard powered by <strong>8 real Nano Banana cel clips</strong> (<code>CEL-1..CEL-7</code> &amp; <code>CEL-2A</code>, <strong>70 frames</strong>, <code>669.0 KB</code> WebP) — zero live blur, stops at <code>0%</code> idle CPU.</p>
+          <div class="card-tags">
+            <span class="card-tag">8 Real Cel Clips</span>
+            <span class="card-tag">70 Frames · 669 KB</span>
+            <span class="card-tag">0% Idle CPU</span>
+          </div>
+          <div class="card-footer">
+            <button class="card-btn" onclick="openBoard('15')">Preview Here</button>
+            <a class="card-open-link" href="boards/15_cel_animation_sprite_sheets_demo.html" target="_blank" rel="noopener">Open standalone ↗</a>
+          </div>
+        </div>
+      </article>
+
       <!-- Board 14 -->
       <article class="board-card is-star">
         <div class="card-preview preview-grid-3" style="background:#0E0B09;">
@@ -798,7 +1099,34 @@
       </article>
     </section>
 
-    <!-- ═══════════ SECTION 2: APPROVED & SHIPPED LIVE REFERENCE ═══════════ -->
+    <!-- ═══════════ SECTION 2: NEW IDEAS · ELITE UI/UX INSPIRATION ═══════════ -->
+    <section id="newIdeasSection" aria-label="New Ideas Elite UI/UX Inspiration">
+      <div class="section-head">
+        <h2>New Ideas · Elite UI/UX Inspiration <span class="section-pill idea-t">10 Curated Blueprints</span></h2>
+        <span class="section-sub">Rendered directly from UI_UX_NEW_IDEAS_SUMMARY.json · 16 verified live captures</span>
+      </div>
+
+      <div class="ideas-toolbar">
+        <div class="ideas-filters" role="group" aria-label="Filter UX ideas by effort">
+          <button type="button" class="idea-filter-btn active" data-effort="ALL" onclick="filterIdeas('ALL')">All Ideas (10)</button>
+          <button type="button" class="idea-filter-btn" data-effort="S" onclick="filterIdeas('S')">Quick Wins · Effort S (5)</button>
+          <button type="button" class="idea-filter-btn" data-effort="M" onclick="filterIdeas('M')">Focused · Effort M (5)</button>
+        </div>
+        <button type="button" class="ideas-cta-link" onclick="openBoard('17')">Open Full 16-Site Vault (Board 17) →</button>
+      </div>
+
+      <div class="ideas-grid" id="newIdeasGrid"></div>
+
+      <div class="ideas-banner-foot">
+        <p><strong>Zero guesswork, zero bloat:</strong> Each blueprint pairs a real desktop capture with an exact Flow Engine target surface, effort tier (<code>S / M</code>), and zero-blur CSS approach.</p>
+        <div class="ideas-banner-actions">
+          <a class="action-link" href="UI_UX_NEW_IDEAS_SUMMARY.json" target="_blank" rel="noopener">UI_UX_NEW_IDEAS_SUMMARY.json ↗</a>
+          <a class="action-link primary" href="boards/17_elite_ui_ux_inspiration_vault.html" target="_blank" rel="noopener">Standalone Board 17 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SECTION 3: APPROVED & SHIPPED LIVE REFERENCE ═══════════ -->
     <div class="section-head">
       <h2>Approved &amp; Shipped <span class="section-pill live-t">Live Reference</span></h2>
       <span class="section-sub">4 boards · Production-verified systems running inside Flow Engine</span>
@@ -998,10 +1326,12 @@
     <section class="catalog-strip">
       <div>
         <h3>Documentation &amp; Decision Ledgers</h3>
-        <p>Inspect the full <strong>51/51 mascot utilization table</strong>, 40-matrix psychology audit, and exploration catalog.</p>
+        <p>Inspect the <strong>274-mascot psychology strategy</strong>, repo organization manifest, 51/51 utilization map, 40-matrix audit, and catalog.</p>
       </div>
       <div class="catalog-actions">
-        <a class="catalog-btn" href="MASCOT_51_UTILIZATION_MAP.md" target="_blank" rel="noopener">MASCOT_51_UTILIZATION_MAP.md ↗</a>
+        <a class="catalog-btn" href="MASCOT_PSYCHOLOGY_TIER_STRATEGY.md" target="_blank" rel="noopener">Tier Strategy .md ↗</a>
+        <a class="catalog-btn ghost" href="ORGANIZATION_MANIFEST.md" target="_blank" rel="noopener">Org Manifest .md ↗</a>
+        <a class="catalog-btn ghost" href="MASCOT_51_UTILIZATION_MAP.md" target="_blank" rel="noopener">51/51 Map .md ↗</a>
         <a class="catalog-btn ghost" href="COMPOSITION_PSYCHOLOGY_AUDIT.md" target="_blank" rel="noopener">40-Matrix Audit .md ↗</a>
         <a class="catalog-btn ghost" href="EXPLORATION_CATALOG.md" target="_blank" rel="noopener">Catalog .md ↗</a>
       </div>
@@ -1009,7 +1339,7 @@
 
     <footer class="portal-footer">
       <span>Flow Engine Design Lab · Zero live backdrop-filter · Default silhouette avatar only</span>
-      <span>14 boards intact on disk · Pure HTML/CSS/SVG + self-contained assets</span>
+      <span>17 boards intact on disk · 274 M5 sprites tiered · 16 UX refs · Self-contained assets</span>
     </footer>
   </main>
 
@@ -1040,6 +1370,9 @@
   <script>
     const BOARDS = [
       // Section 1: Active Decisions
+      { id: '17', code: 'BOARD 17', title: 'Elite UI/UX Inspiration Vault & New Ideas Blueprint (16 Sites)', file: 'boards/17_elite_ui_ux_inspiration_vault.html' },
+      { id: '16', code: 'BOARD 16', title: '274-Mascot Psychology Tier Vault (18 S+ · 45 S · 80 A · 131 B)', file: 'boards/16_mascot_psychology_tier_vault.html' },
+      { id: '15', code: 'BOARD 15', title: 'Living Companion Cinema · 8 Real Cel Clips (70 Frames · 669 KB)', file: 'boards/15_cel_animation_sprite_sheets_demo.html' },
       { id: '14', code: 'BOARD 14', title: 'Dark Nocturne Silk Liquid-Glass Mini-HUD (HUD-DARK-1 & 2)', file: 'boards/14_dark_nocturne_liquid_glass_hud.html' },
       { id: '12', code: 'BOARD 12', title: 'Revolutionary Compositions & Kintsugi Epicenter (R1–R6)', file: 'boards/12_revolutionary_compositions_and_kintsugi_epicenter.html' },
       { id: '13', code: 'BOARD 13', title: 'Plan & Ledger Evolution Concepts (P1–P4 & L1–L5)', file: 'boards/13_plan_and_ledger_evolution_concepts.html' },
@@ -1057,6 +1390,192 @@
       { id: '07', code: 'BOARD 07', title: 'Focus Hero F1–F9, Morph Controls & Companion (Archived)', file: 'boards/07_focus_hero_rule_of_thirds_and_hud10.html' },
       { id: '10', code: 'BOARD 10', title: 'Radical Focus Hero Compositions F10–F15 (Archived)', file: 'boards/10_hero_compositions_v2.html' }
     ];
+
+    // Exact snapshot from UI_UX_NEW_IDEAS_SUMMARY.json (works identically on file:// and HTTP)
+    let NEW_IDEAS_DATA = [
+      {
+        id: 'IDEA-01',
+        title: 'Horological Dual-Ring Subdial & Day-Quota Arc',
+        source_site: 'NOMOS Glashütte',
+        source_url: 'https://nomos-glashuette.com/en',
+        category: 'Hardware Horology',
+        effort: 'M',
+        target_surface: 'Focus Tab · Chronometer Dial',
+        screenshot_rel: 'assets/ui_inspiration/nomos.webp',
+        why_it_works: 'Bauhaus radial geometry lets high time density feel serene: an offset muted subdial separates active sprint seconds from macro daily progress using only two quiet chromatic accents on dark slate.',
+        flow_engine_pitch: "Add a recessed miniature subdial ring inside the Swiss chronometer bezel plotting today's deep-work quota arc and peak hours with tabular micro-numerals and crisp hairline index ticks."
+      },
+      {
+        id: 'IDEA-02',
+        title: 'Vernier Caliper Hairline Scrub Ruler',
+        source_site: 'Devouring Details',
+        source_url: 'https://devouringdetails.com',
+        category: 'Tactile Motion',
+        effort: 'S',
+        target_surface: 'Focus Dial Duration & Plan Timeblocks',
+        screenshot_rel: 'assets/ui_inspiration/devouring_details.webp',
+        why_it_works: 'A razor-thin measurement scale plus a single 6px terracotta dot and 1px hairline axis conveys precision craft and calm focus far better than chunky generic slider thumbs.',
+        flow_engine_pitch: 'Replace default duration range controls with a vertical/radial vernier tick caliper that tracks pointer drag 1:1 with zero IPC lag and commits once on release or 160ms wheel settle.'
+      },
+      {
+        id: 'IDEA-03',
+        title: 'Bracketed Keyboard Command Bar (Ctrl+K)',
+        source_site: 'Raycast',
+        source_url: 'https://www.raycast.com',
+        category: 'Unconventional Nav',
+        effort: 'M',
+        target_surface: 'Global App Shell',
+        screenshot_rel: 'assets/ui_inspiration/raycast.webp',
+        why_it_works: 'Keyboard-first launchers collapse hunting across tabs into one deterministic input with split-pane previews and crisp out-quint easing (cubic-bezier(0.23, 1, 0.32, 1)).',
+        flow_engine_pitch: 'Add a smoked-glass zero-blur Ctrl+K launcher with monochrome bracketed keycaps ([ SPACE ] Focus, [ M ] Mini-HUD, [ L ] Log Leak) and instant technique switching.'
+      },
+      {
+        id: 'IDEA-04',
+        title: 'Emergent Single-Action Confirmation Trays',
+        source_site: 'Family',
+        source_url: 'https://family.co',
+        category: 'Tactile Motion',
+        effort: 'S',
+        target_surface: 'Session Wrap-Up & Leak Log Sheets',
+        screenshot_rel: 'assets/ui_inspiration/family.webp',
+        why_it_works: 'Gradual revelation eliminates multi-field fatigue: trays scale outward directly from their source control (cubic-bezier(0.19, 1, 0.22, 1)), keeping spatial continuity intact.',
+        flow_engine_pitch: 'Convert heavy centered wrap-up and leak-capture modals into compact emergent trays asking one calm question per step (Outcome -> optional single-line note -> Done).'
+      },
+      {
+        id: 'IDEA-05',
+        title: 'Optional Tactile Acoustic Escapement & Detents',
+        source_site: 'Klack',
+        source_url: 'https://tryklack.com',
+        category: 'Micro-Delight',
+        effort: 'S',
+        target_surface: 'Chronometer Dial & Settings',
+        screenshot_rel: 'assets/ui_inspiration/klack.webp',
+        why_it_works: 'Ultra-low-latency audio feedback with tiny ±3% pitch randomization tricks the mind into feeling physical machined detents beneath flat desktop clicks and drags.',
+        flow_engine_pitch: 'Offer an opt-in Web Audio detent synthesizer (Silent / Muted Wood / Swiss Brass) triggered strictly on dial snaps and sprint finish — muted by default with 0% idle CPU.'
+      },
+      {
+        id: 'IDEA-06',
+        title: 'Editorial Morning Brief & Circadian Amber Dusk',
+        source_site: 'Dia Browser',
+        source_url: 'https://www.diabrowser.com',
+        category: 'Unconventional Nav',
+        effort: 'M',
+        target_surface: 'Today / Plan Tab & Day Theme',
+        screenshot_rel: 'assets/ui_inspiration/diabrowser.webp',
+        why_it_works: 'Starting the day with one serene editorial serif digest removes blank-screen paralysis, while warm sunlit ivory shifting to low-blue amber lowers evening eye strain.',
+        flow_engine_pitch: "Show a compact Morning Brief card built strictly from real local telemetry (yesterday's total, top leak, active streak, suggested first sprint) paired with an optional post-sunset amber warmth token shift inspired by Daylight DC-1."
+      },
+      {
+        id: 'IDEA-07',
+        title: '3-Step Matte Luminance Ladder & Tabular Discipline',
+        source_site: 'Linear',
+        source_url: 'https://linear.app',
+        category: 'Spatial Craft',
+        effort: 'S',
+        target_surface: 'Ledger, Queue Rows & Nocturne Dark Theme',
+        screenshot_rel: 'assets/ui_inspiration/linear.webp',
+        why_it_works: 'Replacing muddy drop shadows with crisp luminance steps and 1px hairline borders keeps dense queues serene, while 32 live tabular-nums rules prevent jitter.',
+        flow_engine_pitch: 'Tighten Nocturne Dark cards onto a disciplined matte ramp (#100D0A -> #18130F -> #221C16) with 12% champagne hairlines and enforce font-variant-numeric: tabular-nums on every duration and timestamp.'
+      },
+      {
+        id: 'IDEA-08',
+        title: 'Clothbound Session Volumes & Bracket Metadata',
+        source_site: 'Stripe Press',
+        source_url: 'https://stripe.press',
+        category: 'Calm Editorial',
+        effort: 'M',
+        target_surface: 'Reflections & Daily Accountability Ledger',
+        screenshot_rel: 'assets/ui_inspiration/stripe_press.webp',
+        why_it_works: 'Pairing upright/italic editorial serifs with austere bracketed monospace tags ([ DAY 14 · 3h 40m ]) elevates everyday logs into artifacts worth keeping.',
+        flow_engine_pitch: 'Style completed daily reflection cards as numbered archival volumes with monospace bracket metadata headers, italic serif reflection titles, and clean [ Esc ] keyboard dismissal.'
+      },
+      {
+        id: 'IDEA-09',
+        title: 'Interruptible Percentage-Stack Toasts & Motion Budget',
+        source_site: 'animations.dev',
+        source_url: 'https://animations.dev',
+        category: 'Micro-Delight',
+        effort: 'S',
+        target_surface: 'Toasts, Modals & Global Transitions',
+        screenshot_rel: 'assets/ui_inspiration/animations_dev.webp',
+        why_it_works: 'Animating solely transform/opacity with CSS transitions (never rigid @keyframes for interruptible UI) eliminates jumps and matches physical mass to travel distance.',
+        flow_engine_pitch: "Adopt Emil Kowalski's Sonner/Vaul physics contract: percentage translateY toast stacking, 140ms hover snaps, 340ms cubic-bezier(0.32, 0.72, 0, 1) drawers, and zero bounce on high-frequency tab switches."
+      },
+      {
+        id: 'IDEA-10',
+        title: 'Calibre Dial Editions & Luxury Clarity Score',
+        source_site: 'Horologer MING',
+        source_url: 'https://www.ming.watch',
+        category: 'Hardware Horology',
+        effort: 'M',
+        target_surface: 'Dial Skins, Settings & Focus Shield',
+        screenshot_rel: 'assets/ui_inspiration/ming.webp',
+        why_it_works: 'Collector-grade restraint turns discipline into aspiration: subtle material finishes (oxblood bronze, ochre skeleton, sapphire nocturne) and a single dignified score beat punitive red streak warnings.',
+        flow_engine_pitch: 'Ship 3 curated pure-SVG chronometer bevel editions paired with an Opal-inspired Clarity Score synthesized from local focus-to-leak ratio, unlocked cleanly at 7/30/100 session seals.'
+      }
+    ];
+
+    let activeIdeaEffort = 'ALL';
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderIdeas(effort) {
+      const grid = document.getElementById('newIdeasGrid');
+      if (!grid) return;
+      const list = effort === 'ALL'
+        ? NEW_IDEAS_DATA
+        : NEW_IDEAS_DATA.filter(item => item.effort === effort);
+      grid.innerHTML = list.map(idea => {
+        const effClass = String(idea.effort || 'M').toLowerCase();
+        return `
+          <article class="idea-card" data-effort="${escHtml(idea.effort)}">
+            <div class="idea-media">
+              <img src="${escHtml(idea.screenshot_rel)}" alt="${escHtml(idea.source_site)} — ${escHtml(idea.title)}" loading="lazy" />
+              <span class="idea-id-badge">${escHtml(idea.id)}</span>
+              <span class="idea-site-badge">${escHtml(idea.source_site)}</span>
+            </div>
+            <div class="idea-body">
+              <div class="idea-meta-row">
+                <span class="effort-pill ${escHtml(effClass)}">Effort ${escHtml(idea.effort)}</span>
+                <span class="idea-cat">${escHtml(idea.category)}</span>
+              </div>
+              <h3 class="idea-title">${escHtml(idea.title)}</h3>
+              <p class="idea-pitch">${escHtml(idea.flow_engine_pitch)}</p>
+              <div class="idea-foot">
+                <span class="idea-surface" title="${escHtml(idea.target_surface)}">${escHtml(idea.target_surface)}</span>
+                <a class="idea-source-link" href="${escHtml(idea.source_url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterIdeas(effort) {
+      activeIdeaEffort = effort;
+      document.querySelectorAll('.idea-filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.effort === effort);
+      });
+      renderIdeas(effort);
+    }
+
+    renderIdeas('ALL');
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      fetch('UI_UX_NEW_IDEAS_SUMMARY.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (Array.isArray(data) && data.length > 0) {
+            NEW_IDEAS_DATA = data;
+            renderIdeas(activeIdeaEffort);
+          }
+        })
+        .catch(() => {});
+    }
 
     let activeBoardId = null;
     let scaleMode = 'fit';
@@ -1077,16 +1596,23 @@
       });
     }
 
-    function applyScale() {
+    function applyScale(resetHeight) {
       if (!activeBoardId) return;
       const available = Math.max(320, viewerStage.clientWidth - 36);
       const scale = scaleMode === 'fit' ? Math.min(1, available / 1920) : 1;
+
+      if (resetHeight) {
+        iframeShell.style.height = '900px';
+      }
 
       let rawHeight = 1950;
       try {
         const doc = boardFrame.contentDocument;
         if (doc && doc.documentElement) {
-          const measured = Math.max(doc.body ? doc.body.scrollHeight : 0, doc.documentElement.scrollHeight);
+          const measured = Math.max(
+            doc.body ? doc.body.scrollHeight : 0,
+            doc.documentElement ? doc.documentElement.offsetHeight : 0
+          );
           if (measured > 400) rawHeight = measured;
         }
       } catch (e) {}
@@ -1109,10 +1635,16 @@
       overviewView.classList.remove('hidden');
       viewerView.classList.add('hidden');
       setActivePill('overview');
-      topStandaloneBtn.textContent = 'Open Board 12 ↗';
-      topStandaloneBtn.href = 'boards/12_revolutionary_compositions_and_kintsugi_epicenter.html';
+      topStandaloneBtn.textContent = 'Board 17 ↗';
+      topStandaloneBtn.href = 'boards/17_elite_ui_ux_inspiration_vault.html';
       history.replaceState(null, '', '#overview');
       window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function jumpToIdeas() {
+      if (activeBoardId) showOverview();
+      const sec = document.getElementById('newIdeasSection');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function jumpToArchive() {
@@ -1136,29 +1668,30 @@
       viewerCode.textContent = board.code;
       viewerTitle.textContent = board.title;
       viewerOpenNew.href = board.file;
-      topStandaloneBtn.textContent = `Open Board ${board.id} ↗`;
+      topStandaloneBtn.textContent = `Board ${board.id} ↗`;
       topStandaloneBtn.href = board.file;
 
       boardFrame.src = board.file;
       history.replaceState(null, '', `#board-${board.id}`);
-      applyScale();
+      applyScale(true);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function stepBoard(delta) {
-      if (!activeBoardId) { openBoard('12'); return; }
+      if (!activeBoardId) { openBoard('17'); return; }
       const idx = BOARDS.findIndex(b => b.id === activeBoardId);
       const next = (idx + delta + BOARDS.length) % BOARDS.length;
       openBoard(BOARDS[next].id);
     }
 
     boardFrame.addEventListener('load', () => {
-      applyScale();
-      setTimeout(applyScale, 150);
+      applyScale(true);
+      setTimeout(() => applyScale(true), 180);
+      setTimeout(() => applyScale(true), 600);
     });
 
     window.addEventListener('resize', () => {
-      if (activeBoardId) applyScale();
+      if (activeBoardId) applyScale(false);
     });
 
     window.addEventListener('keydown', (e) => {
@@ -1167,11 +1700,21 @@
       if (activeBoardId && e.key === 'ArrowLeft') stepBoard(-1);
     });
 
-    const hash = (window.location.hash || '').replace('#', '');
-    if (hash.startsWith('board-')) {
-      const id = hash.replace('board-', '');
-      if (BOARDS.some(b => b.id === id)) openBoard(id);
+    function syncFromHash() {
+      const hash = (window.location.hash || '').replace('#', '');
+      if (hash.startsWith('board-')) {
+        const id = hash.replace('board-', '');
+        if (BOARDS.some(b => b.id === id)) {
+          if (activeBoardId !== id) openBoard(id);
+          return;
+        }
+      }
+      if (hash === 'overview' && activeBoardId) {
+        showOverview();
+      }
     }
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
   </script>
 </body>
 </html>

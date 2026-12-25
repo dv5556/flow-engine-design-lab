@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
+  <title>Board 15 · Living Companion Cinema &amp; 70-Frame Nano Banana Cel Library</title>
+  <style>
+    :root {
+      --void: #0D0A08;
+      --canvas: #13100C;
+      --surface: #1A1511;
+      --surface-2: #221B15;
+      --surface-3: #2A211A;
+      --ink: #F5EFE4;
+      --ink-2: #CEC3B2;
+      --ink-3: #928675;
+      --line: rgba(223, 199, 169, 0.14);
+      --line-strong: rgba(223, 199, 169, 0.28);
+      --champagne: #DFC7A9;
+      --terracotta: #E05A37;
+      --terracotta-clay: #D74B27;
+      --sage: #4BB386;
+      --amber: #E9B96E;
+      --sky: #8AC4E8;
+      --crimson: #E05555;
+      --stage-overlay: radial-gradient(circle at 50% 56%, rgba(19, 16, 12, 0.06), rgba(11, 9, 7, 0.56));
+      --chip-bg: rgba(26, 21, 17, 0.90);
+      --chip-ink: #F5EFE4;
+      --chip-border: rgba(223, 199, 169, 0.28);
+      --caption-bg: rgba(13, 10, 8, 0.88);
+      --caption-ink: #F5EFE4;
+      --shadow-actor: 0 22px 34px rgba(0, 0, 0, 0.54);
+
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+
+    [data-theme="day"] {
+      --stage-overlay: radial-gradient(circle at 50% 56%, rgba(255, 252, 246, 0.06), rgba(196, 179, 154, 0.34));
+      --chip-bg: rgba(255, 252, 247, 0.92);
+      --chip-ink: #221B15;
+      --chip-border: rgba(54, 41, 29, 0.18);
+      --caption-bg: rgba(255, 252, 246, 0.92);
+      --caption-ink: #1F1812;
+      --shadow-actor: 0 18px 26px rgba(52, 39, 26, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--void);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    .artboard {
+      width: 1920px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 1180px 520px at 88% 0%, rgba(168, 128, 86, 0.16), transparent 64%),
+        radial-gradient(ellipse 960px 480px at 6% 8%, rgba(75, 179, 134, 0.07), transparent 60%),
+        var(--canvas);
+      padding: 46px 68px 72px;
+    }
+
+    .header-silk {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 274px;
+      background-image: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
+      background-size: cover;
+      background-position: center 48%;
+      opacity: 0.36;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.34) 70%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.34) 70%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .board-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #86E3BA;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 3px rgba(75, 179, 134, 0.28);
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    h1 em { color: var(--champagne); font-style: italic; }
+    .subtitle {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      max-width: 900px;
+      line-height: 1.52;
+    }
+    code, .inline-code {
+      font-family: var(--mono);
+      font-size: 11.2px;
+      color: var(--champagne);
+      background: rgba(223, 199, 169, 0.08);
+      border: 1px solid rgba(223, 199, 169, 0.16);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .telemetry-strip { display: flex; gap: 10px; flex-shrink: 0; }
+    .tele-box {
+      padding: 10px 15px;
+      border-radius: 14px;
+      background: rgba(26, 21, 17, 0.92);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      min-width: 118px;
+    }
+    .tele-val { font-family: var(--serif); font-size: 22px; color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .tele-val.sage { color: #86E3BA; }
+    .tele-lbl { font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 2;
+      gap: 16px;
+    }
+    .sec-head h2 { font-family: var(--serif); font-size: 28px; font-weight: 400; color: var(--ink); }
+    .sec-head .num { font-family: var(--mono); font-size: 11px; color: var(--champagne); letter-spacing: 0.14em; margin-right: 12px; text-transform: uppercase; }
+    .sec-meta { font-family: var(--mono); font-size: 11px; color: var(--ink-3); text-align: right; }
+
+    .pill-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 199, 169, 0.34);
+      color: var(--champagne);
+      background: rgba(223, 199, 169, 0.08);
+      white-space: nowrap;
+    }
+    .pill-tag.idle { color: #7EE0B5; border-color: rgba(75, 179, 134, 0.44); background: rgba(75, 179, 134, 0.13); }
+    .pill-tag.active { color: #FFB199; border-color: rgba(224, 90, 55, 0.54); background: rgba(224, 90, 55, 0.18); }
+    .pill-tag.puppet { color: #F5D89B; border-color: rgba(233, 185, 110, 0.44); background: rgba(233, 185, 110, 0.12); }
+
+    .c-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .c-btn:hover { background: #30261E; border-color: var(--champagne); }
+    .c-btn:active { transform: scale(0.97); }
+    .c-btn.primary { background: var(--terracotta); border-color: var(--terracotta); color: #FFF; }
+    .c-btn.primary:hover { background: #EC6744; border-color: #EC6744; }
+    .c-btn.active { background: var(--champagne); border-color: var(--champagne); color: #16120E; }
+    .c-btn.sm { padding: 6px 11px; font-size: 10.5px; }
+
+    /* ══════════ SECTION 1: 4-ACT REAL-CEL THEATER ══════════ */
+    .theater-shell {
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.52);
+    }
+    .theater-toolbar {
+      padding: 15px 24px;
+      background: #15110D;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .timecode {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--champagne);
+      background: #1D1712;
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-width: 112px;
+      text-align: center;
+    }
+
+    .act-tabs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #14100C;
+      border-bottom: 1px solid var(--line);
+    }
+    .act-tab {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-3);
+      padding: 13px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+    }
+    .act-tab:last-child { border-right: none; }
+    .act-tab:hover { background: rgba(223, 199, 169, 0.05); color: var(--ink-2); }
+    .act-tab.is-active { background: rgba(75, 179, 134, 0.10); color: var(--ink); }
+    .act-tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: var(--sage);
+    }
+    .act-tab[data-act="0"].is-active::after { background: var(--terracotta); }
+    .act-tab[data-act="1"].is-active::after { background: var(--amber); }
+    .act-tab[data-act="3"].is-active::after { background: var(--champagne); }
+    .act-tab-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.8px; letter-spacing: 0.09em; text-transform: uppercase; }
+    .act-tab-top .cel-ok { color: #7EE0B5; font-weight: 700; }
+    .act-tab-title { font-family: var(--serif); font-size: 17px; color: inherit; }
+    .act-tab-meta { font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); }
+    .act-tab.is-active .act-tab-meta { color: var(--champagne); }
+
+    .theater-body { display: grid; grid-template-columns: 1.42fr 0.58fr; }
+    .stage-column { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+
+    .cinema-stage {
+      height: 500px;
+      position: relative;
+      overflow: hidden;
+      background-image: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+    [data-theme="day"] .cinema-stage { background-image: url("../assets/backgrounds/bg_champagne_silk.jpg"); }
+    .stage-vignette { position: absolute; inset: 0; background: var(--stage-overlay); pointer-events: none; z-index: 1; }
+    .stage-mood-glow { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0.9; }
+    .stage-floor {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 118px;
+      background: linear-gradient(to top, rgba(10, 8, 6, 0.56), rgba(10, 8, 6, 0.14) 55%, transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    [data-theme="day"] .stage-floor { background: linear-gradient(to top, rgba(145, 124, 96, 0.28), rgba(145, 124, 96, 0.08) 55%, transparent); }
+
+    .stage-top-hud {
+      position: absolute;
+      top: 18px; left: 22px; right: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .stage-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--caption-bg);
+      color: var(--caption-ink);
+      border: 1px solid var(--chip-border);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-chip .sw { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
+
+    .stage-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 84px;
+      width: 248px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.16) 58%, transparent 78%);
+      transform: translateX(-50%);
+      z-index: 3;
+      pointer-events: none;
+    }
+    [data-theme="day"] .stage-shadow { background: radial-gradient(ellipse at center, rgba(58, 42, 26, 0.30), rgba(58, 42, 26, 0.08) 58%, transparent 78%); }
+
+    .act-layer { position: absolute; inset: 0; z-index: 4; display: none; align-items: center; justify-content: center; }
+    .act-layer.is-visible { display: flex; }
+    .stage-world { position: relative; width: 100%; height: 100%; }
+
+    /* Universal Stage Cel Actor (256 -> 276px crisp display) */
+    .stage-cel-actor {
+      position: absolute;
+      left: 50%;
+      bottom: 80px;
+      width: 276px;
+      height: 276px;
+      transform: translateX(-50%);
+      background-repeat: no-repeat;
+      background-position: 0px 0px;
+      filter: drop-shadow(var(--shadow-actor));
+      z-index: 6;
+    }
+
+    /* Act I browser tab chips & clock */
+    .act1-tab-chip {
+      position: absolute;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: var(--chip-bg);
+      color: var(--chip-ink);
+      border: 1px solid var(--chip-border);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.34);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    .tab-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .tab-badge { font-family: var(--mono); font-size: 9.5px; font-weight: 800; background: #E04B4B; color: #FFF; padding: 1px 6px; border-radius: 999px; }
+    .act1-clock {
+      position: absolute;
+      left: 14%; top: 76px;
+      z-index: 7;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .act1-clock-pill { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #E04B4B; color: #FFF; }
+    .stage-pill-banner {
+      position: absolute;
+      left: 50%; top: 108px;
+      transform: translateX(-50%);
+      opacity: 0;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(20, 46, 36, 0.94);
+      border: 1.5px solid rgba(75, 179, 134, 0.72);
+      color: #CFF5E3;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 11;
+      white-space: nowrap;
+    }
+
+    /* Act II Intruder + BLOCKED Stamp */
+    .act2-intruder {
+      position: absolute;
+      right: 118px; top: 186px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(68, 22, 22, 0.94);
+      border: 1.5px solid rgba(224, 85, 85, 0.72);
+      color: #FFD4D4;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48);
+      z-index: 8;
+    }
+    .act2-stamp {
+      position: absolute;
+      left: 65%; top: 128px;
+      transform: translate(-50%, -50%) rotate(-9deg) scale(0.4);
+      opacity: 0;
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: #FFF6E6;
+      color: #B42E14;
+      border: 3px solid #D74B27;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Act III Steam & Golden Aura */
+    .act3-aura {
+      position: absolute; left: 50%; top: 52%;
+      width: 460px; height: 460px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 198, 128, 0.34), rgba(224, 132, 74, 0.14) 44%, transparent 72%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .act3-steam-svg { position: absolute; left: 50%; bottom: 175px; width: 180px; height: 210px; transform: translateX(-50%); pointer-events: none; z-index: 8; }
+    .cel-frame-pips {
+      position: absolute;
+      left: 50%; top: 72px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 10;
+      max-width: 90%;
+      justify-content: center;
+      flex-wrap: nowrap;
+    }
+    .c-pip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      background: var(--caption-bg);
+      color: var(--ink-3);
+      border: 1px solid var(--chip-border);
+      white-space: nowrap;
+    }
+    .c-pip.is-cur { background: var(--terracotta); border-color: var(--terracotta); color: #FFF; }
+
+    /* Act IV Confetti SVG */
+    .act4-confetti-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; }
+
+    /* Caption Bar */
+    .stage-caption-bar {
+      position: absolute;
+      left: 22px; right: 22px; bottom: 18px;
+      z-index: 15;
+      background: var(--caption-bg);
+      color: var(--caption-ink);
+      border: 1px solid var(--chip-border);
+      border-radius: 14px;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .caption-beat-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #86E3BA;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 179, 134, 0.45);
+      background: rgba(75, 179, 134, 0.12);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .caption-text { font-family: var(--serif); font-size: 17.5px; font-style: italic; flex: 1; line-height: 1.3; }
+    .caption-sec { font-family: var(--mono); font-size: 11px; opacity: 0.72; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Scrubber Timeline */
+    .timeline-dock { padding: 14px 22px 16px; background: #14100C; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .timeline-track {
+      position: relative;
+      height: 24px;
+      border-radius: 12px;
+      background: #0D0A08;
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      cursor: pointer;
+    }
+    .tl-seg {
+      position: relative;
+      border-right: 1px solid rgba(223, 199, 169, 0.24);
+      display: flex;
+      align-items: center;
+      padding: 0 11px;
+      font-family: var(--mono);
+      font-size: 9.2px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 228, 0.85);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      z-index: 2;
+      user-select: none;
+    }
+    .tl-seg:last-child { border-right: none; }
+    .tl-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0; width: 0%;
+      background: linear-gradient(90deg, rgba(224,90,55,0.58) 0%, rgba(233,185,110,0.54) 36%, rgba(75,179,134,0.58) 66%, rgba(223,199,169,0.55) 100%);
+      pointer-events: none; z-index: 1;
+    }
+    .tl-head {
+      position: absolute;
+      top: 0; bottom: 0; left: 0%;
+      width: 3px;
+      background: #FFF6E8;
+      box-shadow: 0 0 10px rgba(255, 246, 232, 0.9);
+      transform: translateX(-1.5px);
+      pointer-events: none; z-index: 4;
+    }
+    .timeline-ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+    /* Right-Hand Director Panel */
+    .director-panel { background: #17120E; padding: 22px 24px; display: flex; flex-direction: column; gap: 15px; }
+    .dir-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dir-title { font-family: var(--serif); font-size: 25px; font-weight: 400; color: var(--ink); line-height: 1.15; }
+    .dir-desc { font-size: 12.8px; color: var(--ink-2); line-height: 1.48; }
+    .beat-list { display: flex; flex-direction: column; gap: 7px; }
+    .beat-item {
+      border: 1px solid var(--line);
+      background: #1E1813;
+      border-radius: 11px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .beat-item:hover { border-color: var(--line-strong); background: #261E18; }
+    .beat-item.is-cur { border-color: var(--sage); background: rgba(75, 179, 134, 0.13); }
+    .beat-tc { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--champagne); font-variant-numeric: tabular-nums; min-width: 44px; }
+    .beat-label { font-size: 12.5px; color: var(--ink); font-weight: 600; flex: 1; }
+    .beat-sub { font-size: 10.5px; color: var(--ink-3); display: block; font-weight: 400; margin-top: 1px; }
+    .psych-card { border-radius: 15px; padding: 13px 15px; background: linear-gradient(145deg, rgba(75,179,134,0.10), rgba(223,199,169,0.04)); border: 1px solid rgba(75,179,134,0.32); }
+    .psych-card .pk-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #86E3BA; margin-bottom: 4px; font-weight: 700; }
+    .psych-card p { font-size: 12.2px; line-height: 1.48; color: var(--ink); }
+    .asset-meter { margin-top: auto; padding: 11px 13px; border-radius: 12px; background: #120E0B; border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10px; }
+    .asset-meter strong { color: #86E3BA; display: block; font-size: 11.2px; margin-top: 2px; white-space: nowrap; }
+    .asset-meter .honest { color: var(--ink-3); font-size: 9.5px; text-align: right; max-width: 230px; line-height: 1.35; }
+
+    /* ══════════ SECTION 2: 8-CLIP CEL DECK vs LIVE PUPPET SHOWDOWN ══════════ */
+    .showdown-grid { display: grid; grid-template-columns: 1.06fr 52px 0.94fr; align-items: stretch; position: relative; z-index: 2; }
+    .vs-column { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    .vs-line { width: 1px; flex: 1; background: var(--line-strong); }
+    .vs-badge { width: 38px; height: 38px; border-radius: 50%; background: #1B1511; border: 1px solid var(--champagne); color: var(--champagne); font-family: var(--serif); font-size: 13px; font-style: italic; display: grid; place-items: center; }
+
+    .player-card { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+    .player-head { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .player-head h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--ink); }
+    .player-sub { font-family: var(--mono); font-size: 10px; color: var(--ink-3); margin-top: 2px; }
+
+    .clip-switcher {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 18px;
+      background: #14100C;
+      border-bottom: 1px solid var(--line);
+    }
+    .clip-chip {
+      border: 1px solid var(--line);
+      background: #1E1813;
+      color: var(--ink-2);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .clip-chip:hover { border-color: var(--champagne); color: var(--ink); }
+    .clip-chip.is-active { background: var(--terracotta); border-color: var(--terracotta); color: #FFF; }
+
+    .cel-viewport {
+      height: 318px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-image: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      user-select: none;
+    }
+    [data-theme="day"] .cel-viewport { background-image: url("../assets/backgrounds/bg_champagne_silk.jpg"); }
+    .cel-viewport::after { content: ""; position: absolute; inset: 0; background: var(--stage-overlay); pointer-events: none; }
+
+    .cel-strip-actor {
+      position: relative; z-index: 2;
+      width: 224px; height: 224px;
+      background-repeat: no-repeat;
+      background-position: 0px 0px;
+      filter: drop-shadow(var(--shadow-actor));
+    }
+    .cel-caption {
+      position: relative; z-index: 3;
+      margin-top: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      background: var(--caption-bg);
+      color: var(--caption-ink);
+      border: 1px solid var(--chip-border);
+    }
+
+    .controls-dock { padding: 14px 20px 16px; background: #16120E; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .slider-wrap { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); }
+    .slider-wrap input[type="range"] { accent-color: var(--terracotta); cursor: pointer; width: 108px; }
+    .scrubber-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .frame-btn {
+      border: 1px solid var(--line);
+      background: #1E1813;
+      color: var(--ink-2);
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-family: var(--mono);
+      font-size: 9px;
+      cursor: pointer;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .frame-btn strong { display: block; font-size: 10px; color: var(--ink); }
+    .frame-btn.is-cur { border-color: var(--terracotta); background: rgba(224, 90, 55, 0.16); color: #FFD1C2; }
+    .frame-btn.is-cur strong { color: #FFF; }
+    .showdown-pros { display: flex; justify-content: space-between; gap: 16px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.4px; color: var(--ink-2); line-height: 1.42; margin-top: auto; }
+    .showdown-pros span { flex: 1; }
+    .showdown-pros strong { color: var(--ink); }
+
+    /* Live Puppet Rig */
+    .puppet-hitbox { position: relative; z-index: 3; width: 224px; height: 224px; cursor: pointer; transform-origin: center 88%; transition: transform 0.16s cubic-bezier(0.22, 1.45, 0.36, 1); }
+    .puppet-hitbox:hover { transform: scale(1.03); }
+    .puppet-body-layer { position: absolute; inset: 0; width: 224px; height: 224px; object-fit: contain; filter: drop-shadow(var(--shadow-actor)); opacity: 0; pointer-events: none; }
+    .puppet-body-layer.on { opacity: 1; }
+    .puppet-face-svg { position: absolute; inset: 0; width: 224px; height: 224px; pointer-events: none; z-index: 4; transform-origin: 50% 56%; transition: transform 0.12s ease-out; }
+    .puppet-quip { position: absolute; right: 22px; top: 22px; z-index: 5; padding: 6px 12px; border-radius: 13px 13px 13px 4px; background: var(--caption-bg); color: var(--caption-ink); border: 1px solid var(--chip-border); font-family: var(--serif); font-style: italic; font-size: 13.5px; }
+    .cursor-hint { position: absolute; left: 16px; top: 16px; z-index: 5; font-family: var(--mono); font-size: 9.2px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--champagne); background: var(--caption-bg); border: 1px solid var(--chip-border); padding: 4px 10px; border-radius: 999px; }
+    [data-theme="day"] .cursor-hint { color: #8A4528; }
+
+    /* ══════════ SECTION 3: ALL 8 NATIVE ANIMATED WEBP GALLERY ══════════ */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; z-index: 2; }
+    .gal-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gal-card:hover { border-color: var(--champagne); }
+    .gal-head { padding: 12px 15px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .gal-code { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--champagne); letter-spacing: 0.08em; }
+    .gal-acc { font-family: var(--mono); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(75,179,134,0.14); color: #86E3BA; border: 1px solid rgba(75,179,134,0.38); }
+    .gal-acc.mid { background: rgba(233,185,110,0.14); color: #F5D89B; border-color: rgba(233,185,110,0.40); }
+    .gal-stage {
+      height: 208px;
+      background: repeating-conic-gradient(#1D1916 0% 25%, #27211C 0% 50%) 50% / 16px 16px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    [data-theme="day"] .gal-stage { background: repeating-conic-gradient(#EFE8DC 0% 25%, #E5DCCB 0% 50%) 50% / 16px 16px; }
+    .gal-stage img { width: 176px; height: 176px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.42)); }
+    .gal-body { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .gal-title { font-family: var(--serif); font-size: 18px; color: var(--ink); line-height: 1.15; }
+    .gal-stats { font-family: var(--mono); font-size: 9.8px; color: var(--ink-3); display: flex; gap: 8px; flex-wrap: wrap; }
+    .gal-wm { font-size: 11px; color: var(--ink-2); line-height: 1.38; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
+
+    /* ══════════ SECTION 4: TRUE-TO-SCALE PLACEMENT SIMULATORS ══════════ */
+    .placement-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; z-index: 2; }
+    .place-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 11px; }
+    .place-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--champagne); }
+    .place-top .roi { color: #7EE0B5; background: rgba(75,179,134,0.12); border: 1px solid rgba(75,179,134,0.3); padding: 2px 7px; border-radius: 999px; }
+    .place-stage {
+      height: 186px; border-radius: 14px;
+      background-image: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
+      background-size: cover; background-position: center;
+      border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    [data-theme="day"] .place-stage { background-image: url("../assets/backgrounds/bg_champagne_silk.jpg"); }
+    .place-title { font-family: var(--serif); font-size: 18.5px; color: var(--ink); }
+    .place-desc { font-size: 11.8px; line-height: 1.44; color: var(--ink-2); }
+
+    .mock-hud {
+      width: 100%; height: 74px; border-radius: 18px; position: relative; overflow: hidden;
+      display: flex; align-items: center; gap: 10px; padding: 0 12px;
+      border: 1.5px solid rgba(75,179,134,0.65);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.66), inset 0 1px 0 rgba(243,230,211,0.3);
+    }
+    .mock-hud img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .mock-hud .glaze { position: absolute; inset: 0; z-index: 1; background: linear-gradient(128deg, rgba(46,133,96,0.28), rgba(14,22,18,0.28)); }
+    .mock-hud > *:not(.bg):not(.glaze) { position: relative; z-index: 2; }
+    .mock-hud img.actor { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
+
+    .mock-dial-wrap { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+    .mock-dial {
+      width: 130px; height: 130px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 30%, #241F1A, #120F0D);
+      border: 2px solid rgba(233,185,110,0.62);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .mock-dial .st { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.14em; color: #F5D89B; text-transform: uppercase; }
+    .mock-dial .tm { font-size: 25px; font-weight: 800; font-variant-numeric: tabular-nums; color: #F5EFE4; line-height: 1.08; }
+    .mock-dial-actor { position: absolute; right: -26px; bottom: -2px; width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.55)); }
+
+    .mock-modal {
+      width: 100%; height: 154px; border-radius: 16px;
+      background: rgba(20,17,14,0.95); border: 1px solid rgba(223,199,169,0.34);
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    }
+    .mock-modal img { width: 118px; height: 118px; object-fit: contain; flex-shrink: 0; }
+
+    .mock-tech {
+      width: 100%; height: 124px; border-radius: 16px;
+      background: linear-gradient(135deg, #241E1A, #14110E);
+      border: 1px solid rgba(224,90,55,0.44);
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mock-tech img { width: 76px; height: 76px; object-fit: contain; flex-shrink: 0; }
+
+    /* ══════════ SECTION 5: PROMPT ACCURACY AUDIT & REFLECTION ══════════ */
+    .audit-grid { display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 20px; position: relative; z-index: 2; }
+    .panel-box { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .panel-box h3 { font-family: var(--serif); font-size: 21px; font-weight: 400; color: var(--ink); }
+
+    table.audit-tbl { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+    table.audit-tbl th, table.audit-tbl td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.audit-tbl th { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--champagne); background: #15110D; }
+    table.audit-tbl td { color: var(--ink-2); line-height: 1.40; }
+    table.audit-tbl td strong { color: var(--ink); }
+    table.audit-tbl tr:last-child td { border-bottom: none; }
+    .score-pill { font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(75,179,134,0.16); color: #86E3BA; white-space: nowrap; display: inline-block; }
+    .score-pill.warn { background: rgba(233,185,110,0.16); color: #F5D89B; }
+
+    .lesson-list { display: flex; flex-direction: column; gap: 10px; }
+    .lesson-card {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #15110D;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+    .lesson-card strong { color: var(--champagne); display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
+
+    .board-footer {
+      margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+    }
+  </style>
+</head>
+<body>
+  <main class="artboard" id="artboard">
+    <div class="header-silk" aria-hidden="true"></div>
+
+    <header class="board-header">
+      <div>
+        <div class="eyebrow">
+          <span class="dot-live"></span>
+          <span>Board 15 · Living Companion Cinema · 100% Real Hand-Drawn Nano Banana Cels</span>
+          <span>·</span>
+          <span>Watermarks Repaired · Zero Substitutes</span>
+        </div>
+        <h1>70 Hand-Drawn Cels. <em>One Living Flow Companion.</em></h1>
+        <p class="subtitle">
+          Every act in the <strong>24s Director’s Cut</strong> now runs <strong>real 2D Nano Banana cel animation</strong>
+          (<code>CEL-4</code> Panic &amp; Broom Sweep → <code>CEL-2</code> 12-frame Gavel Slam → <code>CEL-1</code> Tea Sip →
+          <code>CEL-3</code> Victory Jump &amp; <code>CEL-5</code> Silk Wind-Down), plus <code>CEL-6</code> Cry/Retry,
+          <code>CEL-7</code> First-Open Wave, and <code>CEL-2A</code> 6f alt — all flood-fill matted, baseline-stabilized,
+          and audited for prompt accuracy (<strong>90.9% batch mean</strong>).
+        </p>
+      </div>
+      <div class="telemetry-strip">
+        <div class="tele-box"><span class="tele-val sage">8 Clips</span><span class="tele-lbl">70 Real Cels</span></div>
+        <div class="tele-box"><span class="tele-val">669 KB</span><span class="tele-lbl">Total WebP</span></div>
+        <div class="tele-box"><span class="tele-val">90.9%</span><span class="tele-lbl">Prompt Accuracy</span></div>
+        <div class="tele-box"><span class="tele-val">0%</span><span class="tele-lbl">Idle CPU</span></div>
+      </div>
+    </header>
+
+    <!-- ══════════ SECTION 1: 4-ACT 100% REAL-CEL THEATER ══════════ -->
+    <div class="sec-head">
+      <h2><span class="num">01</span>Theater Stage · 4-Act Storyboard (100% Real Nano Banana Cel Acting)</h2>
+      <span class="sec-meta">CEL-4 (12f) → CEL-2 (12f) → CEL-1 (6f) → CEL-3 (12f) + CEL-5 (8f) · Zero live backdrop-filter</span>
+    </div>
+
+    <section class="theater-shell" id="theaterShell">
+      <div class="theater-toolbar">
+        <div class="toolbar-left">
+          <button class="c-btn primary" id="btnDirectorPlay" type="button">▶ Play Full 24s Director’s Cut</button>
+          <button class="c-btn" id="btnDirectorPause" type="button">Pause</button>
+          <button class="c-btn" id="btnDirectorReplay" type="button">Replay</button>
+          <button class="c-btn" id="btnThemeToggle" type="button">Canvas: Nocturne Dark</button>
+        </div>
+        <div class="toolbar-right">
+          <span class="timecode" id="directorTimecode">00.0 / 24.0s</span>
+          <span class="pill-tag idle" id="theaterCpuBadge">CPU · 0% IDLE</span>
+        </div>
+      </div>
+
+      <div class="act-tabs-row" id="actTabsRow">
+        <button class="act-tab is-active" data-act="0" type="button">
+          <span class="act-tab-top"><span>ACT I · 00:00–00:06</span><span class="cel-ok">REAL CEL-4 · 12f</span></span>
+          <span class="act-tab-title">Tab-Trap Panic → Broom Sweep</span>
+          <span class="act-tab-meta">Jitter → Slump → Sweep Tabs → Exhale Reset</span>
+        </button>
+        <button class="act-tab" data-act="1" type="button">
+          <span class="act-tab-top"><span>ACT II · 00:06–00:12</span><span class="cel-ok">REAL CEL-2 · 12f</span></span>
+          <span class="act-tab-title">Focus Shield Gavel Slam</span>
+          <span class="act-tab-meta">Double-Take → Whip Smear → SLAM! → Smug</span>
+        </button>
+        <button class="act-tab" data-act="2" type="button">
+          <span class="act-tab-top"><span>ACT III · 00:12–00:18</span><span class="cel-ok">REAL CEL-1 · 6f</span></span>
+          <span class="act-tab-title">The Cozy Tea Break</span>
+          <span class="act-tab-meta">Lift → Sip Tilt → Zen Peak → Sigh + Steam</span>
+        </button>
+        <button class="act-tab" data-act="3" type="button">
+          <span class="act-tab-top"><span>ACT IV · 00:18–00:24</span><span class="cel-ok">CEL-3 + CEL-5 · 20f</span></span>
+          <span class="act-tab-title">Victory Jump &amp; Silk Wind-Down</span>
+          <span class="act-tab-meta">Double-Bicep Air Flex → Sleepy Sip Rest</span>
+        </button>
+      </div>
+
+      <div class="theater-body">
+        <div class="stage-column">
+          <div class="cinema-stage" id="cinemaStage">
+            <div class="stage-vignette"></div>
+            <div class="stage-mood-glow" id="stageMoodGlow"></div>
+            <div class="stage-floor"></div>
+            <div class="stage-shadow" id="stageShadow"></div>
+
+            <div class="stage-top-hud">
+              <div class="stage-chip"><span class="sw" id="stageDot"></span><span id="stageMethodLabel">Act I · REAL CEL-4 (12-Frame Strip · 99.3 KB)</span></div>
+              <div class="stage-chip" id="stageClockChip">09:17 AM · Before Block #1</div>
+            </div>
+
+            <div class="cel-frame-pips" id="stageFramePips"></div>
+
+            <!-- ACT I: REAL CEL-4 (12f) + Orbiting Tab Chips -->
+            <div class="act-layer is-visible" id="actLayer0">
+              <div class="stage-world">
+                <div class="act1-clock" id="act1Clock">
+                  <svg width="70" height="70" viewBox="0 0 80 80" aria-hidden="true">
+                    <path d="M16 14 L26 6 M64 14 L54 6" stroke="#DFC7A9" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="20" cy="18" r="9" fill="#D74B27" stroke="#2D1B14" stroke-width="2.5"/>
+                    <circle cx="60" cy="18" r="9" fill="#D74B27" stroke="#2D1B14" stroke-width="2.5"/>
+                    <circle cx="40" cy="44" r="28" fill="#1E1813" stroke="#DFC7A9" stroke-width="3.5"/>
+                    <circle cx="40" cy="44" r="23" fill="#FFF7EB"/>
+                    <line x1="40" y1="44" x2="31" y2="33" stroke="#261B14" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="40" y1="44" x2="54" y2="37" stroke="#D74B27" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="40" cy="44" r="3" fill="#261B14"/>
+                  </svg>
+                  <span class="act1-clock-pill" id="act1TabCounter">14 TABS OPEN</span>
+                </div>
+                <div class="act1-tab-chip" id="tabChip0" style="left:11%; top:216px;"><span class="tab-dot" style="background:#FF4D4D;"></span>YouTube · 14m rabbit hole <span class="tab-badge">3</span></div>
+                <div class="act1-tab-chip" id="tabChip1" style="right:10%; top:126px;"><span class="tab-dot" style="background:#FF7844;"></span>Reddit · “quick check”</div>
+                <div class="act1-tab-chip" id="tabChip2" style="right:9%; top:222px;"><span class="tab-dot" style="background:#DFC7A9;"></span>X · 47 unread <span class="tab-badge">47</span></div>
+                <div class="act1-tab-chip" id="tabChip3" style="left:10%; top:312px;"><span class="tab-dot" style="background:#4BB386;"></span>Slack · #random ping <span class="tab-badge">9</span></div>
+                <div class="act1-tab-chip" id="tabChip4" style="right:13%; top:314px;"><span class="tab-dot" style="background:#7EA8E0;"></span>News · endless scroll</div>
+                <div class="act1-tab-chip" id="tabChip5" style="left:36%; top:112px;"><span class="tab-dot" style="background:#E9B96E;"></span>Shop · 2 items in cart</div>
+
+                <div class="stage-pill-banner" id="act1CleanBadge">✦ Clean Slate · Ready for Block #1</div>
+                <div class="stage-cel-actor" id="act1CelActor" style="background-image:url('../assets/cel_demo/cel_tab_sweep_strip.webp'); background-size:3312px 276px;" role="img" aria-label="CEL-4 12-frame panic and broom sweep animation"></div>
+              </div>
+            </div>
+
+            <!-- ACT II: REAL CEL-2 (12f) + Intruder Deflection -->
+            <div class="act-layer" id="actLayer1">
+              <div class="stage-world" id="act2World">
+                <div class="stage-pill-banner" id="act2ShieldBanner">✦ Focus Shield · Distraction Overruled</div>
+                <div class="act2-intruder" id="act2Intruder">
+                  <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:#FF5757;"></span>
+                  <span>distraction.com</span>
+                </div>
+                <div class="act2-stamp" id="act2Stamp">BLOCKED!</div>
+                <div class="stage-cel-actor" id="act2CelActor" style="background-image:url('../assets/cel_demo/cel_gavel_slam_strip.webp'); background-size:3312px 276px;" role="img" aria-label="CEL-2 12-frame gavel slam animation"></div>
+              </div>
+            </div>
+
+            <!-- ACT III: REAL CEL-1 (6f) + Ambient Steam -->
+            <div class="act-layer" id="actLayer2">
+              <div class="stage-world">
+                <div class="act3-aura" id="act3Aura"></div>
+                <svg class="act3-steam-svg" viewBox="0 0 180 210" aria-hidden="true">
+                  <path id="steam1" d="M68 182 Q52 140 72 108 Q90 76 70 36" fill="none" stroke="#FFF4DF" stroke-width="5" stroke-linecap="round" opacity="0"/>
+                  <path id="steam2" d="M96 188 Q114 146 92 110 Q74 78 96 28" fill="none" stroke="#F8E7C8" stroke-width="4" stroke-linecap="round" opacity="0"/>
+                  <path id="steam3" d="M122 178 Q106 138 124 102 Q138 72 118 42" fill="none" stroke="#FFEED2" stroke-width="3.2" stroke-linecap="round" opacity="0"/>
+                </svg>
+                <div class="stage-cel-actor" id="act3CelActor" style="background-image:url('../assets/cel_demo/cel_tea_sip_strip.webp'); background-size:1656px 276px;" role="img" aria-label="CEL-1 6-frame tea sip animation"></div>
+              </div>
+            </div>
+
+            <!-- ACT IV: REAL CEL-3 (12f) + CEL-5 (8f) -->
+            <div class="act-layer" id="actLayer3">
+              <div class="stage-world">
+                <div class="stage-pill-banner" id="act4TrophyPill" style="opacity:1; border-color:rgba(233,185,110,0.62); color:#F6DAA0; background:rgba(36,28,18,0.92);">★ 4 / 4 Deep Blocks · 100m Pure Flow</div>
+                <svg class="act4-confetti-svg" id="act4ConfettiSvg" viewBox="0 0 1000 500" aria-hidden="true"></svg>
+                <div class="stage-cel-actor" id="act4FlexActor" style="background-image:url('../assets/cel_demo/cel_victory_flex_strip.webp'); background-size:3312px 276px;" role="img" aria-label="CEL-3 12-frame victory double-bicep jump animation"></div>
+                <div class="stage-cel-actor" id="act4WindActor" style="background-image:url('../assets/cel_demo/cel_evening_winddown_strip.webp'); background-size:2208px 276px; opacity:0;" role="img" aria-label="CEL-5 8-frame evening silk wind-down animation"></div>
+              </div>
+            </div>
+
+            <div class="stage-caption-bar">
+              <span class="caption-beat-pill" id="captionBeatPill">CEL-4 · F1 JITTER</span>
+              <span class="caption-text" id="captionText">“Just one quick tab…” — fourteen tabs later, M5 starts sweating.</span>
+              <span class="caption-sec" id="captionSec">00.0s</span>
+            </div>
+          </div>
+
+          <div class="timeline-dock">
+            <div class="timeline-track" id="timelineTrack" title="Click or drag anywhere on the 24s timeline">
+              <div class="tl-fill" id="tlFill"></div>
+              <div class="tl-seg">I · CEL-4 Sweep (12f)</div>
+              <div class="tl-seg">II · CEL-2 Gavel (12f)</div>
+              <div class="tl-seg">III · CEL-1 Tea (6f)</div>
+              <div class="tl-seg" style="justify-content:center;">IV · CEL-3 · CEL-5 (20f)</div>
+              <div class="tl-head" id="tlHead"></div>
+            </div>
+            <div class="timeline-ticks">
+              <span>00:00</span><span>00:03</span><span>00:06</span><span>00:09</span><span>00:12</span><span>00:15</span><span>00:18</span><span>00:21</span><span>00:24</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="director-panel">
+          <div class="dir-eyebrow">
+            <span id="dirActLabel">ACT I OF IV · 00:00–00:06</span>
+            <span class="pill-tag idle" id="dirMethodBadge">REAL CEL-4 · 12f</span>
+          </div>
+          <h3 class="dir-title" id="dirTitle">Tab-Trap Panic → Broom Sweep</h3>
+          <p class="dir-desc" id="dirDesc">Real 12-frame hand-drawn panic, melted slump, straw broom power sweep, and exhale reset synced live with 6 fleeing browser-tab chips.</p>
+          <div class="beat-list" id="dirBeatList"></div>
+          <div class="psych-card">
+            <div class="pk-lbl">Psychology Callout · Why this hooks the user</div>
+            <p id="dirPsych">Self-deprecating honesty dissolves shame. Watching your companion panic, slump, and playfully sweep away the chaos makes restarting effortless.</p>
+          </div>
+          <div class="asset-meter">
+            <div>
+              <span style="color:var(--ink-3); text-transform:uppercase; font-size:9.2px;">Active Cel Footprint</span>
+              <strong id="dirWeight">cel_tab_sweep_strip.webp · 99.3 KB</strong>
+            </div>
+            <span class="honest" id="dirHonest">Watermark stripped · 0 live blur · 12 cels</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══════════ SECTION 2: 8-CLIP CEL DECK vs LIVE PUPPET SHOWDOWN ══════════ -->
+    <div class="sec-head">
+      <h2><span class="num">02</span>Interactive Showdown · All 8 Real Cel Strips vs. Blank-Body Puppet Rig</h2>
+      <span class="sec-meta">Pick any clip (CEL-1..CEL-7) on the left · Move cursor &amp; click mascot on the right for live eye tracking + boop</span>
+    </div>
+
+    <section class="showdown-grid">
+      <article class="player-card">
+        <div class="player-head">
+          <div>
+            <h3 id="deckTitle">Method A · CEL-2 Focus Shield Gavel Slam (12f)</h3>
+            <div class="player-sub" id="deckSub">cel_gavel_slam_strip.webp · 12 frames · 113.8 KB WebP · Drift 11.9% · Accuracy 93/100</div>
+          </div>
+          <span class="pill-tag idle" id="cpuBadge">CPU · 0% IDLE</span>
+        </div>
+        <div class="clip-switcher" id="clipSwitcher"></div>
+        <div class="cel-viewport">
+          <div class="cel-strip-actor" id="stripActor" role="img" aria-label="Interactive Nano Banana cel strip player"></div>
+          <div class="cel-caption" id="frameCaption">Frame 8 / 12 · SLAM!</div>
+        </div>
+        <div class="controls-dock">
+          <div class="ctrl-row">
+            <div class="btn-group">
+              <button class="c-btn sm primary" id="btnPlayOnce" type="button">Play Once (0% Idle)</button>
+              <button class="c-btn sm" id="btnLoop" type="button">Loop</button>
+              <button class="c-btn sm active" id="btnPause" type="button">Pause</button>
+              <button class="c-btn sm" id="btnDir" type="button">Dir: Forward</button>
+            </div>
+            <label class="slider-wrap">
+              <span>Speed: <strong id="fpsReadout">10 fps</strong></span>
+              <input type="range" id="fpsSlider" min="3" max="16" step="1" value="10" />
+            </label>
+          </div>
+          <div class="scrubber-row" id="scrubberRow"></div>
+          <div class="showdown-pros">
+            <span><strong>Wins:</strong> Unbeatable hand-drawn silhouettes (smear lines, slumped melt, flexed biceps, steam sighs).</span>
+            <span><strong>Limit:</strong> Fixed frame sets (<code>6–12</code> poses); ~<code>52–115 KB</code> per strip WebP.</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="vs-column" aria-hidden="true">
+        <div class="vs-line"></div>
+        <div class="vs-badge">vs</div>
+        <div class="vs-line"></div>
+      </div>
+
+      <article class="player-card" id="puppetCard">
+        <div class="player-head">
+          <div>
+            <h3>Method B · Hybrid M5 Blank-Body Live Puppet</h3>
+            <div class="player-sub">m5_body_*_blank.png (14.7 KB WebP · 37 KB 3-pose) + ~3 KB SVG face</div>
+          </div>
+          <span class="pill-tag puppet" id="puppetStateBadge">TRACKING · CALM</span>
+        </div>
+        <div class="cel-viewport">
+          <span class="cursor-hint">Move cursor · Click mascot to boop</span>
+          <div class="puppet-quip" id="puppetQuip">Eyes on your dial.</div>
+          <div class="puppet-hitbox" id="puppetHitbox" role="button" tabindex="0" aria-label="Interactive M5 puppet mascot">
+            <img class="puppet-body-layer on" id="pupBodyNeutral" src="../assets/mascots/m5_body_neutral_blank.png" alt="M5 neutral blank clay body" />
+            <img class="puppet-body-layer" id="pupBodySquash" src="../assets/mascots/m5_body_squash_blank.png" alt="M5 squashed blank clay body" />
+            <img class="puppet-body-layer" id="pupBodyStretch" src="../assets/mascots/m5_body_stretch_blank.png" alt="M5 stretched blank clay body" />
+            <svg class="puppet-face-svg" id="puppetFaceSvg" viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <clipPath id="pupClipL"><circle cx="148" cy="222" r="24"/></clipPath>
+                <clipPath id="pupClipR"><circle cx="248" cy="222" r="24"/></clipPath>
+              </defs>
+              <ellipse id="pupBlushL" cx="104" cy="256" rx="22" ry="12" fill="#F48A72" opacity="0.58"/>
+              <ellipse id="pupBlushR" cx="290" cy="256" rx="22" ry="12" fill="#F48A72" opacity="0.58"/>
+              <g id="pupEyeGroupL">
+                <circle cx="148" cy="222" r="24" fill="#FFFFFF" stroke="#361E14" stroke-width="4.2"/>
+                <g clip-path="url(#pupClipL)">
+                  <g id="pupPupilL" transform="translate(0, 0)">
+                    <circle cx="148" cy="222" r="12.5" fill="#29160F"/>
+                    <circle cx="144" cy="217" r="4.4" fill="#FFFFFF"/>
+                    <circle cx="152" cy="226" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+                  </g>
+                  <rect id="pupLidTopL" x="120" y="194" width="56" height="0" fill="#D74B27"/>
+                  <line id="pupLidLineL" x1="126" y1="198" x2="170" y2="198" stroke="#361E14" stroke-width="3" opacity="0" stroke-linecap="round"/>
+                  <rect id="pupLidBotL" x="120" y="246" width="56" height="0" fill="#D74B27"/>
+                </g>
+              </g>
+              <g id="pupEyeGroupR">
+                <circle cx="248" cy="222" r="24" fill="#FFFFFF" stroke="#361E14" stroke-width="4.2"/>
+                <g clip-path="url(#pupClipR)">
+                  <g id="pupPupilR" transform="translate(0, 0)">
+                    <circle cx="248" cy="222" r="12.5" fill="#29160F"/>
+                    <circle cx="244" cy="217" r="4.4" fill="#FFFFFF"/>
+                    <circle cx="252" cy="226" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+                  </g>
+                  <rect id="pupLidTopR" x="220" y="194" width="56" height="0" fill="#D74B27"/>
+                  <line id="pupLidLineR" x1="226" y1="198" x2="270" y2="198" stroke="#361E14" stroke-width="3" opacity="0" stroke-linecap="round"/>
+                  <rect id="pupLidBotR" x="220" y="246" width="56" height="0" fill="#D74B27"/>
+                </g>
+              </g>
+              <g id="pupCozyEyes" opacity="0">
+                <path d="M126 226 Q148 206 170 226" fill="none" stroke="#2D1810" stroke-width="6.8" stroke-linecap="round"/>
+                <path d="M226 226 Q248 206 270 226" fill="none" stroke="#2D1810" stroke-width="6.8" stroke-linecap="round"/>
+              </g>
+              <g id="pupHypeStars" opacity="0">
+                <path d="M148 209 L151 218 L160 221 L151 224 L148 233 L145 224 L136 221 L145 218 Z" fill="#FFE8A6"/>
+                <path d="M248 209 L251 218 L260 221 L251 224 L248 233 L245 224 L236 221 L245 218 Z" fill="#FFE8A6"/>
+              </g>
+              <path id="pupBrowL" d="M124 188 Q148 180 170 187" fill="none" stroke="#2D1810" stroke-width="6.5" stroke-linecap="round"/>
+              <path id="pupBrowR" d="M226 187 Q248 180 272 188" fill="none" stroke="#2D1810" stroke-width="6.5" stroke-linecap="round"/>
+              <path id="pupMouth" d="M180 256 Q198 271 216 256" fill="none" stroke="#2D1810" stroke-width="6.2" stroke-linecap="round"/>
+              <path id="pupMouthFill" d="M178 254 Q198 282 218 254 Z" fill="#5B1F16" stroke="#2D1810" stroke-width="4.5" stroke-linejoin="round" opacity="0"/>
+              <path id="pupTongue" d="M188 267 Q198 275 208 267" fill="#F29482" opacity="0"/>
+            </svg>
+          </div>
+          <div class="cel-caption" id="puppetCaption">Mood: Calm · Cursor Tracking On · Eyelid Blink #D74B27</div>
+        </div>
+        <div class="controls-dock">
+          <div class="ctrl-row">
+            <div class="btn-group" id="puppetMoodBtns">
+              <button class="c-btn sm active" data-mood="calm" type="button">Calm</button>
+              <button class="c-btn sm" data-mood="focused" type="button">Focused</button>
+              <button class="c-btn sm" data-mood="suspicious" type="button">Suspicious</button>
+              <button class="c-btn sm" data-mood="cozy" type="button">Cozy</button>
+              <button class="c-btn sm" data-mood="hype" type="button">Hype</button>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <div class="btn-group">
+              <button class="c-btn sm primary" id="btnPuppetBoop" type="button">Squash Boop</button>
+              <button class="c-btn sm" id="btnPuppetBlink" type="button">Blink Now</button>
+              <button class="c-btn sm active" id="btnAutoBlink" type="button">Auto-Blink: On</button>
+            </div>
+          </div>
+          <div class="showdown-pros">
+            <span><strong>Best pairing:</strong> Use Puppet for <em>idle dial presence</em> (eyes follow mouse calmly).</span>
+            <span><strong>Cel strips take over</strong> for every emotional beat (wave, sweep, gavel, tea, victory, cry, sleep)!</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ══════════ SECTION 3: ALL 8 LIVE NATIVE ANIMATED WEBP GALLERY ══════════ -->
+    <div class="sec-head">
+      <h2><span class="num">03</span>Full 8-Clip Native Animated WebP Gallery (<code>disposal=2</code> · ZERO JS)</h2>
+      <span class="sec-meta">All 70 frames on transparent checkerboard · 669.0 KB total across all 8 looping stickers</span>
+    </div>
+
+    <section class="gallery-grid" id="galleryGrid"></section>
+
+    <!-- ══════════ SECTION 4: IN-APP PLACEMENT SIMULATORS ══════════ -->
+    <div class="sec-head">
+      <h2><span class="num">04</span>True-to-Scale In-App Placement Simulators · Multi-Clip Variety</h2>
+      <span class="sec-meta">Each Flow Engine surface gets its own signature hand-drawn cel animation</span>
+    </div>
+
+    <section class="placement-grid">
+      <article class="place-card">
+        <div class="place-top"><span>01 · Mini-HUD · 44 px</span><span class="roi">CEL-7 Wave</span></div>
+        <div class="place-stage">
+          <div class="mock-hud">
+            <img src="../assets/hud_dark/hud_dark_1_smoked_obsidian.webp" alt="Smoked obsidian glass texture" class="bg" />
+            <span class="glaze"></span>
+            <img src="../assets/cel_demo/cel_hello_wave_anim.webp" alt="CEL-7 hello wave in Mini-HUD" class="actor" />
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:10px; font-weight:700; color:#C6EEDB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Good morning · Ready?</div>
+              <div style="font-size:21px; font-weight:800; font-variant-numeric:tabular-nums; color:#D8F5E7; line-height:1.05;">25:00</div>
+            </div>
+            <span style="height:26px; padding:0 11px; border-radius:999px; background:#2A8762; color:#FFF; font-size:10.5px; font-weight:700; display:grid; place-items:center;">Start</span>
+          </div>
+        </div>
+        <h3 class="place-title">Morning Greeting Mini-HUD</h3>
+        <p class="place-desc"><code>CEL-7</code> (<code>52.2 KB</code>, <code>1.5%</code> drift) waves once on first open over <code>HUD-DARK-1</code>, then rests cleanly at 0% CPU.</p>
+      </article>
+
+      <article class="place-card">
+        <div class="place-top"><span>02 · Focus Shield · 76 px</span><span class="roi">CEL-2 Gavel</span></div>
+        <div class="place-stage">
+          <div class="mock-dial-wrap">
+            <div class="mock-dial">
+              <span class="st">SHIELD</span>
+              <span class="tm">18:42</span>
+            </div>
+            <img src="../assets/cel_demo/cel_gavel_slam_anim.webp" alt="CEL-2 gavel slam next to chronometer dial" class="mock-dial-actor" />
+          </div>
+        </div>
+        <h3 class="place-title">Chronometer Leak Defense</h3>
+        <p class="place-desc"><code>CEL-2</code> (12 frames, <code>115.3 KB</code>) pops beside the dial only when Focus Shield intercepts a distracting tab.</p>
+      </article>
+
+      <article class="place-card">
+        <div class="place-top"><span>03 · Celebrate Modal · 118 px</span><span class="roi">CEL-3 Flex ★</span></div>
+        <div class="place-stage">
+          <div class="mock-modal">
+            <img src="../assets/cel_demo/cel_victory_flex_anim.webp" alt="CEL-3 victory jump double-bicep flex in modal" />
+            <div style="flex:1; min-width:0;">
+              <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.12em; color:#F5D89B; text-transform:uppercase; margin-bottom:4px;">Block Complete</div>
+              <div style="font-family:var(--serif); font-size:18.5px; color:#F5EFE4; line-height:1.18;">4/4 blocks crushed. Pure signal!</div>
+              <div style="font-size:11px; color:#9E9281; margin-top:6px;">Airborne jump arc preserved</div>
+            </div>
+          </div>
+        </div>
+        <h3 class="place-title">Milestone &amp; Victory Modals</h3>
+        <p class="place-desc"><code>CEL-3</code> (12 frames, <code>107.2 KB</code>) earns its stage with an explosive jump, hang-time flex, and cushioned landing.</p>
+      </article>
+
+      <article class="place-card">
+        <div class="place-top"><span>04 · Reset Queue · 76 px</span><span class="roi">CEL-4 Sweep</span></div>
+        <div class="place-stage">
+          <div class="mock-tech">
+            <div>
+              <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.12em; color:#FFAE94; text-transform:uppercase;">Tab Reset</div>
+              <div style="font-family:var(--serif); font-size:20px; color:#F5EFE4; margin-top:2px;">Fresh Slate</div>
+              <div style="font-size:11px; color:#C2B3A4; margin-top:3px;">12-frame broom sweep →</div>
+            </div>
+            <img src="../assets/cel_demo/cel_tab_sweep_anim.webp" alt="CEL-4 broom sweep reset card" />
+          </div>
+        </div>
+        <h3 class="place-title">Tab-Trap Recovery Card</h3>
+        <p class="place-desc"><code>CEL-4</code> (12 frames, <code>100.7 KB</code>) turns overwhelmed morning procrastination into a warm one-click reset.</p>
+      </article>
+    </section>
+
+    <!-- ══════════ SECTION 5: HONEST PROMPT ACCURACY AUDIT & PLAYBOOK ══════════ -->
+    <div class="sec-head">
+      <h2><span class="num">05</span>Prompt Accuracy Audit &amp; Reflection · Scored Out of 100%</h2>
+      <span class="sec-meta">Weighted: Grid (20%) · M5 Anatomy (20%) · Beat Fidelity (25%) · Drift/Volume (20%) · Clean Margins (15%)</span>
+    </div>
+
+    <section class="audit-grid">
+      <div class="panel-box">
+        <h3>Honest Sheet-by-Sheet Scorecard (Batch Mean: 90.9% · 727 / 800)</h3>
+        <table class="audit-tbl">
+          <thead>
+            <tr>
+              <th>Clip</th>
+              <th>Grid / Drift</th>
+              <th>Score</th>
+              <th>What Nailed It</th>
+              <th>Exact Deviation &amp; Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CEL-1</strong><br/>Tea Sip</td>
+              <td><code>3×2</code> · 6f<br/><code>1.7%</code> drift</td>
+              <td><span class="score-pill">97 / 100</span></td>
+              <td>Gold-standard baseline lock, exact mug tilt, breath puff, spotless white exterior, zero watermark.</td>
+              <td>Tiny 1% line-weight warmth shift on F4/F5; zero edits required.</td>
+            </tr>
+            <tr>
+              <td><strong>CEL-5</strong><br/>Evening Sip</td>
+              <td><code>4×2</code> · 8f<br/><code>0.5%</code> drift</td>
+              <td><span class="score-pill">96 / 100</span></td>
+              <td>Best technical lock of all 8 sheets (`420–422 px`!). Satin sleep mask &amp; chamomile mug never wobble.</td>
+              <td>F3 yawn slightly smaller than prompted; F4 sigh puff appeared 1 frame early (reads even cozier).</td>
+            </tr>
+            <tr>
+              <td><strong>CEL-7</strong><br/>Hello Wave</td>
+              <td><code>3×2</code> · 6f<br/><code>1.5%</code> drift</td>
+              <td><span class="score-pill">94 / 100</span></td>
+              <td>Instant warmth, locked leaf angles, ultra-light <code>52.6 KB</code> morning welcome loop.</td>
+              <td>Mirrored “right arm” to <em>viewer’s left</em> (character’s right); minor visible short stem echoed from <code>mascot.png</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>CEL-2</strong><br/>Gavel Slam</td>
+              <td><code>4×3</code> · 12f<br/><code>11.9%</code> drift</td>
+              <td><span class="score-pill">93 / 100</span></td>
+              <td>Every beat hit: double-take, glasses dip, hold ticks, <strong>whip smear (F7)</strong>, <strong>grit-teeth SLAM (F8)</strong>, smug F12!</td>
+              <td>Gemini watermark grazed F12 sounding block (<strong>cloned F11 block cleanly, MAE=2.68</strong>). F11–F12 held gavel on viewer’s left.</td>
+            </tr>
+            <tr>
+              <td><strong>CEL-2A</strong><br/>Gavel (6f)</td>
+              <td><code>3×2</code> · 6f<br/><code>4.5%</code> drift</td>
+              <td><span class="score-pill">91 / 100</span></td>
+              <td>Snappy compact alternative when <code>65 KB</code> is preferred over 12-frame cinema.</td>
+              <td>F2 trapped white arm gap (<strong>cleared 5,455 px</strong>). F6 bevel watermark self-mirrored (y≥675). Subtler F4 squash than CEL-2.</td>
+            </tr>
+            <tr>
+              <td><strong>CEL-4</strong><br/>Tab Sweep</td>
+              <td><code>4×3</code> · 12f<br/><code>9.3%</code> drift</td>
+              <td><span class="score-pill">90 / 100</span></td>
+              <td>Pure comedy gold — F4 melted slump &amp; F7 dust-cloud broom sweep read clearly at 44 px and 276 px!</td>
+              <td>F9–F11 kept broom upright on viewer’s left instead of tucked behind back. F3 panic hands lower than face.</td>
+            </tr>
+            <tr>
+              <td><strong>CEL-3</strong><br/>Victory Flex</td>
+              <td><code>4×3</code> · 12f<br/><code>37.1%</code>*</td>
+              <td><span class="score-pill warn">84 / 100</span></td>
+              <td>Explosive crouch→launch→flex→land squash arc; airborne height preserved in bake.</td>
+              <td><strong>Arm-pop jump (F5→F6):</strong> vague “beginning to flex” kept F5 arms tucked while F6 popped giant biceps. *Mask width counts biceps.</td>
+            </tr>
+            <tr>
+              <td><strong>CEL-6</strong><br/>Waterfall Cry</td>
+              <td><code>4×2</code> · 8f<br/><code>6.0%</code> drift</td>
+              <td><span class="score-pill warn">82 / 100</span></td>
+              <td>Adorable compact waterfall streams stay strictly inside cell; hilarious F5 cheek wipe.</td>
+              <td><strong>Leaf pop (F6→F7):</strong> folded drooping leaves snapped straight upright in 1 frame; cleared <strong>2,062 px</strong> trapped crown slivers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-box">
+        <h3>5 Prompting Lessons for Wave 2</h3>
+        <div class="lesson-list">
+          <div class="lesson-card">
+            <strong>01 · Match Grid to Motion Physics</strong>
+            At 2K, Nano Banana hit <code>0</code> ink pixels on <em>every</em> gutter across all 7 sheets. <code>4×2</code> achieved <strong>0.5% drift</strong> for calm loops; <code>4×3</code> delivered real Disney smears &amp; hitstop for big physics.
+          </div>
+          <div class="lesson-card">
+            <strong>02 · Specify “Viewer’s Left / Right”</strong>
+            Writing “right arm” caused mirrored ambiguity in <code>CEL-7</code> &amp; <code>CEL-2</code>. Always lock screen-space sides explicitly.
+          </div>
+          <div class="lesson-card">
+            <strong>03 · Describe Bridge Silhouettes Geometrically</strong>
+            <code>CEL-3 F5→F6</code> &amp; <code>CEL-6 F6→F7</code> popped because prompts used poetic verbs (“beginning to flex”, “perking back upright”). Describe exact arm/leaf angles per frame instead.
+          </div>
+          <div class="lesson-card">
+            <strong>04 · Protect the Watermark Corner</strong>
+            Both gavel sheets put the sounding block inside Gemini’s bottom-right sparkle zone. Add: <em>“Keep bottom-right 14% corner completely empty white.”</em>
+          </div>
+          <div class="lesson-card">
+            <strong>05 · Reference Image &gt; Negative Text</strong>
+            Nano Banana faithfully echoed the short green stem from <code>mascot.png</code>. Updating the visual reference sheet beats repeating “no tall stalk” in text.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="board-footer">
+      <span>Flow Engine Design Lab · Board 15 · All 8 Nano Banana cel strips baked cleanly (raw frames/ untouched)</span>
+      <span>Zero live backdrop-filter · Zero idle CPU when stopped · Mean prompt accuracy: 90.9%</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ══════════════════════════════════════════════
+         EXACT MANIFEST OF ALL 8 REAL CEL CLIPS
+         ══════════════════════════════════════════════ */
+      const CLIPS = [
+        {
+          code: 'CEL-1', slug: 'cel_tea_sip', title: 'Cozy Tea Sip & Sigh',
+          frames: 6, fps: 7, stripKb: 63.5, animKb: 62.5, drift: 1.7, acc: 97,
+          wm: 'Clean (no watermark)',
+          labels: ['Peek Cup', 'Lift Happy', 'Sip Tilt', 'Zen Peak', 'Cozy Sigh', 'Refreshed']
+        },
+        {
+          code: 'CEL-2', slug: 'cel_gavel_slam', title: 'Focus Shield Gavel Slam (12f)',
+          frames: 12, fps: 10.5, stripKb: 113.8, animKb: 115.3, drift: 11.9, acc: 93,
+          wm: 'F12 block cloned from F11 (MAE 2.68)',
+          labels: ['Alert', 'Double-Take', 'Glare', 'Coil', 'Apex Lift', 'Hold', 'Whip Smear', 'SLAM!', 'Recoil', 'Settle', 'Smug Lift', 'Verdict']
+        },
+        {
+          code: 'CEL-2A', slug: 'cel_gavel_slam_6f', title: 'Gavel Slam Compact (6f)',
+          frames: 6, fps: 7.4, stripKb: 65.3, animKb: 65.2, drift: 4.5, acc: 91,
+          wm: 'F6 rim mirrored + F2 arm gap cleared',
+          labels: ['Alert', 'Wind-Up', 'Swing', 'SLAM!', 'Hold', 'Verdict']
+        },
+        {
+          code: 'CEL-3', slug: 'cel_victory_flex', title: 'Victory Double-Bicep Jump',
+          frames: 12, fps: 10.5, stripKb: 107.1, animKb: 107.2, drift: 37.1, acc: 84,
+          wm: 'Stripped cleanly in white gutter',
+          labels: ['Proud', 'Crouch', 'Deep Coil', 'Launch', 'Rise', 'Air Flex', 'Peak Flex', 'Shimmer', 'Fall', 'Land Squash', 'Rebound', 'Settle']
+        },
+        {
+          code: 'CEL-4', slug: 'cel_tab_sweep', title: 'Tab-Trap Panic → Sweep',
+          frames: 12, fps: 8.7, stripKb: 99.3, animKb: 100.7, drift: 9.3, acc: 90,
+          wm: 'Stripped cleanly in white gutter',
+          labels: ['Jitter L', 'Jitter R', 'Panic', 'Slump', 'Grab Broom', 'Pull Back', 'Sweep!', 'Follow', 'Tuck', 'Inhale', 'Exhale', 'Clean Slate']
+        },
+        {
+          code: 'CEL-5', slug: 'cel_evening_winddown', title: 'Evening Silk Wind-Down',
+          frames: 8, fps: 4.8, stripKb: 82.5, animKb: 83.2, drift: 0.5, acc: 96,
+          wm: 'Stripped cleanly in white gutter',
+          labels: ['Drowsy', 'Slow Blink', 'Yawn', 'Soft Sigh', 'Lift Mug', 'Quiet Sip', 'Bliss Puff', 'Goodnight']
+        },
+        {
+          code: 'CEL-6', slug: 'cel_waterfall_cry', title: 'Waterfall Cry → Retry',
+          frames: 8, fps: 6.7, stripKb: 84.9, animKb: 82.7, drift: 6.0, acc: 82,
+          wm: 'Stripped + F1–F6 crown gaps cleared',
+          labels: ['Tear Up', 'Sniffle', 'Waterfall!', 'Sob', 'Wipe Dry', 'Shy Peek', 'Grin', 'Ready']
+        },
+        {
+          code: 'CEL-7', slug: 'cel_hello_wave', title: 'Warm First-Open Wave',
+          frames: 6, fps: 6.9, stripKb: 52.6, animKb: 52.2, drift: 1.5, acc: 94,
+          wm: 'Stripped cleanly in white gutter',
+          labels: ['Perk Up', 'Wave L', 'Wave R!', 'Wave L2', 'Lower', 'Calm']
+        }
+      ];
+      const clipByCode = Object.fromEntries(CLIPS.map((c) => [c.code, c]));
+
+      /* ══════════════════════════════════════════════
+         GLOBAL THEME TOGGLE
+         ══════════════════════════════════════════════ */
+      const rootEl = document.documentElement;
+      const btnThemeToggle = document.getElementById('btnThemeToggle');
+      let isDay = false;
+      btnThemeToggle.addEventListener('click', () => {
+        isDay = !isDay;
+        rootEl.setAttribute('data-theme', isDay ? 'day' : 'dark');
+        btnThemeToggle.textContent = isDay ? 'Canvas: Champagne Day' : 'Canvas: Nocturne Dark';
+      });
+
+      /* ══════════════════════════════════════════════
+         BUILD SECTION 3: ALL 8 NATIVE WEBP GALLERY CARDS
+         ══════════════════════════════════════════════ */
+      const galleryGrid = document.getElementById('galleryGrid');
+      CLIPS.forEach((c) => {
+        const card = document.createElement('article');
+        card.className = 'gal-card';
+        card.innerHTML = `
+          <div class="gal-head">
+            <span class="gal-code">${c.code} · ${c.frames}f @ ${c.fps} fps</span>
+            <span class="gal-acc ${c.acc < 90 ? 'mid' : ''}">${c.acc}/100</span>
+          </div>
+          <div class="gal-stage">
+            <img src="../assets/cel_demo/${c.slug}_anim.webp" alt="${c.code} ${c.title} native animated WebP" />
+          </div>
+          <div class="gal-body">
+            <h3 class="gal-title">${c.title}</h3>
+            <div class="gal-stats">
+              <span>Strip ${c.stripKb} KB</span><span>·</span>
+              <span>Anim ${c.animKb} KB</span><span>·</span>
+              <span>Drift ${c.drift}%</span>
+            </div>
+            <div class="gal-wm"><strong>WM:</strong> ${c.wm}</div>
+          </div>`;
+        galleryGrid.appendChild(card);
+      });
+
+      /* ══════════════════════════════════════════════
+         SECTION 1: 4-ACT 100% REAL-CEL THEATER
+         ══════════════════════════════════════════════ */
+      const ACTS = [
+        {
+          eyebrow: 'ACT I OF IV · 00:00–00:06', badge: 'REAL CEL-4 · 12f', dot: '#E05A37',
+          stageLabel: 'Act I · REAL CEL-4 Tab-Trap Panic & Broom Sweep (99.3 KB)',
+          clock: '09:17 AM · Before Block #1',
+          title: 'Tab-Trap Panic → Broom Sweep',
+          desc: 'Real 12-frame hand-drawn panic, melted slump, straw broom sweep, and exhale reset synced live with 6 fleeing browser-tab chips.',
+          psych: 'Self-deprecating honesty dissolves shame. Watching your companion panic, slump, and playfully sweep away the chaos makes restarting effortless.',
+          weight: 'cel_tab_sweep_strip.webp · 99.3 KB',
+          honest: '12 real Nano Banana cels · 0 live blur',
+          glow: 'radial-gradient(circle at 50% 52%, rgba(224,90,55,0.22), transparent 64%)',
+          beats: [
+            { t: 0.0, label: 'Panic & Jitter (F1–F3)', sub: '6 tab chips buzz around anxious M5', cap: '“Just one quick tab…” — fourteen tabs later, M5 starts sweating.' },
+            { t: 1.5, label: 'Melted Slump (F4)', sub: 'Peak comedic overwhelm', cap: 'Every notification takes a bite out of focus. Brief clay meltdown.' },
+            { t: 2.5, label: 'Power Broom Sweep (F5–F8)', sub: 'All 6 tabs scatter flying off-stage', cap: 'Decisive straw broom sweep — zero guilt lecture, pure reset!' },
+            { t: 4.5, label: 'Exhale & Clean Slate (F9–F12)', sub: 'Deep inhale puff + serene smile', cap: 'Deep exhale. Fresh slate ready — let’s start Block #1.' }
+          ]
+        },
+        {
+          eyebrow: 'ACT II OF IV · 00:06–00:12', badge: 'REAL CEL-2 · 12f', dot: '#E9B96E',
+          stageLabel: 'Act II · REAL CEL-2 Focus Shield Gavel Slam (113.8 KB)',
+          clock: '09:34 AM · Deep Block #1',
+          title: 'Focus Shield Gavel Slam',
+          desc: 'Hand-drawn 12-frame courtroom justice: double-take, glasses dip, apex wind-up, whip smear, grit-teeth starburst slam, and smug verdict.',
+          psych: 'A real anticipation hold plus whip smear and grit-teeth impact turns a boring blocker toast into an unforgettable courtroom punchline.',
+          weight: 'cel_gavel_slam_strip.webp · 113.8 KB',
+          honest: 'F12 block cloned · MAE\u00A02.68',
+          glow: 'radial-gradient(circle at 56% 58%, rgba(233,185,110,0.24), transparent 62%)',
+          beats: [
+            { t: 6.0, label: 'Double-Take & Glare (F1–F3)', sub: 'Spots distraction.com drifting in', cap: 'Hold everything. Someone tried sneaking distraction.com into deep work.' },
+            { t: 7.5, label: 'Apex Wind-Up & Hold (F4–F6)', sub: 'High mallet raise with tension ticks', cap: 'Judge M5 winds the walnut gavel sky-high above the sounding block…' },
+            { t: 9.0, label: 'Smear & SLAM! (F7–F9)', sub: 'Shake + BLOCKED! + tab ricochet', cap: 'BAM! Real starburst slam sends distraction.com spinning off-screen!' },
+            { t: 10.5, label: 'Smug Verdict (F10–F12)', sub: 'Raised eyebrow behind gold glasses', cap: '“Overruled. Back to deep work.” Focus Shield holds the line.' }
+          ]
+        },
+        {
+          eyebrow: 'ACT III OF IV · 00:12–00:18', badge: 'REAL CEL-1 · 6f', dot: '#4BB386',
+          stageLabel: 'Act III · REAL CEL-1 Cozy Tea Sip & Sigh (63.5 KB)',
+          clock: '09:55 AM · Earned Break',
+          title: 'The Cozy Tea Break',
+          desc: 'Original 6-frame benchmark loop: hands lift warm ceramic mug, tilt back into zen peak, exhale a painted breath puff, and reset gently.',
+          psych: 'Reserving slow warm cel loops for breaks trains the brain to genuinely exhale when the timer rings instead of doomscrolling through breaks.',
+          weight: 'cel_tea_sip_strip.webp · 63.5 KB',
+          honest: 'Original benchmark · 1.7% drift · ±1px lock',
+          glow: 'radial-gradient(circle at 50% 56%, rgba(243,198,128,0.34), rgba(224,132,74,0.10) 48%, transparent 72%)',
+          beats: [
+            { t: 12.0, label: 'Peek & Lift (F1–F2)', sub: 'Bright eyes wrap around warm mug', cap: 'Block done. Hands warm up around a ceramic cup right on cue.' },
+            { t: 13.5, label: 'Sip Tilt & Zen Peak (F3–F4)', sub: 'Eyes serenely shut in bliss', cap: 'That first quiet sip — real hand-drawn cel warmth.' },
+            { t: 15.0, label: 'Cozy Sigh (F5)', sub: 'Painted exhale puff + steam wisps', cap: 'Shoulders drop. Soft breath cloud rises gently with warm steam.' },
+            { t: 16.5, label: 'Refreshed Cycle (F6)', sub: 'Calm smile loops cleanly', cap: 'Clear-headed and rested for the afternoon sprint.' }
+          ]
+        },
+        {
+          eyebrow: 'ACT IV OF IV · 00:18–00:24', badge: 'CEL-3 + CEL-5 · 20f', dot: '#DFC7A9',
+          stageLabel: 'Act IV · REAL CEL-3 Victory Jump + CEL-5 Wind-Down',
+          clock: '06:12 PM · Day Complete',
+          title: 'Victory Jump & Evening Wind-Down',
+          desc: 'First 3s burst with CEL-3 (12f airborne double-bicep jump + confetti). Final 3s dissolve into CEL-5 (8f silk sleep mask, 0.5% drift).',
+          psych: 'Pairing explosive peak-end pride with a deliberate sleepy chamomile wind-down celebrates hard work and gives permission to close the laptop.',
+          weight: 'CEL-3 107.1 KB + CEL-5 82.5 KB',
+          honest: 'Jump arc preserved · 0.5% drift wind-down',
+          glow: 'radial-gradient(circle at 50% 52%, rgba(233,185,110,0.24), rgba(75,179,134,0.10) 52%, transparent 74%)',
+          beats: [
+            { t: 18.0, label: 'Crouch & Launch (CEL-3 F1–F4)', sub: 'Coiled clay spring takes flight', cap: 'Four deep blocks locked in! Coiling up for lift-off…' },
+            { t: 19.2, label: 'Air Double-Bicep (CEL-3 F5–F8)', sub: 'Peak flex + golden confetti shower', cap: 'DOUBLE BICEP FLEX! 100 minutes of uninterrupted signal.' },
+            { t: 20.5, label: 'Land Squash (CEL-3 F9–F12)', sub: 'Cushioned dust-puff settle', cap: 'Stuck the landing. Flex earned — now let’s wind down.' },
+            { t: 21.6, label: 'Silk Wind-Down (CEL-5 F1–F8)', sub: '0.5% drift sleepy chamomile sip', cap: 'Mask on, chamomile warm. Day complete — rest well.' }
+          ]
+        }
+      ];
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const seg = (t, a, b) => clamp01((t - a) / (b - a));
+      const lerp = (a, b, p) => a + (b - a) * p;
+      const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+      const easeInCubic = (p) => p * p * p;
+      const easeOutBack = (p) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+
+      // Confetti pool built once
+      const confettiSvg = document.getElementById('act4ConfettiSvg');
+      const NS = 'http://www.w3.org/2000/svg';
+      const confettiPieces = [];
+      ['#F6DAA0', '#E05A37', '#7EE0B5', '#FFF5E1', '#D9A75A'].forEach(() => {});
+      const cCols = ['#F6DAA0', '#E05A37', '#7EE0B5', '#FFF5E1', '#D9A75A'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElementNS(NS, i % 2 === 0 ? 'rect' : 'circle');
+        if (i % 2 === 0) { el.setAttribute('width', '10'); el.setAttribute('height', '6'); el.setAttribute('rx', '2'); }
+        else el.setAttribute('r', String(4 + (i % 3)));
+        el.setAttribute('fill', cCols[i % cCols.length]);
+        el.setAttribute('opacity', '0');
+        confettiSvg.appendChild(el);
+        confettiPieces.push({ el, angle: (Math.PI * 2 * i) / 24 + (i % 3) * 0.14, speed: 125 + (i % 5) * 44, rot: (i % 2 ? 1 : -1) * (170 + (i * 29) % 150) });
+      }
+
+      const btnDirectorPlay = document.getElementById('btnDirectorPlay');
+      const btnDirectorPause = document.getElementById('btnDirectorPause');
+      const btnDirectorReplay = document.getElementById('btnDirectorReplay');
+      const directorTimecode = document.getElementById('directorTimecode');
+      const theaterCpuBadge = document.getElementById('theaterCpuBadge');
+      const actTabs = Array.from(document.querySelectorAll('.act-tab'));
+      const actLayers = [0, 1, 2, 3].map((i) => document.getElementById('actLayer' + i));
+      const stageMoodGlow = document.getElementById('stageMoodGlow');
+      const stageMethodLabel = document.getElementById('stageMethodLabel');
+      const stageDot = document.getElementById('stageDot');
+      const stageClockChip = document.getElementById('stageClockChip');
+      const stageFramePips = document.getElementById('stageFramePips');
+      const captionBeatPill = document.getElementById('captionBeatPill');
+      const captionText = document.getElementById('captionText');
+      const captionSec = document.getElementById('captionSec');
+      const timelineTrack = document.getElementById('timelineTrack');
+      const tlFill = document.getElementById('tlFill');
+      const tlHead = document.getElementById('tlHead');
+      const dirActLabel = document.getElementById('dirActLabel');
+      const dirMethodBadge = document.getElementById('dirMethodBadge');
+      const dirTitle = document.getElementById('dirTitle');
+      const dirDesc = document.getElementById('dirDesc');
+      const dirBeatList = document.getElementById('dirBeatList');
+      const dirPsych = document.getElementById('dirPsych');
+      const dirWeight = document.getElementById('dirWeight');
+      const dirHonest = document.getElementById('dirHonest');
+
+      const act1CelActor = document.getElementById('act1CelActor');
+      const act1Clock = document.getElementById('act1Clock');
+      const act1TabCounter = document.getElementById('act1TabCounter');
+      const act1CleanBadge = document.getElementById('act1CleanBadge');
+      const tabChips = [0, 1, 2, 3, 4, 5].map((i) => document.getElementById('tabChip' + i));
+      const act2World = document.getElementById('act2World');
+      const act2CelActor = document.getElementById('act2CelActor');
+      const act2Intruder = document.getElementById('act2Intruder');
+      const act2Stamp = document.getElementById('act2Stamp');
+      const act2ShieldBanner = document.getElementById('act2ShieldBanner');
+      const act3CelActor = document.getElementById('act3CelActor');
+      const act3Aura = document.getElementById('act3Aura');
+      const steamPaths = [0, 1, 2].map((i) => document.getElementById('steam' + (i + 1)));
+      const act4FlexActor = document.getElementById('act4FlexActor');
+      const act4WindActor = document.getElementById('act4WindActor');
+      const act4TrophyPill = document.getElementById('act4TrophyPill');
+
+      const TOTAL_SEC = 24.0;
+      const STAGE_W = 276;
+      let playTime = 0.0;
+      let activeActIdx = -1;
+      let activePipCount = 0;
+      let isPlaying = false;
+      let rafId = null;
+      let lastTs = 0;
+
+      function setStagePips(clipCode, activeIdx) {
+        const clip = clipByCode[clipCode];
+        if (activePipCount !== clip.frames || stageFramePips.dataset.code !== clipCode) {
+          stageFramePips.dataset.code = clipCode;
+          activePipCount = clip.frames;
+          stageFramePips.innerHTML = clip.labels.map((lbl, i) => `<span class="c-pip" data-p="${i}">F${i + 1}${clip.frames <= 8 ? ' · ' + lbl.split(' ')[0] : ''}</span>`).join('');
+        }
+        Array.from(stageFramePips.children).forEach((el, i) => el.classList.toggle('is-cur', i === activeIdx));
+      }
+
+      function syncInspector(actIdx) {
+        if (activeActIdx === actIdx) return;
+        activeActIdx = actIdx;
+        const a = ACTS[actIdx];
+        actTabs.forEach((tab, i) => tab.classList.toggle('is-active', i === actIdx));
+        actLayers.forEach((l, i) => l.classList.toggle('is-visible', i === actIdx));
+        dirActLabel.textContent = a.eyebrow;
+        dirMethodBadge.textContent = a.badge;
+        stageMethodLabel.textContent = a.stageLabel;
+        stageDot.style.background = a.dot;
+        stageClockChip.textContent = a.clock;
+        dirTitle.textContent = a.title;
+        dirDesc.textContent = a.desc;
+        dirPsych.textContent = a.psych;
+        dirWeight.textContent = a.weight;
+        dirHonest.textContent = a.honest;
+        stageMoodGlow.style.background = a.glow;
+        dirBeatList.innerHTML = '';
+        a.beats.forEach((b) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'beat-item';
+          btn.dataset.beatStart = String(b.t);
+          btn.innerHTML = `<span class="beat-tc">${b.t.toFixed(1)}s</span><span class="beat-label">${b.label}<span class="beat-sub">${b.sub}</span></span>`;
+          btn.addEventListener('click', () => { stopTheater(); playTime = b.t + 0.05; renderTheater(playTime); });
+          dirBeatList.appendChild(btn);
+        });
+      }
+
+      function renderTheater(t) {
+        const ct = Math.max(0, Math.min(TOTAL_SEC, t));
+        const actIdx = Math.min(3, Math.floor(ct / 6.0));
+        const lt = Math.min(6.0, ct - actIdx * 6.0);
+        syncInspector(actIdx);
+
+        directorTimecode.textContent = `${ct.toFixed(1).padStart(4, '0')} / 24.0s`;
+        captionSec.textContent = `${ct.toFixed(1).padStart(4, '0')}s`;
+        const pct = (ct / TOTAL_SEC) * 100;
+        tlFill.style.width = `${pct}%`;
+        tlHead.style.left = `${pct}%`;
+
+        const a = ACTS[actIdx];
+        let beat = a.beats[0];
+        for (const b of a.beats) if (ct >= b.t) beat = b;
+        captionText.textContent = beat.cap;
+        Array.from(dirBeatList.querySelectorAll('.beat-item')).forEach((el) => el.classList.toggle('is-cur', Number(el.dataset.beatStart) === beat.t));
+
+        if (actIdx === 0) {
+          // REAL CEL-4 (12f) across 6s: F1..F12 evenly mapped, slight linger on F4 slump & F12 smile
+          const fIdx = Math.min(11, Math.floor(lt / 0.50));
+          act1CelActor.style.backgroundPosition = `${-fIdx * STAGE_W}px 0px`;
+          setStagePips('CEL-4', fIdx);
+          captionBeatPill.textContent = `CEL-4 · F${fIdx + 1} ${clipByCode['CEL-4'].labels[fIdx].toUpperCase()}`;
+
+          const sweepP = seg(lt, 3.05, 4.15);
+          act1Clock.style.opacity = String(1 - seg(lt, 3.0, 3.6));
+          act1Clock.style.transform = `rotate(${lt < 2.2 ? Math.sin(lt * 42) * 4 : 0}deg)`;
+          act1TabCounter.textContent = `${lt < 0.9 ? 3 : lt < 1.6 ? 9 : 14} TABS OPEN`;
+          tabChips.forEach((chip, i) => {
+            if (lt < 3.05) {
+              chip.style.opacity = '0.94';
+              chip.style.transform = `translate(${Math.cos(lt * 2.1 + i * 1.1) * 12}px, ${Math.sin(lt * 2.5 + i * 1.3) * 9}px) rotate(${Math.sin(lt * 2 + i) * 4}deg)`;
+            } else {
+              const sp = seg(lt, 3.05 + i * 0.05, 3.85 + i * 0.05);
+              chip.style.opacity = String(1 - sp);
+              chip.style.transform = `translate(${easeInCubic(sp) * (540 + i * 35)}px, ${-sp * 45}px) rotate(${sp * 38}deg)`;
+            }
+          });
+          act1CleanBadge.style.opacity = String(seg(lt, 5.1, 5.55));
+        } else if (actIdx === 1) {
+          // REAL CEL-2 (12f) across 6s! F8 (SLAM!) lands at lt=3.5..4.0!
+          const fIdx = Math.min(11, Math.floor(lt / 0.50));
+          act2CelActor.style.backgroundPosition = `${-fIdx * STAGE_W}px 0px`;
+          setStagePips('CEL-2', fIdx);
+          captionBeatPill.textContent = `CEL-2 · F${fIdx + 1} ${clipByCode['CEL-2'].labels[fIdx].toUpperCase()}`;
+
+          if (lt < 3.50) {
+            const p = seg(lt, 0.0, 2.8);
+            act2Intruder.style.opacity = String(seg(lt, 0.0, 0.28));
+            act2Intruder.style.transform = `translate(${lerp(80, -130, easeOutCubic(p))}px, ${Math.sin(lt * 4.5) * 6}px)`;
+            act2World.style.transform = 'translate(0px, 0px)';
+          } else {
+            const blast = seg(lt, 3.50, 4.30);
+            act2Intruder.style.opacity = String(1 - blast);
+            act2Intruder.style.transform = `translate(${lerp(-130, 310, easeOutCubic(blast))}px, ${-Math.sin(blast * Math.PI) * 140}px) rotate(${blast * 170}deg) scale(${lerp(1, 0.35, blast)})`;
+            const shake = lt < 3.82 ? Math.sin(lt * 190) * 5.5 * (1 - seg(lt, 3.50, 3.82)) : 0;
+            act2World.style.transform = `translate(${shake}px, ${Math.abs(shake) * 0.4}px)`;
+          }
+          const stP = seg(lt, 3.48, 3.62);
+          const stOut = seg(lt, 4.90, 5.25);
+          act2Stamp.style.opacity = String(stP * (1 - stOut));
+          act2Stamp.style.transform = `translate(-50%, -50%) rotate(-9deg) scale(${lerp(0.4, 1.0, easeOutBack(stP))})`;
+          act2ShieldBanner.style.opacity = String(seg(lt, 5.05, 5.45));
+        } else if (actIdx === 2) {
+          // REAL CEL-1 (6f) looping cleanly at ~4 fps for cozy visibility
+          const fIdx = Math.floor(lt / (1 / 4.2)) % 6;
+          act3CelActor.style.backgroundPosition = `${-fIdx * STAGE_W}px 0px`;
+          setStagePips('CEL-1', fIdx);
+          captionBeatPill.textContent = `CEL-1 · F${fIdx + 1} ${clipByCode['CEL-1'].labels[fIdx].toUpperCase()}`;
+          act3Aura.style.transform = `translate(-50%, -50%) scale(${1 + Math.sin(lt * 1.8) * 0.05})`;
+          steamPaths.forEach((sp, i) => {
+            const cyc = (lt * 0.65 + i * 0.33) % 1;
+            sp.setAttribute('transform', `translate(${Math.sin(cyc * Math.PI * 2 + i) * 7}, ${-cyc * 54})`);
+            sp.setAttribute('opacity', String(Math.sin(cyc * Math.PI) * 0.62));
+          });
+        } else {
+          // ACT IV: CEL-3 (12f, 0..3.4s) -> CEL-5 (8f, 3.4..6.0s)!
+          const windBlend = seg(lt, 3.25, 3.60);
+          act4FlexActor.style.opacity = String(1 - windBlend);
+          act4WindActor.style.opacity = String(windBlend);
+          if (lt < 3.45) {
+            const fIdx = Math.min(11, Math.floor(lt / (3.45 / 12)));
+            act4FlexActor.style.backgroundPosition = `${-fIdx * STAGE_W}px 0px`;
+            setStagePips('CEL-3', fIdx);
+            captionBeatPill.textContent = `CEL-3 · F${fIdx + 1} ${clipByCode['CEL-3'].labels[fIdx].toUpperCase()}`;
+            act4TrophyPill.textContent = '★ 4 / 4 Deep Blocks · 100m Pure Flow';
+          } else {
+            const fIdx = Math.min(7, Math.floor((lt - 3.45) / (2.55 / 8)));
+            act4WindActor.style.backgroundPosition = `${-fIdx * STAGE_W}px 0px`;
+            setStagePips('CEL-5', fIdx);
+            captionBeatPill.textContent = `CEL-5 · F${fIdx + 1} ${clipByCode['CEL-5'].labels[fIdx].toUpperCase()}`;
+            act4TrophyPill.textContent = '☾ Day Complete · Rest Well';
+          }
+          const cfP = seg(lt, 1.35, 3.15);
+          confettiPieces.forEach((c) => {
+            const dist = easeOutCubic(cfP) * c.speed;
+            const x = 500 + Math.cos(c.angle) * dist;
+            const y = 230 + Math.sin(c.angle) * dist * 0.72 + cfP * cfP * 85;
+            c.el.setAttribute('opacity', String(cfP > 0 && cfP < 0.96 ? 1 - seg(cfP, 0.65, 0.96) : 0));
+            if (c.el.tagName === 'rect') { c.el.setAttribute('x', String(x)); c.el.setAttribute('y', String(y)); c.el.setAttribute('transform', `rotate(${cfP * c.rot} ${x} ${y})`); }
+            else { c.el.setAttribute('cx', String(x)); c.el.setAttribute('cy', String(y)); }
+          });
+        }
+      }
+
+      function stopTheater() {
+        isPlaying = false;
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        theaterCpuBadge.textContent = 'CPU · 0% IDLE';
+        theaterCpuBadge.classList.remove('active');
+        theaterCpuBadge.classList.add('idle');
+        btnDirectorPlay.textContent = playTime >= TOTAL_SEC - 0.05 ? '▶ Replay 24s Director’s Cut' : '▶ Play Full 24s Director’s Cut';
+      }
+      function tickTheater(ts) {
+        if (!isPlaying) return;
+        if (!lastTs) lastTs = ts;
+        playTime += Math.min(0.08, (ts - lastTs) / 1000);
+        lastTs = ts;
+        if (playTime >= TOTAL_SEC) { playTime = TOTAL_SEC; renderTheater(playTime); stopTheater(); return; }
+        renderTheater(playTime);
+        rafId = requestAnimationFrame(tickTheater);
+      }
+      function startTheater(fromStart) {
+        stopTheater();
+        if (fromStart || playTime >= TOTAL_SEC - 0.05) playTime = 0.0;
+        isPlaying = true; lastTs = 0;
+        theaterCpuBadge.textContent = 'CPU · PLAYING';
+        theaterCpuBadge.classList.add('active');
+        theaterCpuBadge.classList.remove('idle');
+        btnDirectorPlay.textContent = '● Playing Director’s Cut…';
+        rafId = requestAnimationFrame(tickTheater);
+      }
+
+      btnDirectorPlay.addEventListener('click', () => startTheater(false));
+      btnDirectorPause.addEventListener('click', () => stopTheater());
+      btnDirectorReplay.addEventListener('click', () => startTheater(true));
+      actTabs.forEach((tab) => tab.addEventListener('click', () => {
+        const idx = Number(tab.dataset.act);
+        stopTheater();
+        // Hero keyframe per Act when clicked!
+        playTime = idx === 0 ? 3.25 : idx === 1 ? 9.55 : idx === 2 ? 12.75 : 19.80;
+        renderTheater(playTime);
+      }));
+
+      function seekFromPointer(clientX) {
+        const r = timelineTrack.getBoundingClientRect();
+        playTime = clamp01((clientX - r.left) / Math.max(1, r.width)) * TOTAL_SEC;
+        renderTheater(playTime);
+      }
+      let scrubbing = false;
+      timelineTrack.addEventListener('pointerdown', (e) => {
+        scrubbing = true; stopTheater();
+        try { timelineTrack.setPointerCapture(e.pointerId); } catch (_) {}
+        seekFromPointer(e.clientX);
+      });
+      timelineTrack.addEventListener('pointermove', (e) => { if (scrubbing) seekFromPointer(e.clientX); });
+      timelineTrack.addEventListener('pointerup', () => { scrubbing = false; });
+
+      // Start cleanly parked on ACT II · REAL CEL-2 F8 SLAM IMPACT (jaw-dropping hero screenshot, 0% idle CPU!)
+      renderTheater(9.55);
+
+      /* ══════════════════════════════════════════════
+         SECTION 2A: INTERACTIVE 8-CLIP CEL DECK
+         ══════════════════════════════════════════════ */
+      const DECK_W = 224;
+      const clipSwitcher = document.getElementById('clipSwitcher');
+      const deckTitle = document.getElementById('deckTitle');
+      const deckSub = document.getElementById('deckSub');
+      const stripActor = document.getElementById('stripActor');
+      const frameCaption = document.getElementById('frameCaption');
+      const cpuBadge = document.getElementById('cpuBadge');
+      const btnPlayOnce = document.getElementById('btnPlayOnce');
+      const btnLoop = document.getElementById('btnLoop');
+      const btnPause = document.getElementById('btnPause');
+      const btnDir = document.getElementById('btnDir');
+      const fpsSlider = document.getElementById('fpsSlider');
+      const fpsReadout = document.getElementById('fpsReadout');
+      const scrubberRow = document.getElementById('scrubberRow');
+
+      let activeClip = clipByCode['CEL-2'];
+      let curFrame = 7;
+      let celMode = 'paused';
+      let direction = 'forward';
+      let pingDir = 1;
+      let fps = 10;
+      let celTimer = null;
+
+      CLIPS.forEach((c) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'clip-chip';
+        b.dataset.code = c.code;
+        b.textContent = `${c.code} (${c.frames}f)`;
+        b.addEventListener('click', () => loadClip(c.code, 0));
+        clipSwitcher.appendChild(b);
+      });
+
+      function setCelCpu(active) {
+        cpuBadge.textContent = active ? 'CPU · ACTIVE' : 'CPU · 0% IDLE';
+        cpuBadge.classList.toggle('active', active);
+        cpuBadge.classList.toggle('idle', !active);
+      }
+      function stopCel() { if (celTimer !== null) { clearInterval(celTimer); celTimer = null; } }
+      function updateCelBtns() {
+        btnPlayOnce.classList.toggle('primary', celMode === 'once');
+        btnLoop.classList.toggle('active', celMode === 'loop');
+        btnPause.classList.toggle('active', celMode === 'paused');
+      }
+      function renderCelFrame(idx) {
+        curFrame = Math.max(0, Math.min(activeClip.frames - 1, idx));
+        stripActor.style.backgroundPosition = `${-curFrame * DECK_W}px 0px`;
+        frameCaption.textContent = `Frame ${curFrame + 1} / ${activeClip.frames} · ${activeClip.labels[curFrame]}`;
+        Array.from(scrubberRow.children).forEach((b, i) => b.classList.toggle('is-cur', i === curFrame));
+      }
+      function loadClip(code, startFrame) {
+        stopCel(); celMode = 'paused'; updateCelBtns(); setCelCpu(false);
+        activeClip = clipByCode[code];
+        fps = Math.round(activeClip.fps);
+        fpsSlider.value = String(fps);
+        fpsReadout.textContent = `${fps} fps`;
+        deckTitle.textContent = `Method A · ${activeClip.code} ${activeClip.title}`;
+        deckSub.textContent = `${activeClip.slug}_strip.webp · ${activeClip.frames} frames · ${activeClip.stripKb} KB · Drift ${activeClip.drift}% · Accuracy ${activeClip.acc}/100`;
+        stripActor.style.backgroundImage = `url('../assets/cel_demo/${activeClip.slug}_strip.webp')`;
+        stripActor.style.backgroundSize = `${activeClip.frames * DECK_W}px ${DECK_W}px`;
+        Array.from(clipSwitcher.children).forEach((b) => b.classList.toggle('is-active', b.dataset.code === code));
+        scrubberRow.innerHTML = '';
+        activeClip.labels.forEach((lbl, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'frame-btn';
+          btn.innerHTML = `<strong>F${i + 1}</strong>${lbl}`;
+          btn.addEventListener('click', () => { stopCel(); celMode = 'paused'; updateCelBtns(); setCelCpu(false); renderCelFrame(i); });
+          scrubberRow.appendChild(btn);
+        });
+        renderCelFrame(Math.min(startFrame, activeClip.frames - 1));
+      }
+      function startCel(mode) {
+        stopCel(); celMode = mode; updateCelBtns();
+        if (mode === 'paused') { setCelCpu(false); return; }
+        setCelCpu(true);
+        if (mode === 'once') { pingDir = 1; renderCelFrame(0); }
+        celTimer = setInterval(() => {
+          const last = activeClip.frames - 1;
+          if (direction === 'forward') {
+            if (curFrame >= last) {
+              if (celMode === 'once') { stopCel(); celMode = 'paused'; updateCelBtns(); setCelCpu(false); return; }
+              renderCelFrame(0);
+            } else renderCelFrame(curFrame + 1);
+          } else {
+            let next = curFrame + pingDir;
+            if (next > last) { pingDir = -1; next = Math.max(0, last - 1); }
+            else if (next < 0) {
+              if (celMode === 'once') { renderCelFrame(0); stopCel(); celMode = 'paused'; updateCelBtns(); setCelCpu(false); return; }
+              pingDir = 1; next = Math.min(1, last);
+            }
+            renderCelFrame(next);
+          }
+        }, Math.round(1000 / Math.max(1, fps)));
+      }
+
+      btnPlayOnce.addEventListener('click', () => startCel('once'));
+      btnLoop.addEventListener('click', () => startCel('loop'));
+      btnPause.addEventListener('click', () => { stopCel(); celMode = 'paused'; updateCelBtns(); setCelCpu(false); });
+      btnDir.addEventListener('click', () => { direction = direction === 'forward' ? 'pingpong' : 'forward'; pingDir = 1; btnDir.textContent = direction === 'forward' ? 'Dir: Forward' : 'Dir: Ping-Pong'; });
+      fpsSlider.addEventListener('input', () => { fps = Number(fpsSlider.value); fpsReadout.textContent = `${fps} fps`; if (celMode !== 'paused') startCel(celMode); });
+      loadClip('CEL-2', 7);
+
+      /* ══════════════════════════════════════════════
+         SECTION 2B: INTERACTIVE CURSOR-TRACKING PUPPET
+         ══════════════════════════════════════════════ */
+      const puppetCard = document.getElementById('puppetCard');
+      const puppetHitbox = document.getElementById('puppetHitbox');
+      const puppetFaceSvg = document.getElementById('puppetFaceSvg');
+      const pupBodyNeutral = document.getElementById('pupBodyNeutral');
+      const pupBodySquash = document.getElementById('pupBodySquash');
+      const pupBodyStretch = document.getElementById('pupBodyStretch');
+      const pupPupilL = document.getElementById('pupPupilL');
+      const pupPupilR = document.getElementById('pupPupilR');
+      const pupEyeGroupL = document.getElementById('pupEyeGroupL');
+      const pupEyeGroupR = document.getElementById('pupEyeGroupR');
+      const pupLidTopL = document.getElementById('pupLidTopL');
+      const pupLidTopR = document.getElementById('pupLidTopR');
+      const pupLidLineL = document.getElementById('pupLidLineL');
+      const pupLidLineR = document.getElementById('pupLidLineR');
+      const pupLidBotL = document.getElementById('pupLidBotL');
+      const pupLidBotR = document.getElementById('pupLidBotR');
+      const pupCozyEyes = document.getElementById('pupCozyEyes');
+      const pupHypeStars = document.getElementById('pupHypeStars');
+      const pupBrowL = document.getElementById('pupBrowL');
+      const pupBrowR = document.getElementById('pupBrowR');
+      const pupMouth = document.getElementById('pupMouth');
+      const pupMouthFill = document.getElementById('pupMouthFill');
+      const pupTongue = document.getElementById('pupTongue');
+      const pupBlushL = document.getElementById('pupBlushL');
+      const pupBlushR = document.getElementById('pupBlushR');
+      const puppetQuip = document.getElementById('puppetQuip');
+      const puppetCaption = document.getElementById('puppetCaption');
+      const puppetStateBadge = document.getElementById('puppetStateBadge');
+      const moodBtns = Array.from(document.querySelectorAll('#puppetMoodBtns button'));
+      const btnAutoBlink = document.getElementById('btnAutoBlink');
+
+      const MOODS = {
+        calm: { label: 'Calm', quip: 'Eyes on your dial.', browL: 'M124 188 Q148 180 170 187', browR: 'M226 187 Q248 180 272 188', mouth: 'M180 256 Q198 271 216 256', lidTop: 0, lidBot: 0, blush: 0.58, cozy: false, hype: false },
+        focused: { label: 'Focused', quip: 'Locked in. Zero leaks.', browL: 'M122 186 L172 199', browR: 'M224 199 L274 186', mouth: 'M183 261 Q198 263 213 261', lidTop: 10, lidBot: 0, blush: 0.36, cozy: false, hype: false },
+        suspicious: { label: 'Suspicious', quip: 'Is that… a new tab?', browL: 'M122 196 L172 194', browR: 'M224 180 Q248 168 274 182', mouth: 'M184 261 Q204 266 218 254', lidTop: 18, lidBot: 10, blush: 0.32, cozy: false, hype: false },
+        cozy: { label: 'Cozy', quip: 'Deep exhale. Tea time.', browL: 'M126 190 Q148 182 168 189', browR: 'M228 189 Q248 182 270 190', mouth: 'M180 256 Q198 272 216 256', lidTop: 0, lidBot: 0, blush: 0.78, cozy: true, hype: false },
+        hype: { label: 'Hype', quip: 'Block crushed! Go again!', browL: 'M122 178 Q148 168 172 182', browR: 'M224 182 Q248 168 274 178', mouth: 'M178 254 Q198 282 218 254', lidTop: 0, lidBot: 0, blush: 0.85, cozy: false, hype: true }
+      };
+      let curMood = 'calm', isBlinking = false, autoBlink = true, blinkTimer = null;
+
+      function setPuppetBody(w) {
+        pupBodyNeutral.classList.toggle('on', w === 'neutral');
+        pupBodySquash.classList.toggle('on', w === 'squash');
+        pupBodyStretch.classList.toggle('on', w === 'stretch');
+        puppetFaceSvg.style.transform = w === 'squash' ? 'translate(0px, 12px) scale(1.05, 0.91)' : w === 'stretch' ? 'translate(0px, -8px) scale(0.94, 1.05)' : 'translate(0px, 0px) scale(1, 1)';
+      }
+      function applyLids(t, b, ln) {
+        pupLidTopL.setAttribute('height', String(t)); pupLidTopR.setAttribute('height', String(t));
+        pupLidBotL.setAttribute('y', String(246 - b)); pupLidBotL.setAttribute('height', String(b));
+        pupLidBotR.setAttribute('y', String(246 - b)); pupLidBotR.setAttribute('height', String(b));
+        pupLidLineL.setAttribute('opacity', ln ? '1' : '0'); pupLidLineR.setAttribute('opacity', ln ? '1' : '0');
+        pupLidLineL.setAttribute('y1', String(194 + t)); pupLidLineL.setAttribute('y2', String(194 + t));
+        pupLidLineR.setAttribute('y1', String(194 + t)); pupLidLineR.setAttribute('y2', String(194 + t));
+      }
+      function applyMood(k) {
+        curMood = k; const m = MOODS[k];
+        moodBtns.forEach((b) => b.classList.toggle('active', b.dataset.mood === k));
+        pupBrowL.setAttribute('d', m.browL); pupBrowR.setAttribute('d', m.browR);
+        pupMouth.setAttribute('d', m.mouth); pupMouth.setAttribute('opacity', m.hype ? '0' : '1');
+        pupMouthFill.setAttribute('opacity', m.hype ? '1' : '0'); pupTongue.setAttribute('opacity', m.hype ? '1' : '0');
+        pupBlushL.setAttribute('opacity', String(m.blush)); pupBlushR.setAttribute('opacity', String(m.blush));
+        pupEyeGroupL.setAttribute('opacity', m.cozy ? '0' : '1'); pupEyeGroupR.setAttribute('opacity', m.cozy ? '0' : '1');
+        pupCozyEyes.setAttribute('opacity', m.cozy ? '1' : '0'); pupHypeStars.setAttribute('opacity', m.hype ? '1' : '0');
+        applyLids(m.lidTop, m.lidBot, m.lidTop > 8);
+        puppetQuip.textContent = m.quip;
+        puppetStateBadge.textContent = `TRACKING · ${m.label.toUpperCase()}`;
+        puppetCaption.textContent = `Mood: ${m.label} · Cursor Tracking On · Eyelid Blink #D74B27`;
+      }
+      function triggerBlink() {
+        if (isBlinking || MOODS[curMood].cozy) return;
+        isBlinking = true; applyLids(56, 0, true);
+        setTimeout(() => { const m = MOODS[curMood]; applyLids(m.lidTop, m.lidBot, m.lidTop > 8); isBlinking = false; }, 140);
+      }
+      function scheduleAutoBlink() {
+        clearTimeout(blinkTimer);
+        if (!autoBlink) return;
+        blinkTimer = setTimeout(() => { triggerBlink(); scheduleAutoBlink(); }, 3400 + Math.round(Math.random() * 2000));
+      }
+      function triggerBoop() {
+        setPuppetBody('squash'); puppetQuip.textContent = 'Boop!'; triggerBlink();
+        setTimeout(() => setPuppetBody('stretch'), 130);
+        setTimeout(() => { setPuppetBody('neutral'); puppetQuip.textContent = MOODS[curMood].quip; }, 290);
+      }
+      moodBtns.forEach((b) => b.addEventListener('click', () => applyMood(b.dataset.mood)));
+      document.getElementById('btnPuppetBoop').addEventListener('click', triggerBoop);
+      puppetHitbox.addEventListener('click', triggerBoop);
+      document.getElementById('btnPuppetBlink').addEventListener('click', triggerBlink);
+      btnAutoBlink.addEventListener('click', () => {
+        autoBlink = !autoBlink; btnAutoBlink.classList.toggle('active', autoBlink);
+        btnAutoBlink.textContent = autoBlink ? 'Auto-Blink: On' : 'Auto-Blink: Off';
+        if (autoBlink) scheduleAutoBlink(); else clearTimeout(blinkTimer);
+      });
+      puppetCard.addEventListener('pointermove', (e) => {
+        const r = puppetHitbox.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / 140;
+        const dy = (e.clientY - (r.top + r.height * 0.55)) / 120;
+        const cap = Math.hypot(dx, dy) > 1 ? 1 / Math.hypot(dx, dy) : 1;
+        const t = `translate(${(dx * cap * 8.5).toFixed(1)}, ${(dy * cap * 7.5).toFixed(1)})`;
+        pupPupilL.setAttribute('transform', t); pupPupilR.setAttribute('transform', t); pupHypeStars.setAttribute('transform', t);
+      });
+      puppetCard.addEventListener('pointerleave', () => {
+        ['pupPupilL', 'pupPupilR', 'pupHypeStars'].forEach((id) => document.getElementById(id).setAttribute('transform', 'translate(0, 0)'));
+      });
+      applyMood('calm');
+      scheduleAutoBlink();
+
+      window.__BOARD15_DEBUG = () => ({
+        playTime, activeActIdx, isPlaying,
+        theaterCpu: theaterCpuBadge.textContent,
+        celCpu: cpuBadge.textContent,
+        activeClip: activeClip.code,
+        curFrame, curMood,
+        clipsCount: CLIPS.length,
+        theme: rootEl.getAttribute('data-theme')
+      });
+    })();
+  </script>
+</body>
+</html>
