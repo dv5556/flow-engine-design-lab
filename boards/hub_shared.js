@@ -1,4 +1,4 @@
-/* Shared Studio Chrome, Theme Persistence, Tabs & Lightbox for the 7 Flow Engine Mega-Hubs */
+/* Shared Studio Chrome, Fail-Closed SHA-256 Gate, Theme Persistence, Tabs & Lightbox for the 7 Mega-Hubs */
 (function () {
   const HUBS = [
     { id: '01', label: '01 Mascots', href: '01_mascot_universe_and_council_vault.html' },
@@ -10,33 +10,140 @@
     { id: '07', label: '07 Wild Vault', href: '07_elite_ui_ux_and_wild_ideas_vault.html' },
   ];
 
-  const STORAGE_KEY = 'fe_hub_theme_v1';
+  const Gate = window.FlowAtelierGate || null;
+  const LEGACY_THEME_KEY = 'fe_hub_theme_v1';
+  const THEME_KEY = Gate ? Gate.THEME_KEY : 'fe_theme_v4';
 
-  // Ensure crisp inline SVG favicon so bare HTTP servers never log a /favicon.ico 404
+  // Inline SVG favicon so bare HTTP servers never log a /favicon.ico 404
   if (!document.querySelector('link[rel="icon"]')) {
     const ic = document.createElement('link');
     ic.rel = 'icon';
-    ic.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='10' fill='%23D54B27'/%3E%3Cpath d='M16 9c-2-4-6-4-7-2 2 2 5 3 7 2Zm0 0c2-4 6-4 7-2-2 2-5 3-7 2Z' fill='%2378A652'/%3E%3C/svg%3E";
+    ic.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='10' fill='%23C94522'/%3E%3Cpath d='M16 9c-2-4-6-4-7-2 2 2 5 3 7 2Zm0 0c2-4 6-4 7-2-2 2-5 3-7 2Z' fill='%2378A652'/%3E%3C/svg%3E";
     document.head.appendChild(ic);
   }
 
+  function normalizeTheme(val) {
+    if (val === 'day') return 'light';
+    return val === 'dark' ? 'dark' : 'light';
+  }
+
   function getInitialTheme() {
+    if (Gate && typeof Gate.getTheme === 'function') {
+      return normalizeTheme(Gate.getTheme());
+    }
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'dark' || saved === 'day') return saved;
+      const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+      if (saved) return normalizeTheme(saved);
     } catch (_) {}
-    return document.documentElement.getAttribute('data-theme') || 'day';
+    return normalizeTheme(document.documentElement.getAttribute('data-theme'));
   }
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem(STORAGE_KEY, theme); } catch (_) {}
+    const norm = normalizeTheme(theme);
+    if (Gate && typeof Gate.setTheme === 'function') {
+      Gate.setTheme(norm);
+    } else {
+      document.documentElement.setAttribute('data-theme', norm);
+      try { localStorage.setItem(THEME_KEY, norm); } catch (_) {}
+    }
     const lbl = document.getElementById('hub-theme-lbl');
-    if (lbl) lbl.textContent = theme === 'dark' ? 'Obsidian Dark' : 'Champagne Day';
-    document.dispatchEvent(new CustomEvent('hub:theme-change', { detail: { theme } }));
+    if (lbl) lbl.textContent = norm === 'dark' ? 'Nocturne' : 'Day Silk';
+    document.dispatchEvent(new CustomEvent('hub:theme-change', { detail: { theme: norm } }));
+  }
+
+  function isGateUnlocked() {
+    if (!Gate || typeof Gate.isUnlocked !== 'function') return false;
+    return !!Gate.isUnlocked();
+  }
+
+  function syncLockState() {
+    const unlocked = isGateUnlocked();
+    document.documentElement.setAttribute('data-studio-state', unlocked ? 'unlocked' : 'locked');
+    const wrap = document.querySelector('.hub-wrap');
+    const bar = document.getElementById('hub-topbar-mount');
+    if (wrap) wrap.inert = !unlocked;
+    if (bar) bar.inert = !unlocked;
+    return unlocked;
+  }
+
+  function mountGateOverlay() {
+    if (document.getElementById('hub-gate-overlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'hub-gate-overlay';
+    ov.className = 'hub-gate-overlay';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-labelledby', 'hub-gate-title');
+    ov.innerHTML = `
+      <div class="hub-gate-card" id="hub-gate-card">
+        <div class="hub-gate-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <h2 id="hub-gate-title">Co-Founder Studio</h2>
+        <p>This design lab vault is sealed. Enter your studio key to unlock all 7 Mega-Hubs for this browser session.</p>
+        <form class="hub-gate-form" id="hub-gate-form" autocomplete="off">
+          <input type="password" class="hub-gate-input" id="hub-gate-input" placeholder="Studio key" aria-label="Studio key" />
+          <button type="submit" class="hub-gate-btn" id="hub-gate-submit">Unlock Vault</button>
+        </form>
+        <div class="hub-gate-err" id="hub-gate-err" role="alert"></div>
+        <a class="hub-gate-back" href="../index.html">&larr; Return to Flow Engine</a>
+      </div>
+    `;
+    document.body.appendChild(ov);
+
+    const form = document.getElementById('hub-gate-form');
+    const input = document.getElementById('hub-gate-input');
+    const err = document.getElementById('hub-gate-err');
+    const card = document.getElementById('hub-gate-card');
+    const submitBtn = document.getElementById('hub-gate-submit');
+
+    function failShake(msg) {
+      err.textContent = msg;
+      card.classList.remove('is-shake');
+      void card.offsetWidth;
+      card.classList.add('is-shake');
+      input.select();
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      err.textContent = '';
+      if (!Gate || typeof Gate.verify !== 'function') {
+        failShake('Studio verifier unavailable.');
+        return;
+      }
+      const val = input.value;
+      if (!val.trim()) {
+        failShake('Enter your studio key.');
+        return;
+      }
+      submitBtn.disabled = true;
+      try {
+        const res = await Gate.verify(val);
+        if (res && res.ok) {
+          input.value = '';
+          err.textContent = '';
+          syncLockState();
+          document.dispatchEvent(new CustomEvent('hub:unlock'));
+        } else {
+          failShake('Wrong key. Private lab stays sealed.');
+        }
+      } catch (_) {
+        failShake('Verification error. Private lab stays sealed.');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    if (!isGateUnlocked()) {
+      setTimeout(() => { try { input.focus(); } catch (_) {} }, 60);
+    }
   }
 
   function mountTopbar(activeId) {
+    mountGateOverlay();
+    syncLockState();
+
     const existing = document.getElementById('hub-topbar-mount');
     if (!existing) return;
     const navHtml = HUBS.map(h =>
@@ -45,19 +152,39 @@
     existing.className = 'hub-topbar';
     existing.innerHTML = `
       <div class="hub-topbar-left">
-        <a class="portal-back" href="../index.html">← Back to Portal</a>
+        <a class="portal-back" href="../index.html">&larr; Portal</a>
       </div>
       <nav class="hub-nav" aria-label="Design Lab Mega-Hubs">${navHtml}</nav>
-      <button type="button" class="theme-toggle" id="hub-theme-btn" aria-label="Toggle Day and Dark theme">
-        <span class="theme-dot"></span>
-        <span id="hub-theme-lbl">Champagne Day</span>
-      </button>
+      <div class="hub-topbar-right">
+        <button type="button" class="theme-toggle" id="hub-theme-btn" aria-label="Toggle Day and Nocturne theme">
+          <span class="theme-dot"></span>
+          <span class="theme-label" id="hub-theme-lbl">Day Silk</span>
+        </button>
+        <button type="button" class="lock-btn" id="hub-lock-btn" aria-label="Lock Co-Founder Studio" title="Lock Studio">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>Lock</span>
+        </button>
+      </div>
     `;
     const btn = document.getElementById('hub-theme-btn');
     if (btn) {
       btn.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme') || 'day';
-        applyTheme(cur === 'dark' ? 'day' : 'dark');
+        const cur = normalizeTheme(document.documentElement.getAttribute('data-theme'));
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+    }
+    const lockBtn = document.getElementById('hub-lock-btn');
+    if (lockBtn) {
+      lockBtn.addEventListener('click', () => {
+        if (Gate && typeof Gate.lock === 'function') {
+          Gate.lock();
+        } else {
+          try { sessionStorage.removeItem('fe_studio_unlocked'); } catch (_) {}
+        }
+        syncLockState();
+        document.dispatchEvent(new CustomEvent('hub:lock'));
+        const inp = document.getElementById('hub-gate-input');
+        if (inp) setTimeout(() => { try { inp.focus(); } catch (_) {} }, 50);
       });
     }
     applyTheme(getInitialTheme());
@@ -88,6 +215,7 @@
   }
 
   function openLightbox(src, title) {
+    if (!src) return;
     let lb = document.getElementById('hub-lb');
     if (!lb) {
       lb = document.createElement('div');
@@ -114,5 +242,6 @@
     lb.classList.add('open');
   }
 
-  window.FlowHub = { mountTopbar, initTabs, applyTheme, openLightbox };
+  window.addEventListener('storage', () => { syncLockState(); });
+  window.FlowHub = { mountTopbar, initTabs, applyTheme, openLightbox, syncLockState };
 })();

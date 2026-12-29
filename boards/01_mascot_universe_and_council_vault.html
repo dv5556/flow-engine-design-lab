@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="light" data-studio-state="locked">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hub 01 · Mascot Universe &amp; 5-Voice Council Vault — The Flow Engine</title>
+<title>Hub 01 · Mascot Universe &amp; 5-Voice Council Vault</title>
+<script>(function(){try{var t=localStorage.getItem('fe_theme_v4')||localStorage.getItem('fe_hub_theme_v1');if(t==='day')t='light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(_){}})();</script>
 <link rel="stylesheet" href="hub_shared.css" />
+<script src="../sha256_gate.js"></script>
 <style>
-  .mascot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .mascot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 12px; }
+  @media (max-width: 480px) { .mascot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
   .m-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
     overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
     transition: transform 160ms var(--ease-out), border-color 150ms ease;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm); min-width: 0;
   }
   .m-card:hover { transform: translateY(-2px); border-color: var(--accent); }
   .m-stage {
-    height: 146px; display: flex; align-items: center; justify-content: center;
+    height: 142px; display: flex; align-items: center; justify-content: center;
     padding: 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); position: relative;
   }
   .m-stage.framed { padding: 8px; }
@@ -27,9 +30,9 @@
     padding: 2px 6px; border-radius: 999px; background: var(--surface); color: var(--ink);
     border: 1px solid var(--border); font-variant-numeric: tabular-nums;
   }
-  .m-meta { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .m-meta { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
   .m-id { font-family: var(--mono); font-size: 9.5px; color: var(--gold); letter-spacing: 0.04em; }
-  .m-name { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.28; }
+  .m-name { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.28; overflow-wrap: anywhere; }
   .m-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
 
   .ladder-row {
@@ -61,7 +64,7 @@
 
   .sheet-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
   .sheet-grid-preview {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 96px; height: 96px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 84px; height: 84px;
     background: var(--surface-2); padding: 6px; border-radius: 10px; border: 1px solid var(--border); flex-shrink: 0;
   }
   .sheet-grid-preview div { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 4px; }
@@ -71,7 +74,8 @@
   .verdict-table th { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); background: var(--surface-2); }
   .verdict-table tr:last-child td { border-bottom: none; }
 
-  .deck-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+  .deck-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 10px; }
+  @media (max-width: 480px) { .deck-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -82,24 +86,24 @@
     <div>
       <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 01 · Consolidates Legacy Boards 01, 12, 15 &amp; 16</div>
       <h1>Mascot Universe <em>&amp; Council Vault</em><span class="dot">.</span></h1>
-      <p class="hub-sub">5-Voice Council graded ledger uniting legacy clay anchors and the new <code>2.o</code> wave under the Psychology-First <code>&gt;=70%</code> Kinship Rule — complete with disjoint Leak Lv1–5 &amp; Streak Lv1–7 escalation ladders, deterministic 20-sprite daily rotation, Cel Cinema clips, and the 7-sheet <code>3×3 @ 2K</code> Gap Bible.</p>
+      <p class="hub-sub">5-Voice Council graded ledger uniting legacy clay anchors and the <code>2.o</code> wave under the Psychology-First <code>&gt;=70%</code> Kinship Rule: disjoint Leak Lv1 to 5 and Streak Lv1 to 7 ladders, deterministic 20-sprite daily rotation, Cel Cinema loops, and the 7-sheet <code>3&times;3 @ 2K</code> Gap Bible (0 raw private files fetched on the live web).</p>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><strong class="accent" id="kpi-active">493</strong><span>Active Sprites</span></div>
+      <div class="kpi"><strong class="accent" id="kpi-active">493</strong><span>Cataloged</span></div>
       <div class="kpi"><strong class="gold">100</strong><span>S+ Tier</span></div>
       <div class="kpi"><strong>232</strong><span>S Tier</span></div>
       <div class="kpi"><strong class="sage">8</strong><span>Cel Clips</span></div>
-      <div class="kpi"><strong>27</strong><span>Strict Exclude</span></div>
+      <div class="kpi"><strong>27</strong><span>Archived Cut</span></div>
     </div>
   </header>
 
   <nav class="hub-tabs" role="tablist" aria-label="Mascot Universe Tabs">
     <button class="hub-tab is-active" role="tab" data-tab="catalog">Active Universe <span class="badge-cnt" id="cnt-catalog">493</span></button>
-    <button class="hub-tab" role="tab" data-tab="leaks">Leak Ladder Lv1–5 <span class="badge-cnt">118</span></button>
-    <button class="hub-tab" role="tab" data-tab="streaks">Streaks Lv1–7 &amp; Comeback <span class="badge-cnt">43</span></button>
+    <button class="hub-tab" role="tab" data-tab="leaks">Leak Ladder Lv1-5 <span class="badge-cnt">118</span></button>
+    <button class="hub-tab" role="tab" data-tab="streaks">Streaks Lv1-7 &amp; Comeback <span class="badge-cnt">43</span></button>
     <button class="hub-tab" role="tab" data-tab="deck">Daily Deck &amp; Eggs <span class="badge-cnt">20 + 11</span></button>
     <button class="hub-tab" role="tab" data-tab="cel">Cel Cinema <span class="badge-cnt">8</span></button>
-    <button class="hub-tab" role="tab" data-tab="bible">3×3 @ 2K Gap Bible <span class="badge-cnt">63</span></button>
+    <button class="hub-tab" role="tab" data-tab="bible">3&times;3 @ 2K Gap Bible <span class="badge-cnt">7 Queued</span></button>
     <button class="hub-tab" role="tab" data-tab="council">Council &amp; Excludes <span class="badge-cnt">27</span></button>
   </nav>
 
@@ -107,11 +111,11 @@
   <section class="hub-panel is-active" data-panel="catalog">
     <div class="filter-bar">
       <input type="search" id="m-search" class="hub-input" placeholder="Search ID, name, or degree..." />
-      <button class="pill-btn is-active" data-tier="ALL">All Tiers</button>
-      <button class="pill-btn" data-tier="S+">S+ (100)</button>
-      <button class="pill-btn" data-tier="S">S (232)</button>
-      <button class="pill-btn" data-tier="A">A (74)</button>
-      <button class="pill-btn" data-tier="B">B (87)</button>
+      <button type="button" class="pill-btn is-active" data-tier="ALL">All Tiers</button>
+      <button type="button" class="pill-btn" data-tier="S+">S+ (100)</button>
+      <button type="button" class="pill-btn" data-tier="S">S (232)</button>
+      <button type="button" class="pill-btn" data-tier="A">A (74)</button>
+      <button type="button" class="pill-btn" data-tier="B">B (87)</button>
       <select id="m-batch" class="hub-select" aria-label="Filter by batch">
         <option value="ALL">All Batches (Legacy + 2.o)</option>
         <option value="2.o">2.o Only (238)</option>
@@ -157,7 +161,7 @@
   <section class="hub-panel" data-panel="leaks">
     <div class="sec-head">
       <h2>Disjoint Shield Leak Escalation Ladder (Lv1 &rarr; Lv5)</h2>
-      <span class="meta">Hard invariant: level === 0 on Break / Idle / LockedComplete · Midnight 00:00–05:00 bypasses Lv4 &rarr; Lv5</span>
+      <span class="meta">Hard invariant: level === 0 on Break / Idle / LockedComplete · Midnight 00:00-05:00 bypasses Lv4 &rarr; Lv5</span>
     </div>
     <div id="leak-ladder-mount"></div>
   </section>
@@ -204,8 +208,8 @@
   <!-- TAB 6: 3x3 @ 2K GAP BIBLE -->
   <section class="hub-panel" data-panel="bible">
     <div class="sec-head">
-      <h2>3&times;3 @ 2K Gap Generation Bible (7 Sheets &middot; 63 Sprites)</h2>
-      <span class="meta">2048&times;2048 pure #FFFFFF gutters &ge;50px · 512px q=82 WebP target (~2.8 MB)</span>
+      <h2>3&times;3 @ 2K Gap Generation Bible (7 Sheets · 63 Sprites)</h2>
+      <span class="meta">Honest status: queued in private raw lab (gitignored from live web to prevent 404s)</span>
     </div>
     <div class="grid-2" id="bible-mount"></div>
   </section>
@@ -220,10 +224,10 @@
       <table class="verdict-table">
         <thead><tr><th>Debate Clash</th><th>Locked Vote</th><th>Outcome</th></tr></thead>
         <tbody>
-          <tr><td><strong>Mouse Cursors (<code>v2_027, 079, 134</code>)</strong></td><td><span class="tag sage">5/5 Lift Hold</span></td><td>Promoted to Shield Lv3–Lv4 as 4th-wall externalization gags battling stray distractions.</td></tr>
-          <tr><td><strong>Cheeky Butt Quartet (<code>v2_049/053/137/229</code>)</strong></td><td><span class="tag gold">4–1 Vault</span></td><td>Confined to <code>compendium_vault</code>; preserves luxury-horological sanctuary purity.</td></tr>
-          <tr><td><strong>Lv4&rarr;Lv5 Compassion Flip</strong></td><td><span class="tag sage">5/5 Unanimous</span></td><td>Triggers at <code>count &gt;= 5 || secs &gt;= 260</code>, bypasses Lv4 at <code>00:00–05:00</code> or low energy, hard <code>0</code> on Break.</td></tr>
-          <tr><td><strong>Anti-Shame Voice Tone</strong></td><td><span class="tag sage">5/5 Unanimous</span></td><td>Locked <em>"Calm Co-Founder in the Trenches"</em> peer voice — zero patronizing therapy clichés.</td></tr>
+          <tr><td><strong>Mouse Cursors (<code>v2_027, 079, 134</code>)</strong></td><td><span class="tag sage">5/5 Lift Hold</span></td><td>Promoted to Shield Lv3 to Lv4 as 4th-wall externalization gags battling stray distractions.</td></tr>
+          <tr><td><strong>Cheeky Butt Quartet (<code>v2_049/053/137/229</code>)</strong></td><td><span class="tag gold">4-1 Vault</span></td><td>Confined to <code>compendium_vault</code>; preserves luxury-horological sanctuary purity.</td></tr>
+          <tr><td><strong>Lv4&rarr;Lv5 Compassion Flip</strong></td><td><span class="tag sage">5/5 Unanimous</span></td><td>Triggers at <code>count &gt;= 5 || secs &gt;= 260</code>, bypasses Lv4 at <code>00:00-05:00</code> or low energy, hard <code>0</code> on Break.</td></tr>
+          <tr><td><strong>Anti-Shame Voice Tone</strong></td><td><span class="tag sage">5/5 Unanimous</span></td><td>Locked <em>"Calm Co-Founder in the Trenches"</em> peer voice with zero patronizing therapy clichés.</td></tr>
           <tr><td><strong>LinkedIn/Casino Purge</strong></td><td><span class="tag sage">5/5 Unanimous</span></td><td>Vaulted <code>v2_074</code>, <code>v2_020</code>, <code>v2_073</code>, <code>v2_107</code>; rescued <code>v2_226</code> 6-Arm Lightning-Zen Deity to Streak Lv7!</td></tr>
           <tr><td><strong>S19 Horror Silhouettes</strong></td><td><span class="tag sage">5/5 Unanimous</span></td><td>Excluded knife/demon/lit-match horror threats; pocket watch &amp; padlock vaulted only.</td></tr>
           <tr><td><strong><code>v2_014</code> Droplet Cleanup</strong></td><td><span class="tag sage">5/5 Verified</span></td><td>Stray edge droplet removed in memory during WebP bake (raw PNG preserved untouched).</td></tr>
@@ -232,7 +236,7 @@
     </div>
 
     <div class="sec-head" style="margin-top:28px;">
-      <h2>Strict Excluded Sprites (<span id="exc-count">27</span>)</h2>
+      <h2>Strict Excluded Sprites (<span id="exc-count">0 exported</span> · 27 archived cuts)</h2>
       <span class="meta">Duplicates, non-mascot rig layers, CV near-twins &amp; S19 horror silhouettes</span>
     </div>
     <div class="card" style="overflow-x:auto;">
@@ -264,7 +268,7 @@
   let showLimit = 120;
 
   function tierCls(t) { return t === 'S+' ? 'sp' : t === 'S' ? 's' : t === 'A' ? 'a' : 'b'; }
-  function esc(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
   function renderCatalog() {
     const q = (document.getElementById('m-search').value || '').trim().toLowerCase();
@@ -292,7 +296,7 @@
         <div class="m-stage${s.fr ? ' framed' : ''}">
           <span class="tag m-tier ${tierCls(s.t)}">${esc(s.t)}</span>
           <span class="m-score">${s.sc.toFixed(1)}</span>
-          ${s.av ? `<img src="${esc(s.src)}" alt="${esc(s.n)}" loading="lazy" />` : `<div class="m-missing">No WebP<br/>${esc(s.id)}</div>`}
+          ${s.av && s.src ? `<img src="${esc(s.src)}" alt="${esc(s.n)}" loading="lazy" decoding="async" />` : `<div class="m-missing">No WebP<br/>${esc(s.id)}</div>`}
         </div>
         <div class="m-meta">
           <div class="m-id">${esc(s.id)} · ${esc(s.b)}</div>
@@ -310,7 +314,7 @@
     grid.querySelectorAll('.m-card').forEach(el => {
       el.addEventListener('click', () => {
         const sp = sprites.find(x => x.id === el.dataset.id);
-        if (sp && sp.av) FlowHub.openLightbox(sp.src, `${sp.id} — ${sp.n} (${sp.t} · ${sp.sc} · ${sp.d})`);
+        if (sp && sp.av && sp.src) FlowHub.openLightbox(sp.src, `${sp.id}: ${sp.n} (${sp.t} · ${sp.sc} · ${sp.d})`);
       });
     });
 
@@ -331,7 +335,7 @@
       renderCatalog();
     });
   });
-  ['m-search','m-batch','m-degree','m-container'].forEach(id => {
+  ['m-search', 'm-batch', 'm-degree', 'm-container'].forEach(id => {
     document.getElementById(id).addEventListener(id === 'm-search' ? 'input' : 'change', () => { showLimit = 120; renderCatalog(); });
   });
   document.getElementById('m-load-more').addEventListener('click', () => { showLimit = 600; renderCatalog(); });
@@ -340,7 +344,7 @@
   function spriteStrip(list) {
     return list.map(s => `
       <div class="mini-sprite" data-src="${esc(s.src)}" data-title="${esc(s.id + ' · ' + s.n + ' (' + s.t + ')')}">
-        ${s.av ? `<img src="${esc(s.src)}" alt="${esc(s.n)}" loading="lazy" />` : `<div style="height:68px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--faint)">${esc(s.id)}</div>`}
+        ${s.av && s.src ? `<img src="${esc(s.src)}" alt="${esc(s.n)}" loading="lazy" decoding="async" />` : `<div style="height:68px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--faint)">${esc(s.id)}</div>`}
         <span>${esc(s.id)}</span>
       </div>
     `).join('');
@@ -348,10 +352,10 @@
 
   const LEAK_META = [
     { deg: 'leak_lv1', title: 'Lv1 · Gentle Curiosity', trig: 'count == 1 AND secs < 26', tone: 'Quiet neutral nudge; breaks autopilot with zero threat.', sage: false },
-    { deg: 'leak_lv2', title: 'Lv2 · Playful Side-Eye & Yellow Card', trig: 'count == 2 OR 26–75s', tone: '"That tab brought snacks, didn\'t it? Back on the line when ready."', sage: false },
-    { deg: 'leak_lv3', title: 'Lv3 · SWAT / Plumber / 4th-Wall Cursor', trig: 'count == 3 OR 76–150s', tone: '"Step away from the rabbit hole — I\'m yanking the wall cord before this turns into a 40-minute documentary on medieval spoons."', sage: false },
-    { deg: 'leak_lv4', title: 'Lv4 · Absurdist Meltdown Catharsis', trig: 'count == 4 OR 151–259s (Bypassed 00:00–05:00!)', tone: 'Peak slapstick laugh valve before cortisol hardens. Auto-skipped late at night or under low_energy_mode.', sage: false },
-    { deg: 'leak_lv5', title: 'Lv5 · COMPASSION FLIP (Trench-Mate)', trig: 'count >= 5 OR secs >= 260 (or midnight Lv4+)', tone: '"Five detours usually means the task is blurry, too big, or your tank\'s empty — not a willpower flaw. Cut it to 5 ugly minutes to draw first blood, or take a clean 5m step-away."', sage: true },
+    { deg: 'leak_lv2', title: 'Lv2 · Playful Side-Eye & Yellow Card', trig: 'count == 2 OR 26-75s', tone: '"That tab brought snacks, didn\'t it? Back on the line when ready."', sage: false },
+    { deg: 'leak_lv3', title: 'Lv3 · SWAT / Plumber / 4th-Wall Cursor', trig: 'count == 3 OR 76-150s', tone: '"Step away from the rabbit hole. I\'m yanking the wall cord before this turns into a 40-minute documentary on medieval spoons."', sage: false },
+    { deg: 'leak_lv4', title: 'Lv4 · Absurdist Meltdown Catharsis', trig: 'count == 4 OR 151-259s (Bypassed 00:00-05:00!)', tone: 'Peak slapstick laugh valve before cortisol hardens. Auto-skipped late at night or under low_energy_mode.', sage: false },
+    { deg: 'leak_lv5', title: 'Lv5 · COMPASSION FLIP (Trench-Mate)', trig: 'count >= 5 OR secs >= 260 (or midnight Lv4+)', tone: '"Five detours usually means the task is blurry, too big, or your tank\'s empty, not a willpower flaw. Cut it to 5 ugly minutes to draw first blood, or take a clean 5m step-away."', sage: true },
   ];
   const leakMount = document.getElementById('leak-ladder-mount');
   leakMount.innerHTML = LEAK_META.map(m => {
@@ -366,13 +370,13 @@
   }).join('');
 
   const STREAK_META = [
-    { deg: 'streak_lv1', title: 'Lv1 · Day 1 Spark', trig: '1 Focused Day', copy: 'Warm bow + single golden leaf glint (420ms).' },
-    { deg: 'streak_lv2', title: 'Lv2 · Warming Up', trig: 'Days 2–3', copy: 'Gentle brass ember glow.' },
-    { deg: 'streak_lv3', title: 'Lv3 · Momentum', trig: 'Days 4–6', copy: 'Ascending triad chime.' },
-    { deg: 'streak_lv4', title: 'Lv4 · Weekly Crown', trig: 'Day 7', copy: 'Porcelain Seal unlocked + 2/wk Sanctuary Grace badge.' },
-    { deg: 'streak_lv5', title: 'Lv5 · Ritualist', trig: 'Days 8–14', copy: 'Atelier Craft seal — tiny mech pilot & self-portrait mastery.' },
-    { deg: 'streak_lv6', title: 'Lv6 · Mastery', trig: 'Days 15–29', copy: 'Brushed Brass Escapement shimmer.' },
-    { deg: 'streak_lv7', title: 'Lv7 · Legend', trig: 'Day 30+', copy: '360° golden halo + Master Horologist insignia (rescued 6-Arm Lightning Zen!).' },
+    { deg: 'streak_lv1', title: 'Lv1 · Day 1 Spark', trig: '1 Focused Day', copy: 'Warm bow plus single golden leaf glint (420ms).' },
+    { deg: 'streak_lv2', title: 'Lv2 · Warming Up', trig: 'Days 2-3', copy: 'Gentle brass ember glow.' },
+    { deg: 'streak_lv3', title: 'Lv3 · Momentum', trig: 'Days 4-6', copy: 'Ascending triad chime.' },
+    { deg: 'streak_lv4', title: 'Lv4 · Weekly Crown', trig: 'Day 7', copy: 'Porcelain Seal unlocked plus 2/wk Sanctuary Grace badge.' },
+    { deg: 'streak_lv5', title: 'Lv5 · Ritualist', trig: 'Days 8-14', copy: 'Atelier Craft seal: tiny mech pilot and self-portrait mastery.' },
+    { deg: 'streak_lv6', title: 'Lv6 · Mastery', trig: 'Days 15-29', copy: 'Brushed Brass Escapement shimmer.' },
+    { deg: 'streak_lv7', title: 'Lv7 · Legend', trig: 'Day 30+', copy: '360° golden halo and Master Horologist insignia (rescued 6-Arm Lightning Zen!).' },
     { deg: 'comeback', title: 'Comeback · Rekindle the Atelier', trig: 'Returning after >=2 missed days', copy: 'Zero red 0! Celebrates lifetime hours and invites a 15m Re-Entry Sprint.' },
   ];
   const streakMount = document.getElementById('streak-ladder-mount');
@@ -395,7 +399,7 @@
   function fnv1a(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
   function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function pick(pool, seedKey, used) {
-    const avail = pool.filter(x => x.av && !used.has(x.id));
+    const avail = pool.filter(x => x.av && x.src && !used.has(x.id));
     if (!avail.length) return pool[0];
     const r = mulberry32(fnv1a(seedKey))();
     const chosen = avail[Math.floor(r * avail.length)];
@@ -412,15 +416,15 @@
     const breakPool = sprites.filter(s => s.d === 'break');
     const celPool = sprites.filter(s => s.d.startsWith('streak_'));
     const slots = [
-      ...Array.from({ length: 5 }, (_, i) => ({ slot: `Focus #${i+1}`, sp: pick(focusPool, `${dk}:focus:${i}`, used) })),
-      ...Array.from({ length: 4 }, (_, i) => ({ slot: `Break #${i+1}`, sp: pick(breakPool, `${dk}:break:${i}`, used) })),
-      ...Array.from({ length: 4 }, (_, i) => ({ slot: `Daily #${i+1}`, sp: pick(focusPool, `${dk}:daily:${i}`, used) })),
-      ...['leak_lv1','leak_lv2','leak_lv3','leak_lv4','leak_lv5'].map(d => ({ slot: d.toUpperCase(), sp: pick(sprites.filter(x => x.d === d), `${dk}:${d}`, used) })),
-      ...Array.from({ length: 2 }, (_, i) => ({ slot: `Celebrate #${i+1}`, sp: pick(celPool, `${dk}:cel:${i}`, used) })),
+      ...Array.from({ length: 5 }, (_, i) => ({ slot: `Focus #${i + 1}`, sp: pick(focusPool, `${dk}:focus:${i}`, used) })),
+      ...Array.from({ length: 4 }, (_, i) => ({ slot: `Break #${i + 1}`, sp: pick(breakPool, `${dk}:break:${i}`, used) })),
+      ...Array.from({ length: 4 }, (_, i) => ({ slot: `Daily #${i + 1}`, sp: pick(focusPool, `${dk}:daily:${i}`, used) })),
+      ...['leak_lv1', 'leak_lv2', 'leak_lv3', 'leak_lv4', 'leak_lv5'].map(d => ({ slot: d.toUpperCase(), sp: pick(sprites.filter(x => x.d === d), `${dk}:${d}`, used) })),
+      ...Array.from({ length: 2 }, (_, i) => ({ slot: `Celebrate #${i + 1}`, sp: pick(celPool, `${dk}:cel:${i}`, used) })),
     ];
-    document.getElementById('daily-deck-mount').innerHTML = slots.map(({ slot, sp }) => sp ? `
+    document.getElementById('daily-deck-mount').innerHTML = slots.map(({ slot, sp }) => sp && sp.src ? `
       <div class="m-card" style="cursor:pointer;" onclick="FlowHub.openLightbox('${esc(sp.src)}','${esc(slot + ' · ' + sp.id + ' · ' + sp.n)}')">
-        <div class="m-stage" style="height:120px;"><span class="tag gold m-tier">${esc(slot)}</span><img src="${esc(sp.src)}" alt="${esc(sp.n)}" loading="lazy" /></div>
+        <div class="m-stage" style="height:120px;"><span class="tag gold m-tier">${esc(slot)}</span><img src="${esc(sp.src)}" alt="${esc(sp.n)}" loading="lazy" decoding="async" /></div>
         <div class="m-meta"><div class="m-id">${esc(sp.id)} · ${esc(sp.t)}</div><div class="m-name">${esc(sp.n)}</div></div>
       </div>
     ` : '').join('');
@@ -437,21 +441,21 @@
   const eggs = sprites.filter(s => s.d === 'easter_egg');
   document.getElementById('eggs-mount').innerHTML = eggs.map(s => `
     <div class="m-card" onclick="FlowHub.openLightbox('${esc(s.src)}','${esc(s.id + ' · ' + s.n)}')">
-      <div class="m-stage"><span class="tag gold m-tier">1-in-100</span>${s.av ? `<img src="${esc(s.src)}" alt="${esc(s.n)}" loading="lazy" />` : ''}</div>
-      <div class="m-meta"><div class="m-id">${esc(s.id)} · Break/Idle</div><div class="m-name">${esc(s.n)}</div>${s.mp>=96?`<span class="tag accent">&ge;${s.mp}px</span>`:''}</div>
+      <div class="m-stage"><span class="tag gold m-tier">1-in-100</span>${s.av && s.src ? `<img src="${esc(s.src)}" alt="${esc(s.n)}" loading="lazy" decoding="async" />` : `<div class="m-missing">${esc(s.id)}</div>`}</div>
+      <div class="m-meta"><div class="m-id">${esc(s.id)} · Break/Idle</div><div class="m-name">${esc(s.n)}</div>${s.mp >= 96 ? `<span class="tag accent">&ge;${s.mp}px</span>` : ''}</div>
     </div>
   `).join('');
 
   document.getElementById('cel-mount').innerHTML = D.cel.map(c => `
     <article class="card cel-card">
-      <div class="cel-stage"><img src="${esc(c.anim)}" alt="${esc(c.title)}" loading="lazy" /></div>
-      <div class="cel-strip-wrap"><img src="${esc(c.strip)}" alt="${esc(c.title)} strip" loading="lazy" /></div>
+      <div class="cel-stage"><img src="${esc(c.anim)}" alt="${esc(c.title)}" loading="lazy" decoding="async" /></div>
+      <div class="cel-strip-wrap"><img src="${esc(c.strip)}" alt="${esc(c.title)} strip" loading="lazy" decoding="async" /></div>
       <div class="card-body">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
           <strong style="font-family:var(--serif);font-size:19px;font-weight:400;">${esc(c.code)} · ${esc(c.title)}</strong>
           <span class="tag sage">${c.frames}f · ${c.fps} fps</span>
         </div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--faint);">Size: ${c.kb} KB · Drift: ${c.drift}% · ${esc((c.labels||[]).join(' → '))}</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--faint);">Size: ${c.kb} KB · Drift: ${c.drift}% · ${esc((c.labels || []).join(' → '))}</div>
       </div>
     </article>
   `).join('');
@@ -459,21 +463,22 @@
   document.getElementById('bible-mount').innerHTML = D.sheets3x3.map(sh => `
     <article class="card sheet-card">
       <div style="display:flex;gap:14px;align-items:flex-start;">
-        <div class="sheet-grid-preview">${'<div></div>'.repeat(9)}</div>
+        <div class="sheet-grid-preview" aria-hidden="true">${'<div></div>'.repeat(9)}</div>
         <div style="min-width:0;flex:1;">
-          <span class="tag gold" style="margin-bottom:6px;">3&times;3 @ 2K · 9 Sprites</span>
+          <span class="tag gold" style="margin-bottom:6px;">Queued in private raw lab · 3&times;3 @ 2K</span>
           <h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:0 0 6px;">${esc(sh.title)}</h3>
           <p style="font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 8px;">${esc(sh.why)}</p>
-          <code style="font-family:var(--mono);font-size:10px;color:var(--faint);">${esc(sh.file)}</code>
+          <span class="tag">${esc(sh.file)}</span>
         </div>
       </div>
     </article>
   `).join('');
 
-  document.getElementById('exc-count').textContent = D.excluded.length;
-  document.querySelector('#exc-table tbody').innerHTML = D.excluded.map(x => `
-    <tr><td><code>${esc(x.id)}</code></td><td>${esc(x.n)}</td><td style="color:var(--muted);">${esc(x.reason)}</td></tr>
-  `).join('');
+  const excList = D.excluded || [];
+  document.getElementById('exc-count').textContent = excList.length ? `${excList.length}` : '0 exported';
+  document.querySelector('#exc-table tbody').innerHTML = excList.length
+    ? excList.map(x => `<tr><td><code>${esc(x.id)}</code></td><td>${esc(x.n)}</td><td style="color:var(--muted);">${esc(x.reason)}</td></tr>`).join('')
+    : '<tr><td colspan="3" style="color:var(--muted);font-style:italic;">No excluded sprite rows are bundled in this public-safe export (27 duplicates, rig fragments, and S19 horror silhouettes stay archived offline).</td></tr>';
 })();
 </script>
 </body>

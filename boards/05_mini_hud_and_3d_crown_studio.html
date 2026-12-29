@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="light" data-studio-state="locked">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hub 05 · Mini-HUD &amp; 3D Watch Crown Studio — The Flow Engine</title>
+<title>Hub 05 · Mini-HUD &amp; 3D Watch Crown Studio</title>
+<script>(function(){try{var t=localStorage.getItem('fe_theme_v4')||localStorage.getItem('fe_hub_theme_v1');if(t==='day')t='light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(_){}})();</script>
 <link rel="stylesheet" href="hub_shared.css" />
+<script src="../sha256_gate.js"></script>
 <style>
   .crown-lab {
     display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
@@ -17,7 +19,7 @@
     cursor: pointer; user-select: none;
     --c-bg: #F6F1E7; --c-ref-a: #F8D5B3; --c-ref-b: #E57A52; --c-spec-op: 0.42; --c-blend: soft-light; --c-body-filter: none;
     background: radial-gradient(circle at 50% 42%, var(--c-ref-a), var(--c-bg) 68%);
-    transition: background 280ms ease;
+    transition: background-color 280ms ease;
   }
   .crown-stage[data-finish="day"] { --c-bg: #F6F1E7; --c-ref-a: #F8D5B3; --c-ref-b: #E57A52; --c-spec-op: 0.42; --c-blend: soft-light; --c-body-filter: none; }
   .crown-stage[data-finish="obsidian"] { --c-bg: #12100E; --c-ref-a: #5B4A38; --c-ref-b: #E2A65F; --c-spec-op: 0.58; --c-blend: screen; --c-body-filter: contrast(1.18) brightness(0.92); }
@@ -30,43 +32,51 @@
     transition: transform 240ms var(--ease-snappy);
   }
   .crown-rig.is-pulled { transform: translateX(18px) scale(1.06); }
-  /* L0 caustic core */
   .crown-caustic {
     position: absolute; inset: 14px; border-radius: 50%; opacity: 0.42;
     background: conic-gradient(from var(--c-rot, 0deg), var(--c-ref-a), var(--c-ref-b), transparent, var(--c-ref-a));
-    mask-image: radial-gradient(circle, rgba(0,0,0,0.85) 28%, transparent 68%);
-    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.85) 28%, transparent 68%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 28%, transparent 68%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 28%, transparent 68%);
     transition: opacity 220ms ease;
     pointer-events: none;
   }
-  /* L1 body & L2 specular pass */
   .crown-img { position: relative; z-index: 2; width: 162px; height: 162px; object-fit: contain; filter: var(--c-body-filter); transition: transform 180ms var(--ease-out); }
   .crown-spec {
     position: absolute; z-index: 3; width: 162px; height: 162px; object-fit: contain; pointer-events: none;
     mix-blend-mode: var(--c-blend); filter: contrast(2.4) brightness(1.05); opacity: var(--c-spec-op);
     transition: transform 180ms var(--ease-out);
   }
-  .crown-badge { position: absolute; top: 12px; left: 12px; z-index: 4; }
-  .crown-state { position: absolute; bottom: 12px; right: 12px; z-index: 4; font-family: var(--mono); font-size: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(18,15,13,0.72); color: #F3ECE0; border: 1px solid rgba(223,184,107,0.3); }
+  .crown-badge { position: absolute; top: 12px; left: 12px; z-index: 4; max-width: calc(100% - 24px); white-space: normal; }
+  .crown-state { position: absolute; bottom: 12px; right: 12px; z-index: 4; font-family: var(--mono); font-size: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(18, 15, 13, 0.86); color: #F4EDE2; border: 1px solid rgba(213, 175, 110, 0.36); }
 
-  /* Mini-HUD Floating Mockups */
+  /* Real App HUD Shots */
+  .hud-real-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 880px) { .hud-real-grid { grid-template-columns: 1fr; } }
+  .hud-real-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+
+  /* Mini-HUD Floating Mockups: Strict >= 4.5:1 Contrast Scrims! */
   .hud-shell {
-    position: relative; width: 100%; max-width: 400px; height: 88px; border-radius: 22px; overflow: hidden;
+    position: relative; width: 100%; height: 92px; border-radius: 22px; overflow: hidden;
     display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 12px;
-    border: 1px solid rgba(223,184,107,0.32); box-shadow: var(--shadow-md);
+    border: 1px solid rgba(213, 175, 110, 0.34); box-shadow: var(--shadow-md);
   }
   .hud-shell img.hud-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-  .hud-shell .hud-fg { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
-  .hud-shell.is-light { color: #1C1713; border-color: rgba(94,76,52,0.22); }
-  .hud-shell.is-light img.hud-bg { opacity: 0.56; filter: none; }
-  .hud-shell.is-light::before { content: ""; position: absolute; inset: 0; background: #FAF6EE; z-index: 0; }
-  .hud-shell.is-dark { color: #F3ECE0; }
-  .hud-time { font-family: var(--mono); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
-  .hud-lbl { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.78; margin-top: 3px; }
-  .hud-mascot { width: 30px; height: 30px; object-fit: contain; }
-  .hud-crown-sm { width: 22px; height: 22px; object-fit: contain; opacity: 0.92; }
+  .hud-shell .hud-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .hud-shell .hud-fg { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; min-width: 0; }
+  .hud-shell.is-light { color: #1B1712; background: #FAF6EE; border-color: rgba(94, 76, 52, 0.28); }
+  .hud-shell.is-light img.hud-bg { opacity: 0.48; filter: none; }
+  .hud-shell.is-light .hud-scrim { background: linear-gradient(90deg, rgba(251, 248, 242, 0.90) 0%, rgba(251, 248, 242, 0.68) 100%); }
+  .hud-shell.is-dark { color: #F4EDE2; background: #120F0D; }
+  .hud-shell.is-dark .hud-scrim { background: linear-gradient(90deg, rgba(14, 12, 10, 0.86) 0%, rgba(14, 12, 10, 0.64) 100%); }
+  .hud-shell.is-break { color: #F0FAF4; background: #10241C; border-color: rgba(122, 200, 160, 0.42); }
+  .hud-shell.is-break .hud-scrim { background: linear-gradient(90deg, rgba(13, 35, 26, 0.88) 0%, rgba(13, 35, 26, 0.68) 100%); }
+  .hud-time { font-family: var(--mono); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.05; color: inherit; }
+  .hud-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.92; margin-top: 3px; color: inherit; }
+  .hud-mascot { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; }
+  .hud-crown-sm { width: 24px; height: 24px; object-fit: contain; opacity: 0.96; flex-shrink: 0; }
+  .hud-meta-col { min-width: 0; }
 
-  .hud-matrix { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .hud-matrix { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
 </style>
 </head>
 <body>
@@ -77,10 +87,10 @@
     <div>
       <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 05 · Consolidates Legacy Boards 05 &amp; 14 + Optical Glass Crown Lab</div>
       <h1>Mini-HUD <em>&amp; 3D Crown Studio</em><span class="dot">.</span></h1>
-      <p class="hub-sub">Interactive side-by-side multi-angle comparison of the <strong>4-layer zero-blur Optical Liquid Glass Crown</strong> (<code>crown_glass/</code>) vs <strong>Brushed Metal</strong> (<code>crown/</code>) across all 5 theme finishes, plus Day Silk, Smoked Obsidian, and Velvet Espresso Mini-HUD stages.</p>
+      <p class="hub-sub">Interactive side-by-side multi-angle comparison of the <strong>4-layer zero-blur Optical Liquid Glass Crown</strong> (<code>crown_glass/</code>) vs <strong>Brushed Metal</strong> (<code>crown/</code>) across all 5 finishes, plus high-contrast Day Silk, Smoked Obsidian, and Velvet Espresso Mini-HUD stages and real 2&times; app captures.</p>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><strong class="accent">4×2</strong><span>Crown Angles</span></div>
+      <div class="kpi"><strong class="accent">4&times;2</strong><span>Crown Angles</span></div>
       <div class="kpi"><strong class="gold">5</strong><span>Theme Finishes</span></div>
       <div class="kpi"><strong class="sage">0%</strong><span>Idle GPU Blur</span></div>
     </div>
@@ -88,8 +98,8 @@
 
   <nav class="hub-tabs" role="tablist">
     <button class="hub-tab is-active" role="tab" data-tab="crown">Optical Glass vs Metal Crown <span class="badge-cnt">Live</span></button>
-    <button class="hub-tab" role="tab" data-tab="hud">Mini-HUD Finishes &amp; 6 Stages <span class="badge-cnt">8</span></button>
-    <button class="hub-tab" role="tab" data-tab="tones">Personality Tones H1–H4 <span class="badge-cnt">4</span></button>
+    <button class="hub-tab" role="tab" data-tab="hud">Mini-HUD Finishes &amp; 6 Stages <span class="badge-cnt">11</span></button>
+    <button class="hub-tab" role="tab" data-tab="tones">Personality Tones H1-H4 <span class="badge-cnt">4</span></button>
   </nav>
 
   <!-- TAB 1: CROWN LAB -->
@@ -100,7 +110,6 @@
       <button type="button" class="pill-btn" data-fin="espresso">Espresso</button>
       <button type="button" class="pill-btn" data-fin="noir">Noir</button>
       <button type="button" class="pill-btn" data-fin="break">Break Sage</button>
-      <span style="width:12px;"></span>
       <button type="button" class="pill-btn accent is-active" data-ang="0">Side</button>
       <button type="button" class="pill-btn" data-ang="1">Side Turn</button>
       <button type="button" class="pill-btn" data-ang="2">Front 3/4</button>
@@ -113,31 +122,31 @@
     <div class="crown-lab">
       <div class="card">
         <div class="crown-stage" id="st-glass" data-finish="day">
-          <span class="tag gold crown-badge">PRIMARY · Optical Liquid Glass (crown_glass/)</span>
+          <span class="tag gold crown-badge">PRIMARY · Optical Liquid Glass</span>
           <div class="crown-rig" id="rig-glass">
             <div class="crown-caustic" id="cau-glass"></div>
-            <img class="crown-img" id="img-glass" src="../assets/hub_media/src/assets/crown_glass/glass_side.webp" alt="Optical liquid glass watch crown" />
-            <img class="crown-spec" id="spec-glass" src="../assets/hub_media/src/assets/crown_glass/glass_side.webp" alt="" aria-hidden="true" />
+            <img class="crown-img" id="img-glass" src="../assets/app_mirror/src_assets/crown_glass/glass_side.webp" alt="Optical liquid glass watch crown" />
+            <img class="crown-spec" id="spec-glass" src="../assets/app_mirror/src_assets/crown_glass/glass_side.webp" alt="" aria-hidden="true" />
           </div>
           <span class="crown-state" id="lbl-glass">Click crown to pull detent &rarr;</span>
         </div>
         <div class="card-body">
           <strong style="font-family:var(--serif);font-size:18px;font-weight:400;">4-Layer Zero-Blur Sapphire Stack</strong>
-          <p style="font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.48;">L0 counter-rotated caustic core + L1 translucent body (dark <code>contrast(1.18)</code>) + L2 additive flute specular pass (<code>soft-light</code> Day / <code>screen</code> Dark) + L3 crisp rim &amp; turn tilt. Never turns milky grey in dark themes!</p>
+          <p style="font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.48;">L0 counter-rotated caustic core + L1 translucent body (dark <code>contrast(1.18)</code>) + L2 additive flute specular pass (<code>soft-light</code> Day / <code>screen</code> Dark) + L3 crisp rim &amp; turn tilt. Never turns milky grey in dark themes.</p>
         </div>
       </div>
 
       <div class="card">
         <div class="crown-stage" id="st-metal" data-finish="day">
-          <span class="tag crown-badge">COLLECTOR LAB · Brushed Metal (crown/)</span>
+          <span class="tag crown-badge">COLLECTOR LAB · Brushed Metal</span>
           <div class="crown-rig" id="rig-metal">
-            <img class="crown-img" id="img-metal" src="../assets/hub_media/src/assets/crown/crown_side.webp" alt="Brushed metal watch crown" style="filter:none;" />
+            <img class="crown-img" id="img-metal" src="../assets/app_mirror/src_assets/crown/crown_side.webp" alt="Brushed metal watch crown" style="filter:none;" />
           </div>
           <span class="crown-state" id="lbl-metal">Click crown to pull detent &rarr;</span>
         </div>
         <div class="card-body">
           <strong style="font-family:var(--serif);font-size:18px;font-weight:400;">Brushed Brass Metal Reference (&le;28px Mini-HUD Fallback)</strong>
-          <p style="font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.48;">Crisp machined brass silhouette kept in Hub 05 for hardware collector comparison and automatically used strictly at <code>&le;28px</code> inside the floating Mini-HUD where glass highlights shrink too fine.</p>
+          <p style="font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.48;">Crisp machined brass silhouette kept for hardware collector comparison and automatically used strictly at <code>&le;28px</code> inside the floating Mini-HUD where glass highlights shrink too fine.</p>
         </div>
       </div>
     </div>
@@ -152,38 +161,60 @@
   <!-- TAB 2: MINI-HUD -->
   <section class="hub-panel" data-panel="hud">
     <div class="sec-head">
-      <h2>3 Core Mini-HUD Material Finishes</h2>
+      <h2>3 Real 2&times; Mini-HUD App Captures</h2>
+      <span class="meta">Actual rendered windows from design_lab/assets/site_v4/features/</span>
+    </div>
+    <div class="hud-real-grid" style="margin-bottom:26px;">
+      <article class="card hud-real-card" style="cursor:pointer;" onclick="FlowHub.openLightbox('../assets/site_v4/features/hud_day.webp','Real Mini-HUD · Day Liquid Glass')">
+        <img src="../assets/site_v4/features/hud_day.webp" alt="Real Mini-HUD Day Silk capture" loading="lazy" decoding="async" />
+        <div class="card-body" style="padding:10px 12px;"><span class="tag gold">Day Liquid Glass</span></div>
+      </article>
+      <article class="card hud-real-card" style="cursor:pointer;" onclick="FlowHub.openLightbox('../assets/site_v4/features/hud_dark.webp','Real Mini-HUD · Smoked Obsidian')">
+        <img src="../assets/site_v4/features/hud_dark.webp" alt="Real Mini-HUD Smoked Obsidian capture" loading="lazy" decoding="async" />
+        <div class="card-body" style="padding:10px 12px;"><span class="tag accent">Smoked Obsidian</span></div>
+      </article>
+      <article class="card hud-real-card" style="cursor:pointer;" onclick="FlowHub.openLightbox('../assets/site_v4/features/hud_grace_dark.webp','Real Mini-HUD · Grace Crown Pulled')">
+        <img src="../assets/site_v4/features/hud_grace_dark.webp" alt="Real Mini-HUD Grace Pulled capture" loading="lazy" decoding="async" />
+        <div class="card-body" style="padding:10px 12px;"><span class="tag sage">2m Grace Pulled</span></div>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>3 Core Mini-HUD Material Finishes (&ge;4.5:1 Verified Scrims)</h2>
       <span class="meta">Day untouched Liquid Glass · Dark Smoked Obsidian · Velvet Espresso</span>
     </div>
     <div class="hud-matrix">
       <div class="hud-shell is-light">
-        <img class="hud-bg" src="../assets/hub_media/src/assets/texture_liquid_glass.jpg" alt="Day liquid glass" />
+        <img class="hud-bg" src="../assets/app_mirror/src_assets/texture_liquid_glass.jpg" alt="Day liquid glass" loading="lazy" decoding="async" />
+        <div class="hud-scrim"></div>
         <div class="hud-fg">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <img class="hud-mascot" src="../assets/hub_media/public/mascots/v2_089.webp" alt="M5" />
-            <div><div class="hud-time">24:18</div><div class="hud-lbl">Day Silk · Deep Work</div></div>
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <img class="hud-mascot" src="../assets/app_mirror/mascots/v2_089.webp" alt="M5" loading="lazy" decoding="async" />
+            <div class="hud-meta-col"><div class="hud-time">24:18</div><div class="hud-lbl">Day Silk · Deep Work</div></div>
           </div>
-          <img class="hud-crown-sm" src="../assets/hub_media/src/assets/crown/crown_side.webp" alt="Crown" />
+          <img class="hud-crown-sm" src="../assets/app_mirror/src_assets/crown/crown_side.webp" alt="Crown" loading="lazy" decoding="async" />
         </div>
       </div>
       <div class="hud-shell is-dark">
-        <img class="hud-bg" src="../assets/hub_media/src/assets/hud_dark_1_smoked_obsidian.webp" alt="Smoked obsidian HUD" />
+        <img class="hud-bg" src="../assets/app_mirror/src_assets/hud_dark_1_smoked_obsidian.webp" alt="Smoked obsidian HUD" loading="lazy" decoding="async" />
+        <div class="hud-scrim"></div>
         <div class="hud-fg">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <img class="hud-mascot" src="../assets/hub_media/public/mascots/e11.webp" alt="M5" />
-            <div><div class="hud-time">18:42</div><div class="hud-lbl">HUD-DARK-1 · Obsidian</div></div>
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <img class="hud-mascot" src="../assets/app_mirror/mascots/e11.webp" alt="M5" loading="lazy" decoding="async" />
+            <div class="hud-meta-col"><div class="hud-time">18:42</div><div class="hud-lbl">HUD-DARK-1 · Obsidian</div></div>
           </div>
-          <img class="hud-crown-sm" src="../assets/hub_media/src/assets/crown/crown_side.webp" alt="Crown" />
+          <img class="hud-crown-sm" src="../assets/app_mirror/src_assets/crown/crown_side.webp" alt="Crown" loading="lazy" decoding="async" />
         </div>
       </div>
       <div class="hud-shell is-dark">
-        <img class="hud-bg" src="../assets/hub_media/src/assets/hud_dark_2_velvet_espresso.webp" alt="Velvet espresso HUD" />
+        <img class="hud-bg" src="../assets/app_mirror/src_assets/hud_dark_2_velvet_espresso.webp" alt="Velvet espresso HUD" loading="lazy" decoding="async" />
+        <div class="hud-scrim"></div>
         <div class="hud-fg">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <img class="hud-mascot" src="../assets/hub_media/public/mascots/v2_095.webp" alt="M5" />
-            <div><div class="hud-time">04:12</div><div class="hud-lbl">HUD-DARK-2 · Espresso</div></div>
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <img class="hud-mascot" src="../assets/app_mirror/mascots/v2_095.webp" alt="M5" loading="lazy" decoding="async" />
+            <div class="hud-meta-col"><div class="hud-time">04:12</div><div class="hud-lbl">HUD-DARK-2 · Espresso</div></div>
           </div>
-          <img class="hud-crown-sm" src="../assets/hub_media/src/assets/crown/crown_side.webp" alt="Crown" />
+          <img class="hud-crown-sm" src="../assets/app_mirror/src_assets/crown/crown_side.webp" alt="Crown" loading="lazy" decoding="async" />
         </div>
       </div>
     </div>
@@ -198,13 +229,13 @@
   <!-- TAB 3: TONES -->
   <section class="hub-panel" data-panel="tones">
     <div class="sec-head">
-      <h2>4 Competing Mini-HUD Personality Tones (H1–H4)</h2>
+      <h2>4 Competing Mini-HUD Personality Tones (H1 to H4)</h2>
       <span class="meta">Strict truth-gating: every metric verified before rendering copy</span>
     </div>
     <div class="grid-2">
       <div class="card card-body"><span class="tag gold">H1 · Luxury Minimal Editorial</span><h3 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:8px 0;">&ldquo;24 minutes remain. Protect the quiet.&rdquo;</h3><p style="font-size:12px;color:var(--muted);margin:0;">Whisper-quiet horological restraint; zero exclamation marks, ideal for deep writing &amp; research.</p></div>
-      <div class="card card-body"><span class="tag accent">H2 · Unhinged Comedy</span><h3 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:8px 0;">&ldquo;30 seconds. NO BLINKING. You've got this chief.&rdquo;</h3><p style="font-size:12px;color:var(--muted);margin:0;">High-voltage banter strictly capped at Shield Lv3–Lv4 and final minute sprints; auto-softens on Lv5 Compassion.</p></div>
-      <div class="card card-body"><span class="tag">H3 · Deadpan Sarcastic Coach</span><h3 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:8px 0;">&ldquo;That tab brought snacks, didn't it?&rdquo;</h3><p style="font-size:12px;color:var(--muted);margin:0;">Calm co-founder smirk aimed at the distraction — never shaming the human behind the keyboard.</p></div>
+      <div class="card card-body"><span class="tag accent">H2 · Unhinged Comedy</span><h3 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:8px 0;">&ldquo;30 seconds. NO BLINKING. You've got this chief.&rdquo;</h3><p style="font-size:12px;color:var(--muted);margin:0;">High-voltage banter strictly capped at Shield Lv3 to Lv4 and final minute sprints; auto-softens on Lv5 Compassion.</p></div>
+      <div class="card card-body"><span class="tag">H3 · Deadpan Sarcastic Coach</span><h3 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:8px 0;">&ldquo;That tab brought snacks, didn't it?&rdquo;</h3><p style="font-size:12px;color:var(--muted);margin:0;">Calm co-founder smirk aimed at the distraction, never shaming the human behind the keyboard.</p></div>
       <div class="card card-body"><span class="tag sage">H4 · Cozy Ghibli Companion</span><h3 style="font-family:var(--serif);font-size:20px;font-weight:400;margin:8px 0;">&ldquo;Let the mind steep. Tea's warm for 5 minutes.&rdquo;</h3><p style="font-size:12px;color:var(--muted);margin:0;">Mandatory voice purity on Break mode &amp; late-night Lv5 Compassion recovery moments.</p></div>
     </div>
   </section>
@@ -251,9 +282,9 @@
     btn.addEventListener('click', () => {
       const i = +btn.dataset.ang;
       document.querySelectorAll('[data-ang]').forEach(b => b.classList.toggle('is-active', b === btn));
-      const gSrc = `../assets/hub_media/src/assets/crown_glass/${GLASS_FILES[i][0]}`;
+      const gSrc = `../assets/app_mirror/src_assets/crown_glass/${GLASS_FILES[i][0]}`;
       imgG.src = gSrc; specG.src = gSrc;
-      imgM.src = `../assets/hub_media/src/assets/crown/${METAL_FILES[i][0]}`;
+      imgM.src = `../assets/app_mirror/src_assets/crown/${METAL_FILES[i][0]}`;
     });
   });
 
@@ -278,34 +309,35 @@
   });
 
   document.getElementById('all-crown-frames').innerHTML = [
-    ...GLASS_FILES.map(([f, l]) => [`../assets/hub_media/src/assets/crown_glass/${f}`, l]),
-    ...METAL_FILES.map(([f, l]) => [`../assets/hub_media/src/assets/crown/${f}`, l]),
+    ...GLASS_FILES.map(([f, l]) => [`../assets/app_mirror/src_assets/crown_glass/${f}`, l]),
+    ...METAL_FILES.map(([f, l]) => [`../assets/app_mirror/src_assets/crown/${f}`, l]),
   ].map(([src, lbl]) => `
     <article class="card" style="cursor:pointer;" onclick="FlowHub.openLightbox('${src}','${lbl}')">
       <div style="height:142px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border-bottom:1px solid var(--border);padding:10px;">
-        <img src="${src}" alt="${lbl}" style="max-width:100%;max-height:100%;object-fit:contain;" />
+        <img src="${src}" alt="${lbl}" style="max-width:100%;max-height:100%;object-fit:contain;" loading="lazy" decoding="async" />
       </div>
       <div class="card-body" style="padding:9px 12px;font-family:var(--mono);font-size:10.5px;">${lbl}</div>
     </article>
   `).join('');
 
   const STAGES = [
-    ['Ready · 25:00', 'Standby · Set 1 clear goal', 'v2_091.webp', 'hud_dark_1_smoked_obsidian.webp'],
-    ['24:54 · Ignite', 'Ignition Ramp · First 60s', 'v2_089.webp', 'hud_dark_1_smoked_obsidian.webp'],
-    ['12:30 · Flow', 'Deep Work · Zero leaks', 'e11.webp', 'hud_dark_1_smoked_obsidian.webp'],
-    ['00:48 · Final', 'Final minute push', 'v2_096.webp', 'hud_dark_2_velvet_espresso.webp'],
-    ['04:50 · Break', 'Let the mind steep.', 'v2_088.webp', 'hud_dark_2_velvet_espresso.webp'],
-    ['Shield · Lv1', 'Gentle drift nudge · 1 tab', 'v2_063.webp', 'hud_dark_1_smoked_obsidian.webp'],
+    ['Ready · 25:00', 'Standby · Set 1 clear goal', 'v2_091.webp', 'hud_dark_1_smoked_obsidian.webp', 'is-dark'],
+    ['24:54 · Ignite', 'Ignition Ramp · First 60s', 'v2_089.webp', 'texture_liquid_glass.jpg', 'is-light'],
+    ['12:30 · Flow', 'Deep Work · Zero leaks', 'e11.webp', 'hud_dark_1_smoked_obsidian.webp', 'is-dark'],
+    ['00:48 · Final', 'Final minute push', 'v2_096.webp', 'hud_dark_2_velvet_espresso.webp', 'is-dark'],
+    ['04:50 · Break', 'Let the mind steep.', 'v2_088.webp', 'hud_dark_2_velvet_espresso.webp', 'is-break'],
+    ['Shield · Lv1', 'Gentle drift nudge · 1 tab', 'v2_063.webp', 'hud_dark_1_smoked_obsidian.webp', 'is-dark'],
   ];
-  document.getElementById('hud-stages-grid').innerHTML = STAGES.map(([t, sub, m, bg]) => `
-    <div class="hud-shell is-dark">
-      <img class="hud-bg" src="../assets/hub_media/src/assets/${bg}" alt="" />
+  document.getElementById('hud-stages-grid').innerHTML = STAGES.map(([t, sub, m, bg, cls]) => `
+    <div class="hud-shell ${cls}">
+      <img class="hud-bg" src="../assets/app_mirror/src_assets/${bg}" alt="" loading="lazy" decoding="async" />
+      <div class="hud-scrim"></div>
       <div class="hud-fg">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img class="hud-mascot" src="../assets/hub_media/public/mascots/${m}" alt="M5" />
-          <div><div class="hud-time" style="font-size:19px;">${t}</div><div class="hud-lbl">${sub}</div></div>
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <img class="hud-mascot" src="../assets/app_mirror/mascots/${m}" alt="M5" loading="lazy" decoding="async" />
+          <div class="hud-meta-col"><div class="hud-time" style="font-size:18.5px;">${t}</div><div class="hud-lbl">${sub}</div></div>
         </div>
-        <img class="hud-crown-sm" src="../assets/hub_media/src/assets/crown/crown_side.webp" alt="" loading="lazy" />
+        <img class="hud-crown-sm" src="../assets/app_mirror/src_assets/crown/crown_side.webp" alt="" loading="lazy" decoding="async" />
       </div>
     </div>
   `).join('');

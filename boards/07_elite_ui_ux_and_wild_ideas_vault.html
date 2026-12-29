@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="light" data-studio-state="locked">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hub 07 · Elite UI/UX &amp; Wild Unconventional Ideas Vault — The Flow Engine</title>
+<title>Hub 07 · Elite UI/UX &amp; Wild Unconventional Ideas Vault</title>
+<script>(function(){try{var t=localStorage.getItem('fe_theme_v4')||localStorage.getItem('fe_hub_theme_v1');if(t==='day')t='light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(_){}})();</script>
 <link rel="stylesheet" href="hub_shared.css" />
+<script src="../sha256_gate.js"></script>
 <style>
   .wild-hero {
     display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: center;
@@ -29,6 +31,7 @@
   .spark-demo {
     display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center;
   }
+  @media (max-width: 720px) { .spark-demo { justify-content: center; } }
 </style>
 </head>
 <body>
@@ -39,7 +42,7 @@
     <div>
       <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 07 · Merges Legacy Board 17 + Wave 0 Research + Wild Ideas</div>
       <h1>Elite UI/UX <em>&amp; Wild Ideas Vault</em><span class="dot">.</span></h1>
-      <p class="hub-sub">All <strong>30 inspected elite interfaces</strong> from Board 17, <strong>13+ freshly-baked unconventional Flow Engine concepts</strong> (anchored by <em>&ldquo;The Lightning Bottle&rdquo;</em>), plus distilled engineering intelligence from <strong>Duolingo, Emil Kowalski, Rauno Craft, <code>lemo-opuscar</code>, and <code>video-shotcraft</code></strong>.</p>
+      <p class="hub-sub">All <strong>30 inspected elite interfaces</strong> from Board 17, <strong>13+ freshly baked unconventional Flow Engine concepts</strong> (anchored by <em>&ldquo;The Lightning Bottle&rdquo;</em>), plus distilled engineering intelligence from <strong>Duolingo, Emil Kowalski, Rauno Craft, <code>lemo-opuscar</code>, and <code>video-shotcraft</code></strong>.</p>
     </div>
     <div class="kpi-row">
       <div class="kpi"><strong class="accent">13</strong><span>Wild Concepts</span></div>
@@ -57,15 +60,15 @@
   <!-- TAB 1: WILD IDEAS -->
   <section class="hub-panel is-active" data-panel="wild">
     <div class="wild-hero">
-      <img src="../assets/hub_media/public/mascots/v2_154.webp" alt="v2_154 Meadow Firefly Jar" />
+      <img src="../assets/app_mirror/mascots/v2_154.webp" alt="v2_154 Meadow Firefly Jar" loading="lazy" decoding="async" />
       <div>
         <span class="tag gold" style="margin-bottom:6px;">★ SHIPPED SIGNATURE · @genius-wanderer 5/5 Unanimous</span>
         <h2 style="font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 6px;">&ldquo;The Lightning Bottle&rdquo; (Blind-Safe Zeigarnik Offload)</h2>
-        <p style="font-size:13px;color:var(--muted);line-height:1.52;margin:0;">Solves the #1 sprint killer: <strong>Mid-Sprint Idea Ambush</strong>. Hit <code>Ctrl+Shift+B</code> (or <code>L</code>) &rarr; type spark &rarr; <code>Enter</code> &rarr; sealed in <strong>blind-safe</strong> amber glass (NEVER shows old sparks while running!). Unseals automatically only at <code>LockedComplete</code> or <code>BreakRunning</code> with 1-tap Queue promotion.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.52;margin:0;">Solves the #1 sprint killer: <strong>Mid-Sprint Idea Ambush</strong>. Hit <code>Ctrl+Shift+B</code> (or <code>L</code>), type a spark, press <code>Enter</code>, and it seals inside <strong>blind-safe</strong> amber glass (never reveals old sparks while running!). Unseals automatically only at <code>LockedComplete</code> or <code>BreakRunning</code> with 1-tap Queue promotion.</p>
         <div class="spark-demo">
           <input type="text" id="spark-input" class="hub-input" placeholder="Test sealing a spark (blind-safe)..." maxlength="100" />
           <button type="button" class="pill-btn accent" id="spark-seal-btn">Seal Spark</button>
-          <button type="button" class="pill-btn" id="spark-unseal-btn">Simulate Sprint Complete &rarr; Unseal (<span id="spark-cnt">0</span>)</button>
+          <button type="button" class="pill-btn" id="spark-unseal-btn">Simulate Complete &rarr; Unseal (0)</button>
         </div>
         <div id="spark-tray" style="margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--sage);"></div>
       </div>
@@ -86,7 +89,7 @@
   <!-- TAB 3: RESEARCH INTELLIGENCE -->
   <section class="hub-panel" data-panel="research">
     <div class="sec-head">
-      <h2><code>lemomo-ai/lemo-opuscar</code> — 8 Transferable Motion &amp; Craft Recipes</h2>
+      <h2><code>lemomo-ai/lemo-opuscar</code>: 8 Transferable Motion &amp; Craft Recipes</h2>
       <span class="meta">Inspected read-only · Zero forbidden repos touched</span>
     </div>
     <div class="card" style="overflow-x:auto;margin-bottom:24px;">
@@ -97,16 +100,16 @@
           <tr><td><code>dark-keynote</code></td><td>Near-black stage + radial upper lift + 1 lone giant metric</td><td>Obsidian hero storytelling &amp; dramatic post-lock negative space</td></tr>
           <tr><td><code>desktop-flythrough</code></td><td>Sunlit desk mat + printed paper cards casting long soft shadows</td><td>"A Day on Your Desk" interactive tour with M5 hopping between modes</td></tr>
           <tr><td><code>living-screencast</code></td><td>Live 2D HTML/SVG UI (razor-sharp at any zoom, never blurry video)</td><td>Interactive embedded Watch Crown &amp; Odometer mini-sandbox</td></tr>
-          <tr><td><code>paper-lantern</code></td><td>6–9 stacked cut-paper parallax planes lit softly from behind</td><td>Website scroll shadow-box hero (static WebPs in desktop app!)</td></tr>
+          <tr><td><code>paper-lantern</code></td><td>6 to 9 stacked cut-paper parallax planes lit softly from behind</td><td>Website scroll shadow-box hero (static WebPs in desktop app!)</td></tr>
           <tr><td><code>gilded-illumination</code></td><td>Matte mineral pigments + burnished gold glint on light sweep</td><td>30/100/365-day Reflection Foil Seals with hover-only specular sweep</td></tr>
-          <tr><td><code>risograph</code> / <code>engraving</code></td><td>2–3 spot inks on warm cream stock w/ swelling burin linework</td><td>Weekly "Quiet Ledger" Copperplate editorial print-plate export</td></tr>
+          <tr><td><code>risograph</code> / <code>engraving</code></td><td>2 to 3 spot inks on warm cream stock w/ swelling burin linework</td><td>Weekly "Quiet Ledger" Copperplate editorial print-plate export</td></tr>
           <tr><td><code>core/lib.js</code> + <code>sfx.py</code></td><td>Deterministic <code>spring(t,k,z)</code>, <code>mulberry(seed)</code>, <code>-14 LUFS</code></td><td>Flicker-free daily rotation + procedural Web Audio foley formulas</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="sec-head">
-      <h2><code>Vincentwei1021/video-shotcraft</code> — 8 Shot, Micro-Motion &amp; Audio Laws</h2>
+      <h2><code>Vincentwei1021/video-shotcraft</code>: 8 Shot, Micro-Motion &amp; Audio Laws</h2>
       <span class="meta">Peak-offset sync · Rule R1 (1.0s hold) · Rule S2 (anti-machine-gun cascade)</span>
     </div>
     <div class="card" style="overflow-x:auto;">
@@ -116,7 +119,7 @@
           <tr><td><code>theme-switch-moves</code></td><td>15° diagonal <code>clip-path</code> wipe OR circle ripple (ZERO <code>invert()</code>)</td><td>Day &harr; Dark Terminator Wipe on Website &amp; experimental toggle</td></tr>
           <tr><td><code>segmented-thumb-hero</code></td><td>Press <code>0.86</code> &rarr; 180ms glide &rarr; spring icon overshoot</td><td>Icon-only 5-view Plan Switcher pill &amp; Mode switcher</td></tr>
           <tr><td><code>autolayout-gap-dial</code></td><td>Single-param coupled geometry, gold readout glow while turning</td><td>Watch Crown duration scrubber (160ms settle IPC commit)</td></tr>
-          <tr><td><code>deck-deal-flyin</code></td><td>1 anticipation dip &rarr; accelerating <code>85→40ms</code> cascade &rarr; 0.5s calm</td><td>Plan Sequence Creation Burst (Hub 06 + live PlanPage)</td></tr>
+          <tr><td><code>deck-deal-flyin</code></td><td>1 anticipation dip &rarr; accelerating <code>85&rarr;40ms</code> cascade &rarr; 0.5s calm</td><td>Plan Sequence Creation Burst (Hub 06 + live PlanPage)</td></tr>
           <tr><td><code>gauge-readout-moves</code></td><td>270° self-test sweep &rarr; <code>~8°</code> damped overshoot &rarr; dead stillness</td><td>Deep Work sprint start self-test dial animation</td></tr>
           <tr><td><code>draw-svg-trace</code></td><td><code>stroke-dashoffset</code> trace + 2-frame ink-thickening closure flash</td><td>Problem &rarr; Solution SVG Flowchart &amp; Ink-Trace button</td></tr>
           <tr><td><code>before-after-slider-scrub</code></td><td>5:1 rhythm flick (320ms fast, 300ms pause, 1200ms slow scrub)</td><td>Website Hero Day-vs-Dark pixel-locked comparison curtain</td></tr>
@@ -127,7 +130,7 @@
   </section>
 
   <footer class="hub-footer">
-    <span>The Flow Engine · Hub 07 · Consolidates Board 17 + Wave 0 Intelligence + Wave 2–5 Innovation Backlog</span>
+    <span>The Flow Engine · Hub 07 · Consolidates Board 17 + Wave 0 Intelligence + Wave 2 to 5 Innovation Backlog</span>
     <a href="../index.html">&larr; Return to Main Portal</a>
   </footer>
 </main>
@@ -139,20 +142,24 @@
   FlowHub.mountTopbar('07');
   FlowHub.initTabs();
 
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
   const WILD = [
-    ['01 · Interaction', 'Watch Crown 2-Stage Commitment Lock', 'Instead of a cheap Start click, pulling the Watch Crown outward 4px and clicking it home seals the sprint with an escapement tick — signaling the prefrontal cortex: "the door just closed."'],
-    ['02 · Atmosphere', 'Sunlit Desk Meridian', 'A whisper-subtle pre-baked radial sunbeam drifts East→West across Champagne Silk over a 50m block (<=0.1 Hz update, 0% shader load) — reading time as natural studio light.'],
+    ['01 · Interaction', 'Watch Crown 2-Stage Commitment Lock', 'Instead of a cheap Start click, pulling the Watch Crown outward 4px and clicking it home seals the sprint with an escapement tick, signaling the prefrontal cortex: "the door just closed."'],
+    ['02 · Atmosphere', 'Sunlit Desk Meridian', 'A whisper-subtle pre-baked radial sunbeam drifts East to West across Champagne Silk over a 50m block (<=0.1 Hz update, 0% shader load), reading time as natural studio light.'],
     ['03 · Capture', '1-Keystroke Catch-Tray', 'Press Space/N mid-sprint for a tiny 1-line porcelain slip. Hit Enter and watch it fold magnetically into the Queue drawer in 240ms with a paper thock.'],
-    ['04 · Mini-HUD', 'Ressence Floating Jewel (56px)', 'Circular chrome-free horological jewel showing remaining arc, tabular minutes, and a 24px dot-eye M5 micro-badge — expands calmly only on hover.'],
-    ['05 · Culture', 'Daruma Eye Session Seal', 'Inspired by Japanese Daruma dolls: one focused eye on setting an intention; both bright eyes + 360° golden halo on hitting 00:00 cleanly.'],
-    ['06 · Completion', 'Tactile Ticket Tear', 'Completed blocks stamp a perforated museum/train ticket stub with exact start–end times and a 220ms brass checkmark impact settle.'],
-    ['07 · Luxury', 'Thermal Patina Rim (No Combos!)', 'Zero flashy "3x COMBO!!" popups. Completing 2–3 clean blocks warms the 1px bezel subtly from Silver → Brushed Brass → Deep Terracotta Gold.'],
+    ['04 · Mini-HUD', 'Ressence Floating Jewel (56px)', 'Circular chrome-free horological jewel showing remaining arc, tabular minutes, and a 24px dot-eye M5 micro-badge that expands calmly only on hover.'],
+    ['05 · Culture', 'Daruma Eye Session Seal', 'Inspired by Japanese Daruma dolls: one focused eye on setting an intention; both bright eyes plus a 360° golden halo on hitting 00:00 cleanly.'],
+    ['06 · Completion', 'Tactile Ticket Tear', 'Completed blocks stamp a perforated museum/train ticket stub with exact start and end times and a 220ms brass checkmark impact settle.'],
+    ['07 · Luxury', 'Thermal Patina Rim (No Combos!)', 'Zero flashy "3x COMBO!!" popups. Completing 2 to 3 clean blocks warms the 1px bezel subtly from Silver to Brushed Brass to Deep Terracotta Gold.'],
     ['08 · Ritual', '30s Airlock Sigh Transition', 'Optional 1-click pre-Ultradian transition: dims UI, runs 2 cycles of Physiological Sigh swell synced to a gentle CSS breathing ring, then clicks into 90:00.'],
-    ['09 · Print', 'Quiet Print-Plate Weekly Export', 'Renders your week as a 19th-century Swiss/Copperplate editorial specimen card — terracotta strata on warm champagne paper, local PNG/SVG export.'],
+    ['09 · Print', 'Quiet Print-Plate Weekly Export', 'Renders your week as a 19th-century Swiss/Copperplate editorial specimen card: terracotta strata on warm champagne paper, local PNG/SVG export.'],
     ['10 · Ethics', 'Honest Abandon Drawer', 'Because there is no Pause, true emergencies open a calm 3-pill choice ("Real emergency", "Energy dipped", "Scope shifted"). Clean minutes still count!'],
     ['11 · Reflections', 'Scroll-Scrubbed Year Dial', 'A single circular 365-tick hairline ring in Reflections: scrolling rotates the year past your fingers, highlighting quiet deep-work seasons instead of red streaks.'],
-    ['12 · Theme Morph', '15° Twilight Terminator Wipe', 'Day ↔ Dark sweeps an oblique 15° clip-path diagonal with a warm amber twilight edge, mapping semantic tokens cleanly with zero filter: invert().'],
-    ['13 · Sound', 'Sanctuary Rest Days (2/wk)', 'Structural grace built right into weekly rhythm — rest is honored as part of deep work, never monetized as a paid "Streak Freeze".'],
+    ['12 · Theme Morph', '15° Twilight Terminator Wipe', 'Day to Dark sweeps an oblique 15° clip-path diagonal with a warm amber twilight edge, mapping semantic tokens cleanly with zero filter: invert().'],
+    ['13 · Sound', 'Sanctuary Rest Days (2/wk)', 'Structural grace built right into weekly rhythm: rest is honored as part of deep work, never monetized as a paid "Streak Freeze".'],
   ];
   document.getElementById('wild-grid').innerHTML = WILD.map(([tag, title, desc]) => `
     <article class="card idea-card">
@@ -162,35 +169,42 @@
     </article>
   `).join('');
 
-  // Interactive Blind-Safe Lightning Bottle preview
+  // Blind-Safe Lightning Bottle preview (pure state array, never detaches counter node)
   const sealed = [];
-  const inp = document.getElementById('spark-input'), cnt = document.getElementById('spark-cnt'), tray = document.getElementById('spark-tray');
+  const inp = document.getElementById('spark-input');
+  const unsealBtn = document.getElementById('spark-unseal-btn');
+  const tray = document.getElementById('spark-tray');
+  function syncUnsealLabel() {
+    unsealBtn.textContent = `Simulate Complete → Unseal (${sealed.length})`;
+  }
   document.getElementById('spark-seal-btn').addEventListener('click', () => {
     const v = inp.value.trim(); if (!v) return;
-    sealed.push(v); inp.value = ''; cnt.textContent = sealed.length;
-    tray.textContent = `✦ ${sealed.length} spark(s) sealed blind-safe — hidden until block completes!`;
+    sealed.push(v); inp.value = '';
+    syncUnsealLabel();
+    tray.textContent = `✦ ${sealed.length} spark(s) sealed blind-safe. Hidden until block completes.`;
   });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('spark-seal-btn').click(); });
-  document.getElementById('spark-unseal-btn').addEventListener('click', () => {
-    if (!sealed.length) { tray.textContent = 'Bottle is empty — type a spark above first!'; return; }
-    tray.innerHTML = `UNSEALED ON BREAK: ${sealed.map(s => `<span class="tag sage" style="margin:0 4px;">${s.replace(/[<>&]/g,'')}</span>`).join('')}`;
-    sealed.length = 0; cnt.textContent = '0';
+  unsealBtn.addEventListener('click', () => {
+    if (!sealed.length) { tray.textContent = 'Bottle is empty. Type a spark above first.'; return; }
+    tray.innerHTML = 'UNSEALED ON BREAK: ' + sealed.map(s => `<span class="tag sage" style="margin:0 4px;">${esc(s)}</span>`).join('');
+    sealed.length = 0;
+    syncUnsealLabel();
   });
 
   // Board 17 cards
   const sites = window.HUB07_SITES || [];
   function renderB17(q) {
-    const list = sites.filter(s => !q || (s.title+' '+s.tag+' '+s.note).toLowerCase().includes(q));
+    const list = sites.filter(s => !q || (s.title + ' ' + s.tag + ' ' + s.note).toLowerCase().includes(q));
     document.getElementById('b17-count').textContent = `Showing ${list.length}`;
     document.getElementById('b17-grid').innerHTML = list.map(s => `
-      <article class="card insp-card" data-src="${s.src}" data-title="${s.title.replace(/"/g,'&quot;')}">
-        <img src="${s.src}" alt="${s.title}" />
+      <article class="card insp-card" data-src="${esc(s.src)}" data-title="${esc(s.title)}">
+        <img src="${esc(s.src)}" alt="${esc(s.title)}" loading="lazy" decoding="async" />
         <div class="card-body">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="font-family:var(--serif);font-size:17px;font-weight:400;">${s.title}</strong>
-            ${s.tag ? `<span class="tag">${s.tag}</span>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-family:var(--serif);font-size:17px;font-weight:400;">${esc(s.title)}</strong>
+            ${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}
           </div>
-          <p style="font-size:11.5px;color:var(--muted);line-height:1.42;margin:0;">${s.note || ''}</p>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.42;margin:0;">${esc(s.note || '')}</p>
         </div>
       </article>
     `).join('');

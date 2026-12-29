@@ -1,65 +1,83 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="light" data-studio-state="locked">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hub 02 · Focus Hero Compositions Studio (All 15) — The Flow Engine</title>
+<title>Hub 02 · Focus Hero Compositions Studio (All 15)</title>
+<script>(function(){try{var t=localStorage.getItem('fe_theme_v4')||localStorage.getItem('fe_hub_theme_v1');if(t==='day')t='light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(_){}})();</script>
 <link rel="stylesheet" href="hub_shared.css" />
+<script src="../sha256_gate.js"></script>
 <style>
   .studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  @media (max-width: 1080px) { .studio-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1080px) { .studio-grid { grid-template-columns: minmax(0, 1fr); } }
 
   .comp-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; min-width: 0;
   }
   .comp-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     padding: 12px 15px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
   }
   .comp-head h3 { font-family: var(--serif); font-size: 18px; font-weight: 400; margin: 0; color: var(--ink); }
-  .comp-head .sub { font-size: 11.5px; color: var(--muted); }
+  .comp-head .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-  /* Live Miniature Stage */
+  /* Real Screenshot Stage (Primary!) */
   .stage {
-    position: relative; height: 280px; overflow: hidden;
-    background-image: url("../assets/backgrounds/bg_champagne_silk.jpg");
-    background-size: cover; background-position: center;
-    transition: background-image 220ms ease;
-    --st-ink: #1C1713; --st-muted: #5F5447; --st-card: rgba(252,249,242,0.86);
-    --st-line: rgba(94,76,52,0.22); --st-dial: #FAF6EE; --st-accent: #D54B27; --st-gold: #A97D35;
-    --st-cta-bg: #1C1713; --st-cta-fg: #FAF6EE; --st-plinth: rgba(249,244,235,0.90);
+    position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden;
+    background: var(--surface-2);
+    --st-ink: #1B1712; --st-muted: #4D453B; --st-card: rgba(251, 248, 242, 0.90);
+    --st-line: rgba(94, 76, 52, 0.24); --st-dial: #FAF6EE; --st-accent: #C94522; --st-gold: #9E732E;
+    --st-cta-bg: #1B1712; --st-cta-fg: #FAF6EE; --st-plinth: rgba(249, 244, 235, 0.92);
     color: var(--st-ink);
   }
   [data-theme="dark"] .stage {
-    background-image: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
-    --st-ink: #F3ECE0; --st-muted: #B8AB98; --st-card: rgba(22,19,16,0.84);
-    --st-line: rgba(223,184,107,0.26); --st-dial: #191613; --st-accent: #EB643E; --st-gold: #DFB86B;
-    --st-cta-bg: #F3ECE0; --st-cta-fg: #14110F; --st-plinth: rgba(15,13,11,0.92);
+    --st-ink: #F4EDE2; --st-muted: #C9BEB0; --st-card: rgba(24, 20, 17, 0.88);
+    --st-line: rgba(213, 175, 110, 0.28); --st-dial: #191613; --st-accent: #E5643F; --st-gold: #D5AF6E;
+    --st-cta-bg: #F4EDE2; --st-cta-fg: #14110F; --st-plinth: rgba(15, 13, 11, 0.94);
   }
-  .stage.is-kintsugi[data-theme="dark"], [data-theme="dark"] .stage[data-id="kintsugi"] {
-    background-image: url("../assets/backgrounds/bg_nb_dark_kintsugi_obsidian.jpg");
+  .real-shot-wrap {
+    position: absolute; inset: 0; cursor: pointer;
   }
-  .stage.is-obs[data-theme="dark"], [data-theme="dark"] .stage[data-id="f12"] {
-    background-image: url("../assets/backgrounds/bg_nb_dark_observatory_dusk.jpg");
+  .real-shot-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: opacity 220ms ease;
   }
-  .stage-scrim {
-    position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(246,241,232,0.16), rgba(246,241,232,0.04) 55%, rgba(246,241,232,0.24));
+  .comp-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
+    font-family: var(--mono); font-size: 10px; color: var(--muted); flex-wrap: wrap;
   }
-  [data-theme="dark"] .stage-scrim {
-    background: linear-gradient(180deg, rgba(10,9,8,0.28), rgba(10,9,8,0.06) 50%, rgba(10,9,8,0.40));
+  .shot-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2.5px 9px; border-radius: 999px; font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(201, 69, 34, 0.30);
+  }
+  .shot-pill.is-day {
+    background: var(--gold-soft); color: var(--gold); border-color: rgba(158, 115, 46, 0.34);
+  }
+  .shot-pill.is-dark {
+    background: var(--sage-soft); color: var(--sage); border-color: rgba(31, 98, 67, 0.34);
   }
   .stage-grid-overlay {
     position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 180ms ease; z-index: 4;
+    color: var(--st-gold);
   }
-  .show-guides .stage-grid-overlay { opacity: 0.72; }
+  .show-guides .stage-grid-overlay { opacity: 0.85; }
+
+  /* Optional Motion Schematic View (toggleable per card / globally) */
+  .stage-inner {
+    position: relative; z-index: 2; width: 100%; height: 100%; padding: 14px 16px; display: none;
+    background-size: cover; background-position: center;
+  }
+  .stage.is-schematic .real-shot-wrap { display: none; }
+  .stage.is-schematic .stage-inner { display: flex; }
 
   .mini-dial {
-    width: 112px; height: 112px; border-radius: 50%;
+    width: 108px; height: 108px; border-radius: 50%;
     background: radial-gradient(circle at 38% 30%, var(--st-card), var(--st-dial) 72%);
     border: 1.5px solid var(--st-line);
-    box-shadow: 0 12px 26px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.28);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative; transition: transform 420ms var(--ease-out), box-shadow 360ms ease;
     flex-shrink: 0;
@@ -72,15 +90,15 @@
     border-color: var(--st-accent);
     border-right-color: var(--st-line);
     transform: rotate(-35deg);
-    box-shadow: 0 0 0 4px rgba(213,75,39,0.12);
+    box-shadow: 0 0 0 4px rgba(201, 69, 34, 0.12);
   }
-  .mini-dial .t { font-family: var(--mono); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+  .mini-dial .t { font-family: var(--mono); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
   .mini-dial .s { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--st-muted); margin-top: 3px; }
-  .mini-mascot { width: 42px; height: 42px; object-fit: contain; display: block; transition: transform 360ms var(--ease-out), opacity 280ms ease; }
+  .mini-mascot { width: 40px; height: 40px; object-fit: contain; display: block; transition: transform 360ms var(--ease-out), opacity 280ms ease; flex-shrink: 0; }
   .mini-cta {
-    padding: 5px 13px; border-radius: 999px; background: var(--st-cta-bg); color: var(--st-cta-fg);
+    padding: 5px 12px; border-radius: 999px; background: var(--st-cta-bg); color: var(--st-cta-fg);
     font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    white-space: nowrap; transition: background 240ms ease, transform 240ms ease;
+    white-space: nowrap; transition: background-color 240ms ease, transform 240ms ease;
   }
   .stage.is-flow .mini-cta { background: var(--st-accent); color: #FCF9F2; }
   .mini-chip {
@@ -89,33 +107,31 @@
   }
   .mini-goal {
     background: var(--st-card); border: 1px solid var(--st-line); border-radius: 10px;
-    padding: 8px 11px; max-width: 170px; transition: opacity 320ms ease, transform 360ms var(--ease-out);
+    padding: 8px 11px; max-width: 172px; transition: opacity 320ms ease, transform 360ms var(--ease-out);
   }
   .mini-goal strong { display: block; font-family: var(--serif); font-size: 12.5px; font-weight: 400; color: var(--st-ink); line-height: 1.25; }
   .mini-goal span { display: block; font-family: var(--mono); font-size: 8px; color: var(--st-muted); margin-top: 3px; }
 
-  .stage-inner { position: relative; z-index: 2; width: 100%; height: 100%; padding: 14px 16px; display: flex; }
-
-  /* Layout-specific geometries */
-  .ly-f2 .stage-inner { align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; }
-  .ly-f2 .is-flow .mini-dial { transform: scale(1.1); }
+  /* Fixed layout-specific schematic geometries (F2 selector typo + F4 collision fixed!) */
+  .ly-f2 .stage-inner { align-items: center; justify-content: space-between; gap: 16px; padding: 18px 26px; }
+  .ly-f2.is-flow .mini-dial { transform: scale(1.1); }
   .ly-f2.is-flow .mini-goal { opacity: 0.58; }
 
-  .ly-f4 .stage-inner { align-items: center; justify-content: flex-start; gap: 22px; padding-left: 34px; }
-  .ly-f4 .mini-dial { width: 124px; height: 124px; }
-  .ly-f4.is-flow .mini-dial { transform: translateX(68px) scale(1.08); }
-  .ly-f4.is-flow .mini-goal { opacity: 0.35; transform: translateX(20px); }
+  .ly-f4 .stage-inner { align-items: center; justify-content: space-between; gap: 20px; padding: 18px 28px; }
+  .ly-f4 .mini-dial { width: 118px; height: 118px; }
+  .ly-f4.is-flow .mini-dial { transform: translateX(0) scale(1.06); }
+  .ly-f4.is-flow .mini-goal { opacity: 0.42; transform: translateX(0); }
 
-  .ly-f5 .stage-inner { align-items: flex-end; justify-content: space-between; padding: 24px 32px; }
-  .ly-f5 .mini-dial { align-self: flex-start; margin-left: auto; transform: translate(-18px, 6px); }
-  .ly-f5.is-flow .mini-dial { transform: translate(-80px, 38px) scale(1.12); }
+  .ly-f5 .stage-inner { align-items: flex-end; justify-content: space-between; padding: 20px 26px; }
+  .ly-f5 .mini-dial { align-self: flex-start; margin-left: auto; }
+  .ly-f5.is-flow .mini-dial { transform: translate(-24px, 18px) scale(1.08); }
 
   .ly-f6 .stage-inner { flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 22px 14px; }
   .ly-f6 .f6-bar {
     width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 7px 12px; border-radius: 11px; background: var(--st-card); border: 1px solid var(--st-line);
   }
-  .ly-f6.is-flow .mini-dial { transform: translateY(18px) scale(1.14); }
+  .ly-f6.is-flow .mini-dial { transform: translateY(12px) scale(1.1); }
   .ly-f6.is-flow .f6-bar { opacity: 0.42; }
 
   .ly-f7 .stage-inner { display: grid; grid-template-columns: 1fr 1.25fr 0.75fr; align-items: center; gap: 12px; padding: 18px; }
@@ -123,29 +139,28 @@
   .ly-f7 .rams-right { border-left: 1px dashed var(--st-line); height: 100%; padding-left: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
   .ly-f7.is-flow .rams-col { opacity: 0.4; }
 
-  .ly-f8 .stage-inner { align-items: flex-end; justify-content: flex-end; gap: 28px; padding: 26px 34px; }
-  .ly-f8 .ma-edge { position: absolute; left: 26px; top: 26px; max-width: 150px; }
-  .ly-f8.is-flow .mini-dial { transform: translate(-84px, -30px) scale(1.15); }
+  .ly-f8 .stage-inner { align-items: flex-end; justify-content: flex-end; gap: 24px; padding: 22px 28px; }
+  .ly-f8 .ma-edge { position: absolute; left: 22px; top: 22px; max-width: 150px; }
+  .ly-f8.is-flow .mini-dial { transform: translate(-28px, -16px) scale(1.1); }
 
-  .ly-f9 .stage-inner { flex-direction: column; justify-content: space-between; padding: 16px 24px; }
-  .ly-f9 .z-top, .ly-f9 .z-bot { display: flex; align-items: center; justify-content: space-between; }
-  .ly-f9.is-flow .mini-dial { transform: scale(1.12); }
+  .ly-f9 .stage-inner { flex-direction: column; justify-content: space-between; padding: 16px 22px; }
+  .ly-f9 .z-top, .ly-f9 .z-bot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ly-f9.is-flow .mini-dial { transform: scale(1.08); }
 
   .ly-classic .stage-inner { flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-  .ly-classic.is-flow .mini-dial { transform: scale(1.1); }
+  .ly-classic.is-flow .mini-dial { transform: scale(1.08); }
 
-  .ly-f10 .stage-inner { align-items: center; justify-content: space-between; padding: 18px 30px; }
-  .ly-f10 .mini-dial { transform: translateX(0); }
-  .ly-f10.is-flow .mini-dial { transform: translateX(-118px) scale(1.18); }
-  .ly-f10.is-flow .mini-goal { opacity: 0.18; transform: translateX(-20px); }
+  .ly-f10 .stage-inner { align-items: center; justify-content: space-between; padding: 18px 28px; }
+  .ly-f10.is-flow .mini-dial { transform: translateX(-48px) scale(1.14); }
+  .ly-f10.is-flow .mini-goal { opacity: 0.2; transform: translateX(-10px); }
 
   .ly-f11 .stage-inner { padding: 0; }
   .ly-f11 .spine {
-    width: 138px; height: 100%; background: var(--st-plinth); border-right: 1px solid var(--st-line);
-    padding: 16px 12px; display: flex; flex-direction: column; justify-content: space-between;
+    width: 128px; height: 100%; background: var(--st-plinth); border-right: 1px solid var(--st-line);
+    padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between;
     transition: width 380ms var(--ease-out);
   }
-  .ly-f11.is-flow .spine { width: 46px; padding: 16px 8px; }
+  .ly-f11.is-flow .spine { width: 42px; padding: 14px 6px; }
   .ly-f11.is-flow .spine-hide { opacity: 0; pointer-events: none; }
   .ly-f11 .aperture { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; position: relative; }
   .ly-f11 .sill { position: absolute; bottom: 0; left: 0; right: 0; height: 22px; background: var(--st-plinth); border-top: 1px solid var(--st-line); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 8px; color: var(--st-muted); }
@@ -155,36 +170,36 @@
     position: absolute; border-radius: 50%; border: 1px dashed var(--st-gold); opacity: 0.48; pointer-events: none;
     transition: transform 600ms var(--ease-out), opacity 300ms ease;
   }
-  .ly-f12 .orbit.o1 { width: 176px; height: 176px; }
-  .ly-f12 .orbit.o2 { width: 232px; height: 232px; opacity: 0.28; }
+  .ly-f12 .orbit.o1 { width: 168px; height: 168px; }
+  .ly-f12 .orbit.o2 { width: 218px; height: 218px; opacity: 0.28; }
   .ly-f12.is-flow .orbit.o1 { transform: rotate(45deg); opacity: 0.85; }
-  .ly-f12 .moon { position: absolute; top: 34px; right: 112px; }
+  .ly-f12 .moon { position: absolute; top: 26px; right: 24%; }
 
   .ly-f13 .stage-inner { padding: 0; }
   .ly-f13 .plinth {
     width: 38%; height: 100%; background: var(--st-ink); color: var(--bg);
-    padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between;
     transition: width 400ms var(--ease-out);
   }
-  [data-theme="dark"] .ly-f13 .plinth { background: #060505; color: #F3ECE0; border-right: 1px solid var(--st-gold); }
+  [data-theme="dark"] .ly-f13 .plinth { background: #060505; color: #F4EDE2; border-right: 1px solid var(--st-gold); }
   .ly-f13.is-flow .plinth { width: 17%; }
   .ly-f13.is-flow .plinth-txt { opacity: 0; }
   .ly-f13 .light-half { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
 
-  .ly-f14 .stage-inner { align-items: center; justify-content: space-between; padding: 20px 28px; position: relative; }
+  .ly-f14 .stage-inner { align-items: center; justify-content: space-between; padding: 20px 26px; position: relative; }
   .ly-f14 .wm {
     position: absolute; left: 16px; right: 16px; top: 50%; transform: translateY(-50%);
-    font-family: var(--serif); font-style: italic; font-size: 82px; line-height: 1;
-    color: var(--st-ink); opacity: 0.08; pointer-events: none; text-align: center; letter-spacing: -0.04em;
+    font-family: var(--serif); font-style: italic; font-size: clamp(46px, 6vw, 76px); line-height: 1;
+    color: var(--st-ink); opacity: 0.09; pointer-events: none; text-align: center; letter-spacing: -0.04em;
     transition: opacity 350ms ease, letter-spacing 420ms ease;
   }
-  .ly-f14.is-flow .wm { opacity: 0.14; letter-spacing: 0.02em; }
+  .ly-f14.is-flow .wm { opacity: 0.16; letter-spacing: 0.02em; }
 
   .ly-f15 .stage-inner { flex-direction: column; justify-content: flex-end; align-items: center; padding: 0; }
   .ly-f15 .upper { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; }
   .ly-f15 .deck {
-    width: 100%; height: 68px; background: var(--st-plinth); border-top: 1px solid var(--st-line);
-    padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; height: 64px; background: var(--st-plinth); border-top: 1px solid var(--st-line);
+    padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     transition: height 360ms var(--ease-out);
   }
   .ly-f15.is-flow .deck { height: 38px; }
@@ -192,16 +207,26 @@
 
   .ly-kintsugi .stage-inner { align-items: center; justify-content: center; position: relative; }
   .ly-kintsugi .seam { position: absolute; inset: 0; pointer-events: none; }
-  .ly-kintsugi .mini-dial { box-shadow: 0 0 0 3px rgba(223,184,107,0.28), 0 18px 36px rgba(0,0,0,0.24); border-color: var(--st-gold); }
-  .ly-kintsugi.is-flow .mini-dial { transform: scale(1.14); }
-  .ly-kintsugi .k-note-l { position: absolute; left: 20px; top: 20px; }
-  .ly-kintsugi .k-note-r { position: absolute; right: 20px; bottom: 20px; }
+  .ly-kintsugi .mini-dial { box-shadow: 0 0 0 3px rgba(213, 175, 110, 0.30), 0 18px 36px rgba(0, 0, 0, 0.24); border-color: var(--st-gold); }
+  .ly-kintsugi.is-flow .mini-dial { transform: scale(1.1); }
+  .ly-kintsugi .k-note-l { position: absolute; left: 16px; top: 16px; }
+  .ly-kintsugi .k-note-r { position: absolute; right: 16px; bottom: 16px; }
 
   .matrix-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 1080px) { .matrix-grid { grid-template-columns: repeat(2, 1fr); } }
-  .mx-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; }
-  .mx-card img { width: 100%; height: 118px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
-  .mx-card div { padding: 6px 9px; font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+  @media (max-width: 1080px) { .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mx-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 180ms var(--ease-out), border-color 180ms ease; }
+  .mx-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .mx-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .mx-card .mx-meta { padding: 7px 9px; font-family: var(--mono); font-size: 9.5px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .mx-star { color: var(--gold); font-weight: 700; }
+  .mx-new { color: var(--accent); font-weight: 700; }
+  .mx-filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .mx-filter-lbl { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); min-width: 56px; }
+  .mx-empty { grid-column: 1 / -1; padding: 28px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; }
+
+  .pair-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .pair-table th { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--faint); }
+  .pair-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
 </style>
 </head>
 <body>
@@ -212,31 +237,56 @@
     <div>
       <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 02 · Consolidates Legacy Boards 07, 10, 11 &amp; 12</div>
       <h1>Focus Hero Compositions <em>Studio</em><span class="dot">.</span></h1>
-      <p class="hub-sub">All <strong>15 Focus Hero layouts</strong> shipped in <code>PreferencesDrawer</code> (<code>f2, f4..f15, kintsugi, classic</code>) with interactive live <strong>Standby &harr; In-Flow</strong> metamorphosis, global Day &harr; Dark switching, composition math overlays, and the 40-permutation screenshot matrix.</p>
+      <p class="hub-sub">All <strong>15 real Focus Hero captures</strong> shipped in <code>PreferencesDrawer</code> (<code>f2, f4..f15, kintsugi, classic</code>), complete with an honest <strong>Real Capture &harr; Motion Schematic</strong> toggle (fixing <code>F2</code> and <code>F4</code> In-Flow motion), global Day &harr; Nocturne switching, composition math guides, and the exact <strong>15-Backdrop Pairing Matrix</strong>.</p>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><strong class="accent">15</strong><span>Live Layouts</span></div>
-      <div class="kpi"><strong class="gold">2</strong><span>Starred Picks</span></div>
-      <div class="kpi"><strong>40</strong><span>Matrix Shots</span></div>
+      <div class="kpi"><strong class="accent">15</strong><span>Real Layouts</span></div>
+      <div class="kpi"><strong class="gold">15</strong><span>Live Walls</span></div>
+      <div class="kpi"><strong>140</strong><span>40 Legacy + 100 v4</span></div>
     </div>
   </header>
 
   <nav class="hub-tabs" role="tablist">
-    <button class="hub-tab is-active" role="tab" data-tab="studio">All 15 Interactive Studio <span class="badge-cnt">15</span></button>
+    <button class="hub-tab is-active" role="tab" data-tab="studio">All 15 Real Captures <span class="badge-cnt">15</span></button>
+    <button class="hub-tab" role="tab" data-tab="matrix_v4">v4 New &amp; Best Matrix <span class="badge-cnt">100</span></button>
     <button class="hub-tab" role="tab" data-tab="matrix">40-Permutation Matrix <span class="badge-cnt">40</span></button>
-    <button class="hub-tab" role="tab" data-tab="pairing">Canvas Smart Pairing <span class="badge-cnt">11</span></button>
+    <button class="hub-tab" role="tab" data-tab="pairing">15&times;15 Smart Pairing <span class="badge-cnt">15</span></button>
   </nav>
 
   <section class="hub-panel is-active" data-panel="studio">
     <div class="filter-bar">
-      <button type="button" class="pill-btn accent" id="btn-all-state">Switch All &rarr; In-Flow</button>
+      <button type="button" class="pill-btn accent" id="btn-view-mode">Switch All &rarr; Motion Schematic</button>
+      <button type="button" class="pill-btn" id="btn-all-state">Schematic State: Standby</button>
       <button type="button" class="pill-btn" id="btn-guides">Show Math Guides</button>
-      <span style="width:8px;"></span>
       <button type="button" class="pill-btn is-active" data-grp="ALL">All (15)</button>
       <button type="button" class="pill-btn" data-grp="core">Core Signature (8)</button>
       <button type="button" class="pill-btn" data-grp="experimental">Radical Atelier (7)</button>
     </div>
     <div class="studio-grid" id="studio-grid"></div>
+  </section>
+
+  <section class="hub-panel" data-panel="matrix_v4">
+    <div class="sec-head">
+      <h2>v4 New &amp; Best Permutation Matrix (10 Walls &times; 10 Layouts = 100 Live Shots)</h2>
+      <span class="meta">All 7 new/latest walls + 3 best previous &times; all 7 radical Atelier layouts + 3 best previous · ../assets/matrix_v4/</span>
+    </div>
+    <div class="filter-bar" style="flex-direction:column;align-items:stretch;gap:6px;">
+      <div class="mx-filter-row" id="mx4-mode-filters">
+        <span class="mx-filter-lbl">Slice</span>
+        <button type="button" class="pill-btn is-active" data-mx4-mode="ALL">All (100)</button>
+        <button type="button" class="pill-btn" data-mx4-mode="STAR">&#9733; #1 Best Pairs (16)</button>
+        <button type="button" class="pill-btn" data-mx4-mode="day">5 Light Walls (50)</button>
+        <button type="button" class="pill-btn" data-mx4-mode="dark">5 Dark Walls (50)</button>
+        <span class="tag gold" id="mx4-count-tag" style="margin-left:auto;">Showing 100 / 100</span>
+      </div>
+      <div class="mx-filter-row" id="mx4-wall-filters">
+        <span class="mx-filter-lbl">Wall</span>
+      </div>
+      <div class="mx-filter-row" id="mx4-layout-filters">
+        <span class="mx-filter-lbl">Layout</span>
+      </div>
+    </div>
+    <div class="matrix-grid" id="matrix-v4-grid"></div>
   </section>
 
   <section class="hub-panel" data-panel="matrix">
@@ -245,29 +295,30 @@
       <span class="meta">Captured in ../assets/matrix_40/ · Click any tile for full-res loupe</span>
     </div>
     <div class="filter-bar" id="mx-filters">
-      <button class="pill-btn is-active" data-mx="ALL">All 40</button>
-      <button class="pill-btn" data-mx="day">Day Silk (8)</button>
-      <button class="pill-btn" data-mx="nb1">NB-1 Silk (8)</button>
-      <button class="pill-btn" data-mx="nb2">NB-2 Laminar (8)</button>
-      <button class="pill-btn" data-mx="nb3">NB-3 Kintsugi (8)</button>
-      <button class="pill-btn" data-mx="nb4">NB-4 Dusk (8)</button>
+      <button type="button" class="pill-btn is-active" data-mx="ALL">All 40</button>
+      <button type="button" class="pill-btn" data-mx="day">Day Silk (8)</button>
+      <button type="button" class="pill-btn" data-mx="nb1">NB-1 Silk (8)</button>
+      <button type="button" class="pill-btn" data-mx="nb2">NB-2 Laminar (8)</button>
+      <button type="button" class="pill-btn" data-mx="nb3">NB-3 Kintsugi (8)</button>
+      <button type="button" class="pill-btn" data-mx="nb4">NB-4 Dusk (8)</button>
     </div>
     <div class="matrix-grid" id="matrix-grid"></div>
   </section>
 
   <section class="hub-panel" data-panel="pairing">
     <div class="sec-head">
-      <h2>Canvas &harr; Composition Smart Pairing Matrix</h2>
-      <span class="meta">Exact defaults from flow-engine-tauri/src/lib/visualPrefs.ts</span>
+      <h2>All 15 Backdrops &harr; Best Focus Layout Matrix</h2>
+      <span class="meta">Synced verbatim with COMPOSITION_BACKDROP_MATRIX_ELI10.md (8 Light + 7 Dark)</span>
     </div>
     <div class="card" style="overflow-x:auto;">
-      <table style="width:100%;border-collapse:collapse;font-size:12.5px;" id="pair-table">
+      <table class="pair-table" id="pair-table">
         <thead>
-          <tr style="background:var(--surface-2);font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--faint);">
-            <th style="text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);">Canvas</th>
-            <th style="text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);">Polarity</th>
-            <th style="text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);">#1 Recommended</th>
-            <th style="text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);">#2 Pairing</th>
+          <tr>
+            <th>Backdrop</th>
+            <th>Polarity</th>
+            <th>#1 Recommended</th>
+            <th>#2 Pairing</th>
+            <th>Why It Fits</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -287,31 +338,44 @@
   FlowHub.mountTopbar('02');
   FlowHub.initTabs();
 
+  const DARK_AVAILABLE = new Set(['f2', 'f6', 'f7', 'f8', 'f11', 'f12', 'f13', 'kintsugi']);
   const LAYOUTS = [
-    { id: 'f2', code: 'F2', name: 'Studio Split', grp: 'core', star: true, desc: 'Left task rail · spacious right dial. Default flagship balance.', rule: 'Rule of Thirds' },
+    { id: 'f2', code: 'F2', name: 'Studio Split', grp: 'core', star: true, desc: 'Left task rail, spacious right dial. Default flagship balance.', rule: 'Rule of Thirds' },
     { id: 'f4', code: 'F4', name: 'Golden Spiral', grp: 'core', desc: 'Dial-left tondo anchored on the Fibonacci φ spiral eye.', rule: 'φ 1:1.618' },
-    { id: 'f5', code: 'F5', name: 'Baroque Diag', grp: 'core', desc: 'Watchmaking BL → TR ascent guiding gaze from task to lock.', rule: 'Dynamic Symmetry' },
+    { id: 'f5', code: 'F5', name: 'Baroque Diag', grp: 'core', desc: 'Watchmaking BL to TR ascent guiding gaze from task to lock.', rule: 'Dynamic Symmetry' },
     { id: 'f6', code: 'F6', name: 'Horizon', grp: 'core', desc: 'Open sky dial floating above a quiet lower-third console bar.', rule: 'Horizon Thirds' },
     { id: 'f7', code: 'F7', name: 'Swiss Grid', grp: 'core', desc: 'Dieter Rams 4:6:2 architectural instrument with hairline dividers.', rule: '12-Col Swiss' },
-    { id: 'f8', code: 'F8', name: 'Quiet Ma', grp: 'core', desc: 'Active Japanese negative space (>55% calm silk) + golden triangle.', rule: 'Ma · 間' },
-    { id: 'f9', code: 'F9', name: 'Z-Pattern', grp: 'core', desc: 'Zero-backtrack executive scan funnel: intent → mode → dial → lock.', rule: 'Gutenberg Z' },
+    { id: 'f8', code: 'F8', name: 'Quiet Ma', grp: 'core', desc: 'Active Japanese negative space (>55% calm silk) plus golden triangle.', rule: 'Ma · 間' },
+    { id: 'f9', code: 'F9', name: 'Z-Pattern', grp: 'core', desc: 'Zero-backtrack executive scan funnel: intent to mode to dial to lock.', rule: 'Gutenberg Z' },
     { id: 'classic', code: 'CL', name: 'Classic Stack', grp: 'core', desc: 'Original centered vertical Flow Engine column.', rule: 'Symmetric Axis' },
-    { id: 'f10', code: 'F10', name: 'Rack Focus', grp: 'experimental', desc: 'Cinematic DoF dim; dial glides 1.18× straight to stage center in flow.', rule: 'Aperture Slide' },
-    { id: 'f11', code: 'F11', name: 'Shakkei Portal', grp: 'experimental', desc: 'Kyoto framed horizon sill; left spine collapses 138px → 46px in flow.', rule: 'Borrowed Scenery' },
+    { id: 'f10', code: 'F10', name: 'Rack Focus', grp: 'experimental', desc: 'Cinematic DoF dim; dial glides cleanly toward center in flow.', rule: 'Aperture Slide' },
+    { id: 'f11', code: 'F11', name: 'Shakkei Portal', grp: 'experimental', desc: 'Kyoto framed horizon sill; left spine collapses 138px to 46px in flow.', rule: 'Borrowed Scenery' },
     { id: 'f12', code: 'F12', name: 'Astrolabe', grp: 'experimental', desc: 'Concentric horological orbital rings with M5 moonphase complication.', rule: 'Orbital Geometry' },
     { id: 'f13', code: 'F13', name: 'Notan Split', grp: 'experimental', desc: '38/62 chiaroscuro ink monolith narrows to 17% plinth for 83% silk stage.', rule: 'Notan Contrast' },
     { id: 'f14', code: 'F14', name: 'Watermark', grp: 'experimental', desc: 'Editorial broadsheet serif watermark breathing behind a floating bezel.', rule: 'Broadsheet Layer' },
-    { id: 'f15', code: 'F15', name: 'Living Stage', grp: 'experimental', desc: '76% pure upper sanctuary + sleek bottom console folding to a slim bar.', rule: 'Stage & Dock' },
-    { id: 'kintsugi', code: 'R1', name: 'Kintsugi Epicenter', grp: 'experimental', star: true, desc: 'Gold fracture seam straddling the central dial like a ceramic heirloom.', rule: 'Kintsugi Gold' },
+    { id: 'f15', code: 'F15', name: 'Living Stage', grp: 'experimental', desc: '76% pure upper sanctuary plus sleek bottom console folding slim.', rule: 'Stage & Dock' },
+    { id: 'kintsugi', code: 'R1', name: 'Kintsugi Epicenter', grp: 'experimental', star: true, desc: 'Gold fracture seam straddling the hero dial like a ceramic heirloom.', rule: 'Kintsugi Gold' },
   ];
 
-  const MASCOT_SRC = '../assets/hub_media/public/mascots/v2_089.webp';
-  const MASCOT_FLOW = '../assets/hub_media/public/mascots/e11.webp';
+  const MASCOT_SRC = '../assets/app_mirror/mascots/v2_089.webp';
+  const MASCOT_FLOW = '../assets/app_mirror/mascots/e11.webp';
+
+  function shotPath(id) {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark && DARK_AVAILABLE.has(id)) {
+      return { src: `../assets/site_v4/compositions/${id}_dark.webp`, badge: 'Nocturne Capture', dayFallback: false };
+    }
+    return {
+      src: `../assets/site_v4/compositions/${id}_day.webp`,
+      badge: isDark ? 'Shown in Day Silk' : 'Day Silk Capture',
+      dayFallback: isDark
+    };
+  }
 
   function guideSvg(id) {
-    if (id === 'f5') return `<svg class="stage-grid-overlay" viewBox="0 0 400 280" preserveAspectRatio="none"><line x1="0" y1="280" x2="400" y2="0" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.5"/><line x1="0" y1="0" x2="400" y2="280" stroke="currentColor" stroke-dasharray="2 6" stroke-opacity="0.3"/></svg>`;
-    if (id === 'kintsugi') return `<svg class="stage-grid-overlay" viewBox="0 0 400 280" preserveAspectRatio="none" style="opacity:0.65"><path d="M0 175 L105 148 L175 162 L235 120 L315 132 L400 92" fill="none" stroke="var(--st-gold)" stroke-width="1.6"/></svg>`;
-    return `<svg class="stage-grid-overlay" viewBox="0 0 400 280" preserveAspectRatio="none"><line x1="133" y1="0" x2="133" y2="280" stroke="currentColor" stroke-dasharray="3 4"/><line x1="266" y1="0" x2="266" y2="280" stroke="currentColor" stroke-dasharray="3 4"/><line x1="0" y1="93" x2="400" y2="93" stroke="currentColor" stroke-dasharray="3 4"/><line x1="0" y1="186" x2="400" y2="186" stroke="currentColor" stroke-dasharray="3 4"/></svg>`;
+    if (id === 'f5') return `<svg class="stage-grid-overlay" viewBox="0 0 400 250" preserveAspectRatio="none"><line x1="0" y1="250" x2="400" y2="0" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.65"/><line x1="0" y1="0" x2="400" y2="250" stroke="currentColor" stroke-dasharray="2 6" stroke-opacity="0.45"/></svg>`;
+    if (id === 'kintsugi') return `<svg class="stage-grid-overlay" viewBox="0 0 400 250" preserveAspectRatio="none"><path d="M0 165 L105 138 L175 152 L235 110 L315 122 L400 82" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+    return `<svg class="stage-grid-overlay" viewBox="0 0 400 250" preserveAspectRatio="none"><line x1="133" y1="0" x2="133" y2="250" stroke="currentColor" stroke-dasharray="3 4"/><line x1="266" y1="0" x2="266" y2="250" stroke="currentColor" stroke-dasharray="3 4"/><line x1="0" y1="83" x2="400" y2="83" stroke="currentColor" stroke-dasharray="3 4"/><line x1="0" y1="166" x2="400" y2="166" stroke="currentColor" stroke-dasharray="3 4"/></svg>`;
   }
 
   function dialHtml() {
@@ -323,49 +387,77 @@
 
   function stageBody(id) {
     switch (id) {
-      case 'f2': return `<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div class="mini-chip">✦ 2 sealed</div><div class="mini-cta">Lock In</div></div><div style="display:flex;align-items:center;gap:12px;">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/></div>`;
-      case 'f4': return `${dialHtml()}<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div style="display:flex;gap:8px;align-items:center;"><div class="mini-cta">Start</div><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;"/></div></div>`;
-      case 'f5': return `<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div class="mini-cta">Ascend</div></div>${dialHtml()}<img class="mini-mascot" src="${MASCOT_FLOW}" alt="M5" style="position:absolute;right:24px;bottom:20px;width:36px;height:36px;"/>`;
-      case 'f6': return `<div style="margin-top:16px;display:flex;align-items:center;gap:14px;">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/></div><div class="f6-bar"><span style="font-family:var(--serif);font-size:12px;">Ship horological bezel</span><div class="mini-cta">Lock</div></div>`;
-      case 'f7': return `<div class="rams-col">${goalHtml()}<div class="mini-chip">50m / 10m</div></div><div style="display:flex;justify-content:center;">${dialHtml()}</div><div class="rams-right"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/><div class="mini-cta">Run</div></div>`;
-      case 'f8': return `<div class="ma-edge">${goalHtml()}</div><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/>${dialHtml()}`;
-      case 'f9': return `<div class="z-top">${goalHtml()}<div class="mini-chip">Ultradian 90m</div></div><div style="display:flex;justify-content:center;">${dialHtml()}</div><div class="z-bot"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;"/><div class="mini-cta">Lock In</div></div>`;
+      case 'f2': return `<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div class="mini-chip">✦ 2 sealed</div><div class="mini-cta">Lock In</div></div><div style="display:flex;align-items:center;gap:12px;">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" loading="lazy"/></div>`;
+      case 'f4': return `${dialHtml()}<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">${goalHtml()}<div style="display:flex;gap:8px;align-items:center;"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;" loading="lazy"/><div class="mini-cta">Start</div></div></div>`;
+      case 'f5': return `<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div class="mini-cta">Ascend</div></div>${dialHtml()}<img class="mini-mascot" src="${MASCOT_FLOW}" alt="M5" style="position:absolute;right:20px;bottom:16px;width:34px;height:34px;" loading="lazy"/>`;
+      case 'f6': return `<div style="margin-top:10px;display:flex;align-items:center;gap:14px;">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" loading="lazy"/></div><div class="f6-bar"><span style="font-family:var(--serif);font-size:12px;">Ship horological bezel</span><div class="mini-cta">Lock</div></div>`;
+      case 'f7': return `<div class="rams-col">${goalHtml()}<div class="mini-chip">50m / 10m</div></div><div style="display:flex;justify-content:center;">${dialHtml()}</div><div class="rams-right"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" loading="lazy"/><div class="mini-cta">Run</div></div>`;
+      case 'f8': return `<div class="ma-edge">${goalHtml()}</div><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" loading="lazy"/>${dialHtml()}`;
+      case 'f9': return `<div class="z-top">${goalHtml()}<div class="mini-chip">Ultradian 90m</div></div><div style="display:flex;justify-content:center;">${dialHtml()}</div><div class="z-bot"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;" loading="lazy"/><div class="mini-cta">Lock In</div></div>`;
       case 'classic': return `<div class="mini-chip">POMODORO · 25M</div>${dialHtml()}${goalHtml()}<div class="mini-cta">Start Sprint</div>`;
       case 'f10': return `<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div class="mini-cta">Enter Flow</div></div>${dialHtml()}`;
-      case 'f11': return `<div class="spine"><div class="spine-hide"><strong style="font-family:var(--serif);font-size:13px;">Desk Spine</strong><div style="font-family:var(--mono);font-size:8.5px;color:var(--st-muted);margin-top:4px;">3 blocks left</div></div><div class="mini-cta spine-hide">Start</div></div><div class="aperture">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:32px;height:32px;"/><div class="sill">SHAKKEI HORIZON SILL · 100% LOCAL</div></div>`;
-      case 'f12': return `<div class="orbit o1"></div><div class="orbit o2"></div><img class="mini-mascot moon" src="${MASCOT_SRC}" alt="M5" style="width:32px;height:32px;"/>${dialHtml()}<div style="position:absolute;bottom:14px;display:flex;gap:8px;align-items:center;"><div class="mini-chip">Astrolabe Calibre</div><div class="mini-cta">Engage</div></div>`;
-      case 'f13': return `<div class="plinth"><div class="plinth-txt"><strong style="font-family:var(--serif);font-size:14px;display:block;">Notan<br/>Monolith</strong><span style="font-family:var(--mono);font-size:8px;opacity:0.75;">38% → 17%</span></div><div class="mini-cta plinth-txt" style="align-self:flex-start;background:var(--st-accent);color:#FCF9F2;">Lock</div></div><div class="light-half">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;"/></div>`;
+      case 'f11': return `<div class="spine"><div class="spine-hide"><strong style="font-family:var(--serif);font-size:13px;">Desk Spine</strong><div style="font-family:var(--mono);font-size:8.5px;color:var(--st-muted);margin-top:4px;">3 blocks left</div></div><div class="mini-cta spine-hide">Start</div></div><div class="aperture">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:30px;height:30px;" loading="lazy"/><div class="sill">SHAKKEI HORIZON SILL · 100% LOCAL</div></div>`;
+      case 'f12': return `<div class="orbit o1"></div><div class="orbit o2"></div><img class="mini-mascot moon" src="${MASCOT_SRC}" alt="M5" style="width:30px;height:30px;" loading="lazy"/>${dialHtml()}<div style="position:absolute;bottom:12px;display:flex;gap:8px;align-items:center;"><div class="mini-chip">Astrolabe Calibre</div><div class="mini-cta">Engage</div></div>`;
+      case 'f13': return `<div class="plinth"><div class="plinth-txt"><strong style="font-family:var(--serif);font-size:14px;display:block;">Notan<br/>Monolith</strong><span style="font-family:var(--mono);font-size:8px;opacity:0.78;">38% &rarr; 17%</span></div><div class="mini-cta plinth-txt" style="align-self:flex-start;background:var(--st-accent);color:#FCF9F2;">Lock</div></div><div class="light-half">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" loading="lazy"/></div>`;
       case 'f14': return `<div class="wm">Deep Flow</div>${goalHtml()}${dialHtml()}`;
-      case 'f15': return `<div class="upper">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/></div><div class="deck"><span style="font-family:var(--serif);font-size:12px;">Finish chapter draft</span><span class="mini-chip deck-extra">45m · 14:20</span><div class="mini-cta">Lock</div></div>`;
-      case 'kintsugi': return `<svg class="seam" viewBox="0 0 400 280" preserveAspectRatio="none"><path d="M0 175 L105 148 L175 162 L235 120 L315 132 L400 92" fill="none" stroke="var(--st-gold)" stroke-width="2" stroke-opacity="0.72"/></svg><div class="k-note-l">${goalHtml()}</div>${dialHtml()}<div class="k-note-r" style="display:flex;align-items:center;gap:8px;"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:36px;height:36px;"/><div class="mini-cta">Seal</div></div>`;
+      case 'f15': return `<div class="upper">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" loading="lazy"/></div><div class="deck"><span style="font-family:var(--serif);font-size:12px;">Finish chapter draft</span><span class="mini-chip deck-extra">45m · 14:20</span><div class="mini-cta">Lock</div></div>`;
+      case 'kintsugi': return `<svg class="seam" viewBox="0 0 400 250" preserveAspectRatio="none"><path d="M0 165 L105 138 L175 152 L235 110 L315 122 L400 82" fill="none" stroke="var(--st-gold)" stroke-width="2" stroke-opacity="0.72"/></svg><div class="k-note-l">${goalHtml()}</div>${dialHtml()}<div class="k-note-r" style="display:flex;align-items:center;gap:8px;"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;" loading="lazy"/><div class="mini-cta">Seal</div></div>`;
     }
   }
 
   let allFlow = false;
+  let allSchematic = false;
   let activeGrp = 'ALL';
+
   function renderStudio() {
     const grid = document.getElementById('studio-grid');
     const items = LAYOUTS.filter(l => activeGrp === 'ALL' || l.grp === activeGrp);
-    grid.innerHTML = items.map(l => `
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const schBg = isDark
+      ? '../assets/app_mirror/src_assets/texture_nb_dark_nocturne_silk.webp'
+      : '../assets/app_mirror/src_assets/texture_main_bg_opt.webp';
+
+    grid.innerHTML = items.map(l => {
+      const sh = shotPath(l.id);
+      return `
       <article class="comp-card">
         <div class="comp-head">
-          <div>
+          <div style="min-width:0;flex:1;">
             <h3><span class="tag ${l.star ? 'accent' : 'gold'}" style="margin-right:6px;">${l.code}</span>${l.name}${l.star ? ' ★' : ''}</h3>
             <div class="sub">${l.desc}</div>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <span class="tag">${l.rule}</span>
-            <button type="button" class="pill-btn card-state-btn${allFlow ? ' accent' : ''}" data-card="${l.id}">${allFlow ? 'In-Flow' : 'Standby'}</button>
+            <button type="button" class="pill-btn card-mode-btn" data-mode="${l.id}">${allSchematic ? 'Real Shot' : 'Schematic'}</button>
+            <button type="button" class="pill-btn card-state-btn${allFlow ? ' accent' : ''}" data-card="${l.id}" style="${allSchematic ? '' : 'display:none;'}">${allFlow ? 'In-Flow' : 'Standby'}</button>
           </div>
         </div>
-        <div class="stage ly-${l.id}${allFlow ? ' is-flow' : ''}" data-id="${l.id}">
-          <div class="stage-scrim"></div>
+        <div class="stage ly-${l.id}${allFlow ? ' is-flow' : ''}${allSchematic ? ' is-schematic' : ''}" data-id="${l.id}">
+          <div class="real-shot-wrap" data-src="${sh.src}" data-title="${l.code} · ${l.name} (${sh.badge})">
+            <img src="${sh.src}" alt="${l.name} real app screenshot" loading="lazy" decoding="async" />
+          </div>
           ${guideSvg(l.id)}
-          <div class="stage-inner">${stageBody(l.id)}</div>
+          <div class="stage-inner" style="background-image:url('${schBg}');">${stageBody(l.id)}</div>
         </div>
-      </article>
-    `).join('');
+        <div class="comp-foot">
+          <span class="shot-pill${sh.dayFallback ? ' is-day' : (sh.badge.indexOf('Nocturne') === 0 ? ' is-dark' : '')}">${sh.badge}</span>
+          <span>Click capture for full-res loupe</span>
+        </div>
+      </article>`;
+    }).join('');
 
+    grid.querySelectorAll('.real-shot-wrap').forEach(el => {
+      el.addEventListener('click', () => FlowHub.openLightbox(el.dataset.src, el.dataset.title));
+    });
+    grid.querySelectorAll('.card-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = grid.querySelector(`.stage[data-id="${btn.dataset.mode}"]`);
+        const isSch = st.classList.toggle('is-schematic');
+        btn.textContent = isSch ? 'Real Shot' : 'Schematic';
+        const sb = grid.querySelector(`.card-state-btn[data-card="${btn.dataset.mode}"]`);
+        if (sb) sb.style.display = isSch ? '' : 'none';
+      });
+    });
     grid.querySelectorAll('.card-state-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const st = grid.querySelector(`.stage[data-id="${btn.dataset.card}"]`);
@@ -378,10 +470,20 @@
     });
   }
   renderStudio();
+  document.addEventListener('hub:theme-change', renderStudio);
 
+  document.getElementById('btn-view-mode').addEventListener('click', e => {
+    allSchematic = !allSchematic;
+    e.currentTarget.textContent = allSchematic ? 'Switch All → Real Captures' : 'Switch All → Motion Schematic';
+    renderStudio();
+  });
   document.getElementById('btn-all-state').addEventListener('click', e => {
     allFlow = !allFlow;
-    e.currentTarget.textContent = allFlow ? 'Switch All → Standby' : 'Switch All → In-Flow';
+    if (!allSchematic) {
+      allSchematic = true;
+      document.getElementById('btn-view-mode').textContent = 'Switch All → Real Captures';
+    }
+    e.currentTarget.textContent = allFlow ? 'Schematic State: In-Flow' : 'Schematic State: Standby';
     renderStudio();
   });
   document.getElementById('btn-guides').addEventListener('click', e => {
@@ -397,17 +499,126 @@
     });
   });
 
-  // 40-Permutation Matrix
-  const MX_PRE = ['day','nb1','nb2','nb3','nb4'];
-  const MX_LYS = ['classic','f2','f4','f5','f6','f7','f8','f9'];
+  // NEW v4 100-Permutation Matrix (10 New/Best Walls x 10 New/Best Layouts)
+  const MX4_WALLS = [
+    { id: 'komorebi_plaster', name: 'Komorebi Plaster', tone: 'day', tag: 'New' },
+    { id: 'silk_mist', name: 'Silk Mist', tone: 'day', tag: 'New' },
+    { id: 'porcelain_prism', name: 'Porcelain Prism', tone: 'day', tag: 'New' },
+    { id: 'siena_organza', name: 'Siena Organza', tone: 'day', tag: 'New' },
+    { id: 'kyoto_washi', name: 'Kyoto Washi', tone: 'day', tag: 'Best Prev' },
+    { id: 'smoked_bronze_satin', name: 'Yakisugi Cedar', tone: 'dark', tag: 'New' },
+    { id: 'warli_obsidian', name: 'Notan Slate', tone: 'dark', tag: 'New' },
+    { id: 'smoked_amber_caustics', name: 'Amber Caustics', tone: 'dark', tag: 'New' },
+    { id: 'nb_kintsugi_obsidian', name: 'Kintsugi Gold', tone: 'dark', tag: 'Best Prev' },
+    { id: 'nb_observatory_dusk', name: 'Observatory Dusk', tone: 'dark', tag: 'Best Prev' },
+  ];
+  const MX4_LAYOUTS = [
+    { id: 'f2', code: 'F2', name: 'Studio Split', tag: 'Best Prev' },
+    { id: 'f7', code: 'F7', name: 'Swiss Grid', tag: 'Best Prev' },
+    { id: 'f8', code: 'F8', name: 'Quiet Ma', tag: 'Best Prev' },
+    { id: 'f10', code: 'F10', name: 'Rack Focus', tag: 'New' },
+    { id: 'f11', code: 'F11', name: 'Shakkei Portal', tag: 'New' },
+    { id: 'f12', code: 'F12', name: 'Astrolabe', tag: 'New' },
+    { id: 'f13', code: 'F13', name: 'Notan Split', tag: 'New' },
+    { id: 'f14', code: 'F14', name: 'Watermark', tag: 'New' },
+    { id: 'f15', code: 'F15', name: 'Living Stage', tag: 'New' },
+    { id: 'kintsugi', code: 'R1', name: 'Kintsugi', tag: 'New' },
+  ];
+  const MX4_STARS = new Set([
+    'komorebi_plaster__f8',
+    'komorebi_plaster__f11',
+    'silk_mist__kintsugi',
+    'porcelain_prism__f12',
+    'porcelain_prism__f14',
+    'siena_organza__f15',
+    'kyoto_washi__f8',
+    'kyoto_washi__f10',
+    'kyoto_washi__f13',
+    'smoked_bronze_satin__f7',
+    'smoked_bronze_satin__f10',
+    'warli_obsidian__f13',
+    'smoked_amber_caustics__f14',
+    'nb_kintsugi_obsidian__kintsugi',
+    'nb_observatory_dusk__f11',
+    'nb_observatory_dusk__f12',
+  ]);
+  let mx4Mode = 'ALL', mx4Wall = 'ALL', mx4Layout = 'ALL';
+
+  const mx4WallRow = document.getElementById('mx4-wall-filters');
+  mx4WallRow.insertAdjacentHTML('beforeend',
+    `<button type="button" class="pill-btn is-active" data-mx4-wall="ALL">All Walls</button>` +
+    MX4_WALLS.map(w => `<button type="button" class="pill-btn" data-mx4-wall="${w.id}">${w.name} <span style="opacity:.65;font-size:9px;">${w.tag === 'New' ? 'NEW' : '★'}</span></button>`).join('')
+  );
+  const mx4LayoutRow = document.getElementById('mx4-layout-filters');
+  mx4LayoutRow.insertAdjacentHTML('beforeend',
+    `<button type="button" class="pill-btn is-active" data-mx4-layout="ALL">All Layouts</button>` +
+    MX4_LAYOUTS.map(l => `<button type="button" class="pill-btn" data-mx4-layout="${l.id}">${l.code} <span style="opacity:.65;font-size:9px;">${l.tag === 'New' ? 'NEW' : '★'}</span></button>`).join('')
+  );
+
+  function renderMatrixV4() {
+    const items = [];
+    MX4_WALLS.forEach(w => {
+      if (mx4Wall !== 'ALL' && mx4Wall !== w.id) return;
+      if ((mx4Mode === 'day' || mx4Mode === 'dark') && w.tone !== mx4Mode) return;
+      MX4_LAYOUTS.forEach(l => {
+        if (mx4Layout !== 'ALL' && mx4Layout !== l.id) return;
+        const key = `${w.id}__${l.id}`;
+        const isStar = MX4_STARS.has(key);
+        if (mx4Mode === 'STAR' && !isStar) return;
+        items.push({ w, l, key, isStar, file: `../assets/matrix_v4/${key}.webp` });
+      });
+    });
+    document.getElementById('mx4-count-tag').textContent = `Showing ${items.length} / 100`;
+    const grid = document.getElementById('matrix-v4-grid');
+    if (!items.length) {
+      grid.innerHTML = `<div class="mx-empty">No matching pairs in this slice — click All (100) to reset filters.</div>`;
+      return;
+    }
+    grid.innerHTML = items.map(it => {
+      const title = `${it.w.name} × ${it.l.code} ${it.l.name}${it.isStar ? ' ★ #1 Match' : ''}`;
+      return `
+        <div class="mx-card" data-src="${it.file}" data-title="${title}">
+          <img src="${it.file}" alt="${title}" loading="lazy" decoding="async" />
+          <div class="mx-meta">
+            <span>${it.w.name} &middot; <strong>${it.l.code}</strong></span>
+            ${it.isStar ? '<span class="mx-star">&#9733; #1 Match</span>' : (it.w.tag === 'New' && it.l.tag === 'New' ? '<span class="mx-new">NEW&times;NEW</span>' : '')}
+          </div>
+        </div>
+      `;
+    }).join('');
+    grid.querySelectorAll('.mx-card').forEach(el => {
+      el.addEventListener('click', () => FlowHub.openLightbox(el.dataset.src, el.dataset.title));
+    });
+  }
+  renderMatrixV4();
+
+  document.querySelectorAll('[data-mx4-mode]').forEach(b => b.addEventListener('click', () => {
+    mx4Mode = b.dataset.mx4Mode;
+    document.querySelectorAll('[data-mx4-mode]').forEach(x => x.classList.toggle('is-active', x === b));
+    renderMatrixV4();
+  }));
+  document.querySelectorAll('[data-mx4-wall]').forEach(b => b.addEventListener('click', () => {
+    mx4Wall = b.dataset.mx4Wall;
+    document.querySelectorAll('[data-mx4-wall]').forEach(x => x.classList.toggle('is-active', x === b));
+    renderMatrixV4();
+  }));
+  document.querySelectorAll('[data-mx4-layout]').forEach(b => b.addEventListener('click', () => {
+    mx4Layout = b.dataset.mx4Layout;
+    document.querySelectorAll('[data-mx4-layout]').forEach(x => x.classList.toggle('is-active', x === b));
+    renderMatrixV4();
+  }));
+
+  // 40-Permutation Matrix (Legacy Preserved)
+  const MX_PRE = ['day', 'nb1', 'nb2', 'nb3', 'nb4'];
+  const MX_LYS = ['classic', 'f2', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9'];
   function renderMatrix(filter) {
     const prefixes = filter === 'ALL' ? MX_PRE : [filter];
     const items = [];
     prefixes.forEach(p => MX_LYS.forEach(l => items.push({ file: `../assets/matrix_40/${p}_${l}.webp`, label: `${p.toUpperCase()} · ${l.toUpperCase()}` })));
     document.getElementById('matrix-grid').innerHTML = items.map(it => `
       <div class="mx-card" onclick="FlowHub.openLightbox('${it.file}','${it.label}')">
-        <img src="${it.file}" alt="${it.label}" loading="lazy" />
-        <div>${it.label}</div>
+        <img src="${it.file}" alt="${it.label}" loading="lazy" decoding="async" />
+        <div class="mx-meta"><span>${it.label}</span></div>
       </div>
     `).join('');
   }
@@ -419,26 +630,31 @@
     });
   });
 
-  // Pairing table
+  // Verified 15-Backdrop Pairing Table (COMPOSITION_BACKDROP_MATRIX_ELI10.md)
   const PAIRS = [
-    ['Day Silk', 'Light', 'F2 Studio Split', 'F8 Quiet Ma'],
-    ['Kyoto Washi', 'Light', 'F8 Quiet Ma', 'F11 Shakkei Portal'],
-    ['Alabaster Linen', 'Light', 'F6 Horizon', 'F2 Studio Split'],
-    ['Warli Linen', 'Light', 'F5 Baroque Diag', 'F15 Living Stage'],
-    ['NB-1 Nocturne Silk', 'Dark', 'F2 Studio Split', 'F8 Quiet Ma'],
-    ['NB-2 Sumi Laminar', 'Dark', 'F6 Horizon', 'F13 Notan Split'],
-    ['NB-3 Kintsugi Gold', 'Dark', 'R1 Kintsugi Epicenter', 'F8 Quiet Ma'],
-    ['NB-4 Observatory Dusk', 'Dark', 'F12 Astrolabe', 'F2 Studio Split'],
-    ['Smoked Bronze Satin', 'Dark', 'F10 Rack Focus', 'F7 Swiss Grid'],
-    ['Smoked Amber Caustics', 'Dark', 'F11 Shakkei Portal', 'F14 Watermark'],
-    ['Warli Obsidian', 'Dark', 'F13 Notan Split', 'R1 Kintsugi Epicenter'],
+    ['Day Silk', 'Light', 'F2 Studio Split', 'CL Classic Stack', 'Soft silk curves frame the dial while the left rail stays crisp.'],
+    ['Komorebi Plaster ★', 'Light', 'F8 Quiet Ma', 'F11 Shakkei Portal', 'Sunlit olive-leaf corners leave a peaceful plaster gallery wall.'],
+    ['Kyoto Washi', 'Light', 'F8 Quiet Ma', 'F11 Shakkei Portal', 'Mulberry fibers add calm editorial warmth behind open spacing.'],
+    ['Alabaster Linen', 'Light', 'F6 Horizon', 'F2 Studio Split', 'Clean woven cloth gives the open sky dial calm texture.'],
+    ['Warli Linen', 'Light', 'F5 Baroque Diag', 'F15 Living Stage', 'Subtle chalk rhythm guides gaze cleanly corner to corner.'],
+    ['Silk Mist', 'Light', 'F5 Baroque Diag', 'F8 Quiet Ma', 'Diagonal whisper shimmer mirrors the BL to TR ascent.'],
+    ['Porcelain Prism', 'Light', 'F12 Astrolabe', 'F14 Watermark', 'Refracted glass arcs pair smoothly with orbital rings.'],
+    ['Siena Organza', 'Light', 'F4 Golden Spiral', 'F15 Living Stage', 'Warm peach waves guide the eye from dial to Start.'],
+    ['Nocturne Silk', 'Dark', 'F2 Studio Split', 'CL Classic Stack', 'Timeless balanced pairing for late-night deep sessions.'],
+    ['Sumi Laminar', 'Dark', 'F6 Horizon', 'F13 Notan Split', 'Calm ink currents part softly beneath the open dial.'],
+    ['Kintsugi Gold', 'Dark', 'R1 Kintsugi Epicenter', 'F8 Quiet Ma', 'Obsidian mended in molten gold elevates the center dial.'],
+    ['Observatory Dusk', 'Dark', 'F11 Shakkei Portal', 'F12 Astrolabe', 'Twilight dome sky frames both Shakkei and Astrolabe rings.'],
+    ['Yakisugi Cedar', 'Dark', 'F7 Swiss Grid', 'F10 Rack Focus', 'Vertical dark woodgrain aligns with strict Dieter Rams bays.'],
+    ['Amber Caustics', 'Dark', 'F9 Z-Pattern', 'F14 Watermark', 'Refracted candlelight animates the Z scan without noise.'],
+    ['Notan Slate', 'Dark', 'F13 Notan Split', 'R1 Kintsugi Epicenter', 'Split charcoal plaster echoes the 38/62 monolith slab.'],
   ];
-  document.querySelector('#pair-table tbody').innerHTML = PAIRS.map(([c,p,a,b]) => `
+  document.querySelector('#pair-table tbody').innerHTML = PAIRS.map(([c, p, a, b, why]) => `
     <tr>
-      <td style="padding:10px 14px;border-bottom:1px solid var(--border);font-weight:600;">${c}</td>
-      <td style="padding:10px 14px;border-bottom:1px solid var(--border);"><span class="tag ${p==='Light'?'gold':'accent'}">${p}</span></td>
-      <td style="padding:10px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11.5px;">${a}</td>
-      <td style="padding:10px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11.5px;color:var(--muted);">${b}</td>
+      <td style="font-weight:600;">${c}</td>
+      <td><span class="tag ${p === 'Light' ? 'gold' : 'accent'}">${p}</span></td>
+      <td style="font-family:var(--mono);font-size:11.5px;">${a}</td>
+      <td style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">${b}</td>
+      <td style="color:var(--muted);font-size:12px;">${why}</td>
     </tr>
   `).join('');
 })();

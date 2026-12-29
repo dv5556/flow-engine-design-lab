@@ -1,0 +1,616 @@
+{
+  "generated_at": "2026-12-29T14:46:54Z",
+  "files": {
+    "compositions/f2_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 28462,
+      "mean_l": 219.6,
+      "std_l": 29.8,
+      "hash": "4ef32c8372"
+    },
+    "compositions/f4_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 28666,
+      "mean_l": 219.0,
+      "std_l": 30.2,
+      "hash": "10b0b88d3a"
+    },
+    "compositions/f5_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 29116,
+      "mean_l": 219.6,
+      "std_l": 29.5,
+      "hash": "2de591b0cc"
+    },
+    "compositions/f6_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 29578,
+      "mean_l": 218.8,
+      "std_l": 29.7,
+      "hash": "40ff599102"
+    },
+    "compositions/f7_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 28732,
+      "mean_l": 219.6,
+      "std_l": 29.3,
+      "hash": "0334172b02"
+    },
+    "compositions/f8_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 29482,
+      "mean_l": 219.2,
+      "std_l": 29.0,
+      "hash": "6d1834402c"
+    },
+    "compositions/f9_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 29120,
+      "mean_l": 219.5,
+      "std_l": 29.2,
+      "hash": "45902e6692"
+    },
+    "compositions/f10_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 26670,
+      "mean_l": 220.0,
+      "std_l": 28.2,
+      "hash": "8d575f2205"
+    },
+    "compositions/f11_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 28326,
+      "mean_l": 220.8,
+      "std_l": 34.9,
+      "hash": "29f1e42e30"
+    },
+    "compositions/f12_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 27594,
+      "mean_l": 219.8,
+      "std_l": 28.8,
+      "hash": "6957bf3d3c"
+    },
+    "compositions/f13_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 27630,
+      "mean_l": 223.1,
+      "std_l": 35.0,
+      "hash": "6c992d51ba"
+    },
+    "compositions/f14_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 28714,
+      "mean_l": 219.0,
+      "std_l": 29.1,
+      "hash": "6a77a42977"
+    },
+    "compositions/f15_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 28296,
+      "mean_l": 219.8,
+      "std_l": 29.4,
+      "hash": "42dee7ae33"
+    },
+    "compositions/kintsugi_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 28560,
+      "mean_l": 219.5,
+      "std_l": 29.9,
+      "hash": "11f96b4e45"
+    },
+    "compositions/classic_day.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 30102,
+      "mean_l": 219.1,
+      "std_l": 29.7,
+      "hash": "7c56891775"
+    },
+    "compositions/f2_dark.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 19486,
+      "mean_l": 39.3,
+      "std_l": 43.7,
+      "hash": "3056bfaa58"
+    },
+    "compositions/f6_dark.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 20932,
+      "mean_l": 31.7,
+      "std_l": 34.8,
+      "hash": "26118b47c9"
+    },
+    "compositions/f7_dark.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 19142,
+      "mean_l": 35.3,
+      "std_l": 27.5,
+      "hash": "a1bdfcd0aa"
+    },
+    "compositions/f8_dark.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 17160,
+      "mean_l": 38.1,
+      "std_l": 42.9,
+      "hash": "9745cec5d0"
+    },
+    "compositions/f11_dark.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 14562,
+      "mean_l": 50.8,
+      "std_l": 42.2,
+      "hash": "32127dace3"
+    },
+    "compositions/f12_dark.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 11764,
+      "mean_l": 48.0,
+      "std_l": 38.1,
+      "hash": "311f0128a8"
+    },
+    "compositions/f13_dark.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 14072,
+      "mean_l": 36.7,
+      "std_l": 35.7,
+      "hash": "498a12d9c0"
+    },
+    "compositions/kintsugi_dark.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 18534,
+      "mean_l": 31.8,
+      "std_l": 28.2,
+      "hash": "6a23121061"
+    },
+    "backdrops/light_kyoto_washi.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 13576,
+      "mean_l": 216.4,
+      "std_l": 24.3,
+      "hash": "2a3b9768da"
+    },
+    "backdrops/light_alabaster_linen.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 12410,
+      "mean_l": 232.2,
+      "std_l": 21.5,
+      "hash": "1e65b00959"
+    },
+    "backdrops/light_warli_linen.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 12788,
+      "mean_l": 227.4,
+      "std_l": 23.5,
+      "hash": "d93b4abde9"
+    },
+    "backdrops/light_silk_mist.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 11256,
+      "mean_l": 231.0,
+      "std_l": 22.2,
+      "hash": "e261208d1e"
+    },
+    "backdrops/light_porcelain_prism.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 13254,
+      "mean_l": 231.5,
+      "std_l": 24.6,
+      "hash": "f27c891010"
+    },
+    "backdrops/light_siena_organza.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 13774,
+      "mean_l": 232.3,
+      "std_l": 25.0,
+      "hash": "5c858e44d6"
+    },
+    "backdrops/dark_smoked_amber_caustics.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 36308,
+      "mean_l": 49.8,
+      "std_l": 48.6,
+      "hash": "7d0e6fa3a5"
+    },
+    "features/focus_day_standby.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 66046,
+      "mean_l": 218.4,
+      "std_l": 36.9,
+      "hash": "e003500a5b"
+    },
+    "features/focus_day_running.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 64894,
+      "mean_l": 219.7,
+      "std_l": 30.3,
+      "hash": "632f9d22ad"
+    },
+    "features/focus_dark_standby.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 44810,
+      "mean_l": 41.2,
+      "std_l": 48.8,
+      "hash": "2a110658de"
+    },
+    "features/focus_dark_running.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 42846,
+      "mean_l": 39.2,
+      "std_l": 44.0,
+      "hash": "62bdfdef49"
+    },
+    "features/crown_pulled_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 64752,
+      "mean_l": 218.7,
+      "std_l": 32.4,
+      "hash": "cb42d8d81d"
+    },
+    "features/crown_pulled_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 42934,
+      "mean_l": 40.5,
+      "std_l": 45.8,
+      "hash": "716e6a0945"
+    },
+    "features/break_sage_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 65248,
+      "mean_l": 220.2,
+      "std_l": 29.6,
+      "hash": "d1e3f24138"
+    },
+    "features/break_sage_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 44538,
+      "mean_l": 29.7,
+      "std_l": 32.6,
+      "hash": "3ccd65e0ff"
+    },
+    "features/spark_jar_sealed_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 39928,
+      "mean_l": 32.0,
+      "std_l": 28.7,
+      "hash": "2dc770c6d2"
+    },
+    "features/spark_jar_unsealed_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 72980,
+      "mean_l": 219.2,
+      "std_l": 33.9,
+      "hash": "84d57c32d0"
+    },
+    "features/recovery_lv5_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 71828,
+      "mean_l": 221.4,
+      "std_l": 31.5,
+      "hash": "f204e35696"
+    },
+    "features/recovery_lv5_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 38818,
+      "mean_l": 44.8,
+      "std_l": 39.0,
+      "hash": "7edce6469f"
+    },
+    "features/ignition_ramp_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 63858,
+      "mean_l": 220.2,
+      "std_l": 29.6,
+      "hash": "5fce70b555"
+    },
+    "features/lamp_off_night.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 34604,
+      "mean_l": 37.1,
+      "std_l": 43.5,
+      "hash": "13a1df7993"
+    },
+    "features/prefs_look_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 68180,
+      "mean_l": 220.9,
+      "std_l": 32.4,
+      "hash": "6a2da16728"
+    },
+    "features/prefs_look_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 45546,
+      "mean_l": 45.1,
+      "std_l": 60.7,
+      "hash": "66b25adf37"
+    },
+    "features/prefs_layout_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 69396,
+      "mean_l": 221.9,
+      "std_l": 29.4,
+      "hash": "7d029d278e"
+    },
+    "features/prefs_voice_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 45336,
+      "mean_l": 31.9,
+      "std_l": 36.9,
+      "hash": "1242575f9e"
+    },
+    "features/prefs_flow_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 73492,
+      "mean_l": 220.8,
+      "std_l": 29.8,
+      "hash": "7ab4ea06e6"
+    },
+    "features/shield_modal_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 60628,
+      "mean_l": 180.4,
+      "std_l": 48.6,
+      "hash": "61bfd8e06b"
+    },
+    "features/shield_modal_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 49780,
+      "mean_l": 27.5,
+      "std_l": 32.2,
+      "hash": "a4d1f661c7"
+    },
+    "features/plan_tactical_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 53258,
+      "mean_l": 226.3,
+      "std_l": 28.8,
+      "hash": "0387b54453"
+    },
+    "features/plan_ticket_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 58518,
+      "mean_l": 224.3,
+      "std_l": 32.4,
+      "hash": "b8df707212"
+    },
+    "features/plan_timeline_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 52576,
+      "mean_l": 226.4,
+      "std_l": 28.9,
+      "hash": "590852aeab"
+    },
+    "features/plan_bento_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 51982,
+      "mean_l": 40.0,
+      "std_l": 37.7,
+      "hash": "398e39cac3"
+    },
+    "features/plan_ribbon_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 49996,
+      "mean_l": 226.4,
+      "std_l": 28.3,
+      "hash": "2a2ea6934a"
+    },
+    "features/ai_bridge_plan_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 65728,
+      "mean_l": 224.6,
+      "std_l": 32.4,
+      "hash": "5179b73dd9"
+    },
+    "features/ledger_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 41100,
+      "mean_l": 227.2,
+      "std_l": 26.6,
+      "hash": "22454933ae"
+    },
+    "features/ledger_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 38058,
+      "mean_l": 31.5,
+      "std_l": 32.1,
+      "hash": "f012fa70aa"
+    },
+    "features/analytics_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 49736,
+      "mean_l": 172.5,
+      "std_l": 50.8,
+      "hash": "0073d69a57"
+    },
+    "features/compendium_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 47780,
+      "mean_l": 31.7,
+      "std_l": 44.9,
+      "hash": "1628b77f31"
+    },
+    "features/command_palette_dark.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 32584,
+      "mean_l": 20.4,
+      "std_l": 21.7,
+      "hash": "809fbc1e9c"
+    },
+    "features/monograph_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 42086,
+      "mean_l": 189.2,
+      "std_l": 46.0,
+      "hash": "b82815e423"
+    },
+    "anim/anim_crown_pull.webp": {
+      "w": 680,
+      "h": 425,
+      "frames": 7,
+      "bytes": 49572,
+      "mean_l": 39.3,
+      "std_l": 43.5
+    },
+    "anim/anim_focus_to_break.webp": {
+      "w": 680,
+      "h": 425,
+      "frames": 6,
+      "bytes": 66576,
+      "mean_l": 219.6,
+      "std_l": 29.3
+    },
+    "anim/anim_plan_views.webp": {
+      "w": 680,
+      "h": 425,
+      "frames": 5,
+      "bytes": 69672,
+      "mean_l": 226.3,
+      "std_l": 26.2
+    },
+    "anim/anim_spark_jar.webp": {
+      "w": 680,
+      "h": 425,
+      "frames": 5,
+      "bytes": 38286,
+      "mean_l": 31.5,
+      "std_l": 26.8
+    },
+    "features/hud_day.webp": {
+      "w": 760,
+      "h": 232,
+      "bytes": 9416,
+      "mean_l": 221.2,
+      "std_l": 44.2,
+      "hash": "afb3ce89f8"
+    },
+    "features/hud_dark.webp": {
+      "w": 760,
+      "h": 232,
+      "bytes": 13654,
+      "mean_l": 84.3,
+      "std_l": 80.2,
+      "hash": "a0c3137edf"
+    },
+    "features/hud_grace_dark.webp": {
+      "w": 760,
+      "h": 232,
+      "bytes": 13934,
+      "mean_l": 87.7,
+      "std_l": 77.7,
+      "hash": "d65ab821b0"
+    },
+    "backdrops/light_komorebi_plaster.webp": {
+      "w": 760,
+      "h": 475,
+      "bytes": 13386,
+      "mean_l": 206.1,
+      "std_l": 29.8,
+      "hash": "b01c3d9305"
+    },
+    "features/prefs_look_day_v2.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 39554,
+      "mean_l": 214.2,
+      "std_l": 26.6,
+      "hash": "137bfeb563"
+    },
+    "features/prefs_layout_match_day.webp": {
+      "w": 1200,
+      "h": 750,
+      "bytes": 74348,
+      "mean_l": 221.7,
+      "std_l": 28.0,
+      "hash": "06bce5325e"
+    },
+    "video/reel_crown_pull.mp4": {
+      "w": 960,
+      "h": 600,
+      "bytes": 118813,
+      "frames": 6,
+      "fps": 24,
+      "crf": 25
+    },
+    "video/reel_focus_break.mp4": {
+      "w": 960,
+      "h": 600,
+      "bytes": 163527,
+      "frames": 6,
+      "fps": 24,
+      "crf": 25
+    },
+    "video/reel_plan_views.mp4": {
+      "w": 960,
+      "h": 600,
+      "bytes": 218763,
+      "frames": 6,
+      "fps": 24,
+      "crf": 25
+    }
+  },
+  "total_files": 76,
+  "total_bytes": 3321411,
+  "total_mb": 3.17
+}
