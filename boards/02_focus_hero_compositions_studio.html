@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hub 02 · Focus Hero Compositions Studio (All 15) — The Flow Engine</title>
+<link rel="stylesheet" href="hub_shared.css" />
+<style>
+  .studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 1080px) { .studio-grid { grid-template-columns: 1fr; } }
+
+  .comp-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+  }
+  .comp-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 15px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .comp-head h3 { font-family: var(--serif); font-size: 18px; font-weight: 400; margin: 0; color: var(--ink); }
+  .comp-head .sub { font-size: 11.5px; color: var(--muted); }
+
+  /* Live Miniature Stage */
+  .stage {
+    position: relative; height: 280px; overflow: hidden;
+    background-image: url("../assets/backgrounds/bg_champagne_silk.jpg");
+    background-size: cover; background-position: center;
+    transition: background-image 220ms ease;
+    --st-ink: #1C1713; --st-muted: #5F5447; --st-card: rgba(252,249,242,0.86);
+    --st-line: rgba(94,76,52,0.22); --st-dial: #FAF6EE; --st-accent: #D54B27; --st-gold: #A97D35;
+    --st-cta-bg: #1C1713; --st-cta-fg: #FAF6EE; --st-plinth: rgba(249,244,235,0.90);
+    color: var(--st-ink);
+  }
+  [data-theme="dark"] .stage {
+    background-image: url("../assets/backgrounds/bg_nb_dark_nocturne_silk.jpg");
+    --st-ink: #F3ECE0; --st-muted: #B8AB98; --st-card: rgba(22,19,16,0.84);
+    --st-line: rgba(223,184,107,0.26); --st-dial: #191613; --st-accent: #EB643E; --st-gold: #DFB86B;
+    --st-cta-bg: #F3ECE0; --st-cta-fg: #14110F; --st-plinth: rgba(15,13,11,0.92);
+  }
+  .stage.is-kintsugi[data-theme="dark"], [data-theme="dark"] .stage[data-id="kintsugi"] {
+    background-image: url("../assets/backgrounds/bg_nb_dark_kintsugi_obsidian.jpg");
+  }
+  .stage.is-obs[data-theme="dark"], [data-theme="dark"] .stage[data-id="f12"] {
+    background-image: url("../assets/backgrounds/bg_nb_dark_observatory_dusk.jpg");
+  }
+  .stage-scrim {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(246,241,232,0.16), rgba(246,241,232,0.04) 55%, rgba(246,241,232,0.24));
+  }
+  [data-theme="dark"] .stage-scrim {
+    background: linear-gradient(180deg, rgba(10,9,8,0.28), rgba(10,9,8,0.06) 50%, rgba(10,9,8,0.40));
+  }
+  .stage-grid-overlay {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 180ms ease; z-index: 4;
+  }
+  .show-guides .stage-grid-overlay { opacity: 0.72; }
+
+  .mini-dial {
+    width: 112px; height: 112px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 30%, var(--st-card), var(--st-dial) 72%);
+    border: 1.5px solid var(--st-line);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.28);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; transition: transform 420ms var(--ease-out), box-shadow 360ms ease;
+    flex-shrink: 0;
+  }
+  .mini-dial::before {
+    content: ""; position: absolute; inset: 6px; border-radius: 50%;
+    border: 2.5px solid var(--st-line);
+  }
+  .stage.is-flow .mini-dial::before {
+    border-color: var(--st-accent);
+    border-right-color: var(--st-line);
+    transform: rotate(-35deg);
+    box-shadow: 0 0 0 4px rgba(213,75,39,0.12);
+  }
+  .mini-dial .t { font-family: var(--mono); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+  .mini-dial .s { font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--st-muted); margin-top: 3px; }
+  .mini-mascot { width: 42px; height: 42px; object-fit: contain; display: block; transition: transform 360ms var(--ease-out), opacity 280ms ease; }
+  .mini-cta {
+    padding: 5px 13px; border-radius: 999px; background: var(--st-cta-bg); color: var(--st-cta-fg);
+    font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    white-space: nowrap; transition: background 240ms ease, transform 240ms ease;
+  }
+  .stage.is-flow .mini-cta { background: var(--st-accent); color: #FCF9F2; }
+  .mini-chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
+    background: var(--st-card); border: 1px solid var(--st-line); font-family: var(--mono); font-size: 8.5px; color: var(--st-muted);
+  }
+  .mini-goal {
+    background: var(--st-card); border: 1px solid var(--st-line); border-radius: 10px;
+    padding: 8px 11px; max-width: 170px; transition: opacity 320ms ease, transform 360ms var(--ease-out);
+  }
+  .mini-goal strong { display: block; font-family: var(--serif); font-size: 12.5px; font-weight: 400; color: var(--st-ink); line-height: 1.25; }
+  .mini-goal span { display: block; font-family: var(--mono); font-size: 8px; color: var(--st-muted); margin-top: 3px; }
+
+  .stage-inner { position: relative; z-index: 2; width: 100%; height: 100%; padding: 14px 16px; display: flex; }
+
+  /* Layout-specific geometries */
+  .ly-f2 .stage-inner { align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; }
+  .ly-f2 .is-flow .mini-dial { transform: scale(1.1); }
+  .ly-f2.is-flow .mini-goal { opacity: 0.58; }
+
+  .ly-f4 .stage-inner { align-items: center; justify-content: flex-start; gap: 22px; padding-left: 34px; }
+  .ly-f4 .mini-dial { width: 124px; height: 124px; }
+  .ly-f4.is-flow .mini-dial { transform: translateX(68px) scale(1.08); }
+  .ly-f4.is-flow .mini-goal { opacity: 0.35; transform: translateX(20px); }
+
+  .ly-f5 .stage-inner { align-items: flex-end; justify-content: space-between; padding: 24px 32px; }
+  .ly-f5 .mini-dial { align-self: flex-start; margin-left: auto; transform: translate(-18px, 6px); }
+  .ly-f5.is-flow .mini-dial { transform: translate(-80px, 38px) scale(1.12); }
+
+  .ly-f6 .stage-inner { flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 22px 14px; }
+  .ly-f6 .f6-bar {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 7px 12px; border-radius: 11px; background: var(--st-card); border: 1px solid var(--st-line);
+  }
+  .ly-f6.is-flow .mini-dial { transform: translateY(18px) scale(1.14); }
+  .ly-f6.is-flow .f6-bar { opacity: 0.42; }
+
+  .ly-f7 .stage-inner { display: grid; grid-template-columns: 1fr 1.25fr 0.75fr; align-items: center; gap: 12px; padding: 18px; }
+  .ly-f7 .rams-col { height: 100%; border-right: 1px dashed var(--st-line); padding-right: 10px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .ly-f7 .rams-right { border-left: 1px dashed var(--st-line); height: 100%; padding-left: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .ly-f7.is-flow .rams-col { opacity: 0.4; }
+
+  .ly-f8 .stage-inner { align-items: flex-end; justify-content: flex-end; gap: 28px; padding: 26px 34px; }
+  .ly-f8 .ma-edge { position: absolute; left: 26px; top: 26px; max-width: 150px; }
+  .ly-f8.is-flow .mini-dial { transform: translate(-84px, -30px) scale(1.15); }
+
+  .ly-f9 .stage-inner { flex-direction: column; justify-content: space-between; padding: 16px 24px; }
+  .ly-f9 .z-top, .ly-f9 .z-bot { display: flex; align-items: center; justify-content: space-between; }
+  .ly-f9.is-flow .mini-dial { transform: scale(1.12); }
+
+  .ly-classic .stage-inner { flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .ly-classic.is-flow .mini-dial { transform: scale(1.1); }
+
+  .ly-f10 .stage-inner { align-items: center; justify-content: space-between; padding: 18px 30px; }
+  .ly-f10 .mini-dial { transform: translateX(0); }
+  .ly-f10.is-flow .mini-dial { transform: translateX(-118px) scale(1.18); }
+  .ly-f10.is-flow .mini-goal { opacity: 0.18; transform: translateX(-20px); }
+
+  .ly-f11 .stage-inner { padding: 0; }
+  .ly-f11 .spine {
+    width: 138px; height: 100%; background: var(--st-plinth); border-right: 1px solid var(--st-line);
+    padding: 16px 12px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: width 380ms var(--ease-out);
+  }
+  .ly-f11.is-flow .spine { width: 46px; padding: 16px 8px; }
+  .ly-f11.is-flow .spine-hide { opacity: 0; pointer-events: none; }
+  .ly-f11 .aperture { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; position: relative; }
+  .ly-f11 .sill { position: absolute; bottom: 0; left: 0; right: 0; height: 22px; background: var(--st-plinth); border-top: 1px solid var(--st-line); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 8px; color: var(--st-muted); }
+
+  .ly-f12 .stage-inner { align-items: center; justify-content: center; position: relative; }
+  .ly-f12 .orbit {
+    position: absolute; border-radius: 50%; border: 1px dashed var(--st-gold); opacity: 0.48; pointer-events: none;
+    transition: transform 600ms var(--ease-out), opacity 300ms ease;
+  }
+  .ly-f12 .orbit.o1 { width: 176px; height: 176px; }
+  .ly-f12 .orbit.o2 { width: 232px; height: 232px; opacity: 0.28; }
+  .ly-f12.is-flow .orbit.o1 { transform: rotate(45deg); opacity: 0.85; }
+  .ly-f12 .moon { position: absolute; top: 34px; right: 112px; }
+
+  .ly-f13 .stage-inner { padding: 0; }
+  .ly-f13 .plinth {
+    width: 38%; height: 100%; background: var(--st-ink); color: var(--bg);
+    padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: width 400ms var(--ease-out);
+  }
+  [data-theme="dark"] .ly-f13 .plinth { background: #060505; color: #F3ECE0; border-right: 1px solid var(--st-gold); }
+  .ly-f13.is-flow .plinth { width: 17%; }
+  .ly-f13.is-flow .plinth-txt { opacity: 0; }
+  .ly-f13 .light-half { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
+
+  .ly-f14 .stage-inner { align-items: center; justify-content: space-between; padding: 20px 28px; position: relative; }
+  .ly-f14 .wm {
+    position: absolute; left: 16px; right: 16px; top: 50%; transform: translateY(-50%);
+    font-family: var(--serif); font-style: italic; font-size: 82px; line-height: 1;
+    color: var(--st-ink); opacity: 0.08; pointer-events: none; text-align: center; letter-spacing: -0.04em;
+    transition: opacity 350ms ease, letter-spacing 420ms ease;
+  }
+  .ly-f14.is-flow .wm { opacity: 0.14; letter-spacing: 0.02em; }
+
+  .ly-f15 .stage-inner { flex-direction: column; justify-content: flex-end; align-items: center; padding: 0; }
+  .ly-f15 .upper { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .ly-f15 .deck {
+    width: 100%; height: 68px; background: var(--st-plinth); border-top: 1px solid var(--st-line);
+    padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    transition: height 360ms var(--ease-out);
+  }
+  .ly-f15.is-flow .deck { height: 38px; }
+  .ly-f15.is-flow .deck-extra { opacity: 0; }
+
+  .ly-kintsugi .stage-inner { align-items: center; justify-content: center; position: relative; }
+  .ly-kintsugi .seam { position: absolute; inset: 0; pointer-events: none; }
+  .ly-kintsugi .mini-dial { box-shadow: 0 0 0 3px rgba(223,184,107,0.28), 0 18px 36px rgba(0,0,0,0.24); border-color: var(--st-gold); }
+  .ly-kintsugi.is-flow .mini-dial { transform: scale(1.14); }
+  .ly-kintsugi .k-note-l { position: absolute; left: 20px; top: 20px; }
+  .ly-kintsugi .k-note-r { position: absolute; right: 20px; bottom: 20px; }
+
+  .matrix-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 1080px) { .matrix-grid { grid-template-columns: repeat(2, 1fr); } }
+  .mx-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; }
+  .mx-card img { width: 100%; height: 118px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+  .mx-card div { padding: 6px 9px; font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="hub-topbar-mount"></div>
+
+<main class="hub-wrap">
+  <header class="hub-hero">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 02 · Consolidates Legacy Boards 07, 10, 11 &amp; 12</div>
+      <h1>Focus Hero Compositions <em>Studio</em><span class="dot">.</span></h1>
+      <p class="hub-sub">All <strong>15 Focus Hero layouts</strong> shipped in <code>PreferencesDrawer</code> (<code>f2, f4..f15, kintsugi, classic</code>) with interactive live <strong>Standby &harr; In-Flow</strong> metamorphosis, global Day &harr; Dark switching, composition math overlays, and the 40-permutation screenshot matrix.</p>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><strong class="accent">15</strong><span>Live Layouts</span></div>
+      <div class="kpi"><strong class="gold">2</strong><span>Starred Picks</span></div>
+      <div class="kpi"><strong>40</strong><span>Matrix Shots</span></div>
+    </div>
+  </header>
+
+  <nav class="hub-tabs" role="tablist">
+    <button class="hub-tab is-active" role="tab" data-tab="studio">All 15 Interactive Studio <span class="badge-cnt">15</span></button>
+    <button class="hub-tab" role="tab" data-tab="matrix">40-Permutation Matrix <span class="badge-cnt">40</span></button>
+    <button class="hub-tab" role="tab" data-tab="pairing">Canvas Smart Pairing <span class="badge-cnt">11</span></button>
+  </nav>
+
+  <section class="hub-panel is-active" data-panel="studio">
+    <div class="filter-bar">
+      <button type="button" class="pill-btn accent" id="btn-all-state">Switch All &rarr; In-Flow</button>
+      <button type="button" class="pill-btn" id="btn-guides">Show Math Guides</button>
+      <span style="width:8px;"></span>
+      <button type="button" class="pill-btn is-active" data-grp="ALL">All (15)</button>
+      <button type="button" class="pill-btn" data-grp="core">Core Signature (8)</button>
+      <button type="button" class="pill-btn" data-grp="experimental">Radical Atelier (7)</button>
+    </div>
+    <div class="studio-grid" id="studio-grid"></div>
+  </section>
+
+  <section class="hub-panel" data-panel="matrix">
+    <div class="sec-head">
+      <h2>40-Permutation Screenshot Matrix (5 Canvases &times; 8 Layouts)</h2>
+      <span class="meta">Captured in ../assets/matrix_40/ · Click any tile for full-res loupe</span>
+    </div>
+    <div class="filter-bar" id="mx-filters">
+      <button class="pill-btn is-active" data-mx="ALL">All 40</button>
+      <button class="pill-btn" data-mx="day">Day Silk (8)</button>
+      <button class="pill-btn" data-mx="nb1">NB-1 Silk (8)</button>
+      <button class="pill-btn" data-mx="nb2">NB-2 Laminar (8)</button>
+      <button class="pill-btn" data-mx="nb3">NB-3 Kintsugi (8)</button>
+      <button class="pill-btn" data-mx="nb4">NB-4 Dusk (8)</button>
+    </div>
+    <div class="matrix-grid" id="matrix-grid"></div>
+  </section>
+
+  <section class="hub-panel" data-panel="pairing">
+    <div class="sec-head">
+      <h2>Canvas &harr; Composition Smart Pairing Matrix</h2>
+      <span class="meta">Exact defaults from flow-engine-tauri/src/lib/visualPrefs.ts</span>
+    </div>
+    <div class="card" style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;" id="pair-table">
+        <thead>
+          <tr style="background:var(--surface-2);font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--faint);">
+            <th style="text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);">Canvas</th>
+            <th style="text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);">Polarity</th>
+            <th style="text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);">#1 Recommended</th>
+            <th style="text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);">#2 Pairing</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="hub-footer">
+    <span>The Flow Engine · Hub 02 · All 15 Hero Layouts synced with <code>VisualPrefsV4.heroLayout</code></span>
+    <a href="03_backdrops_glass_and_materials_vault.html">Next: Hub 03 · Backdrops &amp; Materials Vault &rarr;</a>
+  </footer>
+</main>
+
+<script src="hub_shared.js"></script>
+<script>
+(function () {
+  FlowHub.mountTopbar('02');
+  FlowHub.initTabs();
+
+  const LAYOUTS = [
+    { id: 'f2', code: 'F2', name: 'Studio Split', grp: 'core', star: true, desc: 'Left task rail · spacious right dial. Default flagship balance.', rule: 'Rule of Thirds' },
+    { id: 'f4', code: 'F4', name: 'Golden Spiral', grp: 'core', desc: 'Dial-left tondo anchored on the Fibonacci φ spiral eye.', rule: 'φ 1:1.618' },
+    { id: 'f5', code: 'F5', name: 'Baroque Diag', grp: 'core', desc: 'Watchmaking BL → TR ascent guiding gaze from task to lock.', rule: 'Dynamic Symmetry' },
+    { id: 'f6', code: 'F6', name: 'Horizon', grp: 'core', desc: 'Open sky dial floating above a quiet lower-third console bar.', rule: 'Horizon Thirds' },
+    { id: 'f7', code: 'F7', name: 'Swiss Grid', grp: 'core', desc: 'Dieter Rams 4:6:2 architectural instrument with hairline dividers.', rule: '12-Col Swiss' },
+    { id: 'f8', code: 'F8', name: 'Quiet Ma', grp: 'core', desc: 'Active Japanese negative space (>55% calm silk) + golden triangle.', rule: 'Ma · 間' },
+    { id: 'f9', code: 'F9', name: 'Z-Pattern', grp: 'core', desc: 'Zero-backtrack executive scan funnel: intent → mode → dial → lock.', rule: 'Gutenberg Z' },
+    { id: 'classic', code: 'CL', name: 'Classic Stack', grp: 'core', desc: 'Original centered vertical Flow Engine column.', rule: 'Symmetric Axis' },
+    { id: 'f10', code: 'F10', name: 'Rack Focus', grp: 'experimental', desc: 'Cinematic DoF dim; dial glides 1.18× straight to stage center in flow.', rule: 'Aperture Slide' },
+    { id: 'f11', code: 'F11', name: 'Shakkei Portal', grp: 'experimental', desc: 'Kyoto framed horizon sill; left spine collapses 138px → 46px in flow.', rule: 'Borrowed Scenery' },
+    { id: 'f12', code: 'F12', name: 'Astrolabe', grp: 'experimental', desc: 'Concentric horological orbital rings with M5 moonphase complication.', rule: 'Orbital Geometry' },
+    { id: 'f13', code: 'F13', name: 'Notan Split', grp: 'experimental', desc: '38/62 chiaroscuro ink monolith narrows to 17% plinth for 83% silk stage.', rule: 'Notan Contrast' },
+    { id: 'f14', code: 'F14', name: 'Watermark', grp: 'experimental', desc: 'Editorial broadsheet serif watermark breathing behind a floating bezel.', rule: 'Broadsheet Layer' },
+    { id: 'f15', code: 'F15', name: 'Living Stage', grp: 'experimental', desc: '76% pure upper sanctuary + sleek bottom console folding to a slim bar.', rule: 'Stage & Dock' },
+    { id: 'kintsugi', code: 'R1', name: 'Kintsugi Epicenter', grp: 'experimental', star: true, desc: 'Gold fracture seam straddling the central dial like a ceramic heirloom.', rule: 'Kintsugi Gold' },
+  ];
+
+  const MASCOT_SRC = '../assets/hub_media/public/mascots/v2_089.webp';
+  const MASCOT_FLOW = '../assets/hub_media/public/mascots/e11.webp';
+
+  function guideSvg(id) {
+    if (id === 'f5') return `<svg class="stage-grid-overlay" viewBox="0 0 400 280" preserveAspectRatio="none"><line x1="0" y1="280" x2="400" y2="0" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.5"/><line x1="0" y1="0" x2="400" y2="280" stroke="currentColor" stroke-dasharray="2 6" stroke-opacity="0.3"/></svg>`;
+    if (id === 'kintsugi') return `<svg class="stage-grid-overlay" viewBox="0 0 400 280" preserveAspectRatio="none" style="opacity:0.65"><path d="M0 175 L105 148 L175 162 L235 120 L315 132 L400 92" fill="none" stroke="var(--st-gold)" stroke-width="1.6"/></svg>`;
+    return `<svg class="stage-grid-overlay" viewBox="0 0 400 280" preserveAspectRatio="none"><line x1="133" y1="0" x2="133" y2="280" stroke="currentColor" stroke-dasharray="3 4"/><line x1="266" y1="0" x2="266" y2="280" stroke="currentColor" stroke-dasharray="3 4"/><line x1="0" y1="93" x2="400" y2="93" stroke="currentColor" stroke-dasharray="3 4"/><line x1="0" y1="186" x2="400" y2="186" stroke="currentColor" stroke-dasharray="3 4"/></svg>`;
+  }
+
+  function dialHtml() {
+    return `<div class="mini-dial"><span class="t">25:00</span><span class="s">Pomodoro</span></div>`;
+  }
+  function goalHtml() {
+    return `<div class="mini-goal"><strong>Polish liquid dial physics</strong><span>DEEP WORK · 14:00</span></div>`;
+  }
+
+  function stageBody(id) {
+    switch (id) {
+      case 'f2': return `<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div class="mini-chip">✦ 2 sealed</div><div class="mini-cta">Lock In</div></div><div style="display:flex;align-items:center;gap:12px;">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/></div>`;
+      case 'f4': return `${dialHtml()}<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div style="display:flex;gap:8px;align-items:center;"><div class="mini-cta">Start</div><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;"/></div></div>`;
+      case 'f5': return `<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div class="mini-cta">Ascend</div></div>${dialHtml()}<img class="mini-mascot" src="${MASCOT_FLOW}" alt="M5" style="position:absolute;right:24px;bottom:20px;width:36px;height:36px;"/>`;
+      case 'f6': return `<div style="margin-top:16px;display:flex;align-items:center;gap:14px;">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/></div><div class="f6-bar"><span style="font-family:var(--serif);font-size:12px;">Ship horological bezel</span><div class="mini-cta">Lock</div></div>`;
+      case 'f7': return `<div class="rams-col">${goalHtml()}<div class="mini-chip">50m / 10m</div></div><div style="display:flex;justify-content:center;">${dialHtml()}</div><div class="rams-right"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/><div class="mini-cta">Run</div></div>`;
+      case 'f8': return `<div class="ma-edge">${goalHtml()}</div><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/>${dialHtml()}`;
+      case 'f9': return `<div class="z-top">${goalHtml()}<div class="mini-chip">Ultradian 90m</div></div><div style="display:flex;justify-content:center;">${dialHtml()}</div><div class="z-bot"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;"/><div class="mini-cta">Lock In</div></div>`;
+      case 'classic': return `<div class="mini-chip">POMODORO · 25M</div>${dialHtml()}${goalHtml()}<div class="mini-cta">Start Sprint</div>`;
+      case 'f10': return `<div style="display:flex;flex-direction:column;gap:8px;">${goalHtml()}<div class="mini-cta">Enter Flow</div></div>${dialHtml()}`;
+      case 'f11': return `<div class="spine"><div class="spine-hide"><strong style="font-family:var(--serif);font-size:13px;">Desk Spine</strong><div style="font-family:var(--mono);font-size:8.5px;color:var(--st-muted);margin-top:4px;">3 blocks left</div></div><div class="mini-cta spine-hide">Start</div></div><div class="aperture">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:32px;height:32px;"/><div class="sill">SHAKKEI HORIZON SILL · 100% LOCAL</div></div>`;
+      case 'f12': return `<div class="orbit o1"></div><div class="orbit o2"></div><img class="mini-mascot moon" src="${MASCOT_SRC}" alt="M5" style="width:32px;height:32px;"/>${dialHtml()}<div style="position:absolute;bottom:14px;display:flex;gap:8px;align-items:center;"><div class="mini-chip">Astrolabe Calibre</div><div class="mini-cta">Engage</div></div>`;
+      case 'f13': return `<div class="plinth"><div class="plinth-txt"><strong style="font-family:var(--serif);font-size:14px;display:block;">Notan<br/>Monolith</strong><span style="font-family:var(--mono);font-size:8px;opacity:0.75;">38% → 17%</span></div><div class="mini-cta plinth-txt" style="align-self:flex-start;background:var(--st-accent);color:#FCF9F2;">Lock</div></div><div class="light-half">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:34px;height:34px;"/></div>`;
+      case 'f14': return `<div class="wm">Deep Flow</div>${goalHtml()}${dialHtml()}`;
+      case 'f15': return `<div class="upper">${dialHtml()}<img class="mini-mascot" src="${MASCOT_SRC}" alt="M5"/></div><div class="deck"><span style="font-family:var(--serif);font-size:12px;">Finish chapter draft</span><span class="mini-chip deck-extra">45m · 14:20</span><div class="mini-cta">Lock</div></div>`;
+      case 'kintsugi': return `<svg class="seam" viewBox="0 0 400 280" preserveAspectRatio="none"><path d="M0 175 L105 148 L175 162 L235 120 L315 132 L400 92" fill="none" stroke="var(--st-gold)" stroke-width="2" stroke-opacity="0.72"/></svg><div class="k-note-l">${goalHtml()}</div>${dialHtml()}<div class="k-note-r" style="display:flex;align-items:center;gap:8px;"><img class="mini-mascot" src="${MASCOT_SRC}" alt="M5" style="width:36px;height:36px;"/><div class="mini-cta">Seal</div></div>`;
+    }
+  }
+
+  let allFlow = false;
+  let activeGrp = 'ALL';
+  function renderStudio() {
+    const grid = document.getElementById('studio-grid');
+    const items = LAYOUTS.filter(l => activeGrp === 'ALL' || l.grp === activeGrp);
+    grid.innerHTML = items.map(l => `
+      <article class="comp-card">
+        <div class="comp-head">
+          <div>
+            <h3><span class="tag ${l.star ? 'accent' : 'gold'}" style="margin-right:6px;">${l.code}</span>${l.name}${l.star ? ' ★' : ''}</h3>
+            <div class="sub">${l.desc}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="tag">${l.rule}</span>
+            <button type="button" class="pill-btn card-state-btn${allFlow ? ' accent' : ''}" data-card="${l.id}">${allFlow ? 'In-Flow' : 'Standby'}</button>
+          </div>
+        </div>
+        <div class="stage ly-${l.id}${allFlow ? ' is-flow' : ''}" data-id="${l.id}">
+          <div class="stage-scrim"></div>
+          ${guideSvg(l.id)}
+          <div class="stage-inner">${stageBody(l.id)}</div>
+        </div>
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('.card-state-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const st = grid.querySelector(`.stage[data-id="${btn.dataset.card}"]`);
+        const nowFlow = st.classList.toggle('is-flow');
+        btn.classList.toggle('accent', nowFlow);
+        btn.textContent = nowFlow ? 'In-Flow' : 'Standby';
+        const lbl = st.querySelector('.mini-dial .s');
+        if (lbl) lbl.textContent = nowFlow ? 'In Flow' : 'Pomodoro';
+      });
+    });
+  }
+  renderStudio();
+
+  document.getElementById('btn-all-state').addEventListener('click', e => {
+    allFlow = !allFlow;
+    e.currentTarget.textContent = allFlow ? 'Switch All → Standby' : 'Switch All → In-Flow';
+    renderStudio();
+  });
+  document.getElementById('btn-guides').addEventListener('click', e => {
+    const on = document.body.classList.toggle('show-guides');
+    e.currentTarget.classList.toggle('is-active', on);
+    e.currentTarget.textContent = on ? 'Hide Math Guides' : 'Show Math Guides';
+  });
+  document.querySelectorAll('[data-grp]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGrp = btn.dataset.grp;
+      document.querySelectorAll('[data-grp]').forEach(b => b.classList.toggle('is-active', b === btn));
+      renderStudio();
+    });
+  });
+
+  // 40-Permutation Matrix
+  const MX_PRE = ['day','nb1','nb2','nb3','nb4'];
+  const MX_LYS = ['classic','f2','f4','f5','f6','f7','f8','f9'];
+  function renderMatrix(filter) {
+    const prefixes = filter === 'ALL' ? MX_PRE : [filter];
+    const items = [];
+    prefixes.forEach(p => MX_LYS.forEach(l => items.push({ file: `../assets/matrix_40/${p}_${l}.webp`, label: `${p.toUpperCase()} · ${l.toUpperCase()}` })));
+    document.getElementById('matrix-grid').innerHTML = items.map(it => `
+      <div class="mx-card" onclick="FlowHub.openLightbox('${it.file}','${it.label}')">
+        <img src="${it.file}" alt="${it.label}" loading="lazy" />
+        <div>${it.label}</div>
+      </div>
+    `).join('');
+  }
+  renderMatrix('ALL');
+  document.querySelectorAll('[data-mx]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-mx]').forEach(x => x.classList.toggle('is-active', x === b));
+      renderMatrix(b.dataset.mx);
+    });
+  });
+
+  // Pairing table
+  const PAIRS = [
+    ['Day Silk', 'Light', 'F2 Studio Split', 'F8 Quiet Ma'],
+    ['Kyoto Washi', 'Light', 'F8 Quiet Ma', 'F11 Shakkei Portal'],
+    ['Alabaster Linen', 'Light', 'F6 Horizon', 'F2 Studio Split'],
+    ['Warli Linen', 'Light', 'F5 Baroque Diag', 'F15 Living Stage'],
+    ['NB-1 Nocturne Silk', 'Dark', 'F2 Studio Split', 'F8 Quiet Ma'],
+    ['NB-2 Sumi Laminar', 'Dark', 'F6 Horizon', 'F13 Notan Split'],
+    ['NB-3 Kintsugi Gold', 'Dark', 'R1 Kintsugi Epicenter', 'F8 Quiet Ma'],
+    ['NB-4 Observatory Dusk', 'Dark', 'F12 Astrolabe', 'F2 Studio Split'],
+    ['Smoked Bronze Satin', 'Dark', 'F10 Rack Focus', 'F7 Swiss Grid'],
+    ['Smoked Amber Caustics', 'Dark', 'F11 Shakkei Portal', 'F14 Watermark'],
+    ['Warli Obsidian', 'Dark', 'F13 Notan Split', 'R1 Kintsugi Epicenter'],
+  ];
+  document.querySelector('#pair-table tbody').innerHTML = PAIRS.map(([c,p,a,b]) => `
+    <tr>
+      <td style="padding:10px 14px;border-bottom:1px solid var(--border);font-weight:600;">${c}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid var(--border);"><span class="tag ${p==='Light'?'gold':'accent'}">${p}</span></td>
+      <td style="padding:10px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11.5px;">${a}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11.5px;color:var(--muted);">${b}</td>
+    </tr>
+  `).join('');
+})();
+</script>
+</body>
+</html>

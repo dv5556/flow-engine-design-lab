@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hub 03 · Backdrops, Untouched Glass &amp; Materials Vault — The Flow Engine</title>
+<link rel="stylesheet" href="hub_shared.css" />
+<style>
+  .mat-stage {
+    position: relative; height: 210px; overflow: hidden; border-bottom: 1px solid var(--border);
+    cursor: pointer; background: var(--surface-2);
+  }
+  .mat-stage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 320ms var(--ease-out); }
+  .card:hover .mat-stage img { transform: scale(1.03); }
+  .mat-sample-card {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 68%; padding: 14px 16px; border-radius: 13px;
+    border: 1px solid rgba(94,76,52,0.22);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+    pointer-events: none; transition: background 180ms ease;
+  }
+  .mat-sample-card strong { display: block; font-family: var(--serif); font-size: 16px; font-weight: 400; }
+  .mat-sample-card span { display: block; font-family: var(--mono); font-size: 9px; margin-top: 3px; opacity: 0.78; }
+
+  .glass-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .glass-compare { grid-template-columns: 1fr; } }
+  .glass-box {
+    position: relative; height: 290px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+  }
+  .glass-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .glass-box.old img { filter: contrast(1.18) saturate(1.22); opacity: 0.96; }
+  .glass-box.pure img { filter: none; opacity: 0.46; }
+  .glass-box .bg-silk { position: absolute; inset: 0; background: #FAF6EE; }
+  .glass-box .label {
+    position: absolute; bottom: 12px; left: 12px; right: 12px; padding: 10px 14px; border-radius: 10px;
+    background: rgba(252,249,242,0.92); color: #1C1713; border: 1px solid rgba(94,76,52,0.2);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div id="hub-topbar-mount"></div>
+
+<main class="hub-wrap">
+  <header class="hub-hero">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 03 · Consolidates Legacy Boards 03, 08, 09, 11 (Overlays) &amp; 18</div>
+      <h1>Backdrops, Glass <em>&amp; Materials Vault</em><span class="dot">.</span></h1>
+      <p class="hub-sub">All <strong>4 Light backdrops</strong>, <strong>7 Dark backdrops</strong>, the restored <strong>untouched Light Liquid Glass</strong> specimen, <strong>3 Dark Overlays</strong> + 11 archive overlay plates, and the <strong>Texture Labs 8K alchemy vault</strong> (9 forged hybrids + 22 untouched XL/LG raw bases). Zero live full-panel blur, zero <code>filter: invert()</code>.</p>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><strong class="gold">4</strong><span>Light Canvases</span></div>
+      <div class="kpi"><strong class="accent">7</strong><span>Dark Canvases</span></div>
+      <div class="kpi"><strong class="sage">3</strong><span>Dark Overlays</span></div>
+      <div class="kpi"><strong>9 + 22</strong><span>TL Alchemy</span></div>
+    </div>
+  </header>
+
+  <nav class="hub-tabs" role="tablist">
+    <button class="hub-tab is-active" role="tab" data-tab="light">4 Light Backdrops <span class="badge-cnt">4</span></button>
+    <button class="hub-tab" role="tab" data-tab="dark">7 Dark Backdrops <span class="badge-cnt">7</span></button>
+    <button class="hub-tab" role="tab" data-tab="glass">Untouched Glass &amp; 3 Overlays <span class="badge-cnt">1 + 11</span></button>
+    <button class="hub-tab" role="tab" data-tab="alchemy">Texture Labs 8K Alchemy <span class="badge-cnt">31</span></button>
+  </nav>
+
+  <!-- TAB 1: 4 LIGHT -->
+  <section class="hub-panel is-active" data-panel="light">
+    <div class="filter-bar">
+      <span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);">Card Scrim Preview:</span>
+      <input type="range" id="light-scrim" min="20" max="92" value="78" />
+      <span class="tag gold" id="light-scrim-val">78%</span>
+    </div>
+    <div class="grid-2" id="light-grid"></div>
+  </section>
+
+  <!-- TAB 2: 7 DARK -->
+  <section class="hub-panel" data-panel="dark">
+    <div class="filter-bar">
+      <span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);">Dark Card Scrim Preview:</span>
+      <input type="range" id="dark-scrim" min="20" max="92" value="76" />
+      <span class="tag accent" id="dark-scrim-val">76%</span>
+    </div>
+    <div class="grid-2" id="dark-grid"></div>
+  </section>
+
+  <!-- TAB 3: UNTOUCHED GLASS & OVERLAYS -->
+  <section class="hub-panel" data-panel="glass">
+    <div class="sec-head">
+      <h2>Untouched Light Liquid Glass Proof (<code>texture_liquid_glass.jpg</code>)</h2>
+      <span class="meta">Stripped contrast(1.18) saturate(1.22) opacity 0.96 &rarr; pure natural silk @ opacity 0.46</span>
+    </div>
+    <div class="glass-compare">
+      <div class="glass-box pure">
+        <div class="bg-silk"></div>
+        <img src="../assets/hub_media/src/assets/texture_liquid_glass.jpg" alt="Pure untouched liquid glass" />
+        <div class="label"><strong>✓ LOCKED · Pure Untouched Glass</strong><br/><code>filter: none; opacity: 0.46;</code> — delicate pearl breath, crisp dark typography, zero harsh orange banding.</div>
+      </div>
+      <div class="glass-box old">
+        <div class="bg-silk"></div>
+        <img src="../assets/hub_media/src/assets/texture_liquid_glass.jpg" alt="Over-saturated legacy glass" />
+        <div class="label"><strong>✗ RETIRED · Legacy Artificial Boost</strong><br/><code>filter: contrast(1.18) saturate(1.22); opacity: 0.96;</code> — muddy creases &amp; fighting contrast behind cards.</div>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:30px;">
+      <h2>3 Shipped Dark Mode Overlays (Live in Preferences)</h2>
+      <span class="meta">Mapped to DARK_OVERLAY_MAP in flow-engine-tauri/src/App.tsx</span>
+    </div>
+    <div class="grid-3" id="overlay-live-grid"></div>
+
+    <div class="sec-head" style="margin-top:30px;">
+      <h2>Full Dark Overlay Archive (<code>dt1–dt11</code>)</h2>
+      <span class="meta">All 11 experimental dark modal textures in ../assets/dark_overlay_textures/</span>
+    </div>
+    <div class="grid-4" id="overlay-archive-grid"></div>
+  </section>
+
+  <!-- TAB 4: TEXTURE LABS ALCHEMY -->
+  <section class="hub-panel" data-panel="alchemy">
+    <div class="sec-head">
+      <h2>★ 9 Forged Original Hybrids</h2>
+      <span class="meta">Mathematically merged WebPs · Optical refraction, temple patina, Warli clay &amp; micro-satin</span>
+    </div>
+    <div class="grid-3" id="hyb-grid"></div>
+
+    <div class="sec-head" style="margin-top:30px;">
+      <h2>22 Untouched Texture Labs XL/LG Raw Bases</h2>
+      <span class="meta">Thumbs from ../assets/texture_labs_bases/raw_thumbs/ · Click any tile for loupe</span>
+    </div>
+    <div class="grid-4" id="raw-grid"></div>
+  </section>
+
+  <footer class="hub-footer">
+    <span>The Flow Engine · Hub 03 · All backdrops paired with pre-baked frosted WebPs (0 live full-panel blur)</span>
+    <a href="04_plan_worlds_and_dial_liquid_lab.html">Next: Hub 04 · Plan, Worlds &amp; Dial Liquid v2 &rarr;</a>
+  </footer>
+</main>
+
+<script src="hub_shared.js"></script>
+<script>
+(function () {
+  FlowHub.mountTopbar('03');
+  FlowHub.initTabs();
+
+  const LIGHT = [
+    { id: 'day_silk', name: 'Day Silk', code: 'L0 · Default', desc: 'Original warm champagne ribbons & balanced ivory luminance.', src: '../assets/hub_media/src/assets/texture_main_bg_opt.webp', pair: 'F2 / F8' },
+    { id: 'kyoto_washi', name: 'Kyoto Washi', code: 'L1', desc: 'Handmade mulberry paper fibers with tactile editorial warmth.', src: '../assets/hub_media/src/assets/texture_light_kyoto_washi.webp', pair: 'F8 / F11' },
+    { id: 'alabaster_linen', name: 'Alabaster Linen', code: 'L2', desc: 'Crisp sunlit woven stone cloth for minimalist clarity.', src: '../assets/hub_media/src/assets/texture_light_alabaster_linen.webp', pair: 'F6 / F2' },
+    { id: 'warli_linen', name: 'Warli Linen', code: 'L3 · Heritage', desc: 'Sunlit chalk-drawn geometric rhythm over raw cotton linen.', src: '../assets/hub_media/src/assets/texture_light_warli_linen.webp', pair: 'F5 / F15' },
+  ];
+
+  const DARK = [
+    { id: 'nb_nocturne_silk', name: 'NB-1 Nocturne Silk', code: 'NB-1 · Default', desc: 'Midnight velvet ribbons mapped in molten bronze over obsidian.', src: '../assets/hub_media/src/assets/texture_nb_dark_nocturne_silk.webp', pair: 'F2 / F8' },
+    { id: 'nb_laminar_ink', name: 'NB-2 Sumi Laminar', code: 'NB-2', desc: 'Potential-flow sumi-ink currents parting serenely at center.', src: '../assets/hub_media/src/assets/texture_nb_dark_laminar_ink.webp', pair: 'F6 / F13' },
+    { id: 'nb_kintsugi_obsidian', name: 'NB-3 Kintsugi Gold', code: 'NB-3', desc: 'Charcoal urushi lacquer mended with delicate molten gold seams.', src: '../assets/hub_media/src/assets/texture_nb_dark_kintsugi_obsidian.webp', pair: 'R1 / F8' },
+    { id: 'nb_observatory_dusk', name: 'NB-4 Observatory Dusk', code: 'NB-4', desc: 'Late-afternoon twilight vault calibrated for low eye glare.', src: '../assets/hub_media/src/assets/texture_nb_dark_observatory_dusk.webp', pair: 'F12 / F2' },
+    { id: 'smoked_bronze_satin', name: 'Smoked Bronze Satin', code: 'D1', desc: 'Brushed temple bronze patina beneath whisper-soft haze.', src: '../assets/hub_media/src/assets/texture_dark_smoked_bronze_satin.webp', pair: 'F10 / F7' },
+    { id: 'smoked_amber_caustics', name: 'Smoked Amber Caustics', code: 'D2', desc: 'Refracted candlelit glass wavefolds on dark smoked stock.', src: '../assets/hub_media/src/assets/texture_dark_smoked_amber_caustics.webp', pair: 'F11 / F14' },
+    { id: 'warli_obsidian', name: 'Warli Obsidian', code: 'D3 · Heritage', desc: 'Smoked basalt clay etched in fine brass & chalk motifs.', src: '../assets/hub_media/src/assets/texture_dark_warli_obsidian.webp', pair: 'F13 / R1' },
+  ];
+
+  function renderLight(op) {
+    document.getElementById('light-grid').innerHTML = LIGHT.map(x => `
+      <article class="card">
+        <div class="mat-stage" onclick="FlowHub.openLightbox('${x.src}','${x.name}')">
+          <img src="${x.src}" alt="${x.name}" loading="lazy" />
+          <div class="mat-sample-card" style="background:rgba(252,249,242,${op});color:#1C1713;">
+            <strong>${x.name}</strong><span>${x.code} · Best w/ ${x.pair}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <strong style="font-family:var(--serif);font-size:18px;font-weight:400;">${x.name}</strong>
+            <span class="tag gold">${x.code}</span>
+          </div>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">${x.desc}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+  function renderDark(op) {
+    document.getElementById('dark-grid').innerHTML = DARK.map(x => `
+      <article class="card">
+        <div class="mat-stage" onclick="FlowHub.openLightbox('${x.src}','${x.name}')">
+          <img src="${x.src}" alt="${x.name}" loading="lazy" />
+          <div class="mat-sample-card" style="background:rgba(20,17,14,${op});color:#F3ECE0;border-color:rgba(223,184,107,0.34);">
+            <strong>${x.name}</strong><span>${x.code} · Best w/ ${x.pair}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <strong style="font-family:var(--serif);font-size:18px;font-weight:400;">${x.name}</strong>
+            <span class="tag accent">${x.code}</span>
+          </div>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">${x.desc}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+  renderLight(0.78); renderDark(0.76);
+  document.getElementById('light-scrim').addEventListener('input', e => {
+    document.getElementById('light-scrim-val').textContent = e.target.value + '%';
+    renderLight((e.target.value / 100).toFixed(2));
+  });
+  document.getElementById('dark-scrim').addEventListener('input', e => {
+    document.getElementById('dark-scrim-val').textContent = e.target.value + '%';
+    renderDark((e.target.value / 100).toFixed(2));
+  });
+
+  const LIVE_OV = [
+    { name: 'Smoked Silk', file: '../assets/hub_media/src/assets/dark_overlay_smoked_silk.webp', desc: 'Woven raw silk & soft twilight folds (default dark modal).' },
+    { name: 'Venetian Limewash', file: '../assets/hub_media/src/assets/dark_overlay_venetian_limewash.webp', desc: 'Troweled mineral plaster with hushed sage undertone.' },
+    { name: 'Yakisugi Cedar', file: '../assets/hub_media/src/assets/dark_overlay_yakisugi_cedar.webp', desc: 'Warm brushed Japanese charred-cedar woodgrain.' },
+  ];
+  document.getElementById('overlay-live-grid').innerHTML = LIVE_OV.map(o => `
+    <article class="card" onclick="FlowHub.openLightbox('${o.file}','${o.name}')" style="cursor:pointer;">
+      <div class="mat-stage" style="height:150px;"><img src="${o.file}" alt="${o.name}" loading="lazy" /></div>
+      <div class="card-body"><strong style="font-family:var(--serif);font-size:17px;font-weight:400;">${o.name}</strong><p style="margin:4px 0 0;font-size:11.5px;color:var(--muted);">${o.desc}</p></div>
+    </article>
+  `).join('');
+
+  const DT_LIST = [
+    ['dt1_smoked_obsidian_glass.webp', 'DT-1 Smoked Obsidian Glass'],
+    ['dt2_honed_dark_basalt.webp', 'DT-2 Honed Dark Basalt'],
+    ['dt3_noir_mulberry_washi.webp', 'DT-3 Noir Mulberry Washi'],
+    ['dt4_urushi_ghost_kintsugi.webp', 'DT-4 Urushi Ghost Kintsugi'],
+    ['dt5_smoked_amber_caustics.webp', 'DT-5 Smoked Amber Caustics'],
+    ['dt6_dappled_onyx_kintsugi.webp', 'DT-6 Dappled Onyx Kintsugi'],
+    ['dt7_suminagashi_journal.webp', 'DT-7 Suminagashi Journal'],
+    ['dt8_gilded_zen_sand.webp', 'DT-8 Gilded Zen Sand'],
+    ['dt9_yakisugi_cedar.webp', 'DT-9 Yakisugi Cedar'],
+    ['dt10_smoked_silk_organza.webp', 'DT-10 Smoked Silk Organza'],
+    ['dt11_venetian_limewash.webp', 'DT-11 Venetian Limewash'],
+  ];
+  document.getElementById('overlay-archive-grid').innerHTML = DT_LIST.map(([f, lbl]) => `
+    <article class="card" style="cursor:pointer;" onclick="FlowHub.openLightbox('../assets/dark_overlay_textures/${f}','${lbl}')">
+      <div class="mat-stage" style="height:112px;"><img src="../assets/dark_overlay_textures/${f}" alt="${lbl}" loading="lazy" /></div>
+      <div class="card-body" style="padding:9px 11px;"><span style="font-family:var(--mono);font-size:10px;">${lbl}</span></div>
+    </article>
+  `).join('');
+
+  const HYBRIDS = [
+    ['h1_refracted_champagne_glass.webp', 'H1 · Refracted Champagne Glass', 'Day', 'Paper_234XL + Fabric_122XL warped by Glass_132/140XL + Water_127XL'],
+    ['h2_temple_bronze_obsidian.webp', 'H2 · Temple Bronze Obsidian', 'Dark', 'Metal_159L + Copper Patina + Egyptian Stone_169XL + LensFX_147XL'],
+    ['h3_nocturne_papyrus_smoke.webp', 'H3 · Nocturne Papyrus Smoke', 'Dark', 'Papyrus Paper_301XL + Atmosphere_211XL haze + warm lamp leak'],
+    ['h4_inverted_pearl_caustic_silk.webp', 'H4 · Inverted Pearl Caustic', 'Day', 'Inverted Water_122L + Marble Stone_124XL + frosted crystal'],
+    ['h5_honed_temple_plaster.webp', 'H5 · Honed Temple Plaster', 'Day', 'Sandstone_128XL + Concrete_202XL limewash + Wood_280XL + gold'],
+    ['h6_warli_smoked_clay_chalk.webp', 'H6 · Warli Smoked Clay', 'Dark', 'Concrete_156L smoked clay + Soil_126XL + chalk geometric motif'],
+    ['h7_warli_sunlit_chalk_linen.webp', 'H7 · Warli Sunlit Linen', 'Day', 'Cotton Fabric_122XL + plaster + terracotta/chalk corner border'],
+    ['h8_micro_satin_dark.webp', 'H8 · Micro-Satin Dark (512)', 'Dark', 'Oil-rubbed steel + dark wood high-pass micro-grain satin'],
+    ['h9_micro_linen_day.webp', 'H9 · Micro-Linen Day (512)', 'Day', 'Alabaster paper + cotton weave for Day controls & tabs'],
+  ];
+  document.getElementById('hyb-grid').innerHTML = HYBRIDS.map(([f, t, m, r]) => `
+    <article class="card" style="cursor:pointer;" onclick="FlowHub.openLightbox('../assets/texture_labs_bases/hybrids/${f}','${t}')">
+      <div class="mat-stage" style="height:146px;"><img src="../assets/texture_labs_bases/hybrids/${f}" alt="${t}" loading="lazy" /></div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-family:var(--serif);font-size:16px;font-weight:400;">${t}</strong><span class="tag ${m==='Day'?'gold':'accent'}">${m}</span></div>
+        <p style="margin:5px 0 0;font-size:11px;color:var(--muted);line-height:1.4;">${r}</p>
+      </div>
+    </article>
+  `).join('');
+
+  const RAWS = [
+    'Texturelabs_Atmosphere_211XL.webp','Texturelabs_Concrete_156L.webp','Texturelabs_Concrete_202XL.webp','Texturelabs_Fabric_122XL.webp',
+    'Texturelabs_Glass_132XL.webp','Texturelabs_Glass_140XL.webp','Texturelabs_InkPaint_321XL.webp','Texturelabs_LensFX_147XL.webp',
+    'Texturelabs_Metal_124XL.webp','Texturelabs_Metal_159L.webp','Texturelabs_Paper_234XL.webp','Texturelabs_Paper_301XL.webp',
+    'Texturelabs_Paper_302XL.webp','Texturelabs_Soil_126XL.webp','Texturelabs_Stone_124XL.webp','Texturelabs_Stone_128XL.webp',
+    'Texturelabs_Stone_169XL.webp','Texturelabs_Water_122L.webp','Texturelabs_Water_127XL.webp','Texturelabs_Water_158XL.webp',
+    'Texturelabs_Wood_223L.webp','Texturelabs_Wood_280XL.webp'
+  ];
+  document.getElementById('raw-grid').innerHTML = RAWS.map(f => {
+    const label = f.replace('Texturelabs_','').replace('.webp','').replace(/_/g,' ');
+    return `
+      <article class="card" style="cursor:pointer;" onclick="FlowHub.openLightbox('../assets/texture_labs_bases/raw_thumbs/${f}','${label}')">
+        <div class="mat-stage" style="height:106px;"><img src="../assets/texture_labs_bases/raw_thumbs/${f}" alt="${label}" loading="lazy" /></div>
+        <div class="card-body" style="padding:8px 10px;"><span style="font-family:var(--mono);font-size:10px;color:var(--muted);">${label}</span></div>
+      </article>
+    `;
+  }).join('');
+})();
+</script>
+</body>
+</html>

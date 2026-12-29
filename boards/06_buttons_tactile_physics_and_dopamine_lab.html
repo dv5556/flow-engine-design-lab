@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hub 06 · Buttons, Tactile Physics &amp; Dopamine Lab — The Flow Engine</title>
+<link rel="stylesheet" href="hub_shared.css" />
+<style>
+  .btn-demo-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+    padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-stage {
+    height: 92px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  }
+
+  /* 1. Silk Crossfade */
+  .b-silk {
+    position: relative; padding: 12px 26px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--ink); color: var(--bg); font-weight: 600; font-size: 13px; cursor: pointer;
+    overflow: hidden; transition: transform 140ms var(--ease-out), background 220ms ease;
+  }
+  .b-silk:active { transform: scale(0.96); }
+  .b-silk::after {
+    content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 32%, rgba(255,244,218,0.34) 50%, transparent 68%);
+    transform: translateX(-120%); transition: transform 420ms var(--ease-out);
+  }
+  .b-silk:hover::after, .b-silk.pulse::after { transform: translateX(120%); }
+
+  /* 2. Liquid Venom */
+  .b-venom {
+    position: relative; padding: 12px 28px; border-radius: 999px; border: none;
+    background: var(--accent); color: #FCF9F2; font-weight: 700; font-size: 13px; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(213,75,39,0.28);
+    transition: transform 200ms cubic-bezier(0.34,1.56,0.64,1), border-radius 220ms ease, box-shadow 220ms ease;
+  }
+  .b-venom:hover { border-radius: 16px 26px 18px 28px; transform: scale(1.04); }
+  .b-venom:active { transform: scale(0.92, 1.04); }
+
+  /* 3. Hold to Confirm */
+  .b-hold {
+    position: relative; padding: 12px 26px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); font-weight: 600; font-size: 13px; cursor: pointer;
+    overflow: hidden; user-select: none;
+  }
+  .b-hold .fill {
+    position: absolute; inset: 0; width: 0%; background: var(--accent); opacity: 0.28; pointer-events: none;
+  }
+  .b-hold.is-done { background: var(--sage); color: #FCF9F2; border-color: var(--sage); }
+
+  /* 4. Engraved Brass Detent */
+  .b-brass {
+    padding: 12px 24px; border-radius: 8px;
+    border: 1px solid #B58A42;
+    background: linear-gradient(180deg, rgba(223,184,107,0.26), rgba(169,125,53,0.12));
+    color: var(--ink); font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    box-shadow: inset 0 1px 0 rgba(255,244,218,0.5), inset 0 -1px 0 rgba(88,62,24,0.32), 0 4px 10px rgba(0,0,0,0.12);
+    cursor: pointer; transition: transform 110ms ease, box-shadow 110ms ease;
+  }
+  .b-brass:active { transform: translateY(2px); box-shadow: inset 0 2px 3px rgba(60,42,16,0.36); }
+
+  /* 5. Magnetic Wax Seal */
+  .b-wax {
+    width: 62px; height: 62px; border-radius: 50%; border: 2px solid rgba(255,220,200,0.35);
+    background: radial-gradient(circle at 35% 30%, #EE7350, #C93E1B 68%, #8F270E);
+    color: #FCF9F2; font-family: var(--serif); font-style: italic; font-size: 14px; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(180,52,22,0.36), inset 0 2px 4px rgba(255,230,210,0.36);
+    transition: transform 180ms cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .b-wax:hover { transform: scale(1.09) rotate(-4deg); }
+  .b-wax:active { transform: scale(0.90) rotate(2deg); }
+
+  /* 6. Sapphire Shimmer Pill */
+  .b-sapphire {
+    position: relative; padding: 12px 26px; border-radius: 999px;
+    border: 1px solid rgba(120,165,225,0.48);
+    background: linear-gradient(135deg, #1E2D45, #2E486D);
+    color: #EEF4FC; font-weight: 600; font-size: 13px; cursor: pointer; overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(220,238,255,0.42), 0 8px 20px rgba(20,38,68,0.28);
+  }
+  .b-sapphire::before {
+    content: ""; position: absolute; inset: 0; transform: translateX(-130%);
+    background: linear-gradient(108deg, transparent 36%, rgba(210,232,255,0.44) 50%, transparent 64%);
+  }
+  .b-sapphire:hover::before { transform: translateX(130%); transition: transform 480ms var(--ease-out); }
+
+  /* 7. Monolith Split */
+  .b-split {
+    display: inline-flex; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-strong);
+    background: var(--surface); cursor: pointer; padding: 0; font-size: 12.5px; font-weight: 600; color: var(--ink);
+  }
+  .b-split .l { padding: 11px 16px; transition: background 140ms ease; }
+  .b-split .r { padding: 11px 14px; background: var(--accent); color: #FCF9F2; font-family: var(--mono); font-size: 11px; }
+  .b-split:hover .l { background: var(--surface-2); }
+  .b-split:active { transform: scale(0.97); }
+
+  /* 8. Ink-Trace Border */
+  .b-ink {
+    position: relative; padding: 12px 26px; border: none; background: transparent; color: var(--ink);
+    font-family: var(--serif); font-size: 15px; cursor: pointer;
+  }
+  .b-ink svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .b-ink rect { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 340; stroke-dashoffset: 340; transition: stroke-dashoffset 440ms var(--ease-snappy), stroke-width 140ms ease; }
+  .b-ink:hover rect, .b-ink.traced rect { stroke-dashoffset: 0; }
+  .b-ink:active rect { stroke-width: 3; }
+
+  /* 9. Liquid Mercury Toggle */
+  .b-merc {
+    width: 68px; height: 34px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--surface-recessed); padding: 3px; cursor: pointer; position: relative;
+    transition: background 240ms ease;
+  }
+  .b-merc .blob {
+    width: 26px; height: 26px; border-radius: 50%; display: block;
+    background: radial-gradient(circle at 32% 28%, #FFFFFF, #C8C4BC 56%, #7C7872);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+    transition: transform 320ms cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .b-merc.is-on { background: var(--sage-soft); border-color: var(--sage); }
+  .b-merc.is-on .blob { transform: translateX(34px); background: radial-gradient(circle at 32% 28%, #D8EFE4, #5CC095 62%, #1F6F50); }
+
+  /* Physics Playground Widgets */
+  .drag-arena {
+    position: relative; height: 170px; background: var(--surface-2); border: 1px dashed var(--border-strong);
+    border-radius: 13px; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none;
+  }
+  .drag-card {
+    padding: 14px 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-sm); cursor: grab; user-select: none; min-width: 220px;
+    transition: box-shadow 180ms ease;
+  }
+  .drag-card.is-lifting { cursor: grabbing; box-shadow: var(--shadow-lg); border-color: var(--accent); }
+
+  /* Odometer */
+  .odo-wrap { display: inline-flex; align-items: center; gap: 2px; font-family: var(--mono); font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .odo-col {
+    height: 1.15em; width: 0.65em; overflow: hidden; position: relative;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+  }
+  .odo-strip { display: flex; flex-direction: column; transition: transform 340ms var(--ease-out); }
+  .odo-strip span { height: 1.15em; line-height: 1.15em; text-align: center; display: block; }
+
+  /* Swipe Row */
+  .swipe-track {
+    position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    background: var(--surface-recessed); touch-action: pan-y; user-select: none;
+  }
+  .swipe-bg {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; pointer-events: none;
+  }
+  .swipe-fg {
+    position: relative; z-index: 2; padding: 14px 18px; background: var(--surface); display: flex;
+    align-items: center; justify-content: space-between; gap: 10px; cursor: grab;
+    transition: transform 220ms var(--ease-snappy);
+  }
+
+  /* Sequence Burst */
+  .seq-list { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; min-height: 185px; }
+  .seq-card {
+    position: relative; overflow: hidden; padding: 10px 14px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    opacity: 0; transform: translateY(16px) scale(0.96);
+    transition: opacity 260ms var(--ease-snappy), transform 260ms var(--ease-snappy);
+  }
+  .seq-card.in { opacity: 1; transform: translateY(0) scale(1); }
+  .seq-card::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+    background: linear-gradient(110deg, transparent 35%, rgba(223,184,107,0.30) 50%, transparent 65%);
+  }
+  .seq-card.sheen::after { transform: translateX(120%); transition: transform 380ms ease; }
+
+  /* Sonner Toast Stack */
+  .toast-dock {
+    position: fixed; right: 20px; bottom: 20px; width: 320px; height: 180px; z-index: 150;
+    pointer-events: none;
+  }
+  .toast-item {
+    position: absolute; right: 0; bottom: 0; width: 100%; pointer-events: auto;
+    padding: 12px 15px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--border-strong); box-shadow: var(--shadow-md);
+    transition: transform 360ms var(--ease-out), opacity 260ms ease;
+    cursor: grab; user-select: none;
+  }
+
+  /* Breath Ring */
+  .breath-ring {
+    width: 78px; height: 78px; border-radius: 50%; border: 2px solid var(--sage);
+    background: var(--sage-soft); display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 10px; color: var(--sage); transition: transform 1s ease;
+  }
+</style>
+</head>
+<body>
+<div id="hub-topbar-mount"></div>
+
+<main class="hub-wrap">
+  <header class="hub-hero">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 06 · Brand New Interactive Playground</div>
+      <h1>Buttons, Tactile Physics <em>&amp; Dopamine Lab</em><span class="dot">.</span></h1>
+      <p class="hub-sub">Live clickable prototypes of <strong>3 shipped buttons + 6 bold new concepts</strong>, <strong>Drag Lift</strong>, <strong>Sonner Toast Stack</strong> (up to 3, hover-to-fan, swipe-dismiss), <strong>Number Odometer</strong>, <strong>Swipe Actions</strong>, <strong>Sequence Creation Burst</strong>, and <strong>5 playable Web Audio foley synths</strong> (auto-suspending after 600ms silence).</p>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><strong class="accent">9</strong><span>Live Buttons</span></div>
+      <div class="kpi"><strong class="gold">5</strong><span>Physics Demos</span></div>
+      <div class="kpi"><strong class="sage">5</strong><span>Foley Synths</span></div>
+    </div>
+  </header>
+
+  <nav class="hub-tabs" role="tablist">
+    <button class="hub-tab is-active" role="tab" data-tab="buttons">9 Tactile Buttons <span class="badge-cnt">3+6</span></button>
+    <button class="hub-tab" role="tab" data-tab="physics">Micro-Dopamine Physics <span class="badge-cnt">5</span></button>
+    <button class="hub-tab" role="tab" data-tab="audio">Web Audio Foley Studio <span class="badge-cnt">5</span></button>
+  </nav>
+
+  <!-- TAB 1: BUTTONS -->
+  <section class="hub-panel is-active" data-panel="buttons">
+    <div class="grid-3">
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-silk" id="bt-silk">Lock In · 25m</button></div><div><span class="tag sage">Shipped · CTA-3</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Silk Crossfade</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">Single diagonal specular sheen sweep on hover/click + 0.96 press settle.</p></div></div>
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-venom" id="bt-venom">Engage Flow</button></div><div><span class="tag sage">Shipped · CTA-1</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Liquid Venom</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">Viscoelastic organic radius shift &amp; spring squash on commitment press.</p></div></div>
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-hold" id="bt-hold"><span class="fill" id="bt-hold-fill"></span><span style="position:relative;z-index:2;" id="bt-hold-lbl">Hold 480ms to Seal</span></button></div><div><span class="tag sage">Shipped · CTA-2</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Hold-to-Confirm</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">Liquid charge bar prevents accidental triggers on high-commitment locks.</p></div></div>
+
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-brass" id="bt-brass">Detent · 50m</button></div><div><span class="tag gold">New #1</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Engraved Brass Detent</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">Physical 2px recess depression with specular top lip &amp; escapement click.</p></div></div>
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-wax" id="bt-wax">Seal</button></div><div><span class="tag gold">New #2</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Magnetic Wax Seal</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">Terracotta Daruma stamp inspired by traditional lacquer vows.</p></div></div>
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-sapphire" id="bt-sap">Sapphire Lock</button></div><div><span class="tag gold">New #3</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Sapphire Shimmer Pill</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">Matches the Optical Liquid Glass Watch Crown in dark obsidian rooms.</p></div></div>
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-split" id="bt-split"><span class="l">Start Deep Work</span><span class="r">25m</span></button></div><div><span class="tag gold">New #4</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Monolith Split</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">Action + tabular duration separated by a clean architectural seam.</p></div></div>
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-ink" id="bt-ink"><svg viewBox="0 0 180 48" preserveAspectRatio="none"><rect x="1" y="1" width="178" height="46" rx="23"/></svg>Begin Quietly</button></div><div><span class="tag gold">New #5</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Ink-Trace Border</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">Pen-head SVG border trace + closure ink thicken (no neon glow!).</p></div></div>
+      <div class="btn-demo-card"><div class="btn-stage"><button type="button" class="b-merc" id="bt-merc" aria-label="Liquid mercury toggle"><span class="blob"></span></button></div><div><span class="tag gold">New #6</span><h3 style="font-family:var(--serif);font-size:18px;font-weight:400;margin:6px 0 3px;">Liquid Mercury Toggle</h3><p style="font-size:11.5px;color:var(--muted);margin:0;">High-surface-tension metallic droplet transitioning to sage on enable.</p></div></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PHYSICS LAB -->
+  <section class="hub-panel" data-panel="physics">
+    <div class="grid-2">
+      <!-- Drag Lift -->
+      <div class="card card-body">
+        <span class="tag gold">1 · Drag Lift</span>
+        <h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0 8px;">Velocity-Coupled Lift &amp; Tilt</h3>
+        <div class="drag-arena" id="drag-arena">
+          <div class="drag-card" id="drag-card">
+            <strong style="font-family:var(--serif);font-size:15px;font-weight:400;">Draft horological spec</strong>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:3px;">Drag me! scale(1.03) + &plusmn;4° tilt + thock</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Number Odometer -->
+      <div class="card card-body" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="tag gold">2 · Number Odometer</span>
+          <h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0 8px;">Permanent DOM Tabular Roll</h3>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;padding:18px 0;">
+          <div class="odo-wrap" id="odo-mount"></div>
+          <span style="font-family:var(--mono);font-size:16px;color:var(--muted);margin-left:8px;">min</span>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="pill-btn" id="odo-m1">&minus;5</button>
+          <button type="button" class="pill-btn" id="odo-p1">+5</button>
+          <button type="button" class="pill-btn accent" id="odo-p50">+50m Win!</button>
+          <button type="button" class="pill-btn" id="odo-rnd">Random Jump</button>
+        </div>
+      </div>
+
+      <!-- Swipe Actions -->
+      <div class="card card-body">
+        <span class="tag gold">3 · Swipe Actions (72px Commit · Rubberband 0.55)</span>
+        <h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0 8px;">Drag Right = Focus &middot; Drag Left = Defer</h3>
+        <div class="swipe-track" id="swipe-track">
+          <div class="swipe-bg"><span style="color:var(--sage);">&rarr; Load to Focus</span><span style="color:var(--accent);">Defer &larr;</span></div>
+          <div class="swipe-fg" id="swipe-fg">
+            <div><strong style="font-size:13.5px;">Audit dark mode contrast ratios</strong><div style="font-family:var(--mono);font-size:10px;color:var(--faint);">25m · Design</div></div>
+            <span class="tag">Swipe me</span>
+          </div>
+        </div>
+        <div id="swipe-status" style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:9px;">Drag horizontally &ge;72px to trigger detent click &amp; action.</div>
+      </div>
+
+      <!-- Toast Stack -->
+      <div class="card card-body">
+        <span class="tag gold">4 · Sonner Toast Stack (Cap 3 · Hover-to-Fan · Swipe-Dismiss)</span>
+        <h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0 8px;">Floating Calm Notification Deck</h3>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.45;">Spawns bottom-right cards using <code>scale = 1 - i*0.05</code>. Hover the stack to fan out and pause auto-dismiss; swipe horizontally to fling away.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="pill-btn accent" id="toast-spawn">Spawn Toast</button>
+          <button type="button" class="pill-btn" id="toast-burst">Spawn 3 Stacked</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sequence Creation Burst -->
+    <div class="card card-body" style="margin-top:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <span class="tag gold">5 · Sequence Creation Burst (Accelerating 85&rarr;40ms Stagger + Pentatonic Marimba)</span>
+          <h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0 0;">Deal a Focus Chain</h3>
+        </div>
+        <button type="button" class="pill-btn accent" id="seq-deal-btn">Deal 4-Block Pomodoro</button>
+      </div>
+      <div class="seq-list" id="seq-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WEB AUDIO FOLEY STUDIO -->
+  <section class="hub-panel" data-panel="audio">
+    <div class="sec-head">
+      <h2>5 Procedural Web Audio Foley Synths (0 KB Assets · Auto-Suspend @ 600ms)</h2>
+      <span class="meta">Zero game bleeps · Real physical wood / porcelain / brass resonance</span>
+    </div>
+    <div class="grid-3">
+      <div class="card card-body"><span class="tag gold">Recipe 1 · 18ms</span><h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0;">Watch Crown Detent Click</h3><p style="font-size:12px;color:var(--muted);margin:0 0 12px;">3.6 kHz transient + 2.85 kHz brass ping (&plusmn;4% micro-pitch).</p><button type="button" class="pill-btn accent" id="au-crown">Play Crown Click</button></div>
+      <div class="card card-body"><span class="tag gold">Recipe 2 · 42ms</span><h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0;">Magnetic Card Thock</h3><p style="font-size:12px;color:var(--muted);margin:0 0 12px;">Upward release (pickup) &amp; damped woody landing (drop).</p><div style="display:flex;gap:8px;"><button type="button" class="pill-btn" id="au-pick">Pickup</button><button type="button" class="pill-btn accent" id="au-drop">Drop Thock</button></div></div>
+      <div class="card card-body"><span class="tag gold">Recipe 3 · Rule S2</span><h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0;">Pentatonic Marimba Cascade</h3><p style="font-size:12px;color:var(--muted);margin:0 0 12px;">D4–E5 ascending fifth with stepped gain decay &amp; stereo walk.</p><button type="button" class="pill-btn accent" id="au-marimba">Play 5-Note Cascade</button></div>
+      <div class="card card-body"><span class="tag sage">Recipe 4 · 30s</span><h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0;">Physiological Sigh Swell</h3><p style="font-size:12px;color:var(--muted);margin:0 0 12px;">4s inhale &rarr; 1.5s top-up sip &rarr; 9.5s exhale (&times;2).</p><div style="display:flex;align-items:center;gap:14px;"><div class="breath-ring" id="breath-ring">Ready</div><button type="button" class="pill-btn accent" id="au-sigh">Start 30s Sigh</button></div></div>
+      <div class="card card-body"><span class="tag gold">Recipe 5 · 0.95s</span><h3 style="font-family:var(--serif);font-size:19px;font-weight:400;margin:6px 0;">Horological Sonic Logo</h3><p style="font-size:12px;color:var(--muted);margin:0 0 12px;">Crown click &rarr; D4–A4–F#5 marimba fifth &rarr; warm brass shimmer.</p><button type="button" class="pill-btn accent" id="au-logo">Play Sonic Logo</button></div>
+    </div>
+  </section>
+
+  <footer class="hub-footer">
+    <span>The Flow Engine · Hub 06 · All motion obeys Emil Kowalski / Rauno Craft &amp; zero-blur invariants</span>
+    <a href="07_elite_ui_ux_and_wild_ideas_vault.html">Next: Hub 07 · Elite UI/UX &amp; Wild Ideas Vault &rarr;</a>
+  </footer>
+</main>
+
+<div class="toast-dock" id="toast-dock" aria-live="polite"></div>
+
+<script src="hub_shared.js"></script>
+<script>
+(function () {
+  FlowHub.mountTopbar('06');
+  FlowHub.initTabs();
+
+  // ---- AUDIO ENGINE (Auto-suspends 600ms after last finite sound) ----
+  let actx = null, suspTimer = null;
+  function getCtx() {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    clearTimeout(suspTimer);
+    return actx;
+  }
+  function armSuspend(ms) {
+    clearTimeout(suspTimer);
+    suspTimer = setTimeout(() => { if (actx && actx.state === 'running') actx.suspend(); }, ms + 600);
+  }
+  function playCrown(vel = 1) {
+    const ctx = getCtx(), now = ctx.currentTime, mp = 0.96 + Math.random() * 0.08;
+    const len = Math.floor(ctx.sampleRate * 0.014), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * Math.exp(-i / (ctx.sampleRate * 0.0018));
+    const n = ctx.createBufferSource(); n.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(3600*mp, now); bp.Q.setValueAtTime(4.2, now);
+    const ng = ctx.createGain(); ng.gain.setValueAtTime(0.32*vel, now); ng.gain.exponentialRampToValueAtTime(0.0008, now+0.014);
+    n.connect(bp).connect(ng).connect(ctx.destination);
+    const p = ctx.createOscillator(); p.type = 'sine'; p.frequency.setValueAtTime(2850*mp, now);
+    const pg = ctx.createGain(); pg.gain.setValueAtTime(0.14*vel, now); pg.gain.exponentialRampToValueAtTime(0.0008, now+0.018);
+    p.connect(pg).connect(ctx.destination);
+    n.start(now); p.start(now); n.stop(now+0.015); p.stop(now+0.02);
+    armSuspend(40);
+  }
+  function playThock(phase) {
+    const ctx = getCtx(), now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'triangle';
+    if (phase === 'pickup') { osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(260, now+0.032); g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.035); }
+    else { osc.frequency.setValueAtTime(195, now); osc.frequency.exponentialRampToValueAtTime(48, now+0.044); g.gain.setValueAtTime(0.36, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.048); }
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(phase==='pickup'?1400:880, now);
+    osc.connect(lp).connect(g).connect(ctx.destination); osc.start(now); osc.stop(now+0.055);
+    armSuspend(70);
+  }
+  const PENT = [293.66, 329.63, 369.99, 440, 587.33, 659.25];
+  function playMarimba(idx) {
+    const ctx = getCtx(), now = ctx.currentTime, f0 = PENT[idx % PENT.length], pk = Math.max(0.16, 0.36 - idx*0.035);
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if (pan) { pan.pan.setValueAtTime(Math.max(-0.35, Math.min(0.35, -0.25 + idx*0.12)), now); pan.connect(ctx.destination); }
+    [[1,1,0.38],[3.98,0.22,0.09]].forEach(([r,a,dec]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f0*r, now);
+      g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(pk*a, now+0.006); g.gain.exponentialRampToValueAtTime(0.0005, now+dec);
+      o.connect(g).connect(pan || ctx.destination); o.start(now); o.stop(now+dec+0.02);
+    });
+    armSuspend(450);
+  }
+  function playLogo() {
+    playCrown(0.7);
+    const ctx = getCtx(), now = ctx.currentTime;
+    [[293.66,0.08,0.16],[440,0.17,0.18],[739.99,0.26,0.20],[1479.98,0.26,0.05]].forEach(([f,off,a]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, now+off);
+      g.gain.setValueAtTime(0.0005, now+off); g.gain.linearRampToValueAtTime(a, now+off+0.01); g.gain.exponentialRampToValueAtTime(0.0005, now+off+0.68);
+      o.connect(g).connect(ctx.destination); o.start(now+off); o.stop(now+off+0.72);
+    });
+    armSuspend(1050);
+  }
+  let sighTimer = null;
+  function playSigh() {
+    const ctx = getCtx(), now = ctx.currentTime, ring = document.getElementById('breath-ring');
+    const d1 = ctx.createOscillator(), d2 = ctx.createOscillator(), mg = ctx.createGain();
+    d1.type = 'sine'; d1.frequency.setValueAtTime(146.83, now);
+    d2.type = 'triangle'; d2.frequency.setValueAtTime(220.4, now);
+    mg.gain.setValueAtTime(0.01, now);
+    [0, 15].forEach(off => {
+      mg.gain.linearRampToValueAtTime(0.11, now+off+4);
+      mg.gain.linearRampToValueAtTime(0.15, now+off+5.5);
+      mg.gain.linearRampToValueAtTime(0.01, now+off+15);
+    });
+    d1.connect(mg); d2.connect(mg); mg.connect(ctx.destination);
+    d1.start(now); d2.start(now); d1.stop(now+30.2); d2.stop(now+30.2);
+    clearInterval(sighTimer);
+    const t0 = performance.now();
+    sighTimer = setInterval(() => {
+      const s = ((performance.now() - t0) / 1000);
+      if (s >= 30) { clearInterval(sighTimer); ring.style.transform = 'scale(1)'; ring.textContent = 'Done'; return; }
+      const c = s % 15;
+      if (c < 4) { ring.style.transform = 'scale(1.16)'; ring.textContent = 'Inhale'; }
+      else if (c < 5.5) { ring.style.transform = 'scale(1.26)'; ring.textContent = 'Top-off'; }
+      else { ring.style.transform = 'scale(0.92)'; ring.textContent = 'Exhale'; }
+    }, 250);
+    armSuspend(30400);
+  }
+
+  document.getElementById('au-crown').addEventListener('click', () => playCrown(1));
+  document.getElementById('au-pick').addEventListener('click', () => playThock('pickup'));
+  document.getElementById('au-drop').addEventListener('click', () => playThock('drop'));
+  document.getElementById('au-marimba').addEventListener('click', () => [0,1,2,3,4].forEach(i => setTimeout(() => playMarimba(i), i*95)));
+  document.getElementById('au-sigh').addEventListener('click', playSigh);
+  document.getElementById('au-logo').addEventListener('click', playLogo);
+
+  // ---- BUTTON WIRING ----
+  ['bt-silk','bt-venom','bt-brass','bt-wax','bt-sap','bt-split','bt-ink'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      playCrown(0.8);
+      if (id === 'bt-ink') e.currentTarget.classList.toggle('traced');
+      if (id === 'bt-silk') { e.currentTarget.classList.remove('pulse'); void e.currentTarget.offsetWidth; e.currentTarget.classList.add('pulse'); }
+    });
+  });
+  document.getElementById('bt-merc').addEventListener('click', e => { e.currentTarget.classList.toggle('is-on'); playThock(e.currentTarget.classList.contains('is-on') ? 'drop' : 'pickup'); });
+  // Hold 480ms
+  let holdTimer = null, holdStart = 0;
+  const bh = document.getElementById('bt-hold'), bf = document.getElementById('bt-hold-fill'), bl = document.getElementById('bt-hold-lbl');
+  function holdCancel() { clearInterval(holdTimer); if (!bh.classList.contains('is-done')) { bf.style.width = '0%'; bl.textContent = 'Hold 480ms to Seal'; } }
+  bh.addEventListener('pointerdown', () => {
+    bh.classList.remove('is-done'); holdStart = performance.now();
+    holdTimer = setInterval(() => {
+      const p = Math.min(1, (performance.now() - holdStart) / 480);
+      bf.style.width = (p*100) + '%';
+      if (p >= 1) { clearInterval(holdTimer); bh.classList.add('is-done'); bl.textContent = 'Sealed ✓'; playLogo(); setTimeout(() => { bh.classList.remove('is-done'); bf.style.width='0%'; bl.textContent='Hold 480ms to Seal'; }, 1600); }
+    }, 16);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => bh.addEventListener(ev, holdCancel));
+
+  // ---- DRAG LIFT ----
+  const dc = document.getElementById('drag-card');
+  let dragging = false, sx = 0, sy = 0, lx = 0, lt = 0;
+  dc.addEventListener('pointerdown', e => { dragging = true; sx = e.clientX; sy = e.clientY; lx = e.clientX; lt = performance.now(); dc.setPointerCapture(e.pointerId); dc.classList.add('is-lifting'); playThock('pickup'); });
+  dc.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy, now = performance.now(), vx = (e.clientX - lx) / Math.max(1, now - lt) * 16;
+    const tilt = Math.max(-4, Math.min(4, vx * 0.25));
+    lx = e.clientX; lt = now;
+    dc.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.03) rotate(${tilt}deg)`;
+  });
+  dc.addEventListener('pointerup', () => {
+    if (!dragging) return; dragging = false; dc.classList.remove('is-lifting');
+    dc.style.transition = 'transform 260ms cubic-bezier(0.16,1,0.3,1)'; dc.style.transform = 'translate3d(0,0,0)';
+    setTimeout(() => dc.style.transition = '', 280);
+    playThock('drop');
+  });
+
+  // ---- ODOMETER ----
+  let odoVal = 125;
+  const odoMount = document.getElementById('odo-mount');
+  function buildOdo() {
+    odoMount.innerHTML = [0,1,2].map(() => `<div class="odo-col"><div class="odo-strip">${[0,1,2,3,4,5,6,7,8,9].map(d => `<span>${d}</span>`).join('')}</div></div>`).join('');
+  }
+  buildOdo();
+  function setOdo(v) {
+    odoVal = Math.max(0, Math.min(999, v));
+    const s = String(odoVal).padStart(3, '0');
+    odoMount.querySelectorAll('.odo-strip').forEach((st, i) => {
+      st.style.transform = `translateY(${-parseInt(s[i], 10) * 1.15}em)`;
+    });
+  }
+  setOdo(odoVal);
+  document.getElementById('odo-m1').addEventListener('click', () => { setOdo(odoVal - 5); playCrown(0.6); });
+  document.getElementById('odo-p1').addEventListener('click', () => { setOdo(odoVal + 5); playCrown(0.75); });
+  document.getElementById('odo-p50').addEventListener('click', () => { setOdo(odoVal + 50); playMarimba(3); });
+  document.getElementById('odo-rnd').addEventListener('click', () => { setOdo(Math.floor(Math.random()*900)+50); playMarimba(1); });
+
+  // ---- SWIPE ACTIONS ----
+  const sf = document.getElementById('swipe-fg'), ss = document.getElementById('swipe-status');
+  let swOn = false, swX = 0, swFired = false;
+  function rubber(x) { return (x * 160 * 0.55) / (160 + 0.55 * x); }
+  sf.addEventListener('pointerdown', e => { swOn = true; swX = e.clientX; swFired = false; sf.setPointerCapture(e.pointerId); sf.style.transition = 'none'; });
+  sf.addEventListener('pointermove', e => {
+    if (!swOn) return;
+    let dx = e.clientX - swX;
+    if (Math.abs(dx) > 84) dx = Math.sign(dx) * (84 + rubber(Math.abs(dx) - 84));
+    sf.style.transform = `translateX(${dx}px)`;
+    if (Math.abs(dx) >= 72 && !swFired) { swFired = true; playCrown(0.85); }
+  });
+  sf.addEventListener('pointerup', e => {
+    if (!swOn) return; swOn = false;
+    const dx = e.clientX - swX;
+    sf.style.transition = 'transform 220ms cubic-bezier(0.16,1,0.3,1)';
+    sf.style.transform = 'translateX(0)';
+    if (dx >= 72) ss.textContent = '✓ Committed Right → Loaded into Focus Stage!';
+    else if (dx <= -72) ss.textContent = '✓ Committed Left → Deferred cleanly (Undo available)';
+    else ss.textContent = 'Released below 72px — snapped back cleanly.';
+  });
+
+  // ---- TOAST STACK ----
+  const dock = document.getElementById('toast-dock');
+  let toasts = [], tSeq = 0, hovering = false;
+  const MESSAGES = ['Crown grace complete · Back in flow', 'Lightning spark sealed · ✦ 1', 'Block added · 50m Deep Work', 'Undo ready · Removed 1 block'];
+  function renderToasts() {
+    dock.innerHTML = toasts.slice(0, 3).map((t, i) => {
+      const y = hovering ? -(i * 66) : -(i * 14);
+      const sc = hovering ? 1 : (1 - i * 0.05);
+      return `<div class="toast-item" data-id="${t.id}" style="transform:translateY(${y}px) scale(${sc});z-index:${10-i};opacity:${i>2?0:1};">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:12.5px;color:var(--ink);">${t.msg}</strong>
+          <button type="button" class="pill-btn" style="padding:2px 8px;font-size:10px;" data-dismiss="${t.id}">&times;</button>
+        </div>
+        <div style="font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:3px;">Hover deck to fan · Click &times; or swipe</div>
+      </div>`;
+    }).join('');
+    dock.querySelectorAll('[data-dismiss]').forEach(b => b.addEventListener('click', () => { toasts = toasts.filter(x => x.id !== +b.dataset.dismiss); renderToasts(); }));
+  }
+  function spawnToast() {
+    const id = ++tSeq;
+    toasts.unshift({ id, msg: MESSAGES[id % MESSAGES.length] });
+    if (toasts.length > 5) toasts.length = 5;
+    renderToasts(); playThock('pickup');
+  }
+  dock.addEventListener('mouseenter', () => { hovering = true; renderToasts(); });
+  dock.addEventListener('mouseleave', () => { hovering = false; renderToasts(); });
+  document.getElementById('toast-spawn').addEventListener('click', spawnToast);
+  document.getElementById('toast-burst').addEventListener('click', () => { spawnToast(); setTimeout(spawnToast, 120); setTimeout(spawnToast, 240); });
+
+  // ---- SEQUENCE BURST ----
+  const SEQ_BLOCKS = [
+    ['25m · Deep Work', 'Draft Crown physics summary'],
+    ['5m · Break', 'Step away & hydrate'],
+    ['25m · Deep Work', 'Verify Dark contrast tokens'],
+    ['5m · Break', 'Soften gaze & stretch'],
+  ];
+  document.getElementById('seq-deal-btn').addEventListener('click', () => {
+    const list = document.getElementById('seq-list');
+    list.innerHTML = SEQ_BLOCKS.map(([t, g]) => `<div class="seq-card"><span style="font-size:13px;"><strong>${g}</strong></span><span class="tag ${t.includes('Break')?'sage':'accent'}">${t}</span></div>`).join('');
+    const cards = list.querySelectorAll('.seq-card');
+    let delay = 0;
+    cards.forEach((c, i) => {
+      delay += i === 0 ? 40 : Math.max(40, Math.round(90 * Math.pow(0.78, i)));
+      setTimeout(() => {
+        c.classList.add('in');
+        playMarimba(i);
+        setTimeout(() => c.classList.add('sheen'), 120);
+      }, delay);
+    });
+  });
+})();
+</script>
+</body>
+</html>
