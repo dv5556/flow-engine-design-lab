@@ -1671,7 +1671,7 @@
       ['01 Mascot Universe', 'boards/01_mascot_universe_and_council_vault.html', '493 mascot entries, tiers, micro-safe filters, and council grades.'],
       ['02 Focus Hero 15', 'boards/02_focus_hero_compositions_studio.html', 'All 15 real hero layouts synced to the 15x15 pairing matrix.'],
       ['03 Backdrops & Glass', 'boards/03_backdrops_glass_and_materials_vault.html', '8 Light + 7 Dark live backdrops plus untouched liquid glass study.'],
-      ['04 Plan & Dial Lab', 'boards/04_plan_worlds_and_dial_liquid_lab.html#svg-atelier', 'NEW Pure-SVG Kinetic Lab (S1–S6) + preserved Minimalist 2.5D Lab (T1–T5 vs Blue Haze), 3-Director Arena & Dial v2.'],
+      ['04 Plan & Dial Lab', 'boards/04_plan_worlds_and_dial_liquid_lab.html#2d-atelier', 'NEW 2D Animation Atelier (Exact Top-10 SVG + 8 Styles CL1–MX2) plus preserved SVG Kinetic Lab (S1–S6), Minimalist 2.5D Lab (T1–T5), 3-Director Arena & Dial v2.'],
       ['05 Mini-HUD & Crown', 'boards/05_mini_hud_and_3d_crown_studio.html', 'All crown angles, dark HUD studies, and legible contrast pills.'],
       ['06 Tactile Physics Lab', 'boards/06_buttons_tactile_physics_and_dopamine_lab.html', 'Watch Crown, Morph CTA, 9 tactile buttons, Sigh + Stop, Sonner stack.'],
       ['07 Wild Ideas Vault', 'boards/07_elite_ui_ux_and_wild_ideas_vault.html', 'Spark Jar v2_154 showcase and elite exploratory concepts.']

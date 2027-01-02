@@ -6,6 +6,7 @@
 <title>Hub 04 · Plan, Worlds &amp; Dial Liquid v2 Lab</title>
 <script>(function(){try{var t=localStorage.getItem('fe_theme_v4')||localStorage.getItem('fe_hub_theme_v1');if(t==='day')t='light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(_){}})();</script>
 <link rel="stylesheet" href="hub_shared.css" />
+<link rel="stylesheet" href="hub04_2d_mastery.css" />
 <script src="../sha256_gate.js"></script>
 <style>
   .dio-stage { position: relative; height: 190px; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--surface-2); }
@@ -1823,19 +1824,20 @@
 <main class="hub-wrap">
   <header class="hub-hero">
     <div>
-      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 04 · SVG Kinetic Lab (S1–S6) + Minimalist 2.5D Lab (T1–T5) + 3-Director &amp; Dial v2</div>
-      <h1>Plan, Worlds <em>&amp; SVG Kinetic Lab</em><span class="dot">.</span></h1>
-      <p class="hub-sub">Explore <strong>6 pure inline-SVG Technique Card animations (<code>S1</code>&ndash;<code>S6</code>)</strong> mixed-and-matched across calm minimalist card frames (<code>T1</code>/<code>T2</code>/<code>T4</code>/<code>T5</code>) inside an exact <strong>1:1 live-app Plan window</strong> with <strong>0.0% idle CPU</strong>, alongside the preserved <strong>Minimalist 2.5D Lab (<code>T1</code>&ndash;<code>T5</code>)</strong>, 3-Director Arena, 5 Plan Views, 6 Diorama Realms &amp; Dial Liquid v2.</p>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 04 · 2D Animation Atelier (Top-10 SVG + 8 Styles) + S1–S6 + T1–T5 + Dial v2</div>
+      <h1>Plan, Worlds <em>&amp; 2D Animation Atelier</em><span class="dot">.</span></h1>
+      <p class="hub-sub">Verify the <strong>pixel-exact Top-10 SVG mascot replica (<code>0.96+</code> mean IoU)</strong> with an onion-skin overlap slider, explore <strong>8 pure-2D animations</strong> across <strong>Classy, Minimalist, Creative &amp; Maximalist</strong> powered by Alan Becker &amp; Jay Jackson&rsquo;s 12 Principles (<strong>0.0% idle CPU</strong>), alongside preserved <strong>SVG Kinetic Lab (<code>S1</code>&ndash;<code>S6</code>)</strong>, <strong>Minimalist 2.5D Lab (<code>T1</code>&ndash;<code>T5</code>)</strong>, 3-Director Arena, 5 Plan Views &amp; Dial Liquid v2.</p>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><strong class="accent">6</strong><span>Pure SVG S1–S6</span></div>
-      <div class="kpi"><strong class="gold">5</strong><span>Minimal T1–T5</span></div>
+      <div class="kpi"><strong class="accent">8</strong><span>2D Styles</span></div>
+      <div class="kpi"><strong class="gold">0.96+</strong><span>Top-10 IoU</span></div>
       <div class="kpi"><strong class="sage">0%</strong><span>Idle CPU</span></div>
     </div>
   </header>
 
   <nav class="hub-tabs" role="tablist">
-    <button class="hub-tab is-active" role="tab" data-tab="svg-atelier">SVG Kinetic Lab <span class="badge-cnt">S1–S6 NEW</span></button>
+    <button class="hub-tab is-active" role="tab" data-tab="2d-atelier">2D Animation Atelier <span class="badge-cnt">NEW · 8 STYLES</span></button>
+    <button class="hub-tab" role="tab" data-tab="svg-atelier">SVG Kinetic Lab <span class="badge-cnt">S1–S6</span></button>
     <button class="hub-tab" role="tab" data-tab="minimal-25d">Minimalist 2.5D Lab <span class="badge-cnt">T1–T5</span></button>
     <button class="hub-tab" role="tab" data-tab="dial">Legacy vs Dial Liquid v2 <span class="badge-cnt" id="dial-fps-badge">Live</span></button>
     <button class="hub-tab" role="tab" data-tab="directors">3-Director Motion Studio <span class="badge-cnt">3</span></button>
@@ -1844,8 +1846,11 @@
     <button class="hub-tab" role="tab" data-tab="bridge">&ldquo;Chaos to Plan&rdquo; AI Bridge <span class="badge-cnt">Live</span></button>
   </nav>
 
-  <!-- TAB 0 (DEFAULT): SVG KINETIC LAB (S1-S6) — EXACT 1:1 LIVE PLAN WINDOW REPLICA -->
-  <section class="hub-panel is-active" data-panel="svg-atelier" id="svg-atelier">
+  <!-- TAB 0 (DEFAULT): 2D ANIMATION ATELIER (TOP-10 SVG PROOF + 8 PURE-2D STYLES CL1-MX2) -->
+  <section class="hub-panel is-active" data-panel="2d-atelier" id="two-d-atelier"></section>
+
+  <!-- TAB 1: SVG KINETIC LAB (S1-S6) — EXACT 1:1 LIVE PLAN WINDOW REPLICA -->
+  <section class="hub-panel" data-panel="svg-atelier" id="svg-atelier">
     <div class="sa-controls" role="region" aria-label="SVG Kinetic Lab controls">
       <div class="sa-ctrl-row">
         <div class="sa-ctrl-group" role="tablist" aria-label="SVG concepts S1 to S6">
@@ -2531,6 +2536,8 @@ Reply to design notes</textarea>
 </main>
 
 <script src="hub_shared.js"></script>
+<script src="mascot_svg_replica.js"></script>
+<script src="hub04_2d_mastery.js"></script>
 <script>
 (function () {
   FlowHub.mountTopbar('04');
