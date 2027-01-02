@@ -1945,6 +1945,11 @@
       return;
     }
 
+    // M2 Badge Thief: clicking the neighbor card where the thief is hiding catches him too!
+    if (curTrick === 'M2' && stolenBadge && stolenBadge.stage === 1 && stolenBadge.to === key && pokes[stolenBadge.from] === 1) {
+      key = stolenBadge.from;
+    }
+
     activeBeatTech = key;
     var nextStep = Math.min(3, (pokes[key] || 0) + 1);
     pokes[key] = nextStep;
@@ -1999,7 +2004,7 @@
     if (!TRICKS[code]) return;
     curTrick = code;
     mhWin.setAttribute('data-mh-trick', code);
-    mount.querySelectorAll('[data-mh-trick]').forEach(function (b) {
+    mount.querySelectorAll('button[data-mh-trick]').forEach(function (b) {
       b.classList.toggle('is-active', b.dataset.mhTrick === code);
     });
     mount.querySelectorAll('[data-mh-tile]').forEach(function (b) {
@@ -2021,7 +2026,7 @@
     if (!FRAME_META[f]) return;
     curFrame = f;
     mhWin.setAttribute('data-mh-frame', f);
-    mount.querySelectorAll('[data-mh-frame]').forEach(function (b) {
+    mount.querySelectorAll('button[data-mh-frame]').forEach(function (b) {
       b.classList.toggle('is-active', b.dataset.mhFrame === f);
     });
     updateInsight();
@@ -2134,7 +2139,7 @@
   });
 
   // ---- Wire Controls & Lifecycle ----
-  mount.querySelectorAll('[data-mh-trick]').forEach(function (b) {
+  mount.querySelectorAll('button[data-mh-trick]').forEach(function (b) {
     b.addEventListener('click', function () { setTrick(b.dataset.mhTrick); });
   });
   mount.querySelectorAll('[data-mh-tile]').forEach(function (b) {
@@ -2146,7 +2151,7 @@
   mount.querySelectorAll('[data-mh-mode]').forEach(function (b) {
     b.addEventListener('click', function () { setMode(b.dataset.mhMode); });
   });
-  mount.querySelectorAll('[data-mh-frame]').forEach(function (b) {
+  mount.querySelectorAll('button[data-mh-frame]').forEach(function (b) {
     b.addEventListener('click', function () { setFrame(b.dataset.mhFrame); });
   });
   document.getElementById('mh-theme-btn').addEventListener('click', function () {

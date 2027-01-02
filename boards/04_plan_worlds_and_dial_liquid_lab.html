@@ -5892,7 +5892,7 @@ Reply to design notes</textarea>
       if (!SA_CONCEPTS[code]) return;
       curConcept = code;
       saWin.setAttribute('data-sa-concept', code);
-      document.querySelectorAll('[data-sa-concept]').forEach(b => b.classList.toggle('is-active', b.dataset.saConcept === code));
+      document.querySelectorAll('button[data-sa-concept]').forEach(b => b.classList.toggle('is-active', b.dataset.saConcept === code));
       document.querySelectorAll('[data-sa-mx]').forEach(b => b.classList.toggle('is-active', b.dataset.saMx === code));
       renderSaCards();
       updateSaInsight();
@@ -5938,7 +5938,7 @@ Reply to design notes</textarea>
       }, 2800);
     }
 
-    document.querySelectorAll('[data-sa-concept]').forEach(b => b.addEventListener('click', () => { stopSaTour(); setSaConcept(b.dataset.saConcept, true); }));
+    document.querySelectorAll('button[data-sa-concept]').forEach(b => b.addEventListener('click', () => { stopSaTour(); setSaConcept(b.dataset.saConcept, true); }));
     document.querySelectorAll('[data-sa-frame-btn]').forEach(b => b.addEventListener('click', () => { setSaFrame(b.dataset.saFrameBtn); }));
     document.getElementById('sa-theme-btn').addEventListener('click', () => FlowHub.applyTheme(curTheme === 'dark' ? 'light' : 'dark'));
     document.getElementById('sa-win-theme-btn').addEventListener('click', () => FlowHub.applyTheme(curTheme === 'dark' ? 'light' : 'dark'));
