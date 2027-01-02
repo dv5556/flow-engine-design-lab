@@ -1315,6 +1315,506 @@
     position: fixed; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%;
     border: 2px solid var(--p-col, #E04F2E); pointer-events: none; display: block;
   }
+
+  /* =====================================================================
+     SVG KINETIC LAB (#svg-atelier) — 6 Pure Inline-SVG Card Concepts (S1-S6)
+     Strict Warm Day Silk + Smoked Obsidian tokens ONLY.
+     ZERO blue/lavender/purple/cyan haze · ZERO live backdrop-filter ·
+     ZERO hue-rotate · ZERO filter: drop-shadow · 0.0% idle CPU at rest.
+     ===================================================================== */
+  .sa-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; padding: 12px 14px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    margin-bottom: 10px;
+  }
+  .sa-ctrl-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%;
+    justify-content: space-between;
+  }
+  .sa-ctrl-row + .sa-ctrl-row {
+    padding-top: 9px; border-top: 1px solid var(--border);
+  }
+  .sa-ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .sa-disc-group {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px 3px 8px;
+    border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .sa-disc-lbl {
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--faint); margin-right: 3px; white-space: nowrap;
+  }
+  .sa-ctrl-lbl {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--faint); margin-right: 2px;
+  }
+  .sa-btn {
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--ink); font-family: var(--mono); font-size: 11px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+  }
+  .sa-btn:hover { border-color: var(--gold); }
+  .sa-btn:active { transform: scale(0.97); }
+  .sa-btn.is-active {
+    background: var(--ink); color: var(--bg); border-color: var(--ink);
+  }
+  .sa-frame-btn {
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface-2);
+    color: var(--muted); font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  .sa-frame-btn:hover { border-color: var(--gold); color: var(--ink); }
+  .sa-frame-btn.is-active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+  .sa-mobile-hint {
+    display: none; font-family: var(--mono); font-size: 10px; color: var(--faint);
+    margin: 0 0 8px; text-align: center;
+  }
+  @media (max-width: 1100px) { .sa-mobile-hint { display: block; } }
+
+  .sa-window-scroller {
+    width: 100%; max-width: 100%; overflow-x: auto; overflow-y: visible;
+    border-radius: 18px; border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    background: #F6F4EE;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sa-window-scroller[data-sa-theme="dark"] {
+    background: #0E0D0C;
+    border-color: rgba(214, 184, 130, 0.28);
+  }
+
+  /* 1:1 Desktop Plan Window Replica — Unified Warm Tokens across S1-S6 */
+  .sa-app-window {
+    --aw-canvas: #F6F4EE;
+    --aw-card: #FFFDF9;
+    --aw-card-alt: #EDE7DC;
+    --aw-hover: #EFEAE0;
+    --aw-border: #DFD8CA;
+    --aw-divider: rgba(138, 111, 67, 0.20);
+    --aw-ink: #181512;
+    --aw-muted: #5F564C;
+    --aw-faint: #756B5E;
+    --aw-champagne: #C8AD7F;
+    --aw-bronze: #8A6F43;
+    --aw-terra: #E04F2E;
+    --aw-terra-glow: #F26440;
+    --aw-terra-soft: #FDF3EE;
+    --aw-sage: #1F6F50;
+    --aw-hinoki: #B68A57;
+    --aw-tab-active: #FFFDF9;
+    --aw-btn-dark: #181512;
+    --aw-btn-dark-ink: #FAF7F2;
+    --aw-panel-overlay: rgba(255, 253, 249, 0.42);
+    --aw-panel-outer: rgba(138, 111, 67, 0.18);
+    --aw-panel-shadow: 0 18px 42px -20px rgba(42, 30, 18, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --aw-row-bg: rgba(255, 253, 249, 0.66);
+    --aw-input-bg: rgba(255, 253, 249, 0.78);
+    --aw-chip-bg: rgba(255, 253, 249, 0.68);
+    --aw-filigree-op: 0.34;
+    --aw-bg-img: url('../assets/app_mirror/src_assets/texture_main_bg_opt.webp');
+    --aw-frost-img: url('../assets/app_mirror/src_assets/texture_frosted_silk.webp');
+
+    /* Unified SVG Mascot & Craft Tokens (Day Silk) */
+    --sa-clay-base: #D54B27;
+    --sa-clay-lit: #E3603C;
+    --sa-clay-back: #B43818;
+    --sa-clay-shadow: #B03618;
+    --sa-clay-spec: #F4A985;
+    --sa-clay-rim-dark: transparent;
+    --sa-clay-outline: #4A2316;
+    --sa-clay-cheek: #F28E6C;
+    --sa-clay-eye: #3B1E14;
+    --sa-clay-catch: #FFF3E8;
+    --sa-leaf-fill: #7DB856;
+    --sa-leaf-stem: #5D963C;
+    --sa-leaf-vein: #4D8732;
+    --sa-leaf-outline: #426D2A;
+    --sa-brass-hi: #EFE0BE;
+    --sa-brass-mid: #B8965E;
+    --sa-brass-lo: #7B6034;
+    --sa-brass-edge: #4F3A1A;
+    --sa-prop-hinoki: #B68A57;
+    --sa-prop-sage: #4A8B6F;
+    --sa-prop-cup: #FFFDF9;
+    --sa-sh-core: rgba(42, 26, 16, 0.34);
+    --sa-sh-mid: rgba(138, 111, 67, 0.12);
+    --sa-tag-bg: #FAF4E8;
+    --sa-door-face: #B8965E;
+    --sa-well-center: #EFE8DA;
+    --sa-well-mid: #E4DBC8;
+    --sa-well-edge: #CFC3AC;
+    --sa-cavity-shadow: rgba(42, 33, 24, 0.34);
+    --sa-ruby-mid: #E04F2E;
+    --sa-focus-ink: #C94122;
+    --sa-sage-ink: #1F6F50;
+    --sa-amber-hi: #E8C07A;
+    --sa-amber-deep: #B96D12;
+    --sa-kintsugi: #C89B3C;
+    --sa-kintsugi-core: #FFF6DA;
+    --sa-flap-hi: #FFFDF9;
+    --sa-flap-mid: #EFE8D8;
+    --sa-flap-lo: #D7CCBA;
+    --sa-flap-edge: rgba(138, 111, 67, 0.44);
+    --sa-crease-hi: rgba(255, 255, 255, 0.92);
+    --sa-fold-shd-hi: rgba(42, 26, 16, 0.30);
+    --sa-ink-shadow: rgba(42, 26, 16, 0.22);
+    --sa-s6-sky-top: #F5E5CC;
+    --sa-s6-sky-bot: #FFF6E6;
+    --sa-s6-orb-core: #E87C46;
+    --sa-s6-orb-mid: #F2B47E;
+    --sa-s6-floor: #DFCDB0;
+    --sa-accent-pomo: #E04F2E;
+    --sa-accent-ultra: #8A6F43;
+    --sa-accent-5217: #B68A57;
+    --sa-accent-break: #1F6F50;
+
+    position: relative;
+    width: 100%;
+    min-width: 1080px;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    color: var(--aw-ink);
+    background-color: var(--aw-canvas);
+    background-image: var(--aw-bg-img);
+    background-size: cover;
+    background-position: center;
+    font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+  .sa-app-window[data-sa-theme="dark"] {
+    --aw-canvas: #0E0D0C;
+    --aw-card: #151311;
+    --aw-card-alt: #1D1A17;
+    --aw-hover: #25211D;
+    --aw-border: rgba(214, 184, 130, 0.20);
+    --aw-divider: rgba(214, 184, 130, 0.14);
+    --aw-ink: #F2ECE0;
+    --aw-muted: #BEB29F;
+    --aw-faint: #988D7C;
+    --aw-champagne: #D6B26E;
+    --aw-bronze: #D4AF6A;
+    --aw-terra: #EC633E;
+    --aw-terra-glow: #F47B58;
+    --aw-terra-soft: rgba(236, 99, 62, 0.16);
+    --aw-sage: #57B58A;
+    --aw-hinoki: #E9C992;
+    --aw-tab-active: #1E1A16;
+    --aw-btn-dark: #F2ECE0;
+    --aw-btn-dark-ink: #151311;
+    --aw-panel-overlay: rgba(18, 15, 13, 0.66);
+    --aw-panel-outer: rgba(214, 184, 130, 0.14);
+    --aw-panel-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 240, 212, 0.08);
+    --aw-row-bg: rgba(26, 22, 18, 0.70);
+    --aw-input-bg: rgba(14, 12, 10, 0.62);
+    --aw-chip-bg: rgba(28, 24, 20, 0.74);
+    --aw-filigree-op: 0.22;
+    --aw-bg-img: url('../assets/app_mirror/src_assets/texture_nb_dark_nocturne_silk.webp');
+    --aw-frost-img: url('../assets/app_mirror/src_assets/texture_frosted_nb_dark_silk.webp');
+
+    /* Unified SVG Mascot & Craft Tokens (Nocturne Dark) */
+    --sa-clay-base: #DE5530;
+    --sa-clay-lit: #EB704B;
+    --sa-clay-back: #9F2E14;
+    --sa-clay-shadow: #9A2D14;
+    --sa-clay-spec: #F7B99B;
+    --sa-clay-rim-dark: rgba(244, 169, 133, 0.36);
+    --sa-clay-outline: #6E2C1A;
+    --sa-clay-cheek: #F49B7A;
+    --sa-clay-eye: #2B140C;
+    --sa-clay-catch: #FFF3E8;
+    --sa-leaf-fill: #8BC662;
+    --sa-leaf-stem: #6BA648;
+    --sa-leaf-vein: #568737;
+    --sa-leaf-outline: #3B6225;
+    --sa-brass-hi: #F3DBA2;
+    --sa-brass-mid: #D4AF6A;
+    --sa-brass-lo: #8E6F3A;
+    --sa-brass-edge: #523B19;
+    --sa-prop-hinoki: #E9C992;
+    --sa-prop-sage: #57B58A;
+    --sa-prop-cup: #2A241E;
+    --sa-sh-core: rgba(6, 3, 2, 0.66);
+    --sa-sh-mid: rgba(214, 178, 110, 0.10);
+    --sa-tag-bg: #1E1A16;
+    --sa-door-face: #3C3124;
+    --sa-well-center: #191612;
+    --sa-well-mid: #100E0B;
+    --sa-well-edge: #070605;
+    --sa-cavity-shadow: rgba(0, 0, 0, 0.72);
+    --sa-ruby-mid: #F0623E;
+    --sa-focus-ink: #F47B58;
+    --sa-sage-ink: #57B58A;
+    --sa-amber-hi: #F0C97E;
+    --sa-amber-deep: #C47A18;
+    --sa-kintsugi: #E8C27A;
+    --sa-kintsugi-core: #FFF9E6;
+    --sa-flap-hi: #2E2923;
+    --sa-flap-mid: #211D19;
+    --sa-flap-lo: #12100D;
+    --sa-flap-edge: rgba(214, 184, 130, 0.46);
+    --sa-crease-hi: rgba(255, 240, 212, 0.34);
+    --sa-fold-shd-hi: rgba(0, 0, 0, 0.68);
+    --sa-ink-shadow: rgba(0, 0, 0, 0.50);
+    --sa-s6-sky-top: #1B130E;
+    --sa-s6-sky-bot: #3B2618;
+    --sa-s6-orb-core: #F4BE6E;
+    --sa-s6-orb-mid: #D68E42;
+    --sa-s6-floor: #251C14;
+    --sa-accent-pomo: #EC633E;
+    --sa-accent-ultra: #D6B26E;
+    --sa-accent-5217: #E9C992;
+    --sa-accent-break: #57B58A;
+  }
+
+  .sa-app-window[data-sa-theme="dark"] .m25-header {
+    background: linear-gradient(180deg, rgba(14, 13, 12, 0.54) 0%, rgba(14, 13, 12, 0.08) 100%);
+  }
+  .sa-app-window[data-sa-theme="dark"] .m25-budget-pill {
+    background: rgba(24, 16, 13, 0.78); border-color: rgba(236, 99, 62, 0.62);
+  }
+  .sa-app-window[data-sa-theme="dark"] .m25-view-pills {
+    background: rgba(14, 12, 10, 0.68);
+  }
+  .sa-page {
+    position: relative; z-index: 2; padding: 12px 34px 28px;
+    display: flex; flex-direction: column; flex: 1;
+  }
+
+  /* TECHNIQUES strip inside #svg-atelier: generous 62px headroom so leaf peaks & stopwatch bail never clip! */
+  .sa-tech-strip {
+    display: flex; align-items: flex-end; gap: 10px; padding-top: 62px;
+    overflow: visible; position: relative; z-index: 5;
+  }
+  .sa-tech-cards {
+    display: flex; align-items: flex-end; gap: 10px; flex-wrap: nowrap; overflow: visible;
+  }
+
+  /* Uniform width across ALL 6 concepts S1-S6 (zero layout jump on switch!) */
+  .sa-wrap {
+    appearance: none; border: none; background: transparent; padding: 0; margin: 0;
+    cursor: pointer; text-align: left; position: relative; display: block;
+    flex-shrink: 0; overflow: visible; outline-offset: 4px;
+  }
+  .sa-wrap[data-tech="pomodoro"] { --sa-accent: var(--sa-accent-pomo); --sa-accent-hi: var(--aw-terra-glow); --sa-under-bg: #FBECE4; --sa-under-rule: #C94122; --sa-ink-accent: #C94122; }
+  .sa-wrap[data-tech="ultradian"] { --sa-accent: var(--sa-accent-ultra); --sa-accent-hi: var(--sa-brass-hi); --sa-under-bg: #F4ECDA; --sa-under-rule: #8A6F43; --sa-ink-accent: #8A6F43; }
+  .sa-wrap[data-tech="52_17"] { --sa-accent: var(--sa-accent-5217); --sa-accent-hi: #CFA674; --sa-under-bg: #E6F2EB; --sa-under-rule: #1F6F50; --sa-ink-accent: #1F6F50; }
+  .sa-app-window[data-sa-theme="dark"] .sa-wrap[data-tech="pomodoro"] { --sa-under-bg: #2B1A14; --sa-under-rule: #EC633E; --sa-ink-accent: #F47B58; }
+  .sa-app-window[data-sa-theme="dark"] .sa-wrap[data-tech="ultradian"] { --sa-under-bg: #241F15; --sa-under-rule: #D6B26E; --sa-ink-accent: #E8C27A; }
+  .sa-app-window[data-sa-theme="dark"] .sa-wrap[data-tech="52_17"] { --sa-under-bg: #15241D; --sa-under-rule: #57B58A; --sa-ink-accent: #57B58A; }
+
+  .sa-stage {
+    position: relative; display: block; isolation: isolate; overflow: visible;
+    width: 212px; height: 38px;
+  }
+  .sa-wrap[data-tech="ultradian"] .sa-stage { width: 220px; }
+  .sa-wrap[data-tech="52_17"] .sa-stage { width: 214px; }
+
+  /* Card Surface (always z:3, calm 0deg tilt, overflow:hidden clips contact shadows!) */
+  .sa-card {
+    position: relative; display: flex; align-items: center;
+    width: 100%; height: 100%; z-index: 3; overflow: hidden;
+    padding: 0 50px 0 14px;
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 90ms ease;
+  }
+  .sa-wrap:active .sa-card { transform: translateY(1.2px); }
+  .sa-card-content {
+    position: relative; z-index: 2; display: flex; align-items: center; gap: 6px;
+    min-width: 0; white-space: nowrap;
+  }
+  .sa-pip { display: block; flex-shrink: 0; transition: transform 180ms ease; }
+  .sa-pipe { width: 1px; height: 12px; background: var(--sa-brass-mid); opacity: 0.45; display: none; flex-shrink: 0; }
+  .sa-title { color: var(--aw-ink); font-size: 12.25px; font-weight: 600; letter-spacing: -0.01em; }
+  .sa-sub {
+    color: var(--aw-faint); font-size: 10.8px; font-weight: 500; font-variant-numeric: tabular-nums;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .sa-app-window[data-sa-concept="S3"] .sa-wrap.is-hovered .sa-sub,
+  .sa-app-window[data-sa-concept="S3"] .sa-wrap:hover .sa-sub,
+  .sa-app-window[data-sa-concept="S4"] .sa-wrap.is-hovered .sa-sub,
+  .sa-app-window[data-sa-concept="S4"] .sa-wrap:hover .sa-sub {
+    opacity: 0; transform: translateX(-5px);
+  }
+  /* Subtle bottom rim weld hairline for S2 (dark-mode crisp silhouette!) */
+  .sa-s2-weld {
+    position: absolute; right: 34px; top: 0; width: 62px; height: 2.5px;
+    pointer-events: none; z-index: 11; opacity: 0; border-radius: 0 0 99px 99px;
+    background: var(--sa-clay-base);
+    transition: opacity 160ms ease;
+  }
+  .sa-app-window[data-sa-theme="dark"] .sa-s2-weld {
+    box-shadow: inset 0 1px 0 rgba(244, 169, 133, 0.42);
+  }
+
+  /* T5 3-tick bronze index notch shifted left: 42px so zero collision with ANY SVG S1-S6! */
+  .sa-ticks {
+    display: none; position: absolute; top: -1px; left: 44px; width: 19px; height: 7px;
+    gap: 7px; z-index: 5; pointer-events: none;
+  }
+  .sa-ticks i {
+    display: block; width: 1px; height: 5px; background: var(--aw-bronze); opacity: 0.62;
+    transition: height 160ms ease, background-color 160ms ease, opacity 160ms ease;
+  }
+
+  /* ---- Mix-and-Match Card Frames: T1 | T2 | T4 | T5 (0° tilt, 0 live blur!) ---- */
+  .sa-app-window[data-sa-frame="T1"] .sa-card {
+    border-radius: 999px; padding: 0 50px 0 14px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+    border: 1px solid #DFD8CA;
+    box-shadow: 0 1px 2px rgba(42, 33, 24, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+  .sa-app-window[data-sa-frame="T1"][data-sa-theme="dark"] .sa-card {
+    background: linear-gradient(180deg, #1E1B17 0%, #141210 100%);
+    border-color: rgba(214, 184, 130, 0.22);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 240, 212, 0.08);
+  }
+  .sa-app-window[data-sa-frame="T1"] .sa-wrap:hover .sa-card,
+  .sa-app-window[data-sa-frame="T1"] .sa-wrap.is-hovered .sa-card { border-color: var(--aw-champagne); }
+  .sa-app-window[data-sa-frame="T1"] .sa-pip { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--sa-accent); }
+
+  .sa-app-window[data-sa-frame="T2"] .sa-card {
+    border-radius: 8px; padding: 0 48px 0 11px;
+    background: rgba(42, 33, 24, 0.052);
+    border: 1px solid rgba(182, 160, 126, 0.34);
+    box-shadow: inset 0 2px 4px rgba(42, 33, 24, 0.10), inset 0 -1px 0 rgba(255, 253, 249, 0.78);
+  }
+  .sa-app-window[data-sa-frame="T2"][data-sa-theme="dark"] .sa-card {
+    background: rgba(6, 5, 4, 0.44);
+    border-color: rgba(214, 184, 130, 0.16);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.52), inset 0 -1px 0 rgba(255, 238, 204, 0.08);
+  }
+  .sa-app-window[data-sa-frame="T2"] .sa-wrap:hover .sa-card,
+  .sa-app-window[data-sa-frame="T2"] .sa-wrap.is-hovered .sa-card { background: rgba(255, 253, 249, 0.54); }
+  .sa-app-window[data-sa-frame="T2"][data-sa-theme="dark"] .sa-wrap:hover .sa-card,
+  .sa-app-window[data-sa-frame="T2"][data-sa-theme="dark"] .sa-wrap.is-hovered .sa-card { background: rgba(28, 24, 20, 0.72); }
+  .sa-app-window[data-sa-frame="T2"] .sa-pip { width: 3px; height: 16px; border-radius: 2px; background: var(--sa-accent); }
+  .sa-app-window[data-sa-frame="T2"] .sa-pipe { display: block; }
+  .sa-app-window[data-sa-frame="T2"] .sa-sub { font-size: 10.2px; color: var(--aw-muted); }
+
+  .sa-app-window[data-sa-frame="T4"] .sa-card {
+    border-radius: 14px; padding: 0 48px 0 13px;
+    background-color: rgba(255, 253, 249, 0.56);
+    background-image: linear-gradient(155deg, rgba(255, 253, 249, 0.58) 0%, rgba(246, 240, 229, 0.38) 100%), var(--aw-frost-img);
+    background-size: cover; background-position: center;
+    border: 1px solid rgba(200, 173, 127, 0.44);
+    box-shadow: 0 4px 14px rgba(42, 33, 24, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(200, 173, 127, 0.22);
+  }
+  .sa-app-window[data-sa-frame="T4"][data-sa-theme="dark"] .sa-card {
+    background-color: rgba(24, 20, 17, 0.56);
+    background-image: linear-gradient(155deg, rgba(255, 240, 214, 0.08) 0%, rgba(14, 12, 10, 0.48) 100%), var(--aw-frost-img);
+    border-color: rgba(214, 178, 110, 0.30);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 240, 212, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.46);
+  }
+  .sa-app-window[data-sa-frame="T4"] .sa-pip { display: none; }
+  .sa-app-window[data-sa-frame="T4"] .sa-sub {
+    font-size: 9.8px; font-weight: 600; color: var(--aw-muted);
+    padding: 2.5px 6px; border-radius: 999px; background: rgba(200, 173, 127, 0.18);
+  }
+  .sa-app-window[data-sa-frame="T4"][data-sa-theme="dark"] .sa-sub { background: rgba(214, 178, 110, 0.14); }
+
+  .sa-app-window[data-sa-frame="T5"] .sa-card {
+    border-radius: 6px; padding: 0 48px 0 11px;
+    background: #FAF6EE; border: 1px solid #DFD8CA;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+  }
+  .sa-app-window[data-sa-frame="T5"][data-sa-theme="dark"] .sa-card {
+    background: #12100E; border-color: rgba(214, 184, 130, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 240, 212, 0.06);
+  }
+  .sa-app-window[data-sa-frame="T5"] .sa-wrap:hover .sa-card,
+  .sa-app-window[data-sa-frame="T5"] .sa-wrap.is-hovered .sa-card { border-color: var(--aw-bronze); }
+  .sa-app-window[data-sa-frame="T5"] .sa-pip { width: 2px; height: 14px; background: var(--sa-accent); border-radius: 1px; }
+  .sa-app-window[data-sa-frame="T5"] .sa-ticks { display: flex; }
+  .sa-app-window[data-sa-frame="T5"] .sa-wrap:hover .sa-ticks i:nth-child(2),
+  .sa-app-window[data-sa-frame="T5"] .sa-wrap.is-hovered .sa-ticks i:nth-child(2) {
+    height: 7.5px; opacity: 1; background: var(--sa-accent);
+  }
+  .sa-app-window[data-sa-frame="T5"] .sa-sub { font-size: 10.1px; font-weight: 600; letter-spacing: 0.03em; color: var(--aw-faint); }
+
+  /* Card-layer SVG host positioning (zero distortion: 1:1 CSS px == viewBox!) */
+  .sa-svg-back, .sa-svg-front { position: absolute; pointer-events: none; overflow: visible; display: block; }
+  .sa-svg-back { z-index: 2; }
+  .sa-svg-front { z-index: 6; }
+  .sa-card-shadow-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; display: block; }
+  .sa-s5-back { right: 0; top: -36px; width: 92px; height: 74px; }
+  .sa-s5-front { right: 0; top: -36px; width: 92px; height: 74px; }
+  .sa-s5-shadow { left: auto; right: 0; top: 0; width: 92px; height: 38px; inset: auto 0 0 auto; }
+  .sa-s6-portal { right: 10px; top: -24px; width: 78px; height: 74px; }
+  .sa-s6-shadow { left: auto; right: 10px; top: 0; width: 78px; height: 38px; inset: auto 10px 0 auto; }
+  .sa-s3-aperture { left: auto; bottom: auto; right: 0; top: 0; width: 88px; height: 38px; z-index: 11; overflow: visible; }
+  .sa-s4-peel { left: auto; bottom: auto; right: 0; top: 0; width: 54px; height: 38px; z-index: 12; overflow: hidden; border-radius: inherit; }
+  .sa-s4-sketch { right: 28px; top: 3px; width: 32px; height: 32px; z-index: 11; overflow: visible; position: absolute; pointer-events: none; }
+  .sa-s1-layer { width: 88px; height: 76px; top: -46px; right: 20px; }
+  .sa-wrap[data-tech="52_17"] .sa-s1-layer { right: 10px; top: -42px; }
+  .sa-app-window[data-sa-frame="T5"] .sa-s1-layer { right: 20px; }
+  .sa-s2-stage { right: 6px; top: -54px; width: 120px; height: 74px; z-index: 6; }
+  .sa-app-window[data-sa-frame="T1"] .sa-s2-stage { right: 10px; }
+  .sa-app-window[data-sa-frame="T1"] .sa-s2-weld { right: 39px; }
+  .sa-s5-crease {
+    position: absolute; right: 22px; top: -0.5px; width: 24px; height: 2px; border-radius: 99px;
+    background: var(--sa-brass-mid); opacity: 0; pointer-events: none; z-index: 12;
+  }
+
+  /* ELI10 Insight Card + Technique Story Badges + 6-Tile Matrix */
+  .sa-eli-card {
+    margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow-sm);
+    display: grid; grid-template-columns: 1.15fr 1fr 1.1fr; gap: 16px;
+  }
+  @media (max-width: 960px) { .sa-eli-card { grid-template-columns: 1fr; gap: 12px; } }
+  .sa-eli-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sa-eli-card h3 { font-family: var(--serif); font-size: 21px; font-weight: 400; margin: 0 0 4px; color: var(--ink); }
+  .sa-eli-lbl {
+    font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 4px; display: block;
+  }
+  .sa-eli-card p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .sa-story-list { display: flex; flex-direction: column; gap: 6px; }
+  .sa-story-row {
+    display: flex; align-items: flex-start; gap: 8px; padding: 6px 9px; border-radius: 9px;
+    background: var(--surface-2); border: 1px solid var(--border); font-size: 11.5px; line-height: 1.38; color: var(--muted);
+  }
+  .sa-story-tag {
+    font-family: var(--mono); font-size: 9.5px; font-weight: 700; white-space: nowrap;
+    padding: 2px 6px; border-radius: 999px; flex-shrink: 0; background: var(--surface);
+    border: 1px solid var(--border-strong); color: var(--ink);
+  }
+  .sa-story-tag.is-pomo { border-color: var(--accent); color: var(--accent); }
+  .sa-story-tag.is-ultra { border-color: var(--gold); color: var(--gold); }
+  .sa-story-tag.is-5217 { border-color: var(--sage); color: var(--sage); }
+
+  .sa-matrix {
+    margin-top: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+  }
+  @media (max-width: 1160px) { .sa-matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .sa-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sa-mx-tile {
+    appearance: none; text-align: left; cursor: pointer;
+    padding: 10px 11px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--ink);
+    display: flex; flex-direction: column; gap: 3px;
+    transition: border-color 150ms ease, transform 130ms ease, background-color 150ms ease;
+  }
+  .sa-mx-tile:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .sa-mx-tile.is-active { border-color: var(--accent); background: var(--accent-soft); }
+  .sa-mx-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .sa-mx-tile strong { font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
+  .sa-mx-cat { font-family: var(--mono); font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--faint); }
+  .sa-mx-tile span.sa-mx-name { font-family: var(--serif); font-size: 13.5px; color: var(--ink); line-height: 1.15; }
+  .sa-mx-tile small { font-size: 10.3px; color: var(--muted); line-height: 1.3; }
+
+  /* Single Shared Click-Drop Portal (z:940, display:none when idle!) */
+  #sa-portal-root {
+    position: fixed; inset: 0; pointer-events: none; z-index: 940; overflow: hidden; display: none;
+  }
+  #sa-portal-root.is-active { display: block; }
+  #sa-vector-portal { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; display: block; }
+  .sa-float-svg { position: fixed; left: 0; top: 0; pointer-events: none; overflow: visible; will-change: transform, opacity; }
 </style>
 </head>
 <body>
@@ -1323,19 +1823,20 @@
 <main class="hub-wrap">
   <header class="hub-hero">
     <div>
-      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 04 · Minimalist 2.5D Lab (T1–T5) + 3-Director Studio + Realms &amp; Dial v2</div>
-      <h1>Plan, Worlds <em>&amp; Minimalist 2.5D Lab</em><span class="dot">.</span></h1>
-      <p class="hub-sub">Compare all 5 calm, zero-blue-haze <strong>Technique Cards (<code>T1</code>&ndash;<code>T5</code>)</strong> inside an exact <strong>1:1 live-app Plan window</strong> where the card stays grounded and the mascot creates all the 2.5D depth (<code>z:2</code> behind &rarr; <code>z:6</code> in front with soft card shadow), plus <strong>Old Blue Haze (Before)</strong> A/B toggle, 3-Director Arena, 5 Plan Views, 6 Diorama Realms &amp; Dial Liquid v2.</p>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 04 · SVG Kinetic Lab (S1–S6) + Minimalist 2.5D Lab (T1–T5) + 3-Director &amp; Dial v2</div>
+      <h1>Plan, Worlds <em>&amp; SVG Kinetic Lab</em><span class="dot">.</span></h1>
+      <p class="hub-sub">Explore <strong>6 pure inline-SVG Technique Card animations (<code>S1</code>&ndash;<code>S6</code>)</strong> mixed-and-matched across calm minimalist card frames (<code>T1</code>/<code>T2</code>/<code>T4</code>/<code>T5</code>) inside an exact <strong>1:1 live-app Plan window</strong> with <strong>0.0% idle CPU</strong>, alongside the preserved <strong>Minimalist 2.5D Lab (<code>T1</code>&ndash;<code>T5</code>)</strong>, 3-Director Arena, 5 Plan Views, 6 Diorama Realms &amp; Dial Liquid v2.</p>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><strong class="accent">5</strong><span>Minimal T1–T5</span></div>
-      <div class="kpi"><strong class="gold">0</strong><span>Blue Haze Rules</span></div>
-      <div class="kpi"><strong class="sage">60</strong><span>Sheet Frames</span></div>
+      <div class="kpi"><strong class="accent">6</strong><span>Pure SVG S1–S6</span></div>
+      <div class="kpi"><strong class="gold">5</strong><span>Minimal T1–T5</span></div>
+      <div class="kpi"><strong class="sage">0%</strong><span>Idle CPU</span></div>
     </div>
   </header>
 
   <nav class="hub-tabs" role="tablist">
-    <button class="hub-tab is-active" role="tab" data-tab="minimal-25d">Minimalist 2.5D Lab <span class="badge-cnt">T1–T5</span></button>
+    <button class="hub-tab is-active" role="tab" data-tab="svg-atelier">SVG Kinetic Lab <span class="badge-cnt">S1–S6 NEW</span></button>
+    <button class="hub-tab" role="tab" data-tab="minimal-25d">Minimalist 2.5D Lab <span class="badge-cnt">T1–T5</span></button>
     <button class="hub-tab" role="tab" data-tab="dial">Legacy vs Dial Liquid v2 <span class="badge-cnt" id="dial-fps-badge">Live</span></button>
     <button class="hub-tab" role="tab" data-tab="directors">3-Director Motion Studio <span class="badge-cnt">3</span></button>
     <button class="hub-tab" role="tab" data-tab="plan">5 Icon-Only Plan Views <span class="badge-cnt">5</span></button>
@@ -1343,8 +1844,223 @@
     <button class="hub-tab" role="tab" data-tab="bridge">&ldquo;Chaos to Plan&rdquo; AI Bridge <span class="badge-cnt">Live</span></button>
   </nav>
 
-  <!-- TAB 0 (DEFAULT): MINIMALIST 2.5D LAB — EXACT 1:1 LIVE PLAN WINDOW REPLICA -->
-  <section class="hub-panel is-active" data-panel="minimal-25d" id="minimal-25d">
+  <!-- TAB 0 (DEFAULT): SVG KINETIC LAB (S1-S6) — EXACT 1:1 LIVE PLAN WINDOW REPLICA -->
+  <section class="hub-panel is-active" data-panel="svg-atelier" id="svg-atelier">
+    <div class="sa-controls" role="region" aria-label="SVG Kinetic Lab controls">
+      <div class="sa-ctrl-row">
+        <div class="sa-ctrl-group" role="tablist" aria-label="SVG concepts S1 to S6">
+          <span class="sa-ctrl-lbl">SVG Concept</span>
+          <span class="sa-disc-group">
+            <span class="sa-disc-lbl">Vector Puppet</span>
+            <button type="button" class="sa-btn is-active" data-sa-concept="S1">S1</button>
+            <button type="button" class="sa-btn" data-sa-concept="S2">S2</button>
+          </span>
+          <span class="sa-disc-group">
+            <span class="sa-disc-lbl">Kinetic Craft</span>
+            <button type="button" class="sa-btn" data-sa-concept="S3">S3</button>
+            <button type="button" class="sa-btn" data-sa-concept="S4">S4</button>
+          </span>
+          <span class="sa-disc-group">
+            <span class="sa-disc-lbl">Hybrid 2.5D</span>
+            <button type="button" class="sa-btn" data-sa-concept="S5">S5</button>
+            <button type="button" class="sa-btn" data-sa-concept="S6">S6</button>
+          </span>
+        </div>
+        <div class="sa-ctrl-group">
+          <button type="button" class="pill-btn" id="sa-theme-btn">Day Silk &harr; Nocturne Dark</button>
+          <button type="button" class="pill-btn" id="sa-hover-btn">Play Hover Demo</button>
+          <button type="button" class="pill-btn accent" id="sa-drop-btn">Click Drop &rarr; Up Next</button>
+          <button type="button" class="pill-btn" id="sa-tour-btn">Auto-Tour (S1&rarr;S6)</button>
+        </div>
+      </div>
+      <div class="sa-ctrl-row">
+        <div class="sa-ctrl-group" role="group" aria-label="Card frame mix-and-match">
+          <span class="sa-ctrl-lbl">Card Frame</span>
+          <button type="button" class="sa-frame-btn is-active" data-sa-frame-btn="T1">Porcelain (T1)</button>
+          <button type="button" class="sa-frame-btn" data-sa-frame-btn="T2">Brass Groove (T2)</button>
+          <button type="button" class="sa-frame-btn" data-sa-frame-btn="T4">Frosted (T4)</button>
+          <button type="button" class="sa-frame-btn" data-sa-frame-btn="T5">Ledger Notch (T5)</button>
+        </div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--faint);" id="sa-perf-pill">0 active rAF · Pure Inline SVG · 0 live blur</span>
+      </div>
+    </div>
+
+    <p class="sa-mobile-hint">Scroll sideways to pan the full 1:1 desktop Plan window &rarr;</p>
+
+    <div class="sa-window-scroller" id="sa-window-scroller" data-sa-theme="light">
+      <div class="sa-app-window" id="sa-app-window" data-sa-theme="light" data-sa-concept="S1" data-sa-frame="T1">
+        <span class="m25-filigree tl" aria-hidden="true"></span>
+        <span class="m25-filigree tr" aria-hidden="true"></span>
+        <span class="m25-filigree bl" aria-hidden="true"></span>
+        <span class="m25-filigree br" aria-hidden="true"></span>
+
+        <header class="m25-header">
+          <div class="m25-h-left">
+            <img class="m25-brand-icon" src="../assets/app_mirror/src_assets/mascot_brand.webp" alt="Flow mascot" width="28" height="28" />
+            <span class="m25-wordmark">Flow</span>
+            <span class="m25-icon-btn" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+            </span>
+          </div>
+
+          <div class="m25-portal-tabs" aria-label="App tabs replica">
+            <svg class="m25-portal-svg" width="294" height="36" viewBox="0 0 294 36" aria-hidden="true">
+              <path id="sa-tab-bg" d="M 1 28 L 1 9 L 9 1 L 285 1 L 293 9 L 293 28 L 287 34 L 7 34 Z" fill="rgba(237, 231, 220, 0.88)" />
+              <path id="sa-tab-active" d="M 98 34 L 98 1 L 196 1 L 196 34 Z" fill="#FFFDF9" />
+              <path id="sa-tab-stroke" d="M 98 1 L 98 34 L 7 34 L 1 28 L 1 9 L 9 1 L 285 1 L 293 9 L 293 28 L 287 34 L 196 34 L 196 1" fill="none" stroke="#E04F2E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="miter" />
+            </svg>
+            <div class="m25-portal-btns" aria-hidden="true">
+              <span class="m25-portal-btn">Focus</span>
+              <span class="m25-portal-btn is-active">Plan</span>
+              <span class="m25-portal-btn">Ledger</span>
+            </div>
+          </div>
+
+          <div class="m25-h-right">
+            <span class="m25-cmd-pill" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span>Ctrl+K</span>
+            </span>
+            <span class="m25-icon-btn" aria-hidden="true" title="Preferences">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            </span>
+            <button type="button" class="m25-icon-btn" id="sa-win-theme-btn" aria-label="Toggle Day Silk and Nocturne Dark" title="Toggle Day / Dark">
+              <svg id="sa-theme-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+            <span class="m25-avatar" aria-label="Default silhouette avatar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4.2 3.8-6.5 7.5-6.5s6.7 2.3 7.5 6.5"/></svg>
+              <span class="m25-avatar-dot" aria-hidden="true"></span>
+            </span>
+            <span class="m25-win-glyph" aria-hidden="true">&minus;</span>
+            <span class="m25-win-glyph" aria-hidden="true">&times;</span>
+          </div>
+        </header>
+
+        <div class="sa-page">
+          <div class="m25-ed-head">
+            <div>
+              <h2 class="m25-h1">Architect your <em>day</em><span class="m25-dot">.</span></h2>
+              <p class="m25-sub">Hover any Technique card (move cursor across it!), or click to send it into UP NEXT #1.</p>
+            </div>
+            <div class="m25-ed-right">
+              <div class="m25-budget-pill" id="sa-budget-pill">
+                <svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>
+                <span>03 BLOCKS &middot; 2h 55m &middot; ENDS 08:00 PM</span>
+              </div>
+              <div class="m25-view-pills" aria-hidden="true">
+                <span class="m25-vp-btn is-active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M13 6h8M13 10h6M13 16h8M13 20h6"/></svg></span>
+                <span class="m25-vp-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6Z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span>
+                <span class="m25-vp-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="m25-vp-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></span>
+                <span class="m25-vp-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="4" rx="1"/><rect x="3" y="11" width="18" height="4" rx="1"/><rect x="3" y="17" width="18" height="3" rx="1"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="m25-glass-panel">
+            <div class="m25-composer" aria-hidden="true">
+              <div class="m25-input-wrap">Write sprint objective (Enter to append, or click a Technique)...</div>
+              <span class="m25-chev-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+              <span class="m25-comp-pill">Focus</span>
+              <span class="m25-comp-pill is-dur">15m</span>
+              <span class="m25-comp-pill is-dur is-active">25m</span>
+              <span class="m25-comp-pill is-dur">45m</span>
+              <span class="m25-comp-pill is-dur">60m</span>
+              <span class="m25-comp-pill is-dur">90m</span>
+              <span class="m25-comp-pill">Custom &middot; 35m &#9662;</span>
+              <span class="m25-add-btn">+ Add</span>
+            </div>
+
+            <div class="sa-tech-strip">
+              <span class="m25-tech-label">TECHNIQUES</span>
+              <div class="sa-tech-cards" id="sa-tech-cards"></div>
+              <span class="m25-strip-spacer"></span>
+              <div class="m25-strip-actions" aria-hidden="true">
+                <span class="m25-chaos-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--aw-terra)" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+                  <span>Chaos to Plan</span>
+                </span>
+                <span class="m25-round-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></span>
+                <span class="m25-round-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></span>
+                <span class="m25-clear-btn">Clear</span>
+              </div>
+            </div>
+
+            <div class="m25-upnext-div">
+              <span class="m25-upnext-lbl">UP NEXT (3)</span>
+              <span class="m25-upnext-rule"></span>
+            </div>
+
+            <div class="m25-queue">
+              <div class="m25-qrow is-selected" id="sa-qrow-0">
+                <span class="m25-qrow-pulse" id="sa-qrow-pulse" aria-hidden="true"></span>
+                <span class="m25-q-grip" aria-hidden="true"><svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor"><circle cx="2.5" cy="2.5" r="1.15"/><circle cx="7.5" cy="2.5" r="1.15"/><circle cx="2.5" cy="7" r="1.15"/><circle cx="7.5" cy="7" r="1.15"/><circle cx="2.5" cy="11.5" r="1.15"/><circle cx="7.5" cy="11.5" r="1.15"/></svg></span>
+                <span class="m25-q-idx">01</span>
+                <span class="m25-q-dur">90m</span>
+                <span class="m25-q-title">Partnership Valuation &amp; Balance Sheet Synthesis</span>
+                <span class="m25-q-time">05:05 PM &ndash; 06:35 PM</span>
+                <span class="m25-q-copy" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                <span class="m25-q-focus">Focus &rarr;</span>
+                <span class="m25-q-del" aria-hidden="true">&times;</span>
+              </div>
+
+              <div class="m25-qrow">
+                <span class="m25-q-grip" aria-hidden="true"><svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor"><circle cx="2.5" cy="2.5" r="1.15"/><circle cx="7.5" cy="2.5" r="1.15"/><circle cx="2.5" cy="7" r="1.15"/><circle cx="7.5" cy="7" r="1.15"/><circle cx="2.5" cy="11.5" r="1.15"/><circle cx="7.5" cy="11.5" r="1.15"/></svg></span>
+                <span class="m25-q-idx">02</span>
+                <span class="m25-q-dur">60m</span>
+                <span class="m25-q-title">Quantitative Case Simulation</span>
+                <span class="m25-q-time">06:35 PM &ndash; 07:35 PM</span>
+                <span class="m25-q-copy" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                <span class="m25-q-focus">Focus &rarr;</span>
+                <span class="m25-q-del" aria-hidden="true">&times;</span>
+              </div>
+
+              <div class="m25-qrow">
+                <span class="m25-q-grip" aria-hidden="true"><svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor"><circle cx="2.5" cy="2.5" r="1.15"/><circle cx="7.5" cy="2.5" r="1.15"/><circle cx="2.5" cy="7" r="1.15"/><circle cx="7.5" cy="7" r="1.15"/><circle cx="2.5" cy="11.5" r="1.15"/><circle cx="7.5" cy="11.5" r="1.15"/></svg></span>
+                <span class="m25-q-idx">03</span>
+                <span class="m25-q-dur">25m</span>
+                <span class="m25-q-title">Evening Formula Consolidation</span>
+                <span class="m25-q-time">07:35 PM &ndash; 08:00 PM</span>
+                <span class="m25-q-copy" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                <span class="m25-q-focus">Focus &rarr;</span>
+                <span class="m25-q-del" aria-hidden="true">&times;</span>
+              </div>
+            </div>
+
+            <div class="m25-win-status">
+              <span class="m25-status-chip"><span class="m25-status-dot" id="sa-z-dot"></span><span id="sa-z-label">S1 &middot; Rim-Climber &amp; Gaze-Tracked Vector Buddy &middot; Hover or Click</span></span>
+              <span id="sa-frame-label">Porcelain (T1) &middot; Pure Inline SVG &middot; 0 live blur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sa-eli-card" id="sa-eli-card">
+      <div>
+        <div class="sa-eli-head">
+          <span class="tag accent" id="sa-eli-badge">S1</span>
+          <span class="tag gold" id="sa-eli-cat">Vector Puppet</span>
+          <span class="tag sage" id="sa-eli-frame">Porcelain (T1)</span>
+        </div>
+        <h3 id="sa-eli-title">Rim-Climber &amp; Gaze-Tracked Vector Buddy</h3>
+        <p id="sa-eli-summary"></p>
+      </div>
+      <div>
+        <span class="sa-eli-lbl">Why ONLY SVG can do this</span>
+        <p id="sa-eli-why"></p>
+      </div>
+      <div>
+        <span class="sa-eli-lbl">Per-Technique Storytelling</span>
+        <div class="sa-story-list" id="sa-story-list"></div>
+      </div>
+    </div>
+
+    <div class="sa-matrix" id="sa-matrix" role="list" aria-label="S1 to S6 quick comparison grid"></div>
+  </section>
+
+  <!-- TAB 1: MINIMALIST 2.5D LAB — EXACT 1:1 LIVE PLAN WINDOW REPLICA (100% PRESERVED!) -->
+  <section class="hub-panel" data-panel="minimal-25d" id="minimal-25d">
     <div class="m25-controls" role="region" aria-label="Minimalist 2.5D Lab controls">
       <div class="m25-ctrl-group" role="tablist" aria-label="Card variants">
         <span class="m25-ctrl-lbl">Variant</span>
@@ -3620,6 +4336,1626 @@ Reply to design notes</textarea>
         applyWeavePose(m, stepIdx);
       },
       triggerDrop: mode => triggerDrop(mode || 'pomodoro'),
+    };
+  }
+
+  // ---- TAB 0 (DEFAULT): SVG KINETIC LAB (S1-S6 PURE INLINE SVG) ----
+  const saWin = document.getElementById('sa-app-window');
+  if (saWin) {
+    const saScroller = document.getElementById('sa-window-scroller');
+    const saCardsEl = document.getElementById('sa-tech-cards');
+    const saPerfPill = document.getElementById('sa-perf-pill');
+    const saStatusLbl = document.getElementById('sa-z-label');
+    const saStatusDot = document.getElementById('sa-z-dot');
+    const saFrameLbl = document.getElementById('sa-frame-label');
+
+    const SA_TECHS = [
+      { key: 'pomodoro', id: 'pomo', title: 'Pomodoro', subDefault: '\u00b7 25m + 5m', accentVar: '--sa-accent-pomo', ring: '#E04F2E' },
+      { key: 'ultradian', id: 'ultra', title: 'Ultradian', subDefault: '\u00b7 90m + 20m', accentVar: '--sa-accent-ultra', ring: '#C8AD7F' },
+      { key: '52_17', id: 'r5217', title: '52/17 Rule', subDefault: '\u00b7 52m + 17m', accentVar: '--sa-accent-5217', ring: '#B68A57' },
+    ];
+    const SA_SUBS = {
+      T1: { pomodoro: '\u00b7 25m + 5m', ultradian: '\u00b7 90m + 20m', '52_17': '\u00b7 52m + 17m' },
+      T2: { pomodoro: '25m + 5m', ultradian: '90m + 20m', '52_17': '52m + 17m' },
+      T4: { pomodoro: '25+5', ultradian: '90+20', '52_17': '52+17' },
+      T5: { pomodoro: '25\u2032/05\u2032', ultradian: '90\u2032/20\u2032', '52_17': '52\u2032/17\u2032' },
+    };
+    const SA_FRAMES = {
+      T1: { name: 'Porcelain (T1)', rx: 19 },
+      T2: { name: 'Brass Groove (T2)', rx: 8 },
+      T4: { name: 'Frosted (T4)', rx: 14 },
+      T5: { name: 'Ledger Notch (T5)', rx: 4 },
+    };
+    const SA_CONCEPTS = {
+      S1: {
+        name: 'Rim-Climber & Gaze-Tracked Vector Buddy',
+        cat: 'Vector Puppet',
+        short: 'Split z:2/z:6 paws · live cursor gaze',
+        summary: 'A tiny matte-clay buddy hiding behind the card hooks his two little paws over the top edge, pulls himself up while his eyes smoothly follow your mouse and his leaves bounce behind him, then slides down into UP NEXT #1 when clicked.',
+        why: 'No raster flipbook can smoothly track your live cursor with damped pupils, split independent gripping paws across z:2 and z:6, bend twin crown leaves on secondary spring lag, and deform without stretching pixels.',
+        stories: {
+          pomodoro: 'Eager double-tap hoist (pawR taps twice synced with card shadow).',
+          ultradian: 'Zen chin-rest with soft half-lids and 2 calm breath cycles.',
+          '52_17': 'Cheeky right-corner peek with playful counter-oscillating leaf wag.',
+        },
+      },
+      S2: {
+        name: "Warm Potter's Clay Morph-Sculpt",
+        cat: 'Vector Puppet',
+        short: '8-segment Bézier morph · clay props',
+        summary: "A tiny bead of warm potter's clay wells up along the card's top border, stretches into our smiling mascot, and shapes itself a miniature clay prop for each technique — then melts into a liquid drop sliding into UP NEXT #1.",
+        why: 'Every frame interpolates real cubic-Bézier control points along one welded clay contour — morphing bead to mascot to prop to liquid drop — with zero filter blur, zero seams, and crisp cocoa strokes at any zoom.',
+        stories: {
+          pomodoro: 'Heirloom ribbed dome + brass stopwatch bail, sweep arc & 3 ticks.',
+          ultradian: 'Warm terracotta-bronze dune tide crests behind ears (zero blue!).',
+          '52_17': 'Mini ceramic teacup cradled by nub-paws + wind-drafted steam.',
+        },
+      },
+      S3: {
+        name: 'Cutaway Horology Aperture & Kintsugi Stitch',
+        cat: 'Kinetic Craft',
+        short: 'Escapement / tide / pendulum · gold stitch',
+        summary: "Hovering a calm card quietly dilates a tiny watchmaker's window revealing a living miniature tool tailored to that rhythm, and clicking shoots a molten-gold Kintsugi thread that stitches the top border of UP NEXT #1.",
+        why: 'A semicircular clipPath dilating smoothly inside an exact rounded bezel while exposing a live 4 Hz escapement wheel, curved amber-to-sage meniscus, and damped pendulum — plus a Bézier gold stitch — is impossible with raster sprites.',
+        stories: {
+          pomodoro: '4 Hz balance wheel, spiral hairspring, 12-tooth escape & ruby jewel.',
+          ultradian: 'Sapphire sight-glass with viscous twin-harmonic amber/sage meniscus.',
+          '52_17': 'Knife-edge brass drafting pendulum ODE + sage rest diamond detent.',
+        },
+      },
+      S4: {
+        name: 'Living Origami Dog-Ear & Sunlit Sumi-Ink',
+        cat: 'Kinetic Craft',
+        short: 'True corner fold · 1-stroke calligraphy',
+        summary: "Hovering peels the card's top-right corner back like fine Kyoto paper to reveal Break stationery underneath while a single brush stroke draws a living icon with real mouse-lit shadows; clicking fires a folded paper dart onto UP NEXT #1.",
+        why: 'Reflected rounded-corner fold vertices calculated live against mouse tilt, a 1-stroke calligraphy path paired with a sunlight-shifted shadow twin, and a tangent-lit 4-facet origami dart unfolding flat need pure live SVG math.',
+        stories: {
+          pomodoro: 'Blush-terracotta 05 Break corner + 1-stroke sprout-bud sketch.',
+          ultradian: 'Antique-cream 20 Break corner + 1-stroke crescent tide wave.',
+          '52_17': 'Soft-sage 17 Break corner + 1-stroke hourglass & sand bead.',
+        },
+      },
+      S5: {
+        name: 'Brass Paperclip / Bookmark Buddy',
+        cat: 'Hybrid 2.5D',
+        short: 'Clamped wire split-plane · tag flip',
+        summary: 'Our clay buddy is bent into a real brass paperclip clamped onto the top edge of the card — hover to pry his clip open and flip his Focus↔Break charm, then click to watch him unhook, fly over, and physically clip onto UP NEXT #1!',
+        why: 'Only SVG splits one metallic object cleanly across front (z:6) and back (z:2) planes of a rounded card, pivots around the rim with live specular shift, and clips the back wire loop cleanly behind Row 01 on landing.',
+        stories: {
+          pomodoro: 'Snappy +5.8° lever pry & 25 ↔ 5m terracotta spark pendant.',
+          ultradian: 'Calm +4.2° lever pry & 90 ↔ 20 golden dial/crescent pendant.',
+          '52_17': 'Playful +5.0° lever pry & 52 ↔ 17 sage leaf-pendulum pendant.',
+        },
+      },
+      S6: {
+        name: 'Architectural Archway Portal',
+        cat: 'Hybrid 2.5D',
+        short: 'Parallax doorway · masked → unmasked',
+        summary: 'Hover a calm card and a secret little bronze doorway slides open inside it — move your mouse to look around the 3D miniature room inside, then watch our clay buddy step OUT through the door frame in front of the card and wave!',
+        why: 'Only inline SVG cuts a razor-sharp Roman arch clipPath inside a live card, drives 3-plane parallax inside it, and seamlessly hands the buddy from masked inside (z:3) to unmasked outside (z:6) casting a soft card-clipped shadow.',
+        stories: {
+          pomodoro: 'Drafting colonnade arch + sunbeam, bouncy step-out & quick wave.',
+          ultradian: 'Warm brass observatory dome + gold stars, calm floating step-out.',
+          '52_17': 'Kyoto hinoki shoji lattice + bamboo stalk, cheeky peek-step.',
+        },
+      },
+    };
+    const SA_ORDER = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'];
+
+    // Exact Python-verified 8-segment (50-float) closed Bézier keyframes for S2
+    const parseNums = d => d.match(/-?\d+(?:\.\d+)?/g).map(Number);
+    const CLAY_KF = {
+      M0: parseNums('M 0.0,-2.0 C 6.0,-2.0 11.0,-1.6 15.5,-1.1 C 19.5,-0.7 22.5,-0.3 26.0,-0.2 C 28.0,-0.1 30.0,0.0 31.0,0.0 C 21.0,0.0 10.0,0.0 0.0,0.0 C -10.0,0.0 -21.0,0.0 -31.0,0.0 C -30.0,0.0 -28.0,-0.1 -26.0,-0.2 C -22.5,-0.3 -19.5,-0.7 -15.5,-1.1 C -11.0,-1.6 -6.0,-2.0 0.0,-2.0 Z'),
+      M1: parseNums('M 0.0,-15.5 C 7.5,-15.5 12.8,-11.5 15.2,-6.5 C 16.8,-3.2 19.6,-1.2 24.0,-0.4 C 25.8,-0.1 26.8,0.0 27.5,0.0 C 18.5,0.0 9.5,0.0 0.0,0.0 C -9.5,0.0 -18.5,0.0 -27.5,0.0 C -26.8,0.0 -25.8,-0.1 -24.0,-0.4 C -19.6,-1.2 -16.8,-3.2 -15.2,-6.5 C -12.8,-11.5 -7.5,-15.5 0.0,-15.5 Z'),
+      M2: parseNums('M 0.0,-45.0 C 9.5,-45.0 15.2,-37.0 15.0,-25.0 C 14.8,-15.5 13.0,-6.5 19.5,-1.8 C 22.5,-0.5 24.8,0.0 26.0,0.0 C 17.0,0.0 8.5,0.0 0.0,0.0 C -8.5,0.0 -17.0,0.0 -26.0,0.0 C -24.8,0.0 -22.5,-0.5 -19.5,-1.8 C -13.0,-6.5 -14.8,-15.5 -15.0,-25.0 C -15.2,-37.0 -9.5,-45.0 0.0,-45.0 Z'),
+      M3: parseNums('M 0.0,-38.5 C 13.0,-38.5 23.2,-30.5 24.5,-17.5 C 25.2,-10.5 22.2,-3.8 24.6,-1.2 C 26.2,-0.2 27.8,0.0 29.0,0.0 C 19.5,0.0 9.5,0.0 0.0,0.0 C -9.5,0.0 -19.5,0.0 -29.0,0.0 C -27.8,0.0 -26.2,-0.2 -24.6,-1.2 C -22.2,-3.8 -25.2,-10.5 -24.5,-17.5 C -23.2,-30.5 -13.0,-38.5 0.0,-38.5 Z'),
+      M3_POMO: parseNums('M 0.0,-37.5 C 12.0,-41.5 24.0,-32.0 25.8,-18.0 C 26.8,-10.2 23.4,-3.8 25.8,-1.2 C 27.2,-0.2 28.8,0.0 30.0,0.0 C 20.0,0.0 10.0,0.0 0.0,0.0 C -10.0,0.0 -20.0,0.0 -30.0,0.0 C -28.8,0.0 -27.2,-0.2 -25.8,-1.2 C -23.4,-3.8 -26.8,-10.2 -25.8,-18.0 C -24.0,-32.0 -12.0,-41.5 0.0,-37.5 Z'),
+      M4_SQUISH: parseNums('M 0.0,-19.5 C 14.0,-19.5 25.5,-15.5 29.2,-7.8 C 31.2,-3.6 32.2,-1.2 33.5,-0.4 C 34.2,-0.1 34.8,0.0 35.5,0.0 C 23.5,0.0 12.0,0.0 0.0,0.0 C -12.0,0.0 -23.5,0.0 -35.5,0.0 C -34.8,0.0 -34.2,-0.1 -33.5,-0.4 C -32.2,-1.2 -31.2,-3.6 -29.2,-7.8 C -25.5,-15.5 -14.0,-19.5 0.0,-19.5 Z'),
+      M5_DROP: parseNums('M 0.0,-30.0 C 2.2,-24.0 5.5,-18.0 8.8,-11.5 C 10.5,-7.8 10.2,-3.6 7.6,-1.6 C 5.8,-0.4 3.2,0.0 0.0,0.0 C 0.0,0.0 0.0,0.0 0.0,0.0 C 0.0,0.0 0.0,0.0 0.0,0.0 C -3.2,0.0 -5.8,-0.4 -7.6,-1.6 C -10.2,-3.6 -10.5,-7.8 -8.8,-11.5 C -5.5,-18.0 -2.2,-24.0 0.0,-30.0 Z'),
+      M6_SPLASH: parseNums('M 0.0,-5.0 C 14.0,-5.0 26.0,-3.8 38.0,-2.0 C 48.0,-1.1 58.0,-0.5 68.0,-0.2 C 74.0,-0.1 78.0,0.0 80.0,0.0 C 54.0,0.0 27.0,0.0 0.0,0.0 C -27.0,0.0 -54.0,0.0 -80.0,0.0 C -78.0,0.0 -74.0,-0.1 -68.0,-0.2 C -58.0,-0.5 -48.0,-1.1 -38.0,-2.0 C -26.0,-3.8 -14.0,-5.0 0.0,-5.0 Z'),
+    };
+    const M0_STR = 'M 0.0,-2.0 C 6.0,-2.0 11.0,-1.6 15.5,-1.1 C 19.5,-0.7 22.5,-0.3 26.0,-0.2 C 28.0,-0.1 30.0,0.0 31.0,0.0 C 21.0,0.0 10.0,0.0 0.0,0.0 C -10.0,0.0 -21.0,0.0 -31.0,0.0 C -30.0,0.0 -28.0,-0.1 -26.0,-0.2 C -22.5,-0.3 -19.5,-0.7 -15.5,-1.1 C -11.0,-1.6 -6.0,-2.0 0.0,-2.0 Z';
+    function lerpClayPath(a, b, t) {
+      const n = new Array(50);
+      for (let i = 0; i < 50; i++) n[i] = (a[i] + (b[i] - a[i]) * t).toFixed(2);
+      let d = `M ${n[0]},${n[1]}`;
+      for (let i = 2; i < 50; i += 6) d += ` C ${n[i]},${n[i + 1]} ${n[i + 2]},${n[i + 3]} ${n[i + 4]},${n[i + 5]}`;
+      return d + ' Z';
+    }
+    const clamp = (lo, hi, v) => Math.max(lo, Math.min(hi, v));
+    function stepSpring(s, target, k, c, dt) {
+      const acc = (target - s.x) * k - s.v * c;
+      s.v += acc * dt;
+      s.x += s.v * dt;
+      return Math.abs(target - s.x) + Math.abs(s.v);
+    }
+    function reflectPt(P, A, B) {
+      const dx = B.x - A.x, dy = B.y - A.y;
+      const len2 = dx * dx + dy * dy || 1e-6;
+      const t = ((P.x - A.x) * dx + (P.y - A.y) * dy) / len2;
+      const fx = A.x + t * dx, fy = A.y + t * dy;
+      return { x: 2 * fx - P.x, y: 2 * fy - P.y };
+    }
+    function makeSpiralPath(turns, r0, r1, steps) {
+      let d = '';
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps, a = u * turns * Math.PI * 2, r = r0 + (r1 - r0) * u;
+        d += (i === 0 ? 'M ' : ' L ') + (Math.cos(a) * r).toFixed(2) + ' ' + (Math.sin(a) * r).toFixed(2);
+      }
+      return d;
+    }
+    function makeEscapeWheelPath(teeth, rOut, rRoot) {
+      let d = '';
+      for (let i = 0; i < teeth; i++) {
+        const a0 = (i / teeth) * Math.PI * 2, aTip = a0 + 0.14, aDrop = a0 + 0.24;
+        d += (i === 0 ? 'M ' : ' L ')
+          + `${(Math.cos(a0) * rRoot).toFixed(2)} ${(Math.sin(a0) * rRoot).toFixed(2)}`
+          + ` L ${(Math.cos(aTip) * rOut).toFixed(2)} ${(Math.sin(aTip) * rOut).toFixed(2)}`
+          + ` L ${(Math.cos(aDrop) * rRoot).toFixed(2)} ${(Math.sin(aDrop) * rRoot).toFixed(2)}`;
+      }
+      return d + ' Z';
+    }
+    const S4_PATHS = {
+      pomodoro: { d: 'M 4 25 C 10 23, 19 23, 27 25 C 22 25, 16 24, 15.5 22 L 15.5 13 C 15.5 10, 9 8.5, 8 13 C 7.5 16.5, 14 15.5, 15.5 13 C 15.5 9.5, 18 5.5, 22.5 7 C 24 11, 18.5 13.5, 15.5 12 C 15.5 9, 15.5 7, 15.8 5.2', cx: 15.8, cy: 5.2, r: 1.15, tag: '05' },
+      ultradian: { d: 'M 3 23 C 7.5 19, 11.5 25, 16 21 C 20.5 17, 24.5 23, 29 19 C 26 14, 21 9.5, 16 9.5 C 12 9.5, 9 12, 8.2 15.2 C 10.6 13.2, 13.8 12.8, 16.4 14.4 C 19.6 16.4, 22.2 13.6, 21.8 10.4', cx: 16.0, cy: 9.5, r: 0.95, tag: '20' },
+      '52_17': { d: 'M 8 7 L 24 7 C 22 12, 17 14.5, 16 16 C 15 17.5, 10 20.5, 8 25.5 L 24 25.5 C 22 20.5, 17 17.5, 16 16 C 15 14.5, 10 12, 8 7 Z', cx: 16.0, cy: 22.8, r: 1.2, tag: '17' },
+    };
+
+    // ---- Shared SVG builders (unique IDs prefixed svg-s{1-6}-{id}-*) ----
+    function s5TagMarkup(techKey) {
+      if (techKey === 'pomodoro') {
+        return {
+          focus: `<path d="M 14.5,17.2 L 15.8,20.1 L 18.7,21.0 L 15.8,21.9 L 14.5,24.8 L 13.2,21.9 L 10.3,21.0 L 13.2,20.1 Z" fill="var(--sa-accent-pomo)"/><text x="27.8" y="24.2" font-size="8.8" font-weight="700" text-anchor="middle" fill="var(--aw-ink)" font-family="ui-monospace,Consolas,monospace">25</text>`,
+          brk: `<circle cx="14.2" cy="21" r="2.9" fill="var(--sa-accent-break)"/><text x="27.6" y="24.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--sa-accent-break)" font-family="ui-monospace,Consolas,monospace">5m</text>`,
+        };
+      }
+      if (techKey === 'ultradian') {
+        return {
+          focus: `<circle cx="14.2" cy="21" r="4.0" fill="none" stroke="var(--sa-accent-ultra)" stroke-width="1.2"/><path d="M 14.2,17 A 4,4 0 0,0 14.2,25 Z" fill="var(--sa-accent-ultra)"/><text x="28.2" y="24.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--aw-ink)" font-family="ui-monospace,Consolas,monospace">90</text>`,
+          brk: `<path d="M 15.4,17.1 A 3.9,3.9 0 1,0 15.4,24.9 A 2.9,2.9 0 1,1 15.4,17.1 Z" fill="var(--sa-accent-break)"/><text x="28.0" y="24.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--sa-accent-break)" font-family="ui-monospace,Consolas,monospace">20</text>`,
+        };
+      }
+      return {
+        focus: `<line x1="14.2" y1="16" x2="15.8" y2="22.8" stroke="var(--sa-accent-5217)" stroke-width="1.15" stroke-linecap="round"/><ellipse cx="16.0" cy="23.4" rx="2.0" ry="1.4" transform="rotate(-22 16 23.4)" fill="var(--sa-accent-break)"/><text x="28.2" y="24.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--aw-ink)" font-family="ui-monospace,Consolas,monospace">52</text>`,
+        brk: `<line x1="14.2" y1="16" x2="12.6" y2="22.8" stroke="var(--sa-accent-break)" stroke-width="1.15" stroke-linecap="round"/><ellipse cx="12.4" cy="23.4" rx="2.0" ry="1.4" transform="rotate(22 12.4 23.4)" fill="var(--sa-accent-break)"/><text x="28.0" y="24.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--sa-accent-break)" font-family="ui-monospace,Consolas,monospace">17</text>`,
+      };
+    }
+
+    function s6WorldLayer1(techKey) {
+      if (techKey === 'pomodoro') {
+        return `<path d="M 46,53 L 46,41 A 9,9 0 0,1 64,41 L 64,53" fill="none" stroke="var(--sa-accent-pomo)" stroke-width="1.6" opacity="0.58"/>
+          <path d="M 38,53 L 38,39 A 17,17 0 0,1 72,39 L 72,53" fill="none" stroke="var(--sa-brass-mid)" stroke-width="0.95" opacity="0.68"/>
+          <polygon points="48,29 53,29 66,53 56,53" fill="var(--sa-brass-hi)" opacity="0.22"/>
+          <rect x="53.6" y="30.6" width="2.8" height="2.8" rx="0.5" fill="var(--sa-accent-pomo)" opacity="0.86"/>`;
+      }
+      if (techKey === 'ultradian') {
+        return `<path d="M 38,52.5 L 38,41 A 17,17 0 0,1 72,41 L 72,52.5" fill="none" stroke="var(--sa-accent-ultra)" stroke-width="1.4" opacity="0.76"/>
+          <path d="M 45,52.5 L 45,42 A 10,16 0 0,1 65,42 L 65,52.5" fill="none" stroke="var(--sa-brass-hi)" stroke-width="0.75" opacity="0.52"/>
+          <ellipse cx="55" cy="40.5" rx="13" ry="3.2" transform="rotate(-14 55 40.5)" fill="none" stroke="var(--sa-brass-mid)" stroke-width="0.9" opacity="0.8"/>
+          <circle cx="48" cy="34.5" r="0.95" fill="var(--sa-brass-hi)" opacity="0.9"/>
+          <circle cx="61.5" cy="33.0" r="1.15" fill="var(--sa-brass-hi)" opacity="0.95"/>
+          <circle cx="57.5" cy="36.2" r="0.7" fill="var(--sa-accent-ultra)" opacity="0.8"/>`;
+      }
+      return `<line x1="46.5" y1="28" x2="46.5" y2="53" stroke="var(--sa-accent-5217)" stroke-width="0.95" opacity="0.72"/>
+        <line x1="63.5" y1="28" x2="63.5" y2="53" stroke="var(--sa-accent-5217)" stroke-width="0.95" opacity="0.72"/>
+        <line x1="38" y1="42" x2="72" y2="42" stroke="var(--sa-accent-5217)" stroke-width="0.85" opacity="0.65"/>
+        <path d="M 60.5,53 Q 59.5,43 61.5,33" fill="none" stroke="var(--sa-accent-break)" stroke-width="1.35" stroke-linecap="round" opacity="0.82"/>
+        <ellipse cx="58.2" cy="38.5" rx="3.0" ry="1.1" transform="rotate(-24 58.2 38.5)" fill="var(--sa-accent-break)" opacity="0.76"/>
+        <ellipse cx="63.2" cy="36.0" rx="2.7" ry="1.0" transform="rotate(20 63.2 36.0)" fill="var(--sa-accent-break)" opacity="0.70"/>`;
+    }
+
+    function buildS6Buddy(k, withWave) {
+      return `<g class="s6-b-body">
+        <g class="s6-b-leaves" style="transform-origin:0px -21.5px;">
+          <path d="M 0,-20.5 L 0,-24.6" stroke="var(--sa-leaf-vein)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M 0,-23.8 C -2.5,-27.4 -6.8,-28.3 -8.2,-26.6 C -8.6,-24.2 -4.6,-21.8 0,-23.4 Z" fill="var(--sa-leaf-fill)" stroke="var(--sa-leaf-vein)" stroke-width="0.65"/>
+          <path d="M 0,-23.8 C 2.5,-27.4 6.8,-28.3 8.2,-26.6 C 8.6,-24.2 4.6,-21.8 0,-23.4 Z" fill="var(--sa-leaf-fill)" stroke="var(--sa-leaf-vein)" stroke-width="0.65"/>
+        </g>
+        <path d="M 0,-22 C 9.2,-22 14.2,-15.5 14.2,-8.2 C 14.2,-1.4 9.0,0 0,0 C -9.0,0 -14.2,-1.4 -14.2,-8.2 C -14.2,-15.5 -9.2,-22 0,-22 Z" fill="url(#svg-s6-${k}-clay)" stroke="var(--sa-clay-outline)" stroke-width="0.85"/>
+        <path d="M 8.8,-17.5 C 12.2,-14.0 13.4,-10.2 13.0,-6.2 C 12.4,-2.4 8.2,-0.8 2.4,-0.4 C 7.6,-2.2 10.6,-5.6 10.8,-9.8 C 10.9,-13.0 10.1,-15.6 8.8,-17.5 Z" fill="var(--sa-clay-shadow)" opacity="0.46"/>
+        <path d="M -13.2,-8.6 C -13.2,-15.0 -8.5,-21.0 0,-21.0 C 8.5,-21.0 13.2,-15.0 13.2,-8.6" fill="none" stroke="var(--sa-clay-rim-dark)" stroke-width="0.8" stroke-linecap="round"/>
+        <ellipse cx="-7.2" cy="-15.6" rx="2.9" ry="1.5" transform="rotate(-34 -7.2 -15.6)" fill="var(--sa-clay-spec)" opacity="0.82"/>
+        <ellipse cx="-6.8" cy="-6.8" rx="2.0" ry="1.05" fill="var(--sa-clay-cheek)" opacity="0.80"/>
+        <ellipse cx="6.8" cy="-6.8" rx="2.0" ry="1.05" fill="var(--sa-clay-cheek)" opacity="0.80"/>
+        <g class="s6-b-eyes">
+          <circle cx="-5.0" cy="-10.0" r="1.95" fill="var(--sa-clay-eye)"/>
+          <circle cx="5.0" cy="-10.0" r="1.95" fill="var(--sa-clay-eye)"/>
+          <circle cx="-5.6" cy="-10.6" r="0.55" fill="var(--sa-clay-catch)" opacity="0.55"/>
+          <circle cx="4.4" cy="-10.6" r="0.55" fill="var(--sa-clay-catch)" opacity="0.55"/>
+        </g>
+        <path d="M -2.4,-7.5 C -1.8,-5.5 1.8,-5.5 2.4,-7.5" fill="none" stroke="var(--sa-clay-eye)" stroke-width="1.35" stroke-linecap="round"/>
+        ${withWave ? `<g class="s6-wave-paw" opacity="0" style="transform-origin:12.6px -6.2px;"><ellipse cx="14.5" cy="-9.0" rx="2.2" ry="3.1" transform="rotate(24 14.5 -9.0)" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="0.7"/></g>` : ''}
+      </g>`;
+    }
+
+    function buildS5RigMarkup(k, techKey, clipFlight) {
+      const tags = s5TagMarkup(techKey);
+      const backInner = `<g class="s5-back-hinge" style="transform-origin:58px 36px;">
+        <path d="M 47,33 L 47,57 C 47,64.2 52,67.5 58,67.5 C 64,67.5 69,64.2 69,57 L 69,33" fill="none" stroke="var(--sa-brass-edge)" stroke-width="3.2" stroke-linecap="round" opacity="0.58"/>
+        <path d="M 47,33 L 47,57 C 47,64.2 52,67.5 58,67.5 C 64,67.5 69,64.2 69,57 L 69,33" fill="none" stroke="url(#svg-s5-${k}-bwire)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 43.5,35 C 43.5,43 49.5,46.5 58,46.5 C 66.5,46.5 72.5,43 72.5,35 Z" fill="var(--sa-clay-back)" stroke="var(--sa-clay-outline)" stroke-width="0.7" opacity="0.92"/>
+      </g>`;
+      const frontInner = `<g class="s5-front-hinge" style="transform-origin:58px 36px;">
+        <g class="s5-front-wire">
+          <path d="M 47,36.2 C 47,34.4 49,33.6 51.2,34.6 L 51.2,51.2 C 51.2,56.2 54.0,58.6 58,58.6 C 62.0,58.6 64.8,56.2 64.8,51.2 L 64.8,34.6 C 67,33.6 69,34.4 69,36.2" fill="none" stroke="var(--sa-brass-edge)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 47,36.2 C 47,34.4 49,33.6 51.2,34.6 L 51.2,51.2 C 51.2,56.2 54.0,58.6 58,58.6 C 62.0,58.6 64.8,56.2 64.8,51.2 L 64.8,34.6 C 67,33.6 69,34.4 69,36.2" fill="none" stroke="url(#svg-s5-${k}-brass)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 50.8,37.0 L 50.8,50.8 C 50.8,54.8 53.0,57.4 56.4,57.9" fill="none" stroke="var(--sa-brass-hi)" stroke-width="0.65" stroke-linecap="round" opacity="0.88"/>
+          <path d="M 45.4,36.0 C 45.4,33.8 48.6,33.8 48.6,36.0" fill="none" stroke="url(#svg-s5-${k}-brass)" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M 67.4,36.0 C 67.4,33.8 70.6,33.8 70.6,36.0" fill="none" stroke="url(#svg-s5-${k}-brass)" stroke-width="2.1" stroke-linecap="round"/>
+        </g>
+        <g class="s5-tag-arm" opacity="0" style="transform-origin:45.8px 31.2px;">
+          <path d="M 45.8,31.2 C 44.2,26.8 42.6,23.2 39.8,21.2" fill="none" stroke="url(#svg-s5-${k}-brass)" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="39.2" cy="21.0" r="1.7" fill="none" stroke="var(--sa-brass-mid)" stroke-width="1.0"/>
+          <g class="s5-tag-flip" style="transform-origin:23.5px 21px;">
+            <rect x="7" y="12.5" width="32" height="17" rx="4" fill="var(--sa-tag-bg)" stroke="var(--sa-brass-mid)" stroke-width="1.15"/>
+            <line x1="11" y1="14" x2="35" y2="14" stroke="var(--sa-brass-hi)" stroke-width="0.6" opacity="0.6"/>
+            <g class="s5-tag-focus">${tags.focus}</g>
+            <g class="s5-tag-break" opacity="0">${tags.brk}</g>
+          </g>
+        </g>
+        <g class="s5-buddy" style="transform-origin:58px 36px;">
+          <g class="s5-leaves" style="transform-origin:58px 14.5px;">
+            <path d="M 58,15.5 L 58,11.6" stroke="var(--sa-leaf-vein)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M 58,12.2 C 55.5,8.4 51.0,7.5 49.6,9.2 C 49.2,11.6 53.2,14.2 58,12.6 Z" fill="var(--sa-leaf-fill)" stroke="var(--sa-leaf-vein)" stroke-width="0.65" stroke-linejoin="round"/>
+            <path d="M 51.3,9.7 Q 54.4,10.9 57.2,12.2" fill="none" stroke="var(--sa-leaf-vein)" stroke-width="0.65" stroke-linecap="round"/>
+            <path d="M 58,12.2 C 60.5,8.4 65.0,7.5 66.4,9.2 C 66.8,11.6 62.8,14.2 58,12.6 Z" fill="var(--sa-leaf-fill)" stroke="var(--sa-leaf-vein)" stroke-width="0.65" stroke-linejoin="round"/>
+            <path d="M 64.7,9.7 Q 61.6,10.9 58.8,12.2" fill="none" stroke="var(--sa-leaf-vein)" stroke-width="0.65" stroke-linecap="round"/>
+          </g>
+          <path d="M 58,14.2 C 68.4,14.2 74.6,21.6 74.6,30.2 C 74.6,37.8 68.8,40.8 58,40.8 C 47.2,40.8 41.4,37.8 41.4,30.2 C 41.4,21.6 47.6,14.2 58,14.2 Z" fill="url(#svg-s5-${k}-clay)" stroke="var(--sa-clay-outline)" stroke-width="0.85"/>
+          <path d="M 68.5,19.4 C 72.2,23.2 73.9,27.0 73.6,31.2 C 73.2,36.2 68.4,39.4 61.2,40.1 C 67.2,38.0 70.6,34.4 70.8,29.8 C 71.0,25.8 70.0,22.2 68.5,19.4 Z" fill="var(--sa-clay-shadow)" opacity="0.48"/>
+          <path d="M 42.3,29.8 C 42.3,21.9 48.2,15.1 58,15.1 C 67.8,15.1 73.7,21.9 73.7,29.8" fill="none" stroke="var(--sa-clay-rim-dark)" stroke-width="0.85" stroke-linecap="round"/>
+          <ellipse cx="48.8" cy="21.0" rx="3.4" ry="1.8" transform="rotate(-34 48.8 21.0)" fill="var(--sa-clay-spec)" opacity="0.82"/>
+          <ellipse cx="49.2" cy="32.2" rx="2.4" ry="1.25" fill="var(--sa-clay-cheek)" opacity="0.82"/>
+          <ellipse cx="66.8" cy="32.2" rx="2.4" ry="1.25" fill="var(--sa-clay-cheek)" opacity="0.82"/>
+          <g class="s5-eyes">
+            <circle cx="51.6" cy="28.6" r="2.2" fill="var(--sa-clay-eye)"/>
+            <circle cx="64.4" cy="28.6" r="2.2" fill="var(--sa-clay-eye)"/>
+            <circle cx="50.9" cy="27.9" r="0.6" fill="var(--sa-clay-catch)" opacity="0.55"/>
+            <circle cx="63.7" cy="27.9" r="0.6" fill="var(--sa-clay-catch)" opacity="0.55"/>
+          </g>
+          <path class="s5-mouth" d="M 55.2,31.2 C 55.8,33.6 60.2,33.6 60.8,31.2" fill="none" stroke="var(--sa-clay-eye)" stroke-width="1.55" stroke-linecap="round"/>
+        </g>
+        <g class="s5-paws">
+          <path d="M 43.4,35.6 C 43.4,38.4 44.2,40.8 46.4,40.8 C 48.6,40.8 49.4,38.8 49.2,36.2" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="0.75" stroke-linecap="round"/>
+          <ellipse cx="45.6" cy="37.4" rx="1.0" ry="0.6" fill="var(--sa-clay-spec)" opacity="0.65"/>
+          <path d="M 66.8,36.2 C 66.6,38.8 67.4,40.8 69.6,40.8 C 71.8,40.8 72.6,38.4 72.6,35.6" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="0.75" stroke-linecap="round"/>
+          <ellipse cx="68.8" cy="37.4" rx="1.0" ry="0.6" fill="var(--sa-clay-spec)" opacity="0.65"/>
+        </g>
+        ${clipFlight ? `<line class="s5-flight-glint" x1="48" y1="36" x2="68" y2="54" stroke="var(--sa-brass-hi)" stroke-width="2.4" stroke-linecap="round" opacity="0" clip-path="url(#svg-s5-flight-rim)"/>` : ''}
+      </g>`;
+      return { backInner, frontInner };
+    }
+
+    function buildConceptMarkup(concept, tech) {
+      const k = tech.id;
+      const tk = tech.key;
+      const rx = SA_FRAMES[curFrame].rx;
+      if (concept === 'S1') {
+        return {
+          back: `<svg class="sa-svg-back sa-s1-layer" viewBox="0 0 88 76" width="88" height="76" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="svg-s1-${k}-bshape" d="M 0,-38 C 13,-38 23,-29.5 24.5,-16 C 25.5,-5.5 17.5,0 0,0 C -17.5,0 -25.5,-5.5 -24.5,-16 C -23,-29.5 -13,-38 0,-38 Z"/>
+              <clipPath id="svg-s1-${k}-bclip"><path d="M 0,-38 C 13,-38 23,-29.5 24.5,-16 C 25.5,-5.5 17.5,0 0,0 C -17.5,0 -25.5,-5.5 -24.5,-16 C -23,-29.5 -13,-38 0,-38 Z"/></clipPath>
+              <radialGradient id="svg-s1-${k}-bgrad" cx="34%" cy="28%" r="76%"><stop offset="0%" stop-color="var(--sa-clay-lit)"/><stop offset="62%" stop-color="var(--sa-clay-base)"/><stop offset="100%" stop-color="var(--sa-clay-shadow)"/></radialGradient>
+              <linearGradient id="svg-s1-${k}-rgrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--sa-clay-rim-dark)"/><stop offset="48%" stop-color="transparent"/></linearGradient>
+            </defs>
+            <g class="s1-body-rig" transform="translate(44, 86)">
+              <g class="s1-stem-rig" transform="translate(0, -36.8)">
+                <path d="M -1.3,1.2 L -0.9,-5.6 Q 0,-6.4 0.9,-5.6 L 1.3,1.2 Z" fill="var(--sa-leaf-stem)" stroke="var(--sa-leaf-outline)" stroke-width="0.65"/>
+                <g class="s1-leaf-l" transform="translate(-0.6, -5.2)"><path d="M 0,0 C -2,-4 -7.5,-6.2 -10.2,-10.2 C -4.6,-11.5 -0.8,-7.8 0,0 Z" fill="var(--sa-leaf-fill)" stroke="var(--sa-leaf-outline)" stroke-width="0.65" stroke-linejoin="round"/><path d="M -1.1,-1.5 Q -4.6,-5.2 -7.8,-8.2" fill="none" stroke="var(--sa-leaf-vein)" stroke-width="0.95" stroke-linecap="round"/></g>
+                <g class="s1-leaf-r" transform="translate(0.6, -5.2)"><path d="M 0,0 C 2,-4 7.5,-6.2 10.2,-10.2 C 4.6,-11.5 0.8,-7.8 0,0 Z" fill="var(--sa-leaf-fill)" stroke="var(--sa-leaf-outline)" stroke-width="0.65" stroke-linejoin="round"/><path d="M 1.1,-1.5 Q 4.6,-5.2 7.8,-8.2" fill="none" stroke="var(--sa-leaf-vein)" stroke-width="0.95" stroke-linecap="round"/></g>
+              </g>
+              <use href="#svg-s1-${k}-bshape" fill="url(#svg-s1-${k}-bgrad)"/>
+              <g clip-path="url(#svg-s1-${k}-bclip)">
+                <path d="M -4,-39 C 9,-39 18.5,-30.5 19.8,-17.5 C 20.6,-9 14,-5.5 -2,-5.5 C -16,-5.5 -27,-8 -27,-19 C -27,2 28,2 28,2 L 28,-40 Z" fill="var(--sa-clay-shadow)" opacity="0.46"/>
+                <use href="#svg-s1-${k}-bshape" fill="none" stroke="url(#svg-s1-${k}-rgrad)" stroke-width="2.2"/>
+                <ellipse class="s1-spec" cx="-10.5" cy="-27.5" rx="5.6" ry="2.6" transform="rotate(-34 -10.5 -27.5)" fill="var(--sa-clay-spec)" opacity="0.65"/>
+              </g>
+              <use href="#svg-s1-${k}-bshape" fill="none" stroke="var(--sa-clay-outline)" stroke-width="1.25"/>
+              <g class="s1-face-rig">
+                <ellipse cx="-13.8" cy="-12.2" rx="3.4" ry="1.85" fill="var(--sa-clay-cheek)" opacity="0.78"/>
+                <ellipse cx="13.8" cy="-12.2" rx="3.4" ry="1.85" fill="var(--sa-clay-cheek)" opacity="0.78"/>
+                <g transform="translate(-9.8, -17.2)"><circle class="s1-pupil-l" cx="0" cy="0" r="2.95" fill="var(--sa-clay-eye)"/><circle class="s1-catch-l" cx="-0.9" cy="-1.0" r="0.88" fill="var(--sa-clay-catch)" opacity="0.56"/><path class="s1-lid-l" d="M -3.6,-3.8 L 3.6,-3.8 L 3.6,-0.2 Q 0,-0.8 -3.6,-0.2 Z" fill="var(--sa-clay-base)" opacity="0"/></g>
+                <g transform="translate(9.8, -17.2)"><circle class="s1-pupil-r" cx="0" cy="0" r="2.95" fill="var(--sa-clay-eye)"/><circle class="s1-catch-r" cx="-0.9" cy="-1.0" r="0.88" fill="var(--sa-clay-catch)" opacity="0.56"/><path class="s1-lid-r" d="M -3.6,-3.8 L 3.6,-3.8 L 3.6,-0.2 Q 0,-0.8 -3.6,-0.2 Z" fill="var(--sa-clay-base)" opacity="0"/></g>
+                <path class="s1-mouth" d="M -4.2,-13.6 Q 0,-9.4 4.2,-13.6" fill="none" stroke="var(--sa-clay-eye)" stroke-width="1.75" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>`,
+          cardOverlay: `<svg class="sa-card-shadow-svg" viewBox="0 0 212 38" preserveAspectRatio="none" aria-hidden="true">
+            <defs><radialGradient id="svg-s1-${k}-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--sa-sh-core)"/><stop offset="48%" stop-color="var(--sa-sh-mid)"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+            <ellipse class="s1-sh-body" cx="${tk === '52_17' ? 158 : 148}" cy="2" rx="22" ry="5.5" fill="url(#svg-s1-${k}-sh)" opacity="0"/>
+            <ellipse class="s1-sh-paw-l" cx="${tk === '52_17' ? 142 : 134}" cy="6.5" rx="7.5" ry="3.2" fill="url(#svg-s1-${k}-sh)" opacity="0"/>
+            <ellipse class="s1-sh-paw-r" cx="${tk === '52_17' ? 174 : 162}" cy="6.5" rx="7.5" ry="3.2" fill="url(#svg-s1-${k}-sh)" opacity="0"/>
+          </svg>`,
+          front: `<svg class="sa-svg-front sa-s1-layer" viewBox="0 0 88 76" width="88" height="76" aria-hidden="true" focusable="false">
+            <defs><path id="svg-s1-${k}-pshape" d="M -5.5,0 C -5.5,-3.6 -3.2,-5.0 0,-5.0 C 3.2,-5.0 5.5,-3.6 5.5,0 C 5.5,3.2 3.8,5.2 0,5.2 C -3.8,5.2 -5.5,3.2 -5.5,0 Z"/></defs>
+            <g class="s1-paw-l" transform="translate(30, 47.5) scale(0)" opacity="0"><use href="#svg-s1-${k}-pshape" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="1.2"/><path d="M -3.0,-2.0 Q 0,-3.2 3.0,-2.0" fill="none" stroke="var(--sa-clay-spec)" stroke-width="1.15" stroke-linecap="round" opacity="0.58"/></g>
+            <g class="s1-paw-r" transform="translate(58, 47.5) scale(0)" opacity="0"><use href="#svg-s1-${k}-pshape" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="1.2"/><path d="M -3.0,-2.0 Q 0,-3.2 3.0,-2.0" fill="none" stroke="var(--sa-clay-spec)" stroke-width="1.15" stroke-linecap="round" opacity="0.58"/></g>
+          </svg>`,
+        };
+      }
+      if (concept === 'S2') {
+        const propBack = tk === 'ultradian'
+          ? `<path class="s2-ultra-wave" d="M -46,0 C -40,-12 -32,-22 -22,-18 C -10,-13 10,-13 22,-15 C 32,-16 40,-10 46,0 Z" fill="url(#svg-s2-${k}-wgrad)" stroke="var(--sa-prop-sage)" stroke-width="0.9" stroke-opacity="0.48"/>`
+          : '';
+        const propFront = tk === 'pomodoro'
+          ? `<g class="s2-pomo-crown" transform="translate(0, -37.5)" opacity="0"><circle cx="0" cy="-9.2" r="4.3" fill="none" stroke="var(--sa-brass-mid)" stroke-width="1.5"/><rect x="-2.4" y="-15.2" width="4.8" height="2.4" rx="1.0" fill="var(--sa-brass-mid)" stroke="var(--sa-brass-lo)" stroke-width="0.6"/><line class="s2-pomo-hand" x1="0" y1="-9.2" x2="0" y2="-12.2" stroke="var(--sa-clay-base)" stroke-width="1.2" stroke-linecap="round"/></g>
+             <path class="s2-pomo-arc" pathLength="100" d="M -28.5,-17 A 29,29 0 0,1 -7,-42" fill="none" stroke="var(--sa-brass-mid)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>`
+          : tk === '52_17'
+          ? `<g class="s2-tea-group" transform="translate(35, -1)" opacity="0"><path d="M 6.2,-9.5 C 10.6,-9.5 10.6,-4.2 5.6,-4.2" fill="none" stroke="var(--sa-brass-mid)" stroke-width="1.4"/><path d="M -7,-11 L -5.5,-2 C -5.5,0 5.5,0 5.5,-2 L 7,-11 Z" fill="var(--sa-prop-cup)" stroke="var(--sa-clay-outline)" stroke-width="1.05" stroke-linejoin="round"/><ellipse cx="0" cy="-11" rx="7" ry="1.8" fill="var(--sa-prop-sage)" stroke="var(--sa-brass-mid)" stroke-width="1.0"/><ellipse cx="-6.8" cy="-6.4" rx="2.6" ry="2.2" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="0.9"/><ellipse cx="6.2" cy="-6.4" rx="2.4" ry="2.0" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="0.9"/></g>
+             <path class="s2-tea-steam" d="M 35,-14 C 31,-24 39,-34 35,-45" fill="none" stroke="url(#svg-s2-${k}-sgrad)" stroke-width="1.6" stroke-linecap="round" opacity="0"/>`
+          : '';
+        return {
+          back: '',
+          cardOverlay: `<span class="sa-s2-weld" aria-hidden="true"></span>`,
+          front: `<svg class="sa-svg-front sa-s2-stage" viewBox="0 0 120 74" width="120" height="74" aria-hidden="true" focusable="false" style="opacity:0;">
+            <defs>
+              <clipPath id="svg-s2-${k}-cclip"><path class="s2-clip-path" d="${M0_STR}"/></clipPath>
+              <radialGradient id="svg-s2-${k}-cgrad" cx="35%" cy="28%" r="78%"><stop offset="0%" stop-color="var(--sa-clay-lit)"/><stop offset="64%" stop-color="var(--sa-clay-base)"/><stop offset="100%" stop-color="var(--sa-clay-shadow)"/></radialGradient>
+              <linearGradient id="svg-s2-${k}-wgrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--sa-brass-mid)" stop-opacity="0.72"/><stop offset="55%" stop-color="var(--sa-clay-base)" stop-opacity="0.88"/><stop offset="100%" stop-color="var(--sa-clay-shadow)" stop-opacity="0.95"/></linearGradient>
+              <linearGradient id="svg-s2-${k}-sgrad" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="var(--sa-prop-hinoki)" stop-opacity="0.06"/><stop offset="28%" stop-color="var(--sa-prop-hinoki)" stop-opacity="0.76"/><stop offset="100%" stop-color="var(--sa-prop-hinoki)" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g class="s2-origin" transform="translate(60, 54)">
+              <g class="s2-prop-back">${propBack}</g>
+              <path class="s2-body-fill" d="${M0_STR}" fill="url(#svg-s2-${k}-cgrad)"/>
+              <g clip-path="url(#svg-s2-${k}-cclip)">
+                <path d="M -5,-46 C 9,-44 19,-32 20,-18 C 21,-8 12,-4 -30,-4 L -30,4 L 38,4 L 38,-48 Z" fill="var(--sa-clay-shadow)" opacity="0.40"/>
+                <path d="M -22,-22 C -19,-34 -10,-39 0,-39 C 10,-39 19,-34 22,-22" fill="none" stroke="var(--sa-clay-rim-dark)" stroke-width="1.3" stroke-linecap="round"/>
+                <ellipse class="s2-spec" cx="-10" cy="-26" rx="5.2" ry="2.4" transform="rotate(-34 -10 -26)" fill="var(--sa-clay-spec)" opacity="0.65"/>
+              </g>
+              <path class="s2-body-stroke" d="${M0_STR}" fill="none" stroke="var(--sa-clay-outline)" stroke-width="1.25" stroke-linejoin="round"/>
+              <g class="s2-face" opacity="0">
+                <g class="s2-leaves" transform="translate(0, -37)">
+                  <path d="M -1.2,1 L -0.9,-5.2 Q 0,-6 0.9,-5.2 L 1.2,1 Z" fill="var(--sa-leaf-stem)" stroke="var(--sa-leaf-outline)" stroke-width="0.6"/>
+                  <path d="M -0.5,-5 C -2.5,-8.8 -7.6,-10.8 -10.0,-14.4 C -4.6,-15.6 -1.0,-12.0 -0.5,-5 Z" fill="var(--sa-leaf-fill)" stroke="var(--sa-leaf-outline)" stroke-width="0.6"/>
+                  <path d="M 0.5,-5 C 2.5,-8.8 7.6,-10.8 10.0,-14.4 C 4.6,-15.6 1.0,-12.0 0.5,-5 Z" fill="var(--sa-leaf-fill)" stroke="var(--sa-leaf-outline)" stroke-width="0.6"/>
+                  <path d="M -1.2,-6.5 Q -4.6,-10.0 -7.6,-12.6 M 1.2,-6.5 Q 4.6,-10.0 7.6,-12.6" fill="none" stroke="var(--sa-leaf-vein)" stroke-width="0.9" stroke-linecap="round"/>
+                </g>
+                <ellipse cx="-13.6" cy="-12.0" rx="3.2" ry="1.75" fill="var(--sa-clay-cheek)" opacity="0.78"/>
+                <ellipse cx="13.6" cy="-12.0" rx="3.2" ry="1.75" fill="var(--sa-clay-cheek)" opacity="0.78"/>
+                <circle cx="-9.6" cy="-17.0" r="2.8" fill="var(--sa-clay-eye)"/>
+                <circle cx="9.6" cy="-17.0" r="2.8" fill="var(--sa-clay-eye)"/>
+                <circle cx="-10.4" cy="-17.9" r="0.82" fill="var(--sa-clay-catch)" opacity="0.56"/>
+                <circle cx="8.8" cy="-17.9" r="0.82" fill="var(--sa-clay-catch)" opacity="0.56"/>
+                <path class="s2-mouth" d="M -4.0,-13.4 Q 0,-9.2 4.0,-13.4" fill="none" stroke="var(--sa-clay-eye)" stroke-width="1.7" stroke-linecap="round"/>
+              </g>
+              <g class="s2-prop-front">${propFront}</g>
+            </g>
+          </svg>`,
+        };
+      }
+      if (concept === 'S3') {
+        let mech = '';
+        if (tk === 'pomodoro') {
+          const escPath = makeEscapeWheelPath(12, 8.2, 6.0);
+          const sprPath = makeSpiralPath(3.25, 2.6, 9.4, 64);
+          mech = `<g class="s3-mech-pomodoro">
+            <path d="M 38.1 11.0 L 40.5 11.7 M 39.5 7.2 L 41.8 8.2 M 41.4 3.6 L 43.5 4.9" stroke="var(--sa-focus-ink)" stroke-width="0.95" stroke-linecap="round" opacity="0.86"/>
+            <path d="M 37.3 15.0 L 39.7 15.3" stroke="var(--sa-sage-ink)" stroke-width="1.1" stroke-linecap="round" opacity="0.9"/>
+            <g class="s3-escape-wheel" transform="translate(41.5 25.5) rotate(0)"><path d="${escPath}" fill="none" stroke="var(--sa-brass-mid)" stroke-width="0.95" stroke-linejoin="round"/><circle cx="0" cy="0" r="2.2" fill="none" stroke="var(--sa-brass-mid)" stroke-width="0.7"/><circle cx="0" cy="0" r="1.0" fill="var(--sa-brass-hi)"/></g>
+            <g class="s3-pallet-fork" transform="translate(52.5 21.0) rotate(0)"><path d="M -5.2 -1.2 L -2.8 -2.3 L 0 0 L -2.6 2.7 L -5.0 1.6 M 0 0 L 7.0 -1.0" fill="none" stroke="var(--sa-brass-hi)" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/><rect x="-5.7" y="-1.7" width="1.1" height="2.0" rx="0.3" fill="var(--sa-ruby-mid)" transform="rotate(-18 -5.2 -0.7)"/><rect x="-5.5" y="0.8" width="1.1" height="2.0" rx="0.3" fill="var(--sa-ruby-mid)" transform="rotate(16 -5.0 1.8)"/><circle cx="0" cy="0" r="1.1" fill="var(--sa-brass-lo)"/></g>
+            <g class="s3-hairspring" transform="translate(66 19)"><path d="${sprPath}" fill="none" stroke="var(--sa-brass-lo)" stroke-width="0.65" opacity="0.92"/></g>
+            <g class="s3-balance-wheel" transform="translate(66 19) rotate(0)">
+              <circle cx="0" cy="0" r="13.5" fill="none" stroke="url(#svg-s3-${k}-brass)" stroke-width="1.75"/>
+              <circle cx="0" cy="0" r="12.2" fill="none" stroke="var(--sa-brass-hi)" stroke-width="0.4" opacity="0.58"/>
+              <line x1="0" y1="-2.8" x2="0" y2="-12.6" stroke="var(--sa-brass-mid)" stroke-width="1.1"/>
+              <line x1="2.4" y1="1.4" x2="10.9" y2="6.3" stroke="var(--sa-brass-mid)" stroke-width="1.1"/>
+              <line x1="-2.4" y1="1.4" x2="-10.9" y2="6.3" stroke="var(--sa-brass-mid)" stroke-width="1.1"/>
+              <circle cx="0" cy="-13.5" r="0.95" fill="var(--sa-brass-hi)"/><circle cx="11.69" cy="-6.75" r="0.95" fill="var(--sa-brass-hi)"/><circle cx="11.69" cy="6.75" r="0.95" fill="var(--sa-brass-hi)"/>
+              <circle cx="0" cy="13.5" r="0.95" fill="var(--sa-brass-hi)"/><circle cx="-11.69" cy="6.75" r="0.95" fill="var(--sa-brass-hi)"/><circle cx="-11.69" cy="-6.75" r="0.95" fill="var(--sa-brass-hi)"/>
+              <circle cx="-6.8" cy="0" r="0.85" fill="var(--sa-ruby-mid)"/>
+            </g>
+            <circle cx="66" cy="19" r="3.0" fill="none" stroke="url(#svg-s3-${k}-brass)" stroke-width="0.85"/>
+            <circle cx="66" cy="19" r="2.1" fill="url(#svg-s3-${k}-ruby)"/>
+            <circle cx="65.25" cy="18.25" r="0.58" fill="#FFE8DC" opacity="0.88"/>
+          </g>`;
+        } else if (tk === 'ultradian') {
+          mech = `<g class="s3-mech-ultradian">
+            <path d="M 66 2.4 A 16.6 16.6 0 1 1 50.9 12.1" fill="none" stroke="var(--sa-amber-hi)" stroke-width="1.3" stroke-linecap="round" opacity="0.78"/>
+            <path d="M 50.9 12.1 A 16.6 16.6 0 0 1 66 2.4" fill="none" stroke="var(--sa-sage-ink)" stroke-width="1.35" stroke-linecap="round" opacity="0.86"/>
+            <circle cx="66" cy="19" r="14.2" fill="var(--sa-well-edge)" opacity="0.78"/>
+            <g clip-path="url(#svg-s3-${k}-glass)">
+              <path class="s3-tide-back" d="M 51 20 L 81 20 L 81 35 L 51 35 Z" fill="var(--sa-amber-deep)" opacity="0.48"/>
+              <path class="s3-tide-front" d="M 51 21 L 81 21 L 81 35 L 51 35 Z" fill="var(--sa-amber-hi)" opacity="0.86"/>
+              <path class="s3-tide-crest" d="M 51 21 L 81 21" fill="none" stroke="#FFF8E2" stroke-width="1.1" opacity="0.84"/>
+              <circle class="s3-bubble-1" cx="62" cy="28" r="1.1" fill="#FFF8E2" opacity="0.55"/>
+              <circle class="s3-bubble-2" cx="71" cy="30" r="0.8" fill="#FFF8E2" opacity="0.45"/>
+            </g>
+            <circle cx="66" cy="19" r="14.2" fill="none" stroke="url(#svg-s3-${k}-brass)" stroke-width="1.15"/>
+            <path d="M 55.8 12.8 A 12 12 0 0 1 65.2 7.2" fill="none" stroke="#FFF9EE" stroke-width="1.05" stroke-linecap="round" opacity="0.34"/>
+            <circle cx="54.2" cy="14.9" r="0.8" fill="#FFF9EE" opacity="0.36"/>
+          </g>`;
+        } else {
+          mech = `<g class="s3-mech-5217">
+            <path d="M 56.3 15.3 A 14.5 14.5 0 0 0 75.7 15.3" fill="none" stroke="var(--sa-brass-mid)" stroke-width="0.55" stroke-dasharray="1.4 2.2" opacity="0.46"/>
+            <path d="M 51.5 23.0 A 23.5 23.5 0 0 0 73.8 26.7" fill="none" stroke="var(--sa-brass-mid)" stroke-width="1.4" stroke-linecap="round" opacity="0.76"/>
+            <path d="M 73.8 26.7 A 23.5 23.5 0 0 0 80.5 23.0" fill="none" stroke="var(--sa-sage-ink)" stroke-width="1.8" stroke-linecap="round" opacity="0.92"/>
+            <polygon points="73.8,24.8 75.1,26.7 73.8,28.6 72.5,26.7" fill="var(--sa-sage-ink)" opacity="0.86"/>
+            <g class="s3-pendulum-arm" transform="translate(66 4.5) rotate(0)">
+              <polygon points="-0.5,-2.6 0.5,-2.6 1.2,20.5 -1.2,20.5" fill="url(#svg-s3-${k}-brass)" opacity="0.94"/>
+              <line x1="0" y1="2.5" x2="0" y2="19.5" stroke="var(--sa-well-center)" stroke-width="0.45" opacity="0.55"/>
+              <ellipse cx="0" cy="23.5" rx="4.4" ry="3.8" fill="url(#svg-s3-${k}-brass)" stroke="var(--sa-brass-lo)" stroke-width="0.6"/>
+              <line x1="-3.9" y1="23.5" x2="3.9" y2="23.5" stroke="var(--sa-brass-hi)" stroke-width="0.5" opacity="0.78"/>
+              <rect x="-0.9" y="27.1" width="1.8" height="1.5" rx="0.3" fill="var(--sa-brass-lo)"/>
+            </g>
+            <circle cx="66" cy="4.5" r="2.3" fill="url(#svg-s3-${k}-brass)" stroke="var(--sa-brass-lo)" stroke-width="0.5"/>
+            <circle cx="66" cy="4.5" r="1.0" fill="var(--sa-well-center)"/>
+          </g>`;
+        }
+        return {
+          back: '',
+          front: '',
+          cardOverlay: `<svg class="sa-card-shadow-svg sa-s3-aperture" viewBox="0 0 88 38" width="88" height="38" aria-hidden="true">
+            <defs>
+              <clipPath id="svg-s3-${k}-cardclip"><rect class="s3-frame-rect" x="-140" y="0" width="228" height="38" rx="${rx}" ry="${rx}"/></clipPath>
+              <clipPath id="svg-s3-${k}-iris"><circle class="s3-iris-circle" cx="66" cy="19" r="0"/></clipPath>
+              <clipPath id="svg-s3-${k}-glass"><circle cx="66" cy="19" r="13.5"/></clipPath>
+              <linearGradient id="svg-s3-${k}-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--sa-brass-hi)"/><stop offset="48%" stop-color="var(--sa-brass-mid)"/><stop offset="100%" stop-color="var(--sa-brass-lo)"/></linearGradient>
+              <radialGradient id="svg-s3-${k}-well" cx="0.68" cy="0.5" r="0.65"><stop offset="0%" stop-color="var(--sa-well-center)"/><stop offset="76%" stop-color="var(--sa-well-mid)"/><stop offset="100%" stop-color="var(--sa-well-edge)"/></radialGradient>
+              <radialGradient id="svg-s3-${k}-ruby" cx="0.34" cy="0.30" r="0.72"><stop offset="0%" stop-color="#FFA07F"/><stop offset="32%" stop-color="var(--sa-ruby-mid)"/><stop offset="100%" stop-color="#6B180A"/></radialGradient>
+            </defs>
+            <g clip-path="url(#svg-s3-${k}-cardclip)">
+              <g clip-path="url(#svg-s3-${k}-iris)">
+                <rect x="28" y="0" width="60" height="38" fill="url(#svg-s3-${k}-well)"/>
+                <circle cx="66" cy="19" r="17.2" fill="none" stroke="var(--sa-brass-mid)" stroke-width="0.45" opacity="0.24"/>
+                <circle cx="66" cy="19" r="22.8" fill="none" stroke="var(--sa-brass-mid)" stroke-width="0.4" opacity="0.16"/>
+                ${mech}
+                <circle cx="66" cy="19" r="33.4" fill="none" stroke="var(--sa-cavity-shadow)" stroke-width="3.2" opacity="0.45"/>
+              </g>
+              <circle class="s3-bezel-lip" cx="66" cy="19" r="0" fill="none" stroke="url(#svg-s3-${k}-brass)" stroke-width="1.35" opacity="0"/>
+              <circle class="s3-bezel-spec" cx="66" cy="19" r="0" fill="none" stroke="var(--sa-brass-hi)" stroke-width="0.55" opacity="0"/>
+            </g>
+          </svg>`,
+        };
+      }
+      if (concept === 'S4') {
+        const sp = S4_PATHS[tk];
+        return {
+          back: '',
+          front: '',
+          cardOverlay: `<svg class="sa-s4-sketch" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <path class="s4-sketch-shadow" d="${sp.d}" fill="none" stroke="var(--sa-ink-shadow)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 1.8)"/>
+            <path class="s4-sketch-ink" d="${sp.d}" fill="none" stroke="var(--sa-ink-accent)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="s4-sketch-pip" cx="${sp.cx}" cy="${sp.cy}" r="0" fill="var(--sa-ink-accent)"/>
+          </svg>
+          <svg class="sa-card-shadow-svg sa-s4-peel" viewBox="0 0 54 38" width="54" height="38" aria-hidden="true">
+            <defs>
+              <clipPath id="svg-s4-${k}-cardclip"><rect class="s4-frame-rect" x="-160" y="0" width="214" height="38" rx="${rx}" ry="${rx}"/></clipPath>
+              <linearGradient id="svg-s4-${k}-flap" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--sa-flap-hi)"/><stop offset="56%" stop-color="var(--sa-flap-mid)"/><stop offset="100%" stop-color="var(--sa-flap-lo)"/></linearGradient>
+              <linearGradient id="svg-s4-${k}-shd" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--sa-fold-shd-hi)"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+            </defs>
+            <g clip-path="url(#svg-s4-${k}-cardclip)">
+              <g class="s4-under-stationery">
+                <polygon class="s4-under-poly" points="54,0 54,0 54,0" fill="var(--sa-under-bg)"/>
+                <g class="s4-under-lines" opacity="0.34" stroke="var(--sa-under-rule)" stroke-width="0.65"><line x1="32" y1="4.5" x2="53" y2="4.5"/><line x1="36" y1="8.5" x2="53" y2="8.5"/><line x1="40" y1="12.5" x2="53" y2="12.5"/></g>
+                <text class="s4-under-tag" x="45.2" y="7.8" font-size="4.9" font-weight="700" font-family="ui-monospace,Consolas,monospace" fill="var(--sa-under-rule)" opacity="0">${sp.tag}</text>
+              </g>
+              <polygon class="s4-cast-shadow" points="54,0 54,0 54,0" fill="url(#svg-s4-${k}-shd)" opacity="0"/>
+              <path class="s4-flap-path" d="M 54 0 Z" fill="url(#svg-s4-${k}-flap)" stroke="var(--sa-flap-edge)" stroke-width="0.65" opacity="0"/>
+              <line class="s4-crease-glint" x1="54" y1="0" x2="54" y2="0" stroke="var(--sa-crease-hi)" stroke-width="0.65" opacity="0"/>
+            </g>
+          </svg>`,
+        };
+      }
+      if (concept === 'S5') {
+        const rig = buildS5RigMarkup(k, tk, false);
+        return {
+          back: `<svg class="sa-svg-back sa-s5-back" viewBox="0 0 92 74" width="92" height="74" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="svg-s5-${k}-bwire" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--sa-brass-lo)"/><stop offset="55%" stop-color="var(--sa-brass-mid)"/><stop offset="100%" stop-color="var(--sa-brass-edge)"/></linearGradient></defs>
+            ${rig.backInner}
+          </svg>`,
+          cardOverlay: `<span class="sa-s5-crease" aria-hidden="true"></span>
+            <svg class="sa-card-shadow-svg sa-s5-shadow" viewBox="0 36 92 38" width="92" height="38" aria-hidden="true">
+              <defs>
+                <radialGradient id="svg-s5-${k}-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--sa-sh-core)"/><stop offset="52%" stop-color="var(--sa-sh-mid)"/><stop offset="100%" stop-color="var(--sa-sh-mid)" stop-opacity="0"/></radialGradient>
+                <linearGradient id="svg-s5-${k}-glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="var(--sa-brass-hi)" stop-opacity="0"/><stop offset="50%" stop-color="var(--sa-brass-hi)" stop-opacity="0.78"/><stop offset="100%" stop-color="var(--sa-brass-hi)" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect x="44" y="36" width="28" height="1.4" fill="url(#svg-s5-${k}-glint)" opacity="0.72"/>
+              <ellipse class="s5-sh-body" cx="59.5" cy="39" rx="17" ry="6.2" fill="url(#svg-s5-${k}-sh)" opacity="0.75"/>
+              <path class="s5-sh-wire" d="M 52.8,37 L 52.8,52.8 C 52.8,58.2 55.4,60.2 59.5,60.2 C 63.6,60.2 66.2,58.2 66.2,52.8 L 66.2,37" fill="none" stroke="var(--sa-sh-core)" stroke-width="3.6" stroke-linecap="round" opacity="0.52"/>
+              <ellipse class="s5-sh-paw-l" cx="46.5" cy="41.5" rx="3.8" ry="1.8" fill="url(#svg-s5-${k}-sh)" opacity="0.72"/>
+              <ellipse class="s5-sh-paw-r" cx="71.5" cy="41.5" rx="3.8" ry="1.8" fill="url(#svg-s5-${k}-sh)" opacity="0.72"/>
+            </svg>`,
+          front: `<svg class="sa-svg-front sa-s5-front" viewBox="0 0 92 74" width="92" height="74" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="svg-s5-${k}-brass" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="var(--sa-brass-hi)"/><stop offset="28%" stop-color="var(--sa-brass-mid)"/><stop offset="72%" stop-color="var(--sa-brass-lo)"/><stop offset="100%" stop-color="var(--sa-brass-mid)"/></linearGradient>
+              <radialGradient id="svg-s5-${k}-clay" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="var(--sa-clay-lit)"/><stop offset="56%" stop-color="var(--sa-clay-base)"/><stop offset="100%" stop-color="var(--sa-clay-shadow)"/></radialGradient>
+            </defs>
+            ${rig.frontInner}
+          </svg>`,
+        };
+      }
+      // S6: Architectural Archway Portal
+      return {
+        back: '',
+        cardOverlay: `<svg class="sa-card-shadow-svg sa-s6-shadow" viewBox="0 24 78 38" width="78" height="38" aria-hidden="true">
+          <defs><radialGradient id="svg-s6-${k}-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--sa-sh-core)"/><stop offset="58%" stop-color="var(--sa-sh-mid)"/><stop offset="100%" stop-color="var(--sa-sh-mid)" stop-opacity="0"/></radialGradient></defs>
+          <ellipse class="s6-step-shadow" cx="39" cy="58.6" rx="14" ry="3.2" fill="url(#svg-s6-${k}-sh)" opacity="0"/>
+        </svg>`,
+        front: `<svg class="sa-svg-front sa-s6-portal" viewBox="0 0 78 74" width="78" height="74" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="svg-s6-${k}-arch"><path d="M 42,57 L 42,40 A 13,13 0 0,1 68,40 L 68,57 Z"/></clipPath>
+            <linearGradient id="svg-s6-${k}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--sa-s6-sky-top)"/><stop offset="100%" stop-color="var(--sa-s6-sky-bot)"/></linearGradient>
+            <radialGradient id="svg-s6-${k}-sun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--sa-s6-orb-core)" stop-opacity="0.95"/><stop offset="60%" stop-color="var(--sa-s6-orb-mid)" stop-opacity="0.35"/><stop offset="100%" stop-color="var(--sa-s6-orb-mid)" stop-opacity="0"/></radialGradient>
+            <radialGradient id="svg-s6-${k}-clay" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="var(--sa-clay-lit)"/><stop offset="56%" stop-color="var(--sa-clay-base)"/><stop offset="100%" stop-color="var(--sa-clay-shadow)"/></radialGradient>
+          </defs>
+          <g clip-path="url(#svg-s6-${k}-arch)">
+            <g class="s6-layer-0"><rect x="34" y="22" width="42" height="40" fill="url(#svg-s6-${k}-sky)"/><circle cx="55" cy="39" r="14" fill="url(#svg-s6-${k}-sun)"/><circle cx="55" cy="39" r="5.2" fill="var(--sa-s6-orb-core)" opacity="0.9"/><rect x="34" y="52.5" width="42" height="10" fill="var(--sa-s6-floor)"/></g>
+            <g class="s6-layer-1">${s6WorldLayer1(tk)}</g>
+            <g class="s6-buddy-inside" transform="translate(55, 56) scale(0.62)">${buildS6Buddy(k, false)}</g>
+            <path d="M 42,57 L 42,40 A 13,13 0 0,1 68,40 L 68,57 Z" fill="none" stroke="var(--sa-sh-core)" stroke-width="2.4" opacity="0.32"/>
+            <g class="s6-door-left"><rect x="42" y="27" width="13.2" height="30" fill="var(--sa-door-face)"/><line x1="54.2" y1="30" x2="54.2" y2="54" stroke="var(--sa-brass-hi)" stroke-width="0.6" opacity="0.45"/><circle cx="52.4" cy="44" r="1.0" fill="var(--sa-brass-hi)" opacity="0.72"/></g>
+            <g class="s6-door-right"><rect x="54.8" y="27" width="13.2" height="30" fill="var(--sa-door-face)"/><line x1="55.8" y1="30" x2="55.8" y2="54" stroke="var(--sa-brass-lo)" stroke-width="0.6" opacity="0.5"/><circle cx="57.6" cy="44" r="1.0" fill="var(--sa-brass-hi)" opacity="0.72"/></g>
+          </g>
+          <path d="M 42,57 L 42,40 A 13,13 0 0,1 68,40 L 68,57" fill="none" stroke="var(--sa-brass-mid)" stroke-width="1.25" opacity="0.64"/>
+          <path d="M 43.2,56.5 L 43.2,40 A 11.8,11.8 0 0,1 66.8,40 L 66.8,56.5" fill="none" stroke="var(--sa-brass-hi)" stroke-width="0.5" opacity="0.42"/>
+          <line x1="39.5" y1="57.4" x2="70.5" y2="57.4" stroke="var(--sa-brass-mid)" stroke-width="1.8" stroke-linecap="round" opacity="0.78"/>
+          <line x1="40.5" y1="56.8" x2="69.5" y2="56.8" stroke="var(--sa-brass-hi)" stroke-width="0.5" opacity="0.62"/>
+          <g class="s6-buddy-outside" opacity="0" transform="translate(55, 57) scale(0.88)">${buildS6Buddy(k, true)}</g>
+        </svg>`,
+      };
+    }
+
+    // ---- Shared State & 0.0% Idle CPU Dirty-Set Scheduler ----
+    let curConcept = 'S1';
+    let curFrame = 'T1';
+    let curTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    let saTabActive = document.querySelector('.hub-panel[data-panel="svg-atelier"]').classList.contains('is-active');
+    let tourTimer = null, tourRunning = false, tourIdx = 0;
+    let mainRafId = null, lastTick = 0;
+    const controllers = [];
+    const activeFlights = new Set();
+
+    function getPortalRoot() {
+      let root = document.getElementById('sa-portal-root');
+      if (!root) {
+        root = document.createElement('div');
+        root.id = 'sa-portal-root';
+        root.setAttribute('aria-hidden', 'true');
+        root.innerHTML = `<svg id="sa-vector-portal" viewBox="0 0 ${window.innerWidth} ${window.innerHeight}" preserveAspectRatio="none"></svg>`;
+        document.body.appendChild(root);
+      }
+      return root;
+    }
+    function syncPortalVisibility() {
+      const root = document.getElementById('sa-portal-root');
+      if (!root) return;
+      const busy = activeFlights.size > 0 || root.querySelectorAll('.sa-float-svg').length > 0;
+      root.classList.toggle('is-active', busy);
+    }
+    function updatePerfPill() {
+      if (saPerfPill) {
+        const running = mainRafId !== null ? 1 : 0;
+        saPerfPill.textContent = `${running} active rAF · Pure Inline SVG · 0 live blur`;
+      }
+    }
+    function updateSaStatus(txt, isFront) {
+      if (saStatusLbl) saStatusLbl.textContent = txt;
+      if (saStatusDot) {
+        saStatusDot.classList.toggle('is-front', !!isFront);
+        saStatusDot.classList.toggle('is-behind', !isFront);
+      }
+    }
+    function ensureRaf() {
+      if (mainRafId !== null || document.hidden || !saTabActive) return;
+      lastTick = performance.now();
+      mainRafId = requestAnimationFrame(tickAll);
+      updatePerfPill();
+    }
+    function stopAllRafs() {
+      if (mainRafId !== null) { cancelAnimationFrame(mainRafId); mainRafId = null; }
+      activeFlights.forEach(fn => fn());
+      activeFlights.clear();
+      const root = document.getElementById('sa-portal-root');
+      if (root) {
+        root.querySelectorAll('.sa-float-svg').forEach(n => n.remove());
+        const vp = document.getElementById('sa-vector-portal');
+        if (vp) vp.innerHTML = '';
+        root.classList.remove('is-active');
+      }
+      updatePerfPill();
+    }
+    function tickAll(now) {
+      mainRafId = null;
+      if (document.hidden || !saTabActive) { updatePerfPill(); return; }
+      const dt = Math.min(0.032, Math.max(0.001, (now - lastTick) / 1000));
+      lastTick = now;
+      let keepAlive = false;
+      for (const c of controllers) {
+        if (c.step(dt, now)) keepAlive = true;
+      }
+      if (keepAlive) {
+        mainRafId = requestAnimationFrame(tickAll);
+      }
+      updatePerfPill();
+    }
+
+    function safeRow01X(dst) {
+      return dst.width < 520
+        ? clamp(dst.left + 48, dst.right - 64, dst.left + dst.width * 0.56)
+        : Math.min(dst.right - 290, Math.max(dst.left + 72, dst.left + dst.width * 0.62));
+    }
+
+    function pulseRow01(color) {
+      const q0 = document.getElementById('sa-qrow-0');
+      const pulse = document.getElementById('sa-qrow-pulse');
+      const pill = document.getElementById('sa-budget-pill');
+      if (q0 && typeof q0.animate === 'function') {
+        q0.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(1.8px)' }, { transform: 'translateY(-0.4px)' }, { transform: 'translateY(0)' }], { duration: 280, easing: 'ease-out' });
+      }
+      if (pulse && typeof pulse.animate === 'function') {
+        pulse.style.boxShadow = `inset 0 0 0 1.5px ${color}`;
+        pulse.animate([{ opacity: 0 }, { opacity: 0.92, offset: 0.22 }, { opacity: 0 }], { duration: 480 });
+      }
+      if (pill) { pill.classList.add('is-pulse'); setTimeout(() => pill.classList.remove('is-pulse'), 320); }
+    }
+
+    // ---- Per-Card Interactive Controller Factory (S1-S6) ----
+    function makeController(btn, tech, concept) {
+      const tk = tech.key;
+      const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let hovered = false, rect = null, mx = 0.5, my = 0.5, lastMove = 0, hoverStart = 0, active = false;
+      let px = 0, py = 0;
+
+      function refreshRect() { rect = btn.getBoundingClientRect(); }
+
+      // S1 State
+      const s1Lift = { x: 0, v: 0 }, s1Ex = { x: 0, v: 0 }, s1Ey = { x: 0, v: 0 }, s1Leaf = { x: 0, v: 0 };
+      const s1Els = concept === 'S1' ? {
+        body: btn.querySelector('.s1-body-rig'),
+        stem: btn.querySelector('.s1-stem-rig'),
+        leafL: btn.querySelector('.s1-leaf-l'),
+        leafR: btn.querySelector('.s1-leaf-r'),
+        face: btn.querySelector('.s1-face-rig'),
+        pL: btn.querySelector('.s1-pupil-l'),
+        pR: btn.querySelector('.s1-pupil-r'),
+        cL: btn.querySelector('.s1-catch-l'),
+        cR: btn.querySelector('.s1-catch-r'),
+        lL: btn.querySelector('.s1-lid-l'),
+        lR: btn.querySelector('.s1-lid-r'),
+        mouth: btn.querySelector('.s1-mouth'),
+        spec: btn.querySelector('.s1-spec'),
+        pawL: btn.querySelector('.s1-paw-l'),
+        pawR: btn.querySelector('.s1-paw-r'),
+        shB: btn.querySelector('.s1-sh-body'),
+        shL: btn.querySelector('.s1-sh-paw-l'),
+        shR: btn.querySelector('.s1-sh-paw-r'),
+      } : null;
+
+      function paintS1(lift, ex, ey, leafAng, tapOff, breathSy, breathSx, wagL, wagR, lidOp, pawScale) {
+        if (!s1Els) return;
+        const baseY = 46 + 38 - lift;
+        const rot = tk === '52_17' ? (lift / 23) * 10 : ex * 0.55;
+        s1Els.body.setAttribute('transform', `translate(44, ${baseY.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${breathSx.toFixed(3)}, ${breathSy.toFixed(3)})`);
+        s1Els.face.setAttribute('transform', `translate(${(ex * 1.15).toFixed(2)}, ${(ey * 0.90).toFixed(2)})`);
+        s1Els.pL.setAttribute('transform', `translate(${(ex * 0.30).toFixed(2)}, ${(ey * 0.25).toFixed(2)})`);
+        s1Els.pR.setAttribute('transform', `translate(${(ex * 0.30).toFixed(2)}, ${(ey * 0.25).toFixed(2)})`);
+        s1Els.cL.setAttribute('transform', `translate(${(ex * 0.55).toFixed(2)}, ${(ey * 0.45).toFixed(2)})`);
+        s1Els.cR.setAttribute('transform', `translate(${(ex * 0.55).toFixed(2)}, ${(ey * 0.45).toFixed(2)})`);
+        s1Els.stem.setAttribute('transform', `translate(${(-ex * 0.38).toFixed(2)}, -36.8) rotate(${(leafAng).toFixed(2)})`);
+        s1Els.leafL.setAttribute('transform', `translate(-0.6, -5.2) rotate(${wagL.toFixed(2)})`);
+        s1Els.leafR.setAttribute('transform', `translate(0.6, -5.2) rotate(${wagR.toFixed(2)})`);
+        s1Els.spec.setAttribute('transform', `translate(${(-ex * 0.25).toFixed(2)}, ${(-ey * 0.15).toFixed(2)}) rotate(-34 -10.5 -27.5)`);
+        s1Els.lL.setAttribute('opacity', lidOp.toFixed(2));
+        s1Els.lR.setAttribute('opacity', lidOp.toFixed(2));
+        s1Els.lL.setAttribute('transform', `translate(0, ${(lidOp * 1.3).toFixed(2)})`);
+        s1Els.lR.setAttribute('transform', `translate(0, ${(lidOp * 1.3).toFixed(2)})`);
+        if (tk === 'ultradian') {
+          s1Els.mouth.setAttribute('d', 'M -3.2,-13.4 Q 0,-11.0 3.2,-13.4');
+          s1Els.pawL.setAttribute('transform', `translate(35.5, 47.2) rotate(14) scale(${pawScale.toFixed(2)})`);
+          s1Els.pawR.setAttribute('transform', `translate(52.5, 47.2) rotate(-14) scale(${pawScale.toFixed(2)})`);
+        } else if (tk === '52_17') {
+          s1Els.mouth.setAttribute('d', 'M -3.8,-13.8 Q 1.4,-8.2 5.2,-14.0');
+          s1Els.pawL.setAttribute('transform', `translate(27, 47.5) rotate(-6) scale(${pawScale.toFixed(2)})`);
+          s1Els.pawR.setAttribute('transform', `translate(62, 47.5) rotate(12) scale(${pawScale.toFixed(2)})`);
+        } else {
+          s1Els.mouth.setAttribute('d', 'M -4.2,-13.6 Q 0,-9.0 4.2,-13.6');
+          s1Els.pawL.setAttribute('transform', `translate(30, 47.5) rotate(-4) scale(${pawScale.toFixed(2)})`);
+          s1Els.pawR.setAttribute('transform', `translate(58, ${(47.5 + tapOff).toFixed(2)}) rotate(4) scale(${pawScale.toFixed(2)})`);
+        }
+        s1Els.pawL.setAttribute('opacity', pawScale.toFixed(2));
+        s1Els.pawR.setAttribute('opacity', pawScale.toFixed(2));
+        s1Els.shB.setAttribute('opacity', (clamp(0, 0.56, (lift / 28) * 0.50)).toFixed(2));
+        s1Els.shL.setAttribute('opacity', (pawScale * 0.55).toFixed(2));
+        s1Els.shR.setAttribute('opacity', (clamp(0.14, 0.65, pawScale * 0.55 + tapOff * 0.08)).toFixed(2));
+      }
+
+      // S2 State
+      let s2Prog = 0, s2Target = 0, s2PropT = 0, s2Spr = { x: 0, v: 0 };
+      const s2Els = concept === 'S2' ? {
+        svg: btn.querySelector('.sa-s2-stage'),
+        fill: btn.querySelector('.s2-body-fill'),
+        stroke: btn.querySelector('.s2-body-stroke'),
+        clip: btn.querySelector('.s2-clip-path'),
+        face: btn.querySelector('.s2-face'),
+        weld: btn.querySelector('.sa-s2-weld'),
+        crown: btn.querySelector('.s2-pomo-crown'),
+        hand: btn.querySelector('.s2-pomo-hand'),
+        arc: btn.querySelector('.s2-pomo-arc'),
+        wave: btn.querySelector('.s2-ultra-wave'),
+        tea: btn.querySelector('.s2-tea-group'),
+        steam: btn.querySelector('.s2-tea-steam'),
+      } : null;
+
+      function setS2Path(d) {
+        if (!s2Els) return;
+        s2Els.fill.setAttribute('d', d);
+        s2Els.stroke.setAttribute('d', d);
+        s2Els.clip.setAttribute('d', d);
+      }
+
+      // S3 State
+      const s3Iris = { x: 0, v: 0 };
+      let s3T = 0, s3Slope = 0, s3SlopeV = 0, s3Theta = -0.52, s3Omega = 0.42;
+      const s3Els = concept === 'S3' ? {
+        frameRect: btn.querySelector('.s3-frame-rect'),
+        iris: btn.querySelector('.s3-iris-circle'),
+        lip: btn.querySelector('.s3-bezel-lip'),
+        spec: btn.querySelector('.s3-bezel-spec'),
+        bal: btn.querySelector('.s3-balance-wheel'),
+        spr: btn.querySelector('.s3-hairspring'),
+        esc: btn.querySelector('.s3-escape-wheel'),
+        fork: btn.querySelector('.s3-pallet-fork'),
+        tb: btn.querySelector('.s3-tide-back'),
+        tf: btn.querySelector('.s3-tide-front'),
+        tc: btn.querySelector('.s3-tide-crest'),
+        b1: btn.querySelector('.s3-bubble-1'),
+        b2: btn.querySelector('.s3-bubble-2'),
+        pend: btn.querySelector('.s3-pendulum-arm'),
+      } : null;
+
+      // S4 State
+      const s4Peel = { x: 0, v: 0 }, s4Draw = { x: 0, v: 0 };
+      let s4Len = 100;
+      const s4Els = concept === 'S4' ? {
+        frameRect: btn.querySelector('.s4-frame-rect'),
+        ink: btn.querySelector('.s4-sketch-ink'),
+        shd: btn.querySelector('.s4-sketch-shadow'),
+        pip: btn.querySelector('.s4-sketch-pip'),
+        underPoly: btn.querySelector('.s4-under-poly'),
+        underTag: btn.querySelector('.s4-under-tag'),
+        cast: btn.querySelector('.s4-cast-shadow'),
+        flap: btn.querySelector('.s4-flap-path'),
+        glint: btn.querySelector('.s4-crease-glint'),
+      } : null;
+      if (s4Els) {
+        try { s4Len = s4Els.ink.getTotalLength(); } catch (_) { s4Len = 96; }
+        s4Els.ink.style.strokeDasharray = `${s4Len}`;
+        s4Els.shd.style.strokeDasharray = `${s4Len}`;
+        s4Els.ink.style.strokeDashoffset = `${s4Len}`;
+        s4Els.shd.style.strokeDashoffset = `${s4Len}`;
+      }
+
+      // S5 State
+      const s5Ang = { x: 0, v: 0 }, s5Leaf = { x: 0, v: 0 }, s5EyeX = { x: 0, v: 0 }, s5EyeY = { x: 0, v: 0 };
+      const s5Els = concept === 'S5' ? {
+        fHinge: btn.querySelector('.s5-front-hinge'),
+        bHinge: btn.querySelector('.s5-back-hinge'),
+        leaves: btn.querySelector('.s5-leaves'),
+        eyes: btn.querySelector('.s5-eyes'),
+        tagArm: btn.querySelector('.s5-tag-arm'),
+        tagFlip: btn.querySelector('.s5-tag-flip'),
+        tagF: btn.querySelector('.s5-tag-focus'),
+        tagB: btn.querySelector('.s5-tag-break'),
+        shB: btn.querySelector('.s5-sh-body'),
+        shW: btn.querySelector('.s5-sh-wire'),
+        shL: btn.querySelector('.s5-sh-paw-l'),
+        shR: btn.querySelector('.s5-sh-paw-r'),
+        crease: btn.querySelector('.sa-s5-crease'),
+      } : null;
+
+      // S6 State
+      let s6Prog = 0; // 0 = closed, 1 = wide open + stepped out
+      const s6Wave = { x: 0, v: 0 };
+      const s6Els = concept === 'S6' ? {
+        l0: btn.querySelector('.s6-layer-0'),
+        l1: btn.querySelector('.s6-layer-1'),
+        dL: btn.querySelector('.s6-door-left'),
+        dR: btn.querySelector('.s6-door-right'),
+        bIn: btn.querySelector('.s6-buddy-inside'),
+        bOut: btn.querySelector('.s6-buddy-outside'),
+        bOutEyes: btn.querySelector('.s6-buddy-outside .s6-b-eyes'),
+        wavePaw: btn.querySelector('.s6-wave-paw'),
+        sh: btn.querySelector('.s6-step-shadow'),
+      } : null;
+
+      function paintS4(d, drawP, mxVal, myVal) {
+        if (!s4Els) return;
+        const rFrame = SA_FRAMES[curFrame].rx;
+        const drawEase = 1 - Math.pow(1 - clamp(0, 1, drawP), 3);
+        const off = (s4Len * (1 - drawEase)).toFixed(2);
+        s4Els.ink.style.strokeDashoffset = off;
+        s4Els.shd.style.strokeDashoffset = off;
+        s4Els.pip.setAttribute('r', (drawP > 0.85 ? ((drawP - 0.85) / 0.15) * S4_PATHS[tk].r : 0).toFixed(2));
+        const sunX = ((0.5 - mxVal) * 4.4 + 1.0).toFixed(2);
+        const sunY = ((0.5 - myVal) * 3.0 + 1.7).toFixed(2);
+        s4Els.shd.setAttribute('transform', `translate(${sunX} ${sunY})`);
+
+        if (d < 0.35) {
+          s4Els.flap.setAttribute('opacity', '0');
+          s4Els.cast.setAttribute('opacity', '0');
+          s4Els.glint.setAttribute('opacity', '0');
+          s4Els.underTag.setAttribute('opacity', '0');
+          s4Els.underPoly.setAttribute('points', '54,0 54,0 54,0');
+        } else {
+          const dT = d * (1 + clamp(-0.18, 0.18, (0.5 - mxVal) * 0.36));
+          const dR = d * (1 + clamp(-0.18, 0.18, (myVal - 0.5) * 0.36));
+          const A = { x: 54 - dT, y: 0 }, B = { x: 54, y: dR };
+          const rEff = Math.max(0.2, Math.min(rFrame, Math.min(dT, dR) - 0.2));
+          const Ts = reflectPt({ x: 54 - rEff, y: 0 }, A, B);
+          const Cp = reflectPt({ x: 54, y: 0 }, A, B);
+          const Te = reflectPt({ x: 54, y: rEff }, A, B);
+          s4Els.underPoly.setAttribute('points', `${A.x.toFixed(2)},0 54,0 54,${B.y.toFixed(2)}`);
+          s4Els.flap.setAttribute('d', `M ${A.x.toFixed(2)} 0 L ${Ts.x.toFixed(2)} ${Ts.y.toFixed(2)} Q ${Cp.x.toFixed(2)} ${Cp.y.toFixed(2)} ${Te.x.toFixed(2)} ${Te.y.toFixed(2)} L 54 ${B.y.toFixed(2)} Z`);
+          s4Els.flap.setAttribute('opacity', Math.min(1, d / 4).toFixed(2));
+          const sx = (0.5 - mxVal) * 5.0 - 1.4, sy = (0.5 - myVal) * 3.4 + 2.6;
+          s4Els.cast.setAttribute('points', `${A.x.toFixed(2)},0 ${(Cp.x + sx).toFixed(2)},${(Cp.y + sy).toFixed(2)} 54,${B.y.toFixed(2)}`);
+          s4Els.cast.setAttribute('opacity', Math.min(0.95, d / 10).toFixed(2));
+          s4Els.glint.setAttribute('x1', A.x.toFixed(2)); s4Els.glint.setAttribute('y1', '0');
+          s4Els.glint.setAttribute('x2', '54'); s4Els.glint.setAttribute('y2', B.y.toFixed(2));
+          s4Els.glint.setAttribute('opacity', Math.min(0.85, d / 14).toFixed(2));
+          s4Els.underTag.setAttribute('opacity', clamp(0, 1, (d - 9) / 8).toFixed(2));
+        }
+      }
+
+      function paintS5(ang, leafAng, ex, ey, tagOp, flipP, armRot) {
+        if (!s5Els) return;
+        const lift = ang * 0.55;
+        s5Els.fHinge.setAttribute('transform', `translate(0, ${(-lift).toFixed(2)}) rotate(${ang.toFixed(2)})`);
+        s5Els.bHinge.setAttribute('transform', `rotate(${(-ang * 0.35).toFixed(2)})`);
+        s5Els.leaves.setAttribute('transform', `rotate(${leafAng.toFixed(2)})`);
+        s5Els.eyes.setAttribute('transform', `translate(${ex.toFixed(2)}, ${ey.toFixed(2)})`);
+        s5Els.shW.setAttribute('transform', `translate(${(ang * 0.45).toFixed(2)}, ${(ang * 0.38).toFixed(2)})`);
+        s5Els.shW.setAttribute('opacity', clamp(0.18, 0.52, 0.52 - ang * 0.035).toFixed(2));
+        s5Els.shB.setAttribute('transform', `translate(${(ang * 0.25).toFixed(2)}, ${(ang * 0.32).toFixed(2)}) scale(${(1 + ang * 0.025).toFixed(3)})`);
+        s5Els.shL.setAttribute('opacity', clamp(0.28, 0.72, 0.72 - ang * 0.06).toFixed(2));
+        s5Els.shR.setAttribute('opacity', clamp(0.28, 0.72, 0.72 - ang * 0.06).toFixed(2));
+        s5Els.tagArm.setAttribute('opacity', tagOp.toFixed(2));
+        s5Els.tagArm.setAttribute('transform', `rotate(${armRot.toFixed(2)})`);
+        const cosF = Math.cos(clamp(0, 1, flipP) * Math.PI);
+        s5Els.tagFlip.setAttribute('transform', `scale(${Math.max(0.02, Math.abs(cosF)).toFixed(3)}, 1)`);
+        const showBreak = flipP >= 0.5;
+        s5Els.tagF.setAttribute('opacity', showBreak ? '0' : '1');
+        s5Els.tagB.setAttribute('opacity', showBreak ? '1' : '0');
+      }
+
+      function paintS6(p, mxVal, myVal, waveDeg, pawOp) {
+        if (!s6Els) return;
+        const nx = (mxVal - 0.5) * 2, ny = (myVal - 0.5) * 2;
+        const doorO = clamp(0, 1, p / 0.46);
+        const doorEase = 1 - Math.pow(1 - doorO, 3);
+        s6Els.dL.setAttribute('transform', `translate(${(-doorEase * 13.2).toFixed(2)}, 0)`);
+        s6Els.dR.setAttribute('transform', `translate(${(doorEase * 13.2).toFixed(2)}, 0)`);
+        s6Els.l0.setAttribute('transform', `translate(${(-nx * 1.4 * doorEase).toFixed(2)}, ${(-ny * 1.0 * doorEase).toFixed(2)})`);
+        s6Els.l1.setAttribute('transform', `translate(${(-nx * 3.4 * doorEase).toFixed(2)}, ${(-ny * 1.9 * doorEase).toFixed(2)})`);
+        // Zero-pop swap strictly at p = 0.58 (t ~ 400ms): x=55, footY=57, s=0.88!
+        if (p < 0.58) {
+          const u = p / 0.58;
+          const s = 0.62 + 0.26 * u;
+          const fy = 56 + 1.0 * u;
+          s6Els.bIn.setAttribute('opacity', '1');
+          s6Els.bOut.setAttribute('opacity', '0');
+          s6Els.bIn.setAttribute('transform', `translate(${(55 + nx * 1.8 * doorEase).toFixed(2)}, ${(fy + ny * 0.6 * doorEase).toFixed(2)}) scale(${s.toFixed(3)})`);
+          s6Els.sh.setAttribute('opacity', '0');
+        } else {
+          const u = clamp(0, 1, (p - 0.58) / 0.42);
+          const ue = 1 - Math.pow(1 - u, 3);
+          const tx = 55 - 13 * ue + nx * 2.2 * ue;
+          const ty = 57 + 6.5 * ue + ny * 0.4 * ue;
+          const s = 0.88 + 0.20 * ue;
+          s6Els.bIn.setAttribute('opacity', '0');
+          s6Els.bOut.setAttribute('opacity', '1');
+          s6Els.bOut.setAttribute('transform', `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${s.toFixed(3)})`);
+          if (s6Els.bOutEyes) s6Els.bOutEyes.setAttribute('transform', `translate(${(nx * 1.4).toFixed(2)}, ${(ny * 0.8).toFixed(2)})`);
+          s6Els.sh.setAttribute('cx', (tx - nx * 2.5 - 2).toFixed(2));
+          s6Els.sh.setAttribute('opacity', (0.08 + 0.56 * ue).toFixed(2));
+          s6Els.wavePaw.setAttribute('opacity', pawOp.toFixed(2));
+          s6Els.wavePaw.setAttribute('transform', `rotate(${waveDeg.toFixed(2)})`);
+        }
+      }
+
+      function step(dt, now) {
+        if (!active) return false;
+        const elapsed = (now - hoverStart) / 1000;
+        const sinceMove = now - lastMove;
+
+        if (concept === 'S1') {
+          const liftGoal = hovered ? (tk === 'pomodoro' ? 28 : tk === 'ultradian' ? 21 : 23) : 0;
+          const kL = tk === 'pomodoro' ? 280 : tk === 'ultradian' ? 110 : 210;
+          const cL = tk === 'pomodoro' ? 18 : tk === 'ultradian' ? 18 : 16;
+          const e1 = stepSpring(s1Lift, liftGoal, kL, cL, dt);
+          const gain = tk === 'ultradian' ? 0.55 : tk === '52_17' ? 1.1 : 1.0;
+          const exG = hovered ? ((mx - 0.5) * 7.6 * gain) : 0;
+          const eyG = hovered ? ((my - 0.5) * 5.0 * gain) : 0;
+          const e2 = stepSpring(s1Ex, exG, 260, 26, dt);
+          const e3 = stepSpring(s1Ey, eyG, 260, 26, dt);
+          const e4 = stepSpring(s1Leaf, hovered ? (-s1Ex.x * 1.3 - s1Lift.v * 0.14) : 0, tk === '52_17' ? 230 : 190, tk === '52_17' ? 10 : 11, dt);
+          let tapOff = 0, breathSy = 1, breathSx = 1, wagL = 0, wagR = 0, choreo = false;
+          if (hovered && tk === 'pomodoro' && elapsed < 0.65) {
+            choreo = true;
+            if (elapsed > 0.28 && elapsed < 0.36) tapOff = -3.6 * Math.sin(((elapsed - 0.28) / 0.08) * Math.PI);
+            if (elapsed > 0.42 && elapsed < 0.50) tapOff = -3.6 * Math.sin(((elapsed - 0.42) / 0.08) * Math.PI);
+          }
+          if (hovered && tk === 'ultradian' && elapsed < 7.2) {
+            choreo = true;
+            const b = Math.sin((elapsed / 3.6) * Math.PI * 2);
+            breathSy = 1 + 0.032 * b; breathSx = 1 - 0.022 * b;
+          }
+          if (hovered && tk === '52_17' && elapsed < 1.15) {
+            choreo = true;
+            const env = Math.exp(-2.4 * elapsed);
+            wagL = -16 * env * Math.sin(14 * elapsed);
+            wagR = 16 * env * Math.sin(14 * elapsed + Math.PI * 0.5);
+          }
+          const pawScale = clamp(0, 1, (s1Lift.x - 2) / 14);
+          const lidOp = (hovered && tk === 'ultradian') ? clamp(0, 1, (s1Lift.x - 8) / 12) : 0;
+          paintS1(s1Lift.x, s1Ex.x, s1Ey.x, s1Leaf.x, tapOff, breathSy, breathSx, wagL, wagR, lidOp, pawScale);
+          if (!choreo && e1 + e2 + e3 + e4 < 0.04 && sinceMove > 240) { active = false; return false; }
+          return true;
+        }
+
+        if (concept === 'S2') {
+          const speed = hovered ? 1.85 : 3.2;
+          s2Prog = clamp(0, 1, s2Prog + (hovered ? dt * speed : -dt * speed));
+          s2Els.svg.style.opacity = s2Prog > 0.01 ? '1' : '0';
+          s2Els.weld.style.opacity = (s2Prog > 0.04 ? Math.min(0.32, s2Prog * 0.34) : 0).toFixed(2);
+          let d;
+          const endKf = tk === 'pomodoro' ? CLAY_KF.M3_POMO : CLAY_KF.M3;
+          if (s2Prog < 0.32) d = lerpClayPath(CLAY_KF.M0, CLAY_KF.M1, s2Prog / 0.32);
+          else if (s2Prog < 0.65) d = lerpClayPath(CLAY_KF.M1, CLAY_KF.M2, (s2Prog - 0.32) / 0.33);
+          else {
+            const u = (s2Prog - 0.65) / 0.35;
+            stepSpring(s2Spr, hovered ? 1 : 0, 200, 16, dt);
+            d = lerpClayPath(CLAY_KF.M2, endKf, clamp(0, 1.08, u * 0.6 + s2Spr.x * 0.4));
+          }
+          setS2Path(d);
+          const fOp = clamp(0, 1, (s2Prog - 0.58) / 0.32);
+          s2Els.face.setAttribute('opacity', fOp.toFixed(2));
+          s2Els.face.setAttribute('transform', `translate(0, ${((1 - fOp) * 11).toFixed(2)})`);
+          s2PropT += dt;
+          let propAlive = false;
+          if (tk === 'pomodoro' && s2Els.crown) {
+            const cOp = clamp(0, 1, (s2Prog - 0.72) / 0.25);
+            s2Els.crown.setAttribute('opacity', cOp.toFixed(2));
+            s2Els.crown.setAttribute('transform', `translate(0, -37.5) rotate(${((mx - 0.5) * 18 * cOp).toFixed(1)})`);
+            s2Els.arc.setAttribute('stroke-dashoffset', (100 * (1 - cOp)).toFixed(1));
+            const tick = Math.min(3, Math.floor(Math.max(0, elapsed - 0.45) / 0.26));
+            s2Els.hand.setAttribute('transform', `rotate(${tick * 30} 0 -9.2)`);
+            if (hovered && elapsed < 1.35) propAlive = true;
+          }
+          if (tk === 'ultradian' && s2Els.wave) {
+            const yl = -19 - 4.8 * Math.sin(s2PropT * 2.1);
+            const yr = -14 + 3.6 * Math.sin(s2PropT * 2.1 + 1.35);
+            s2Els.wave.setAttribute('d', `M -46,0 C -39,${(yl * 0.62).toFixed(1)} -31,${yl.toFixed(1)} -20,${(yl * 0.86).toFixed(1)} C -9,-12 9,-12 20,${(yr * 0.88).toFixed(1)} C 31,${yr.toFixed(1)} 39,${(yr * 0.58).toFixed(1)} 46,0 Z`);
+            if (hovered && elapsed < 5.6) propAlive = true;
+          }
+          if (tk === '52_17' && s2Els.tea) {
+            const tOp = clamp(0, 1, (s2Prog - 0.70) / 0.28);
+            s2Els.tea.setAttribute('opacity', tOp.toFixed(2));
+            s2Els.tea.setAttribute('transform', `translate(${(18 + 17 * tOp).toFixed(1)}, -1)`);
+            s2Els.steam.setAttribute('opacity', tOp.toFixed(2));
+            const wind = (mx - 0.5) * 13;
+            const w1 = 4.2 * Math.sin(s2PropT * 2.4), w2 = -4.2 * Math.sin(s2PropT * 2.4 - 1.1);
+            s2Els.steam.setAttribute('d', `M 35,-14 C ${(35 + w1 + wind * 0.25).toFixed(1)},-24 ${(35 + w2 + wind * 0.65).toFixed(1)},-34 ${(35 + wind).toFixed(1)},-45`);
+            if (hovered && elapsed < 4.5) propAlive = true;
+          }
+          if (!propAlive && ((hovered && s2Prog >= 1 && sinceMove > 260) || (!hovered && s2Prog <= 0))) {
+            if (!hovered) s2Els.svg.style.opacity = '0';
+            active = false; return false;
+          }
+          return true;
+        }
+
+        if (concept === 'S3') {
+          const e = stepSpring(s3Iris, hovered ? 34 : 0, hovered ? 220 : 280, hovered ? 20 : 26, dt);
+          const r = clamp(0, 35, s3Iris.x);
+          s3Els.iris.setAttribute('r', r.toFixed(2));
+          s3Els.lip.setAttribute('r', r.toFixed(2));
+          s3Els.spec.setAttribute('r', Math.max(0, r - 0.8).toFixed(2));
+          s3Els.lip.setAttribute('opacity', clamp(0, 1, r / 8).toFixed(2));
+          s3Els.spec.setAttribute('opacity', clamp(0, 0.72, r / 12).toFixed(2));
+          let mechAlive = false;
+          if (r > 0.2) {
+            s3T += dt;
+            if (tk === 'pomodoro' && s3Els.bal) {
+              const OMEGA = Math.PI * 2 * 4.0;
+              const bias = (mx - 0.5) * 34;
+              const amp = (54 + (1 - Math.abs(mx - 0.8)) * 12) * clamp(0, 1, r / 26);
+              const phi = Math.sin(OMEGA * s3T) + 0.09 * Math.sin(3 * OMEGA * s3T);
+              s3Els.bal.setAttribute('transform', `translate(66 19) rotate(${(bias + amp * phi).toFixed(2)})`);
+              s3Els.spr.setAttribute('transform', `translate(66 19) scale(${(1 + 0.048 * phi).toFixed(3)})`);
+              s3Els.fork.setAttribute('transform', `translate(52.5 21.0) rotate(${(Math.tanh(8 * Math.sin(OMEGA * s3T)) * 7.0).toFixed(2)})`);
+              const hc = Math.floor(s3T * 8.0), st = (s3T * 8.0) - hc;
+              s3Els.esc.setAttribute('transform', `translate(41.5 25.5) rotate(${((hc - 1 + (1 - Math.exp(-st * 28))) * 15).toFixed(1)})`);
+              mechAlive = hovered;
+            } else if (tk === 'ultradian' && s3Els.tf) {
+              const isDark = curTheme === 'dark';
+              const targetSlope = (my - 0.5) * 0.44;
+              s3SlopeV += ((targetSlope - s3Slope) * 85 - s3SlopeV * 8.5) * dt;
+              s3Slope += s3SlopeV * dt;
+              const tp = 0.5 + 0.5 * Math.sin(s3T * 0.72 + (mx - 0.5) * 2.2);
+              const yL = 22.5 - 6.8 * tp;
+              const fRGB = isDark ? [240, 201, 126] : [200, 173, 127];
+              const dRGB = isDark ? [196, 122, 24] : [185, 109, 18];
+              const bRGB = isDark ? [87, 181, 138] : [31, 111, 80];
+              const mix = (a, b, u) => `rgb(${Math.round(a[0] + (b[0] - a[0]) * u)},${Math.round(a[1] + (b[1] - a[1]) * u)},${Math.round(a[2] + (b[2] - a[2]) * u)})`;
+              const buildW = (amp1, amp2, ph1, spd1) => {
+                let top = '';
+                for (let i = 0; i <= 14; i++) {
+                  const x = 51 + (i / 14) * 30;
+                  const y = yL + (x - 66) * Math.tan(s3Slope) + amp1 * Math.sin(0.26 * x + spd1 * s3T + ph1) + amp2 * Math.cos(0.45 * x - spd1 * 0.7 * s3T);
+                  top += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + y.toFixed(2);
+                }
+                return { fill: top + ' L 81 35 L 51 35 Z', crest: top };
+              };
+              const wf = buildW(1.5, 0.7, 0, 2.2), wb = buildW(1.3, 0.6, 2.1, -1.6);
+              s3Els.tf.setAttribute('d', wf.fill); s3Els.tc.setAttribute('d', wf.crest); s3Els.tb.setAttribute('d', wb.fill);
+              s3Els.tf.setAttribute('fill', mix(fRGB, bRGB, tp)); s3Els.tb.setAttribute('fill', mix(dRGB, bRGB, tp));
+              s3Els.b1.setAttribute('cy', (30 - ((s3T * 4.5) % 10)).toFixed(1));
+              s3Els.b2.setAttribute('cy', (31 - (((s3T * 3.2) + 4) % 10)).toFixed(1));
+              mechAlive = hovered;
+            } else if (tk === '52_17' && s3Els.pend) {
+              const damping = hovered ? 0.16 : 0.72;
+              const nudge = hovered ? (mx - 0.5) * 1.8 : 0;
+              s3Omega += (-11.2 * Math.sin(s3Theta) - damping * s3Omega + nudge) * dt;
+              s3Theta = clamp(-0.62, 0.62, s3Theta + s3Omega * dt);
+              s3Els.pend.setAttribute('transform', `translate(66 4.5) rotate(${(-s3Theta * 180 / Math.PI).toFixed(2)})`);
+              mechAlive = hovered || Math.abs(s3Theta) > 0.004 || Math.abs(s3Omega) > 0.004;
+            }
+          }
+          if (!mechAlive && e < 0.08 && !hovered && r < 0.08) { active = false; return false; }
+          return true;
+        }
+
+        if (concept === 'S4') {
+          const dGoal = hovered ? (curFrame === 'T1' ? 21 : 18) : 0;
+          const e1 = stepSpring(s4Peel, dGoal, hovered ? 240 : 420, hovered ? 20 : 28, dt);
+          const e2 = stepSpring(s4Draw, hovered ? 1 : 0, 120, 18, dt);
+          paintS4(Math.max(0, s4Peel.x), s4Draw.x, mx, my);
+          if (e1 < 0.08 && e2 < 0.01 && sinceMove > 220) { active = false; return false; }
+          return true;
+        }
+
+        if (concept === 'S5') {
+          const tgtAng = hovered ? ((tk === 'pomodoro' ? 5.8 : tk === 'ultradian' ? 4.2 : 5.0) + (mx - 0.5) * 3.0) : 0;
+          const e1 = stepSpring(s5Ang, tgtAng, 210, 18, dt);
+          const e2 = stepSpring(s5Leaf, -s5Ang.x * 1.45 - s5Ang.v * 0.14, 140, 9.5, dt);
+          const e3 = stepSpring(s5EyeX, hovered ? clamp(-1.35, 1.35, (mx - 0.5) * 2.7) : 0, 220, 20, dt);
+          const e4 = stepSpring(s5EyeY, hovered ? clamp(-0.5, 1.65, 0.95 + (my - 0.5) * 1.4) : 0, 220, 20, dt);
+          const tagOp = hovered ? clamp(0, 1, elapsed / 0.16) : 0;
+          const armRot = hovered ? (-10 * (1 - clamp(0, 1, elapsed / 0.22))) : -10;
+          let flipP = 0, flipping = false;
+          if (hovered && elapsed >= 0.32 && elapsed <= 0.66) { flipP = (elapsed - 0.32) / 0.30; flipping = true; }
+          else if (hovered && elapsed > 0.66) { flipP = 1; }
+          paintS5(s5Ang.x, s5Leaf.x, s5EyeX.x, s5EyeY.x, tagOp, flipP, armRot);
+          if (!flipping && e1 + e2 + e3 + e4 < 0.04 && sinceMove > 220 && (!hovered || elapsed > 0.72)) {
+            active = false; return false;
+          }
+          return true;
+        }
+
+        // S6
+        const speed = hovered ? 1.42 : 1.75;
+        s6Prog = clamp(0, 1, s6Prog + (hovered ? dt * speed : -dt * speed));
+        let waveDeg = 0, pawOp = 0, waving = false;
+        if (hovered && elapsed > 0.43) {
+          pawOp = clamp(0, 1, (elapsed - 0.43) / 0.13);
+          if (elapsed < 1.35) {
+            const wt = elapsed - 0.43;
+            waveDeg = Math.sin(wt * 14) * 19 * Math.exp(-2.1 * wt);
+            waving = true;
+          }
+        }
+        paintS6(s6Prog, mx, my, waveDeg, pawOp);
+        if (!waving && ((hovered && s6Prog >= 1 && sinceMove > 220) || (!hovered && s6Prog <= 0))) {
+          active = false; return false;
+        }
+        return true;
+      }
+
+      function onEnter(e) {
+        if (reduced()) {
+          hovered = true; btn.classList.add('is-hovered');
+          if (concept === 'S1') paintS1(tk === 'pomodoro' ? 28 : 21, 0, 0, 0, 0, 1, 1, 0, 0, tk === 'ultradian' ? 1 : 0, 1);
+          if (concept === 'S2') { s2Els.svg.style.opacity = '1'; setS2Path(lerpClayPath(CLAY_KF.M3, CLAY_KF.M3, 1)); s2Els.face.setAttribute('opacity', '1'); }
+          if (concept === 'S3') { s3Els.iris.setAttribute('r', '34'); s3Els.lip.setAttribute('r', '34'); s3Els.lip.setAttribute('opacity', '1'); }
+          if (concept === 'S4') paintS4(curFrame === 'T1' ? 21 : 18, 1, 0.5, 0.5);
+          if (concept === 'S5') paintS5(4.8, 0, 0, 1.1, 1, 1, 0);
+          if (concept === 'S6') paintS6(1, 0.5, 0.5, 0, 1);
+          return;
+        }
+        refreshRect();
+        hovered = true; btn.classList.add('is-hovered');
+        hoverStart = performance.now(); lastMove = hoverStart;
+        if (concept === 'S3' && tk === '52_17') { s3Theta = -0.52; s3Omega = 0.42; }
+        active = true; ensureRaf();
+        updateSaStatus(`${curConcept} \u00b7 ${tech.title} active (${SA_FRAMES[curFrame].name})`, concept === 'S1' || concept === 'S5' || concept === 'S6');
+      }
+      function onMove(e) {
+        if (!rect) refreshRect();
+        px = e.clientX; py = e.clientY;
+        mx = clamp(0, 1, (px - rect.left) / Math.max(1, rect.width));
+        my = clamp(0, 1, (py - rect.top) / Math.max(1, rect.height));
+        lastMove = performance.now();
+        if (hovered && !reduced()) { active = true; ensureRaf(); }
+      }
+      function onLeave() {
+        hovered = false; btn.classList.remove('is-hovered');
+        lastMove = performance.now();
+        if (reduced()) {
+          if (concept === 'S1') paintS1(0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0);
+          if (concept === 'S2') { s2Els.svg.style.opacity = '0'; setS2Path(M0_STR); }
+          if (concept === 'S3') { s3Els.iris.setAttribute('r', '0'); s3Els.lip.setAttribute('opacity', '0'); }
+          if (concept === 'S4') paintS4(0, 0, 0.5, 0.5);
+          if (concept === 'S5') paintS5(0, 0, 0, 0, 0, 0, -10);
+          if (concept === 'S6') paintS6(0, 0.5, 0.5, 0, 0);
+          return;
+        }
+        active = true; ensureRaf();
+      }
+
+      btn.addEventListener('pointerenter', onEnter);
+      btn.addEventListener('pointermove', onMove);
+      btn.addEventListener('pointerleave', onLeave);
+      btn.addEventListener('focus', () => onEnter({}));
+      btn.addEventListener('blur', onLeave);
+      btn.addEventListener('click', () => { stopSaTour(); triggerSaDrop(tk); });
+
+      return {
+        tk,
+        step,
+        demoHover: () => onEnter({}),
+        freezeAt: (stage) => {
+          hovered = true; btn.classList.add('is-hovered'); active = false;
+          if (concept === 'S1') {
+            paintS1(tk === 'pomodoro' ? 28 : tk === 'ultradian' ? 21 : 23, 2.2, 1.4, -3.5, tk === 'pomodoro' ? -2.4 : 0, 1.02, 0.99, tk === '52_17' ? -9 : 0, tk === '52_17' ? 11 : 0, tk === 'ultradian' ? 1 : 0, 1);
+          } else if (concept === 'S2') {
+            s2Prog = 1; s2Els.svg.style.opacity = '1'; s2Els.weld.style.opacity = '0.32';
+            setS2Path(lerpClayPath(tk === 'pomodoro' ? CLAY_KF.M3_POMO : CLAY_KF.M3, tk === 'pomodoro' ? CLAY_KF.M3_POMO : CLAY_KF.M3, 1));
+            s2Els.face.setAttribute('opacity', '1'); s2Els.face.setAttribute('transform', 'translate(0, 0)');
+            if (tk === 'pomodoro' && s2Els.crown) { s2Els.crown.setAttribute('opacity', '1'); s2Els.arc.setAttribute('stroke-dashoffset', '0'); s2Els.hand.setAttribute('transform', 'rotate(60 0 -9.2)'); }
+            if (tk === 'ultradian' && s2Els.wave) { s2Els.wave.setAttribute('d', 'M -46,0 C -39,-14 -31,-23 -20,-19 C -9,-12 9,-12 20,-15 C 31,-17 39,-9 46,0 Z'); }
+            if (tk === '52_17' && s2Els.tea) { s2Els.tea.setAttribute('opacity', '1'); s2Els.tea.setAttribute('transform', 'translate(35, -1)'); s2Els.steam.setAttribute('opacity', '1'); }
+          } else if (concept === 'S3') {
+            s3Els.iris.setAttribute('r', '34'); s3Els.lip.setAttribute('r', '34'); s3Els.spec.setAttribute('r', '33.2');
+            s3Els.lip.setAttribute('opacity', '1'); s3Els.spec.setAttribute('opacity', '0.72');
+            if (tk === 'pomodoro' && s3Els.bal) { s3Els.bal.setAttribute('transform', 'translate(66 19) rotate(22)'); s3Els.fork.setAttribute('transform', 'translate(52.5 21.0) rotate(6)'); }
+            if (tk === 'ultradian' && s3Els.tf) {
+              const isDark = curTheme === 'dark';
+              s3Els.tf.setAttribute('d', 'M 51 19.2 Q 58 17 66 19.5 T 81 18.8 L 81 35 L 51 35 Z');
+              s3Els.tc.setAttribute('d', 'M 51 19.2 Q 58 17 66 19.5 T 81 18.8');
+              s3Els.tb.setAttribute('d', 'M 51 17.8 Q 60 21 68 17.2 T 81 18.2 L 81 35 L 51 35 Z');
+              s3Els.tf.setAttribute('fill', isDark ? '#57B58A' : '#1F6F50');
+            }
+            if (tk === '52_17' && s3Els.pend) s3Els.pend.setAttribute('transform', 'translate(66 4.5) rotate(22)');
+          } else if (concept === 'S4') {
+            paintS4(curFrame === 'T1' ? 21 : 18, 1, 0.35, 0.65);
+          } else if (concept === 'S5') {
+            paintS5(tk === 'pomodoro' ? 5.6 : tk === 'ultradian' ? 4.4 : 5.0, -4.2, -0.3, 1.15, 1, 1, 0);
+          } else if (concept === 'S6') {
+            s6Prog = 1;
+            paintS6(1, 0.35, 0.45, -14, 1);
+          }
+          updateSaStatus(`${concept} \u00b7 ${tech.title} showcase (${SA_FRAMES[curFrame].name})`, true);
+        },
+        setFrameRx: (rx) => {
+          if (s3Els && s3Els.frameRect) { s3Els.frameRect.setAttribute('rx', rx); s3Els.frameRect.setAttribute('ry', rx); }
+          if (s4Els && s4Els.frameRect) { s4Els.frameRect.setAttribute('rx', rx); s4Els.frameRect.setAttribute('ry', rx); }
+        },
+        restPeek: () => {
+          if (concept === 'S1' && tk === 'pomodoro') {
+            s1Lift.x = 18;
+            paintS1(18, 0.8, 0.6, 0, 0, 1, 1, 0, 0, 0, 0.82);
+          }
+        },
+      };
+    }
+
+    // ---- Shared Click -> UP NEXT #1 Portal Flights (S1-S6!) ----
+    function triggerSaDrop(mode, holdFreeze) {
+      const tech = SA_TECHS.find(t => t.key === mode) || SA_TECHS[0];
+      const btn = saCardsEl.querySelector(`.sa-wrap[data-tech="${tech.key}"]`);
+      const q0 = document.getElementById('sa-qrow-0');
+      if (!btn || !q0) return;
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) { pulseRow01(tech.ring); updateSaStatus(`${curConcept} \u00b7 Added to UP NEXT #1`, true); return; }
+
+      const root = getPortalRoot();
+      const vp = document.getElementById('sa-vector-portal');
+      vp.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+      const src = btn.getBoundingClientRect();
+      const dst = q0.getBoundingClientRect();
+      const landX = safeRow01X(dst);
+      let cancelled = false;
+      const cancelSelf = () => { cancelled = true; };
+      activeFlights.add(cancelSelf);
+      syncPortalVisibility();
+
+      const finish = (node) => {
+        if (node) node.remove();
+        activeFlights.delete(cancelSelf);
+        syncPortalVisibility();
+      };
+
+      if (curConcept === 'S3') {
+        // Kintsugi Molten-Gold Silk Stitch
+        const p0x = src.right - 22, p0y = src.top + src.height / 2;
+        const p3x = dst.left + 14, p3y = dst.top + 0.5, p4x = dst.right - 14;
+        const dArc = `M ${p0x.toFixed(1)} ${p0y.toFixed(1)} C ${(p0x + 28).toFixed(1)} ${(p0y + 42).toFixed(1)} ${(p3x - 18).toFixed(1)} ${(p3y - 36).toFixed(1)} ${p3x.toFixed(1)} ${p3y.toFixed(1)}`;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = `<path class="k-arc" d="${dArc}" fill="none" stroke="var(--sa-kintsugi, #C89B3C)" stroke-width="2.2" stroke-linecap="round"/>
+          <line class="k-seam" x1="${p3x}" y1="${p3y}" x2="${p3x}" y2="${p3y}" stroke="var(--sa-kintsugi, #C89B3C)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle class="k-halo" r="8" fill="${tech.ring}" opacity="0.28"/>
+          <circle class="k-bead" r="3.4" fill="var(--sa-kintsugi-core, #FFF6DA)" stroke="${tech.ring}" stroke-width="1.2"/>`;
+        vp.appendChild(g);
+        const arc = g.querySelector('.k-arc'), seam = g.querySelector('.k-seam');
+        const halo = g.querySelector('.k-halo'), bead = g.querySelector('.k-bead');
+        const arcLen = arc.getTotalLength();
+        arc.style.strokeDasharray = `${arcLen}`;
+        const t0 = performance.now();
+        function runK(now) {
+          if (cancelled || document.hidden) { finish(g); return; }
+          const ms = now - t0;
+          if (ms < 340) {
+            const u = 1 - Math.pow(1 - ms / 340, 3);
+            arc.style.strokeDashoffset = `${(arcLen * (1 - u)).toFixed(1)}`;
+            const pt = arc.getPointAtLength(arcLen * u);
+            bead.setAttribute('cx', pt.x); bead.setAttribute('cy', pt.y);
+            halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y);
+          } else if (ms < 600) {
+            const u = (ms - 340) / 260;
+            arc.style.strokeDashoffset = '0';
+            const sx = p3x + (p4x - p3x) * u;
+            seam.setAttribute('x2', sx.toFixed(1));
+            bead.setAttribute('cx', sx.toFixed(1)); bead.setAttribute('cy', p3y);
+            halo.setAttribute('cx', sx.toFixed(1)); halo.setAttribute('cy', p3y);
+            if (ms > 365 && !g.dataset.pulsed) { g.dataset.pulsed = '1'; pulseRow01(tech.ring); }
+          } else if (ms < 940) {
+            const u = (ms - 600) / 340;
+            arc.style.strokeDashoffset = `${(-arcLen * u).toFixed(1)}`;
+            g.style.opacity = `${(1 - u * 0.92).toFixed(2)}`;
+            bead.setAttribute('opacity', '0'); halo.setAttribute('opacity', '0');
+          } else { finish(g); return; }
+          requestAnimationFrame(runK);
+        }
+        requestAnimationFrame(runK);
+        updateSaStatus(`S3 \u00b7 Kintsugi gold stitch \u2192 UP NEXT #1`, true);
+        return;
+      }
+
+      if (curConcept === 'S4') {
+        // 4-Facet Origami Dart Flight
+        const ns = 'http://www.w3.org/2000/svg';
+        const dart = document.createElementNS(ns, 'svg');
+        dart.setAttribute('class', 'sa-float-svg');
+        dart.setAttribute('viewBox', '0 0 28 22');
+        dart.setAttribute('width', '34'); dart.setAttribute('height', '26');
+        dart.innerHTML = `<polygon points="0,12 26,4 10,20" fill="rgba(42,26,16,0.20)" transform="translate(5 10)"/>
+          <polygon points="0,12 26,4 8,13" fill="${curTheme === 'dark' ? '#1E1A16' : '#D7CCBA'}"/>
+          <polygon points="8,13 26,4 10,21" fill="${curTheme === 'dark' ? '#2A241E' : '#EFE8D8'}"/>
+          <polygon points="0,12 26,4 12,16" fill="${curTheme === 'dark' ? '#3B3228' : '#FFFDF9'}"/>
+          <line x1="2" y1="12.1" x2="25.5" y2="4.2" stroke="${tech.ring}" stroke-width="1.15"/>`;
+        root.appendChild(dart);
+        const x0 = src.right - 20, y0 = src.top + 6, x1 = landX, y1 = dst.top + 14;
+        const t0 = performance.now();
+        function runD(now) {
+          if (cancelled || document.hidden) { finish(dart); return; }
+          const ms = now - t0;
+          if (ms < 460) {
+            const u = ms / 460, ue = 1 - Math.pow(1 - u, 2.2);
+            const cx = x0 + (x1 - x0) * ue, cy = y0 + (y1 - y0) * ue - Math.sin(u * Math.PI) * 32;
+            const ang = Math.atan2((y1 - y0) - Math.cos(u * Math.PI) * 52, x1 - x0) * 180 / Math.PI;
+            dart.style.transform = `translate3d(${(cx - 17).toFixed(1)}px, ${(cy - 13).toFixed(1)}px, 0) rotate(${ang.toFixed(1)}deg)`;
+            dart.style.opacity = '1';
+          } else if (ms < 740) {
+            if (!dart.dataset.pulsed) { dart.dataset.pulsed = '1'; pulseRow01(tech.ring); }
+            const u = (ms - 460) / 280;
+            dart.style.transform = `translate3d(${(x1 - 17).toFixed(1)}px, ${(y1 - 13).toFixed(1)}px, 0) scale(${(1 + u * 2.4).toFixed(2)}, ${(0.6 - u * 0.45).toFixed(2)})`;
+            dart.style.opacity = `${(1 - u).toFixed(2)}`;
+          } else { finish(dart); return; }
+          requestAnimationFrame(runD);
+        }
+        requestAnimationFrame(runD);
+        updateSaStatus(`S4 \u00b7 Origami dart glide \u2192 UP NEXT #1`, true);
+        return;
+      }
+
+      if (curConcept === 'S5') {
+        // Split-Plane Brass Paperclip Flight & Clamped Row 01 Hold (clipPath back loop behind Row 01!)
+        const nativeB = btn.querySelector('.sa-s5-back');
+        const nativeF = btn.querySelector('.sa-s5-front');
+        const crease = btn.querySelector('.sa-s5-crease');
+        if (nativeB) nativeB.style.opacity = '0';
+        if (nativeF) nativeF.style.opacity = '0';
+        if (crease) crease.style.opacity = '0.68';
+        const flKey = `${tech.id}-fl`;
+        const rig = buildS5RigMarkup(flKey, tech.key, true);
+        const fl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        fl.setAttribute('class', 'sa-float-svg');
+        fl.setAttribute('viewBox', '0 0 92 74');
+        fl.setAttribute('width', '92'); fl.setAttribute('height', '74');
+        fl.innerHTML = `<defs>
+          <clipPath id="svg-s5-flight-rim"><rect x="-20" y="-20" width="140" height="56"/></clipPath>
+          <linearGradient id="svg-s5-${flKey}-bwire" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--sa-brass-lo)"/><stop offset="55%" stop-color="var(--sa-brass-mid)"/><stop offset="100%" stop-color="var(--sa-brass-edge)"/></linearGradient>
+          <linearGradient id="svg-s5-${flKey}-brass" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="var(--sa-brass-hi)"/><stop offset="28%" stop-color="var(--sa-brass-mid)"/><stop offset="72%" stop-color="var(--sa-brass-lo)"/><stop offset="100%" stop-color="var(--sa-brass-mid)"/></linearGradient>
+          <radialGradient id="svg-s5-${flKey}-clay" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="var(--sa-clay-lit)"/><stop offset="56%" stop-color="var(--sa-clay-base)"/><stop offset="100%" stop-color="var(--sa-clay-shadow)"/></radialGradient>
+        </defs>
+        <g class="fl-back">${rig.backInner}</g>
+        <g class="fl-front">${rig.frontInner}</g>`;
+        // Sync CSS theme vars on portal svg so Day/Dark match 100%!
+        ['--sa-clay-base', '--sa-clay-lit', '--sa-clay-back', '--sa-clay-shadow', '--sa-clay-spec', '--sa-clay-rim-dark', '--sa-clay-outline', '--sa-clay-cheek', '--sa-clay-eye', '--sa-clay-catch', '--sa-leaf-fill', '--sa-leaf-vein', '--sa-brass-hi', '--sa-brass-mid', '--sa-brass-lo', '--sa-brass-edge', '--sa-tag-bg', '--aw-ink', '--sa-accent-pomo', '--sa-accent-ultra', '--sa-accent-5217', '--sa-accent-break'].forEach(v => {
+          fl.style.setProperty(v, getComputedStyle(saWin).getPropertyValue(v));
+        });
+        root.appendChild(fl);
+        const flBack = fl.querySelector('.fl-back');
+        const flHinge = fl.querySelector('.s5-front-hinge');
+        const flGlint = fl.querySelector('.s5-flight-glint');
+        const x0 = src.right - 92, y0 = src.top - 36;
+        const x1 = landX - 58, y1 = dst.top - 36;
+        if (holdFreeze) {
+          flBack.setAttribute('clip-path', 'url(#svg-s5-flight-rim)');
+          fl.style.transform = `translate3d(${x1.toFixed(1)}px, ${y1.toFixed(1)}px, 0)`;
+          fl.style.opacity = '1';
+          if (flGlint) flGlint.setAttribute('opacity', '0.78');
+          pulseRow01(tech.ring);
+          updateSaStatus(`S5 \u00b7 Clamped onto UP NEXT #1 (back loop clipped behind!)`, true);
+          return;
+        }
+        const t0 = performance.now();
+        function runS5(now) {
+          if (cancelled || document.hidden) {
+            if (nativeB) nativeB.style.opacity = '1';
+            if (nativeF) nativeF.style.opacity = '1';
+            if (crease) crease.style.opacity = '0';
+            finish(fl); return;
+          }
+          const ms = now - t0;
+          if (ms < 180) {
+            const u = ms / 180;
+            fl.style.transform = `translate3d(${x0.toFixed(1)}px, ${(y0 - 24 * u).toFixed(1)}px, 0)`;
+            flHinge.setAttribute('transform', `rotate(${(14 * u).toFixed(1)})`);
+          } else if (ms < 580) {
+            const u = (ms - 180) / 400, ue = 1 - Math.pow(1 - u, 3);
+            const cx = x0 + (x1 - x0) * ue;
+            const cy = (y0 - 24) + (y1 - (y0 - 24)) * ue - Math.sin(u * Math.PI) * 44;
+            const rot = Math.sin(u * Math.PI * 2) * 8;
+            fl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+          } else if (ms < 2000) {
+            if (!fl.dataset.clamped) {
+              fl.dataset.clamped = '1';
+              flBack.setAttribute('clip-path', 'url(#svg-s5-flight-rim)');
+              pulseRow01(tech.ring);
+              updateSaStatus(`S5 \u00b7 Clamped onto UP NEXT #1 (1.2s proud hold)`, true);
+            }
+            fl.style.transform = `translate3d(${x1.toFixed(1)}px, ${y1.toFixed(1)}px, 0)`;
+            const su = clamp(0, 1, (ms - 580) / 220);
+            const jaw = 14 * Math.exp(-5 * su) * Math.cos(10 * su);
+            flHinge.setAttribute('transform', `rotate(${jaw.toFixed(2)})`);
+            if (flGlint) flGlint.setAttribute('opacity', ms > 1050 && ms < 1480 ? Math.sin(((ms - 1050) / 430) * Math.PI).toFixed(2) : '0');
+          } else if (ms < 2200) {
+            const u = (ms - 2000) / 200;
+            fl.style.transform = `translate3d(${x1.toFixed(1)}px, ${(y1 - 10 * u).toFixed(1)}px, 0)`;
+            fl.style.opacity = `${(1 - u).toFixed(2)}`;
+            if (nativeB) nativeB.style.opacity = `${u.toFixed(2)}`;
+            if (nativeF) nativeF.style.opacity = `${u.toFixed(2)}`;
+            if (crease) crease.style.opacity = `${(0.68 * (1 - u)).toFixed(2)}`;
+          } else {
+            if (nativeB) nativeB.style.opacity = '1';
+            if (nativeF) nativeF.style.opacity = '1';
+            if (crease) crease.style.opacity = '0';
+            finish(fl); return;
+          }
+          requestAnimationFrame(runS5);
+        }
+        requestAnimationFrame(runS5);
+        return;
+      }
+
+      // S1 (Stretch Slide), S2 (Liquid Drop), S6 (Archway Hop)
+      const fl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      fl.setAttribute('class', 'sa-float-svg');
+      const isDrop = curConcept === 'S2';
+      fl.setAttribute('viewBox', isDrop ? '-16 -34 32 38' : '-28 -48 56 54');
+      fl.setAttribute('width', isDrop ? '30' : '50');
+      fl.setAttribute('height', isDrop ? '36' : '48');
+      ['--sa-clay-base', '--sa-clay-lit', '--sa-clay-shadow', '--sa-clay-spec', '--sa-clay-outline', '--sa-clay-cheek', '--sa-clay-eye', '--sa-clay-catch', '--sa-leaf-fill', '--sa-leaf-stem', '--sa-leaf-vein', '--sa-leaf-outline'].forEach(v => {
+        fl.style.setProperty(v, getComputedStyle(saWin).getPropertyValue(v));
+      });
+      fl.innerHTML = isDrop
+        ? `<path class="fl-drop" d="M 0,-30 C 2.2,-24 5.5,-18 8.8,-11.5 C 10.5,-7.8 10.2,-3.6 7.6,-1.6 C 5.8,-0.4 3.2,0 0,0 C -3.2,0 -5.8,-0.4 -7.6,-1.6 C -10.2,-3.6 -10.5,-7.8 -8.8,-11.5 C -5.5,-18 -2.2,-24 0,-30 Z" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="1.2"/>
+           <ellipse cx="-3" cy="-10" rx="2.1" ry="4.0" fill="var(--sa-clay-spec)" opacity="0.65"/>`
+        : `<g><path d="M -1,-34 L 0,-42 L 1,-34 Z" fill="var(--sa-leaf-stem)"/><path d="M 0,-40 C -5,-45 -10,-46 -12,-42 C -11,-38 -5,-36 0,-39 Z" fill="var(--sa-leaf-fill)"/><path d="M 0,-40 C 5,-45 10,-46 12,-42 C 11,-38 5,-36 0,-39 Z" fill="var(--sa-leaf-fill)"/>
+           <path d="M 0,-36 C 12,-36 22,-27 23,-14 C 24,-4 16,0 0,0 C -16,0 -24,-4 -23,-14 C -22,-27 -12,-36 0,-36 Z" fill="var(--sa-clay-base)" stroke="var(--sa-clay-outline)" stroke-width="1.25"/>
+           <ellipse cx="-9" cy="-24" rx="5" ry="2.4" transform="rotate(-34 -9 -24)" fill="var(--sa-clay-spec)" opacity="0.72"/>
+           <circle cx="-8" cy="-15" r="2.6" fill="var(--sa-clay-eye)"/><circle cx="8" cy="-15" r="2.6" fill="var(--sa-clay-eye)"/>
+           <path d="M -3,-11 Q 0,-7.5 3,-11" fill="none" stroke="var(--sa-clay-eye)" stroke-width="1.6" stroke-linecap="round"/></g>`;
+      root.appendChild(fl);
+      const x0 = src.right - 44, y0 = src.top + (isDrop ? 30 : 4), x1 = landX, y1 = dst.top + 4;
+      const t0 = performance.now();
+      function runGen(now) {
+        if (cancelled || document.hidden) { finish(fl); return; }
+        const ms = now - t0;
+        const dur = isDrop ? 360 : 460;
+        if (ms < dur) {
+          const u = ms / dur, ue = isDrop ? u * u * u : 1 - Math.pow(1 - u, 2.2);
+          const cx = x0 + (x1 - x0) * ue;
+          const cy = y0 + (y1 - y0) * ue - (isDrop ? 0 : Math.sin(u * Math.PI) * 30);
+          const sy = isDrop ? (1 + 0.35 * Math.sin(u * Math.PI)) : (1 + 0.14 * Math.sin(u * Math.PI));
+          const sx = isDrop ? (1 - 0.16 * Math.sin(u * Math.PI)) : (1 - 0.08 * Math.sin(u * Math.PI));
+          fl.style.transform = `translate3d(${(cx - (isDrop ? 15 : 25)).toFixed(1)}px, ${(cy - (isDrop ? 30 : 38)).toFixed(1)}px, 0) scale(${sx.toFixed(2)}, ${sy.toFixed(2)})`;
+        } else if (ms < dur + 360) {
+          if (!fl.dataset.pulsed) { fl.dataset.pulsed = '1'; pulseRow01(tech.ring); }
+          const u = (ms - dur) / 360;
+          fl.style.transform = `translate3d(${(x1 - (isDrop ? 15 : 25)).toFixed(1)}px, ${(y1 - (isDrop ? 14 : 34)).toFixed(1)}px, 0) scale(${(1.22 - u * (isDrop ? -0.9 : 0.2)).toFixed(2)}, ${(0.78 - u * (isDrop ? 0.52 : -0.18)).toFixed(2)})`;
+          fl.style.opacity = `${(1 - u).toFixed(2)}`;
+        } else { finish(fl); return; }
+        requestAnimationFrame(runGen);
+      }
+      requestAnimationFrame(runGen);
+      updateSaStatus(`${curConcept} \u00b7 Drop into UP NEXT #1`, true);
+    }
+
+    function renderSaCards() {
+      stopAllRafs();
+      controllers.length = 0;
+      const subs = SA_SUBS[curFrame] || SA_SUBS.T1;
+      saCardsEl.innerHTML = SA_TECHS.map(t => {
+        const m = buildConceptMarkup(curConcept, t);
+        return `<button type="button" class="sa-wrap" data-concept="${curConcept}" data-tech="${t.key}" aria-label="${t.title} ${subs[t.key]}: hover to animate, click to send to Up Next">
+          <span class="sa-stage">
+            ${m.back}
+            <span class="sa-ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sa-card">
+              <span class="sa-card-content">
+                <span class="sa-pip" aria-hidden="true"></span>
+                <span class="sa-title">${t.title}</span>
+                <span class="sa-pipe" aria-hidden="true"></span>
+                <span class="sa-sub">${subs[t.key]}</span>
+              </span>
+              ${m.cardOverlay || ''}
+            </span>
+            ${m.front}
+          </span>
+        </button>`;
+      }).join('');
+      saCardsEl.querySelectorAll('.sa-wrap').forEach((btn, i) => {
+        const c = makeController(btn, SA_TECHS[i], curConcept);
+        controllers.push(c);
+        c.restPeek();
+      });
+    }
+
+    function renderSaMatrix() {
+      const mx = document.getElementById('sa-matrix');
+      if (!mx) return;
+      mx.innerHTML = SA_ORDER.map(k => {
+        const c = SA_CONCEPTS[k];
+        return `<button type="button" class="sa-mx-tile ${k === curConcept ? 'is-active' : ''}" data-sa-mx="${k}">
+          <div class="sa-mx-top"><strong>${k}</strong><span class="sa-mx-cat">${c.cat}</span></div>
+          <span class="sa-mx-name">${c.name.split('&')[0].trim()}</span>
+          <small>${c.short}</small>
+        </button>`;
+      }).join('');
+      mx.querySelectorAll('[data-sa-mx]').forEach(b => {
+        b.addEventListener('click', () => { stopSaTour(); setSaConcept(b.dataset.saMx, true); });
+      });
+    }
+
+    function updateSaInsight() {
+      const c = SA_CONCEPTS[curConcept];
+      document.getElementById('sa-eli-badge').textContent = curConcept;
+      document.getElementById('sa-eli-cat').textContent = c.cat;
+      document.getElementById('sa-eli-frame').textContent = SA_FRAMES[curFrame].name;
+      document.getElementById('sa-eli-title').textContent = c.name;
+      document.getElementById('sa-eli-summary').textContent = c.summary;
+      document.getElementById('sa-eli-why').textContent = c.why;
+      document.getElementById('sa-frame-label').textContent = `${SA_FRAMES[curFrame].name} \u00b7 Pure Inline SVG \u00b7 0 live blur`;
+      document.getElementById('sa-story-list').innerHTML = `
+        <div class="sa-story-row"><span class="sa-story-tag is-pomo">Pomodoro</span><span>${c.stories.pomodoro}</span></div>
+        <div class="sa-story-row"><span class="sa-story-tag is-ultra">Ultradian</span><span>${c.stories.ultradian}</span></div>
+        <div class="sa-story-row"><span class="sa-story-tag is-5217">52/17</span><span>${c.stories['52_17']}</span></div>`;
+    }
+
+    function applySaTheme(t) {
+      curTheme = t === 'dark' ? 'dark' : 'light';
+      saWin.setAttribute('data-sa-theme', curTheme);
+      if (saScroller) saScroller.setAttribute('data-sa-theme', curTheme);
+      const dark = curTheme === 'dark';
+      const bg = document.getElementById('sa-tab-bg');
+      const act = document.getElementById('sa-tab-active');
+      const st = document.getElementById('sa-tab-stroke');
+      const svg = document.getElementById('sa-theme-svg');
+      if (bg) bg.setAttribute('fill', dark ? 'rgba(22, 19, 16, 0.90)' : 'rgba(237, 231, 220, 0.88)');
+      if (act) act.setAttribute('fill', dark ? '#1E1A16' : '#FFFDF9');
+      if (st) st.setAttribute('stroke', dark ? '#EC633E' : '#E04F2E');
+      if (svg) svg.innerHTML = dark
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+    }
+
+    function setSaConcept(code, autoDemo) {
+      if (!SA_CONCEPTS[code]) return;
+      curConcept = code;
+      saWin.setAttribute('data-sa-concept', code);
+      document.querySelectorAll('[data-sa-concept]').forEach(b => b.classList.toggle('is-active', b.dataset.saConcept === code));
+      document.querySelectorAll('[data-sa-mx]').forEach(b => b.classList.toggle('is-active', b.dataset.saMx === code));
+      renderSaCards();
+      updateSaInsight();
+      updateSaStatus(`${code} \u00b7 ${SA_CONCEPTS[code].name} \u00b7 Hover or Click`, false);
+      if (autoDemo && controllers[0]) controllers[0].demoHover();
+    }
+
+    function setSaFrame(frame) {
+      if (!SA_FRAMES[frame]) return;
+      curFrame = frame;
+      saWin.setAttribute('data-sa-frame', frame);
+      document.querySelectorAll('[data-sa-frame-btn]').forEach(b => b.classList.toggle('is-active', b.dataset.saFrameBtn === frame));
+      const subs = SA_SUBS[frame] || SA_SUBS.T1;
+      saCardsEl.querySelectorAll('.sa-wrap').forEach((btn, i) => {
+        const sub = btn.querySelector('.sa-sub');
+        if (sub) sub.textContent = subs[SA_TECHS[i].key];
+      });
+      controllers.forEach(c => c.setFrameRx(SA_FRAMES[frame].rx));
+      updateSaInsight();
+    }
+
+    function stopSaTour() {
+      tourRunning = false;
+      if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+      const tb = document.getElementById('sa-tour-btn');
+      if (tb) { tb.textContent = 'Auto-Tour (S1\u2192S6)'; tb.classList.remove('is-active'); }
+    }
+    function toggleSaTour() {
+      if (tourRunning) { stopSaTour(); return; }
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tourRunning = true;
+      const tb = document.getElementById('sa-tour-btn');
+      if (tb) { tb.textContent = 'Stop Tour'; tb.classList.add('is-active'); }
+      tourIdx = Math.max(0, SA_ORDER.indexOf(curConcept));
+      setSaConcept(SA_ORDER[tourIdx], true);
+      if (reduced) return;
+      tourTimer = setInterval(() => {
+        if (!tourRunning || !saTabActive || document.hidden || document.documentElement.getAttribute('data-studio-state') !== 'unlocked') {
+          stopSaTour(); return;
+        }
+        tourIdx = (tourIdx + 1) % SA_ORDER.length;
+        setSaConcept(SA_ORDER[tourIdx], true);
+      }, 2800);
+    }
+
+    document.querySelectorAll('[data-sa-concept]').forEach(b => b.addEventListener('click', () => { stopSaTour(); setSaConcept(b.dataset.saConcept, true); }));
+    document.querySelectorAll('[data-sa-frame-btn]').forEach(b => b.addEventListener('click', () => { setSaFrame(b.dataset.saFrameBtn); }));
+    document.getElementById('sa-theme-btn').addEventListener('click', () => FlowHub.applyTheme(curTheme === 'dark' ? 'light' : 'dark'));
+    document.getElementById('sa-win-theme-btn').addEventListener('click', () => FlowHub.applyTheme(curTheme === 'dark' ? 'light' : 'dark'));
+    document.getElementById('sa-hover-btn').addEventListener('click', () => { stopSaTour(); controllers.forEach(c => c.demoHover()); });
+    document.getElementById('sa-drop-btn').addEventListener('click', () => { stopSaTour(); triggerSaDrop('pomodoro'); });
+    document.getElementById('sa-tour-btn').addEventListener('click', toggleSaTour);
+
+    new MutationObserver(() => {
+      applySaTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    document.addEventListener('hub:tab-change', e => {
+      saTabActive = e.detail && e.detail.tab === 'svg-atelier';
+      if (!saTabActive) { stopSaTour(); stopAllRafs(); }
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { stopSaTour(); stopAllRafs(); } });
+    window.addEventListener('pagehide', () => { stopSaTour(); stopAllRafs(); });
+
+    renderSaMatrix();
+    applySaTheme(curTheme);
+    setSaConcept('S1', false);
+
+    // Non-invasive inspection hook for headless verification & screenshot staging
+    window.__saLab = {
+      setConcept: (c, demo) => { stopSaTour(); setSaConcept(c, !!demo); },
+      setFrame: f => setSaFrame(f),
+      setTheme: t => FlowHub.applyTheme(t),
+      freezeAll: () => { stopSaTour(); stopAllRafs(); controllers.forEach(c => c.freezeAt('mid')); },
+      freezeS5Hold: () => { stopSaTour(); stopAllRafs(); triggerSaDrop('pomodoro', true); },
+      triggerDrop: m => triggerSaDrop(m || 'pomodoro'),
+      activeRafs: () => (mainRafId !== null ? 1 : 0) + activeFlights.size,
     };
   }
 })();
