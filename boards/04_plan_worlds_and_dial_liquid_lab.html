@@ -114,6 +114,1207 @@
     width: 100%; min-height: 64px; font-family: var(--mono); font-size: 11px;
     background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 6px;
   }
+
+  /* ---- 3-DIRECTOR TECHNIQUE MOTION STUDIO (Round 2 Locked) ---- */
+  .dir-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; padding: 12px 14px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .dir-tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .dir-tool-lbl {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--faint); margin-right: 2px;
+  }
+  .dir-realm-swatch {
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-strong);
+    cursor: pointer; padding: 0; background: var(--sw-bg, var(--gold));
+    transition: transform 140ms var(--ease-snappy), border-color 140ms ease;
+    position: relative;
+  }
+  .dir-realm-swatch:hover { transform: scale(1.14); }
+  .dir-realm-swatch.is-active { border-color: var(--ink); transform: scale(1.16); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
+  .dir-audio-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+    border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+    font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap;
+  }
+  .dir-audio-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); flex-shrink: 0; transition: background-color 180ms ease; }
+  .dir-audio-pill.is-live .dir-audio-dot { background: var(--sage); }
+  .dir-audio-pill.is-muted .dir-audio-dot { background: var(--accent); }
+
+  /* 6-Realm Dual-Mode Optical Tokens (ZERO hue-rotate! Mascot #D54B27 stays untouched) */
+  .dir-studio-root {
+    --r-filter: saturate(1.04) contrast(1.02);
+    --r-glaze: linear-gradient(128deg, rgba(255, 214, 158, 0.18), transparent 58%);
+    --r-rim: rgba(255, 244, 224, 0.72);
+    --r-bevel-lo: rgba(116, 82, 46, 0.34);
+    --r-sheen: rgba(255, 246, 226, 0.34);
+    --r-sheen-angle: 128deg;
+    --r-bloom: #C8A562;
+    --r-vignette: rgba(116, 78, 46, 0.16);
+    --r-bounce: rgba(200, 145, 86, 0.18);
+    --r-shadow-core: rgba(46, 22, 12, 0.56);
+    --r-dust: #D9BFA6;
+    --r-ribbon: #D94B27;
+  }
+  [data-theme="dark"] .dir-studio-root {
+    --r-filter: brightness(0.72) saturate(1.02) contrast(1.05);
+    --r-glaze: linear-gradient(128deg, rgba(214, 162, 92, 0.20), rgba(22, 16, 12, 0.20) 70%);
+    --r-rim: rgba(232, 194, 134, 0.38);
+    --r-bevel-lo: rgba(10, 8, 6, 0.64);
+    --r-sheen: rgba(244, 206, 148, 0.24);
+    --r-vignette: rgba(12, 8, 5, 0.46);
+    --r-bounce: rgba(218, 168, 96, 0.24);
+    --r-shadow-core: rgba(6, 4, 3, 0.78);
+    --r-dust: rgba(232, 198, 166, 0.68);
+  }
+  .dir-studio-root[data-active-realm="sculptural"] {
+    --r-filter: saturate(0.46) contrast(1.09) brightness(1.03);
+    --r-glaze: linear-gradient(104deg, rgba(232, 226, 216, 0.24), rgba(160, 152, 142, 0.12) 68%);
+    --r-rim: rgba(248, 245, 240, 0.80);
+    --r-bevel-lo: rgba(72, 68, 64, 0.34);
+    --r-sheen: rgba(246, 244, 240, 0.30);
+    --r-sheen-angle: 104deg;
+    --r-bloom: #8E877E;
+    --r-vignette: rgba(74, 70, 64, 0.18);
+    --r-bounce: rgba(182, 174, 162, 0.16);
+    --r-shadow-core: rgba(38, 36, 34, 0.56);
+    --r-dust: #CFC9BE;
+    --r-ribbon: #8E877E;
+  }
+  [data-theme="dark"] .dir-studio-root[data-active-realm="sculptural"] {
+    --r-filter: brightness(0.68) saturate(0.42) contrast(1.12);
+    --r-glaze: linear-gradient(104deg, rgba(210, 204, 194, 0.14), rgba(18, 16, 15, 0.24) 72%);
+    --r-rim: rgba(216, 210, 200, 0.34);
+    --r-bloom: #B6AFA5;
+  }
+  .dir-studio-root[data-active-realm="cosmos"] {
+    --r-filter: saturate(0.84) contrast(1.06) brightness(0.94);
+    --r-glaze: linear-gradient(162deg, rgba(78, 98, 176, 0.26), rgba(38, 48, 108, 0.18) 72%);
+    --r-rim: rgba(182, 196, 244, 0.60);
+    --r-bevel-lo: rgba(28, 38, 72, 0.44);
+    --r-sheen: rgba(196, 210, 255, 0.30);
+    --r-sheen-angle: 162deg;
+    --r-bloom: #7A8EC8;
+    --r-vignette: rgba(28, 36, 84, 0.26);
+    --r-bounce: rgba(116, 136, 212, 0.22);
+    --r-shadow-core: rgba(18, 22, 54, 0.60);
+    --r-dust: #B8C6EE;
+    --r-ribbon: #7A8EC8;
+  }
+  [data-theme="dark"] .dir-studio-root[data-active-realm="cosmos"] {
+    --r-filter: brightness(0.64) saturate(0.90) contrast(1.08);
+    --r-glaze: linear-gradient(162deg, rgba(96, 118, 214, 0.24), rgba(12, 16, 42, 0.36) 76%);
+    --r-rim: rgba(148, 168, 240, 0.42);
+    --r-bloom: #92ACF4;
+  }
+  .dir-studio-root[data-active-realm="ghibli"] {
+    --r-filter: saturate(1.12) contrast(1.01) brightness(1.03) sepia(0.10);
+    --r-glaze: linear-gradient(118deg, rgba(164, 212, 138, 0.24), rgba(92, 148, 96, 0.14) 72%);
+    --r-rim: rgba(220, 244, 206, 0.68);
+    --r-bevel-lo: rgba(62, 78, 52, 0.34);
+    --r-sheen: rgba(244, 252, 214, 0.32);
+    --r-sheen-angle: 118deg;
+    --r-bloom: #6B9472;
+    --r-vignette: rgba(52, 86, 54, 0.18);
+    --r-bounce: rgba(122, 178, 104, 0.20);
+    --r-shadow-core: rgba(34, 48, 30, 0.54);
+    --r-dust: #C7D9B8;
+    --r-ribbon: #6B9472;
+  }
+  [data-theme="dark"] .dir-studio-root[data-active-realm="ghibli"] {
+    --r-filter: brightness(0.68) saturate(1.06) contrast(1.04) sepia(0.08);
+    --r-glaze: linear-gradient(118deg, rgba(98, 162, 102, 0.20), rgba(14, 28, 18, 0.30) 76%);
+    --r-rim: rgba(154, 208, 146, 0.36);
+    --r-bloom: #A4D48E;
+  }
+  .dir-studio-root[data-active-realm="cyber"] {
+    --r-filter: saturate(1.06) contrast(1.08) brightness(0.96);
+    --r-glaze: linear-gradient(148deg, rgba(56, 166, 184, 0.26), rgba(34, 76, 104, 0.18) 72%);
+    --r-rim: rgba(128, 224, 232, 0.60);
+    --r-bevel-lo: rgba(22, 48, 56, 0.44);
+    --r-sheen: rgba(164, 240, 246, 0.34);
+    --r-sheen-angle: 148deg;
+    --r-bloom: #479BA6;
+    --r-vignette: rgba(18, 62, 76, 0.24);
+    --r-bounce: rgba(74, 186, 202, 0.22);
+    --r-shadow-core: rgba(14, 38, 46, 0.60);
+    --r-dust: #A8DDE4;
+    --r-ribbon: #479BA6;
+  }
+  [data-theme="dark"] .dir-studio-root[data-active-realm="cyber"] {
+    --r-filter: brightness(0.64) saturate(1.08) contrast(1.10);
+    --r-glaze: linear-gradient(148deg, rgba(56, 188, 202, 0.24), rgba(10, 24, 34, 0.36) 76%);
+    --r-rim: rgba(92, 218, 228, 0.44);
+    --r-bloom: #6FD6E0;
+  }
+  .dir-studio-root[data-active-realm="molten"] {
+    --r-filter: saturate(1.18) contrast(1.06) brightness(0.98) sepia(0.18);
+    --r-glaze: linear-gradient(110deg, rgba(232, 96, 44, 0.26), rgba(132, 42, 18, 0.14) 72%);
+    --r-rim: rgba(255, 192, 134, 0.72);
+    --r-bevel-lo: rgba(108, 38, 18, 0.44);
+    --r-sheen: rgba(255, 208, 152, 0.34);
+    --r-sheen-angle: 110deg;
+    --r-bloom: #D94B27;
+    --r-vignette: rgba(104, 34, 16, 0.24);
+    --r-bounce: rgba(224, 92, 42, 0.24);
+    --r-shadow-core: rgba(58, 20, 12, 0.62);
+    --r-dust: #EAB694;
+    --r-ribbon: #F06A32;
+  }
+  [data-theme="dark"] .dir-studio-root[data-active-realm="molten"] {
+    --r-filter: brightness(0.66) saturate(1.16) contrast(1.09) sepia(0.14);
+    --r-glaze: linear-gradient(110deg, rgba(226, 84, 36, 0.26), rgba(34, 10, 6, 0.36) 76%);
+    --r-rim: rgba(248, 128, 72, 0.46);
+    --r-bloom: #F6824A;
+  }
+
+  /* 3-Director Arena Grid */
+  .dir-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1180px) { .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 820px) { .dir-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .dir-arena-card {
+    background: var(--surface); border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm), 0 1px 0 var(--specular) inset;
+    border-radius: 18px; overflow-x: clip; min-width: 0;
+    display: flex; flex-direction: column;
+    transition: border-color 180ms ease;
+  }
+  .dir-arena-card:hover { border-color: var(--border-strong); }
+  .dir-card-head {
+    padding: 16px 16px 12px; border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px; min-height: 152px;
+  }
+  .dir-head-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .dir-card-head h3 {
+    font-family: var(--serif); font-size: 21px; font-weight: 400; margin: 0; line-height: 1.15; color: var(--ink);
+  }
+  .dir-lineage { font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.04em; text-transform: uppercase; }
+  .dir-manifesto { margin: 0; font-size: 12.5px; line-height: 1.48; color: var(--muted); }
+
+  /* Interactive 2.5D Perspective Card Stage */
+  .dir-stage-zone {
+    padding: 66px 16px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+    position: relative; overflow: visible;
+  }
+  .dir-stage-hint {
+    position: absolute; top: 10px; left: 16px; right: 92px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    font-family: var(--mono); font-size: 9.5px; color: var(--faint); letter-spacing: 0.03em;
+    line-height: 1.25;
+  }
+  .dir-stage-hint [data-weight-lbl] { color: var(--gold); font-weight: 700; }
+  /* Clean backing inside Hub 04 lightbox so transparent 5x4 WebP sheets pop crisply */
+  .hub-lb-stage img { background: var(--surface-2); padding: 14px; border: 1px solid var(--border-strong); }
+  .dir-streak-meter {
+    height: 3px; width: 100%; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 8px;
+  }
+  .dir-streak-fill {
+    display: block; height: 100%; width: 0%; background: var(--r-bloom); border-radius: 999px;
+    transform-origin: 0 50%; transition: width 120ms ease;
+  }
+
+  .dir-slot {
+    position: relative; display: block; width: 100%; height: 92px;
+    border: none; background: transparent; padding: 0; cursor: pointer; text-align: left;
+    outline-offset: 4px;
+  }
+  .dir-slot[data-dir="clay"] { perspective: 840px; }
+  .dir-slot[data-dir="horology"] { perspective: 900px; }
+  .dir-slot[data-dir="arcade"] { perspective: 720px; perspective-origin: 50% 40%; }
+
+  .dir-3d-card {
+    position: relative; display: block; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    border-radius: 14px;
+    transition: transform 280ms var(--ease-out);
+  }
+  .dir-card-face {
+    position: absolute; inset: 0; display: block; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--r-rim);
+    box-shadow: 0 4px 0 var(--r-bevel-lo), 0 14px 26px -12px var(--r-shadow-core), inset 0 1px 0 var(--r-rim);
+    transition: border-color 900ms ease, box-shadow 900ms ease;
+    z-index: 3;
+    background: var(--surface-recessed);
+  }
+  .dir-plate {
+    position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover;
+    filter: var(--r-filter);
+    transition: filter 900ms ease;
+    pointer-events: none;
+    transform: translate3d(0, 0, -28px) scale(1.06);
+  }
+  .dir-glaze {
+    position: absolute; inset: 0; display: block; background: var(--r-glaze);
+    mix-blend-mode: soft-light; pointer-events: none;
+    transition: background 900ms ease;
+  }
+  .dir-vignette {
+    position: absolute; inset: 0; display: block; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 48%, var(--r-vignette) 100%);
+    transition: background 900ms ease;
+  }
+  .dir-scrim {
+    position: absolute; inset: 0; display: block; pointer-events: none;
+    background: linear-gradient(90deg, rgba(16, 12, 9, 0.74) 0%, rgba(16, 12, 9, 0.42) 56%, rgba(16, 12, 9, 0.16) 100%);
+  }
+  .dir-glare {
+    position: absolute; inset: 0; display: block; pointer-events: none; opacity: 0;
+    background: linear-gradient(
+      var(--r-sheen-angle),
+      transparent 28%,
+      var(--r-sheen) 46%,
+      transparent 54%,
+      var(--r-sheen) 60%,
+      transparent 72%
+    );
+    transition: opacity 220ms ease;
+    transform: translate3d(var(--gx, 0px), var(--gy, 0px), 10px);
+  }
+  .dir-slot:hover .dir-glare, .dir-slot:focus-visible .dir-glare { opacity: 0.92; }
+
+  .dir-ticks {
+    position: absolute; left: 14px; right: 14px; bottom: 7px; height: 4px; display: block;
+    background: repeating-linear-gradient(90deg, rgba(244, 237, 226, 0.56) 0 1px, transparent 1px calc(10% - 0.1px));
+    opacity: 0.36; pointer-events: none; transition: opacity 180ms ease;
+  }
+  .dir-slot:hover .dir-ticks { opacity: 0.85; }
+
+  .dir-thumb-dent {
+    position: absolute; top: 0; right: 26px; width: 34px; height: 7px; border-radius: 0 0 12px 12px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(44, 18, 8, 0.52), transparent 72%);
+    opacity: 0; pointer-events: none; display: block;
+  }
+
+  .dir-face-copy {
+    position: absolute; left: 16px; right: 86px; top: 50%; transform: translate3d(0, -50%, 10px);
+    display: block; color: #FAF5EC; pointer-events: none; z-index: 4;
+  }
+  .dir-face-copy strong { display: block; font-family: var(--serif); font-size: 20px; font-weight: 400; line-height: 1.1; text-shadow: 0 1px 6px rgba(10, 8, 6, 0.55); }
+  .dir-face-copy span { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; opacity: 0.88; margin-top: 4px; text-shadow: 0 1px 4px rgba(10, 8, 6, 0.55); }
+
+  /* Height-coupled pre-feathered contact shadow (ZERO animated filter: blur!) */
+  .dir-contact-shadow {
+    position: absolute; right: 18px; top: -5px; width: 58px; height: 14px; display: block;
+    border-radius: 50%; pointer-events: none; z-index: 4;
+    background: radial-gradient(ellipse at 50% 50%, var(--r-shadow-core) 0%, var(--r-bounce) 45%, transparent 74%);
+    opacity: 0.52; transform-origin: 50% 50%;
+  }
+
+  /* Permanent Mascot Sheet Viewport (PURE GPU translate3d, ZERO background-position!) */
+  .dir-actor-anchor {
+    position: absolute; right: 14px; top: -44px; width: 64px; height: 64px;
+    display: block; pointer-events: none; z-index: 5; transform-origin: 50% 92%;
+  }
+  .dir-slot[data-dir="horology"] .dir-actor-anchor { width: 60px; height: 60px; top: -41px; right: 16px; }
+  .dir-sheet-clip {
+    display: block; position: relative; width: 100%; height: 100%; overflow: hidden;
+  }
+  .dir-sheet-img {
+    display: block; position: absolute; left: 0; top: 0; width: 500%; height: 400%; max-width: none;
+    pointer-events: none; transform: translate3d(0%, 0%, 0); user-select: none;
+  }
+
+  .dir-fire-row {
+    display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;
+  }
+  .dir-fire-btn { flex: 1 1 150px; justify-content: center; }
+
+  /* Simulated Up Next Queue inside each Director card */
+  .dir-queue-box {
+    padding: 12px 16px 14px; border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle); position: relative; overflow: visible;
+  }
+  .dir-queue-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 8px; padding-bottom: 5px;
+    border-bottom: 1px solid var(--border-strong); transform-origin: 50% 50%;
+  }
+  .dir-queue-list { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+  .dir-q-row {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 11px; border-radius: 10px; background: var(--surface);
+    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    font-size: 12px; transform-origin: 50% 0%;
+  }
+  .dir-q-row.is-break { border-left-color: var(--sage); }
+  .dir-q-row strong { display: block; font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .dir-q-row small { font-family: var(--mono); font-size: 9.5px; color: var(--faint); }
+  .dir-q-seam {
+    position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 10px 10px 0 0;
+    background: var(--r-bloom); transform: scaleX(0); transform-origin: 50% 50%; opacity: 0; pointer-events: none;
+  }
+  .dir-q-latch {
+    position: absolute; left: -1px; top: 50%; width: 4px; height: 16px; margin-top: -8px;
+    border-radius: 2px; background: var(--r-bloom); opacity: 0; pointer-events: none;
+  }
+  .dir-q-bloom {
+    position: absolute; inset: -1px; border-radius: 10px; pointer-events: none; opacity: 0;
+    border: 1.5px solid var(--r-bloom);
+    box-shadow: 0 8px 20px -10px var(--r-bloom);
+  }
+
+  /* Stepped 5x4 Frame Inspector */
+  .dir-inspector {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .dir-insp-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .dir-insp-preview {
+    width: 72px; height: 72px; border-radius: 12px; flex-shrink: 0;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    overflow: hidden; position: relative; display: block;
+  }
+  .dir-insp-meta { min-width: 0; flex: 1; }
+  .dir-insp-meta strong { display: block; font-family: var(--mono); font-size: 11px; color: var(--accent); }
+  .dir-insp-meta span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+  .dir-scrubber-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dir-scrubber-row input[type="range"] { flex: 1 1 110px; min-width: 90px; accent-color: var(--accent); }
+
+  /* Collapsible Specs, Audio Table & 6-Realm Swatches */
+  .dir-details-wrap { padding: 4px 16px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .dir-details {
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); overflow: hidden;
+  }
+  .dir-details summary {
+    cursor: pointer; padding: 8px 11px; font-family: var(--mono); font-size: 10px;
+    font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink);
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .dir-details summary::-webkit-details-marker { display: none; }
+  .dir-details summary::after { content: '+'; color: var(--gold); font-size: 13px; }
+  .dir-details[open] summary::after { content: '−'; }
+  .dir-details-body { padding: 0 11px 10px; font-size: 11.5px; color: var(--muted); line-height: 1.48; border-top: 1px solid var(--border); padding-top: 8px; }
+  .dir-spec-list { margin: 0; padding-left: 15px; display: flex; flex-direction: column; gap: 4px; }
+  .dir-audio-tbl { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 9.8px; }
+  .dir-audio-tbl th, .dir-audio-tbl td { padding: 4px 4px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .dir-audio-tbl th { color: var(--faint); font-weight: 700; text-transform: uppercase; }
+  .dir-aud-row-btn {
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+    font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 2px 6px;
+    border-radius: 6px; cursor: pointer;
+  }
+  .dir-aud-row-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .dir-realm-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .dir-realm-chip {
+    display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border); font-family: var(--mono); font-size: 9.5px; color: var(--ink);
+  }
+  .dir-realm-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(94, 76, 52, 0.25); }
+
+  /* Round 2 Comparison Table */
+  .dir-cmp-wrap {
+    margin-top: 22px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow-x: auto; box-shadow: var(--shadow-sm);
+  }
+  .dir-cmp-tbl { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12px; }
+  .dir-cmp-tbl th, .dir-cmp-tbl td { padding: 10px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .dir-cmp-tbl th {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--faint); background: var(--surface-2);
+  }
+  .dir-cmp-tbl tr:last-child td { border-bottom: none; }
+
+  /* Cross-Element Portal Layer (attached to document.body, zero clipping!) */
+  #dir-bridge-portal {
+    position: fixed; inset: 0; pointer-events: none; z-index: 940; overflow: hidden;
+  }
+  .dir-p-actor {
+    position: fixed; left: 0; top: 0; width: 64px; height: 64px; display: block;
+    overflow: hidden; pointer-events: none; transform-origin: 50% 50%;
+  }
+  .dir-p-shuttle {
+    position: fixed; left: 0; top: 0; width: 30px; height: 14px; border-radius: 4px;
+    background: linear-gradient(180deg, #F0DBA8 0%, #B88D48 52%, #6E4F22 100%);
+    border: 1px solid #5B401B; box-shadow: 0 3px 10px rgba(24, 16, 8, 0.45);
+    display: flex; align-items: center; justify-content: center; gap: 4px; pointer-events: none;
+  }
+  .dir-p-shuttle i { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--p-jewel, #C8A562); }
+  .dir-p-shuttle b { display: block; width: 1.5px; height: 8px; background: rgba(44, 28, 12, 0.42); }
+  .dir-p-ring {
+    position: fixed; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%;
+    border: 2px solid var(--p-color, #D94B27); pointer-events: none; display: block;
+  }
+  .dir-p-drop {
+    position: fixed; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #F4B494 0%, #D54B27 58%, #8F2C14 100%);
+    pointer-events: none; display: block;
+  }
+  .dir-p-ribbon {
+    position: fixed; left: 0; top: 0; width: 32px; height: 5px; border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--p-color, #D94B27));
+    pointer-events: none; display: block;
+  }
+  .dir-p-fleck {
+    position: fixed; left: 0; top: 0; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--p-color, #E89D62); pointer-events: none; display: block;
+  }
+
+  /* =====================================================================
+     MINIMALIST 2.5D LAB (#minimal-25d) — 1:1 Real Live Plan Window Replica
+     Warm Day Silk + Smoked Obsidian tokens ONLY (ZERO live backdrop-filter,
+     ZERO hue-rotate, ZERO drop-shadow on 500%x400% sprite strips!).
+     Blue haze lives STRICTLY inside [data-m25-variant="before"] for A/B.
+     ===================================================================== */
+  .m25-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; padding: 12px 14px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+  }
+  .m25-ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .m25-ctrl-lbl {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--faint); margin-right: 2px;
+  }
+  .m25-var-btn {
+    appearance: none; border: 1px solid var(--border-strong); background: var(--surface-2);
+    color: var(--ink); font-family: var(--mono); font-size: 11px; font-weight: 700;
+    padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+  }
+  .m25-var-btn:hover { border-color: var(--gold); }
+  .m25-var-btn:active { transform: scale(0.97); }
+  .m25-var-btn.is-active {
+    background: var(--ink); color: var(--bg); border-color: var(--ink);
+  }
+  .m25-var-btn.is-before.is-active {
+    background: #5E66A8; color: #F7F8FC; border-color: #5E66A8;
+  }
+  .m25-mobile-hint {
+    display: none; font-family: var(--mono); font-size: 10px; color: var(--faint);
+    margin: 0 0 8px; text-align: center;
+  }
+  @media (max-width: 1040px) { .m25-mobile-hint { display: block; } }
+
+  .m25-window-scroller {
+    width: 100%; max-width: 100%; overflow-x: auto; overflow-y: visible;
+    border-radius: 18px; border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    background: #F6F4EE;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m25-window-scroller[data-m25-theme="dark"] {
+    background: #0E0D0C;
+    border-color: rgba(214, 184, 130, 0.28);
+  }
+
+  /* 1:1 Desktop Window Shell (exact warm tokens from tokens.css) */
+  .m25-app-window {
+    --aw-canvas: #F6F4EE;
+    --aw-card: #FFFDF9;
+    --aw-card-alt: #EDE7DC;
+    --aw-hover: #EFEAE0;
+    --aw-border: #DFD8CA;
+    --aw-border-soft: rgba(168, 144, 108, 0.28);
+    --aw-divider: rgba(138, 111, 67, 0.20);
+    --aw-ink: #181512;
+    --aw-muted: #5F564C;
+    --aw-faint: #756B5E;
+    --aw-champagne: #C8AD7F;
+    --aw-bronze: #8A6F43;
+    --aw-terra: #E04F2E;
+    --aw-terra-glow: #F26440;
+    --aw-terra-soft: #FDF3EE;
+    --aw-sage: #1F6F50;
+    --aw-sage-soft: #E9F4EE;
+    --aw-hinoki: #B68A57;
+    --aw-shadow-core: rgba(42, 26, 16, 0.34);
+    --aw-shadow-mid: rgba(138, 111, 67, 0.14);
+    --aw-tab-bg: rgba(237, 231, 220, 0.88);
+    --aw-tab-active: #FFFDF9;
+    --aw-btn-dark: #181512;
+    --aw-btn-dark-ink: #FAF7F2;
+    --aw-panel-overlay: rgba(255, 253, 249, 0.42);
+    --aw-panel-border: rgba(255, 255, 255, 0.82);
+    --aw-panel-outer: rgba(138, 111, 67, 0.18);
+    --aw-panel-shadow: 0 18px 42px -20px rgba(42, 30, 18, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --aw-row-bg: rgba(255, 253, 249, 0.66);
+    --aw-input-bg: rgba(255, 253, 249, 0.78);
+    --aw-chip-bg: rgba(255, 253, 249, 0.68);
+    --aw-filigree-op: 0.34;
+    --aw-bg-img: url('../assets/app_mirror/src_assets/texture_main_bg_opt.webp');
+    --aw-frost-img: url('../assets/app_mirror/src_assets/texture_frosted_silk.webp');
+
+    position: relative;
+    width: 100%;
+    min-width: 1060px;
+    min-height: 676px;
+    display: flex;
+    flex-direction: column;
+    color: var(--aw-ink);
+    background-color: var(--aw-canvas);
+    background-image: var(--aw-bg-img);
+    background-size: cover;
+    background-position: center;
+    font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .m25-app-window[data-m25-theme="dark"] {
+    --aw-canvas: #0E0D0C;
+    --aw-card: #151311;
+    --aw-card-alt: #1D1A17;
+    --aw-hover: #25211D;
+    --aw-border: rgba(214, 184, 130, 0.20);
+    --aw-border-soft: rgba(214, 184, 130, 0.16);
+    --aw-divider: rgba(214, 184, 130, 0.14);
+    --aw-ink: #F2ECE0;
+    --aw-muted: #BEB29F;
+    --aw-faint: #988D7C;
+    --aw-champagne: #D6B26E;
+    --aw-bronze: #D4AF6A;
+    --aw-terra: #EC633E;
+    --aw-terra-glow: #F47B58;
+    --aw-terra-soft: rgba(236, 99, 62, 0.16);
+    --aw-sage: #57B58A;
+    --aw-sage-soft: rgba(87, 181, 138, 0.14);
+    --aw-hinoki: #E9C992;
+    --aw-shadow-core: rgba(6, 3, 2, 0.64);
+    --aw-shadow-mid: rgba(214, 178, 110, 0.12);
+    --aw-tab-bg: rgba(22, 19, 16, 0.90);
+    --aw-tab-active: #1E1A16;
+    --aw-btn-dark: #F2ECE0;
+    --aw-btn-dark-ink: #151311;
+    --aw-panel-overlay: rgba(18, 15, 13, 0.66);
+    --aw-panel-border: rgba(214, 184, 130, 0.18);
+    --aw-panel-outer: rgba(214, 184, 130, 0.14);
+    --aw-panel-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 240, 212, 0.08);
+    --aw-row-bg: rgba(26, 22, 18, 0.70);
+    --aw-input-bg: rgba(14, 12, 10, 0.62);
+    --aw-chip-bg: rgba(28, 24, 20, 0.74);
+    --aw-filigree-op: 0.22;
+    --aw-bg-img: url('../assets/app_mirror/src_assets/texture_nb_dark_nocturne_silk.webp');
+    --aw-frost-img: url('../assets/app_mirror/src_assets/texture_frosted_nb_dark_silk.webp');
+  }
+
+  /* Corner filigree from real app assets */
+  .m25-filigree {
+    position: absolute; width: 220px; height: 220px; pointer-events: none; z-index: 0;
+    background-image: url('../assets/app_mirror/src_assets/deco_corner_opt.webp');
+    background-size: contain; background-repeat: no-repeat;
+    opacity: var(--aw-filigree-op);
+    -webkit-mask-image: radial-gradient(circle at 0 0, #000 10%, transparent 72%);
+    mask-image: radial-gradient(circle at 0 0, #000 10%, transparent 72%);
+  }
+  .m25-filigree.tl { top: 0; left: 0; }
+  .m25-filigree.tr { top: 0; right: 0; transform: scaleX(-1); }
+  .m25-filigree.bl { bottom: 0; left: 0; transform: scaleY(-1); }
+  .m25-filigree.br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+  /* 54px Exact Header Bar */
+  .m25-header {
+    position: relative; z-index: 2; height: 54px; padding: 0 20px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  }
+  .m25-app-window[data-m25-theme="dark"] .m25-header {
+    background: linear-gradient(180deg, rgba(14, 13, 12, 0.54) 0%, rgba(14, 13, 12, 0.08) 100%);
+  }
+  .m25-h-left { display: flex; align-items: center; gap: 9px; }
+  .m25-brand-icon { width: 28px; height: 28px; display: block; object-fit: contain; }
+  .m25-wordmark {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--aw-ink);
+  }
+  .m25-icon-btn {
+    appearance: none; border: none; background: transparent; color: var(--aw-muted);
+    width: 28px; height: 28px; border-radius: 8px; display: inline-flex;
+    align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  .m25-icon-btn:hover { background: var(--aw-card-alt); color: var(--aw-ink); }
+
+  /* 294x36 SVG Double-Chamfered Portal Tabs */
+  .m25-portal-tabs { position: relative; width: 294px; height: 36px; display: block; }
+  .m25-portal-svg { display: block; width: 294px; height: 36px; }
+  .m25-portal-btns {
+    position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+  .m25-portal-btn {
+    appearance: none; border: none; background: transparent; color: var(--aw-muted);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.03em; cursor: pointer; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .m25-portal-btn.is-active { color: var(--aw-ink); font-weight: 700; }
+
+  .m25-h-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .m25-cmd-pill {
+    display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px;
+    border-radius: 8px; font-size: 11px; font-weight: 600; color: var(--aw-muted);
+    border: 1px solid transparent; background: transparent; cursor: default;
+  }
+  .m25-avatar {
+    position: relative; width: 32px; height: 32px; border-radius: 50%; margin-left: 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--aw-card-alt); border: 1.5px solid var(--aw-border);
+    color: var(--aw-muted); flex-shrink: 0;
+  }
+  .m25-avatar-dot {
+    position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%;
+    background: #2C8B64; border: 2px solid var(--aw-canvas);
+  }
+  .m25-win-glyph {
+    width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--aw-faint); font-size: 13px; margin-left: 2px;
+  }
+
+  /* Page Container & Editorial Header */
+  .m25-page {
+    position: relative; z-index: 2; padding: 12px 42px 28px;
+    display: flex; flex-direction: column; flex: 1;
+  }
+  .m25-ed-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    margin-bottom: 14px;
+  }
+  .m25-h1 {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    font-size: 36px; font-weight: 400; line-height: 1.06; letter-spacing: -0.02em;
+    margin: 0; color: var(--aw-ink);
+  }
+  .m25-h1 em { font-style: italic; }
+  .m25-h1 .m25-dot { color: var(--aw-terra); }
+  .m25-sub {
+    margin: 5px 0 0; font-size: 12.75px; color: var(--aw-muted); letter-spacing: 0.005em;
+  }
+  .m25-ed-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 9px; padding-top: 2px;
+  }
+  .m25-budget-pill {
+    display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 15px;
+    border-radius: 999px; border: 1px solid rgba(224, 79, 46, 0.56);
+    background: var(--aw-terra-soft); color: var(--aw-terra);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .m25-app-window[data-m25-theme="dark"] .m25-budget-pill {
+    background: rgba(24, 16, 13, 0.78); border-color: rgba(236, 99, 62, 0.62);
+  }
+  .m25-budget-pill.is-pulse {
+    box-shadow: 0 0 0 4px rgba(224, 79, 46, 0.16);
+    transition: box-shadow 260ms ease;
+  }
+  .m25-view-pills {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+    border-radius: 999px; background: rgba(42, 33, 24, 0.045); border: 1px solid var(--aw-border);
+  }
+  .m25-app-window[data-m25-theme="dark"] .m25-view-pills {
+    background: rgba(14, 12, 10, 0.68);
+  }
+  .m25-vp-btn {
+    width: 30px; height: 26px; border-radius: 999px; display: inline-flex;
+    align-items: center; justify-content: center; color: var(--aw-faint);
+    border: 1px solid transparent; background: transparent; padding: 0;
+  }
+  .m25-vp-btn.is-active {
+    background: var(--aw-terra-soft); border-color: rgba(224, 79, 46, 0.55); color: var(--aw-terra);
+  }
+
+  /* Main Pre-Baked Frosted Glass Surface (ZERO live backdrop-filter!) */
+  .m25-glass-panel {
+    position: relative; flex: 1; display: flex; flex-direction: column; gap: 12px;
+    border-radius: 20px; padding: 16px 20px 26px; min-height: 500px;
+    background-color: var(--aw-canvas);
+    background-image: linear-gradient(180deg, var(--aw-panel-overlay), var(--aw-panel-overlay)), var(--aw-frost-img);
+    background-size: cover; background-position: center;
+    border: 1px solid var(--aw-panel-outer);
+    box-shadow: var(--aw-panel-shadow);
+    overflow: hidden;
+  }
+
+  /* Composer Bar */
+  .m25-composer {
+    display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
+  }
+  .m25-input-wrap {
+    flex: 1 1 auto; min-width: 240px; height: 38px; padding: 0 14px; border-radius: 12px;
+    background: var(--aw-input-bg); border: 1px solid var(--aw-border);
+    display: flex; align-items: center; font-size: 13px; color: var(--aw-faint);
+    box-shadow: inset 0 1px 2px rgba(42, 33, 24, 0.04);
+  }
+  .m25-chev-btn {
+    width: 30px; height: 38px; border-radius: 10px; border: 1px solid var(--aw-border);
+    background: var(--aw-chip-bg); color: var(--aw-muted); display: inline-flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .m25-comp-pill {
+    height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--aw-border);
+    background: var(--aw-chip-bg); color: var(--aw-ink); font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; flex-shrink: 0;
+  }
+  .m25-comp-pill.is-dur { min-width: 44px; padding: 0 11px; font-variant-numeric: tabular-nums; }
+  .m25-comp-pill.is-active {
+    background: var(--aw-btn-dark); color: var(--aw-btn-dark-ink); border-color: var(--aw-btn-dark);
+  }
+  .m25-add-btn {
+    height: 38px; padding: 0 18px; border-radius: 12px; border: none; flex-shrink: 0;
+    background: var(--aw-terra); color: #FFFDF9; font-size: 12.5px; font-weight: 700;
+    box-shadow: 0 4px 12px -4px rgba(224, 79, 46, 0.45);
+    display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  }
+
+  /* TECHNIQUES Strip (generous 40px headroom so mascot peaks never clip!) */
+  .m25-tech-strip {
+    display: flex; align-items: flex-end; gap: 10px; padding-top: 40px;
+    overflow: visible; position: relative; z-index: 4;
+  }
+  .m25-tech-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--aw-bronze);
+    height: 38px; display: inline-flex; align-items: center; padding-right: 4px; flex-shrink: 0;
+  }
+  .m25-tech-cards {
+    display: flex; align-items: flex-end; gap: 11px; flex-wrap: nowrap; overflow: visible;
+  }
+  .m25-strip-spacer { flex: 1 1 auto; }
+  .m25-strip-actions {
+    display: flex; align-items: center; gap: 7px; height: 38px; flex-shrink: 0;
+  }
+  .m25-chaos-btn {
+    height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--aw-border);
+    background: var(--aw-chip-bg); color: var(--aw-ink); font-size: 11px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .m25-round-btn {
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--aw-border);
+    background: var(--aw-chip-bg); color: var(--aw-faint);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .m25-clear-btn {
+    height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--aw-border);
+    background: var(--aw-chip-bg); color: var(--aw-ink); font-size: 11.5px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; line-height: 1; white-space: nowrap;
+  }
+
+  /* =====================================================================
+     BULLETPROOF 2.5D Z-WEAVING SANDWICH (.tm-wrap -> .tm-stage -> actor/card)
+     ===================================================================== */
+  .tm-wrap {
+    appearance: none; border: none; background: transparent; padding: 0; margin: 0;
+    cursor: pointer; text-align: left; position: relative; display: block;
+    flex-shrink: 0; overflow: visible; outline-offset: 4px;
+  }
+  .tm-stage {
+    position: relative; display: block; isolation: isolate; overflow: visible;
+    width: 192px; height: 38px;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: 50% 50%;
+  }
+  .tm-wrap[data-mode="ultradian"] .tm-stage { width: 196px; }
+  .tm-wrap[data-mode="52_17"] .tm-stage { width: 192px; }
+
+  /* Mascot Z-Plane Slot: toggles .is-front (z:2 BEHIND <-> z:6 IN FRONT!) */
+  .tm-actor {
+    position: absolute; right: 12px; bottom: 20px; width: 54px; height: 54px;
+    display: block; pointer-events: none; z-index: 2;
+    transform-origin: 50% 84%;
+    transform: translate3d(0px, 26px, 0px) scale(0.90, 0.90);
+    transition: transform 140ms cubic-bezier(0.22, 0.9, 0.36, 1), opacity 130ms ease;
+    opacity: 0;
+  }
+  .tm-actor.is-visible { opacity: 1; }
+  .tm-actor.is-front { z-index: 6; }
+  .tm-sheet-viewport {
+    position: relative; display: block; width: 100%; height: 100%; overflow: hidden;
+  }
+  .tm-sheet-strip {
+    position: absolute; left: 0; top: 0; width: 500%; height: 400%; max-width: none;
+    display: block; pointer-events: none; user-select: none;
+    transform: translate3d(0%, 0%, 0);
+  }
+
+  /* T2 Recessed Slot Clipping: when mascot sits inside slot (z:2), clip bottom softly at card floor */
+  .m25-app-window[data-m25-variant="T2"] .tm-actor:not(.is-front) {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 94%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 94%);
+  }
+
+  /* Top-Rim Shadow (z:4, sits just along upper edge) */
+  .tm-rim-shadow {
+    position: absolute; right: 14px; top: -4px; width: 46px; height: 10px;
+    display: block; border-radius: 50%; pointer-events: none; z-index: 4;
+    background: radial-gradient(ellipse at 50% 50%, var(--aw-shadow-core) 0%, var(--aw-shadow-mid) 48%, transparent 74%);
+    opacity: 0; transform-origin: 50% 50%;
+    transition: opacity 120ms ease, transform 120ms ease;
+  }
+
+  /* Calm Grounded Card Face (z:3 stacking context => clips .tm-front-shadow to exact radius!) */
+  .tm-card {
+    position: relative; display: flex; align-items: center; gap: 8px;
+    width: 100%; height: 100%; z-index: 3; overflow: hidden;
+    padding: 0 14px;
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 160ms ease;
+  }
+  .tm-card-content {
+    position: relative; z-index: 2; display: flex; align-items: center; gap: 7px;
+    width: 100%; min-width: 0; white-space: nowrap;
+  }
+  .tm-title { color: var(--aw-ink); font-size: 12.25px; font-weight: 600; letter-spacing: -0.01em; }
+  .tm-sub { color: var(--aw-faint); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .tm-pip { display: block; flex-shrink: 0; transition: transform 180ms ease, background-color 220ms ease; }
+  .tm-pipe { width: 1px; height: 12px; background: var(--aw-champagne); opacity: 0.45; display: none; flex-shrink: 0; }
+  .tm-ticks { display: none; position: absolute; top: -1px; right: 20px; width: 19px; height: 7px; gap: 7px; z-index: 5; pointer-events: none; }
+  .tm-ticks i { display: block; width: 1px; height: 5px; background: var(--aw-bronze); opacity: 0.48; transition: height 160ms ease, background-color 160ms ease, opacity 160ms ease; }
+  .tm-wax-ring { display: none; }
+
+  /* Front-Face Shadow INSIDE .tm-card (z:10 beats card text, clipped strictly inside border-radius!) */
+  .tm-front-shadow {
+    position: absolute; left: 0; top: 0; width: 52px; height: 16px;
+    display: block; border-radius: 50%; pointer-events: none; z-index: 10;
+    background: radial-gradient(ellipse at 50% 50%, var(--aw-shadow-core) 0%, var(--aw-shadow-mid) 44%, transparent 74%);
+    opacity: 0; transform-origin: 50% 50%;
+    transform: translate3d(110px, 14px, 0) scale(1);
+    transition: opacity 110ms ease, transform 120ms ease;
+  }
+
+  /* Subtle progress/state edge bar */
+  .tm-state-bar {
+    position: absolute; left: 16px; right: 16px; bottom: 0; height: 1.5px;
+    display: block; pointer-events: none; z-index: 9; opacity: 0;
+    transform: scaleX(0); transform-origin: 0% 50%;
+    background: var(--tm-accent, var(--aw-terra));
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  }
+  .tm-wrap:hover .tm-state-bar, .tm-wrap.is-weaving .tm-state-bar {
+    opacity: 0.85; transform: scaleX(1);
+  }
+
+  /* Mode accent colors — STRICTLY WARM (zero blue/lavender/cyan!) */
+  .tm-wrap[data-mode="pomodoro"] { --tm-accent: var(--aw-terra); --tm-accent-hi: var(--aw-terra-glow); }
+  .tm-wrap[data-mode="ultradian"] { --tm-accent: var(--aw-bronze); --tm-accent-hi: var(--aw-champagne); }
+  .tm-wrap[data-mode="52_17"] { --tm-accent: var(--aw-hinoki); --tm-accent-hi: #CFA674; }
+
+  /* ---------- VARIANT T1: PORCELAIN HAIRLINE (999px true capsule, 0° tilt) ---------- */
+  .m25-app-window[data-m25-variant="T1"] .tm-card {
+    border-radius: 999px; padding: 0 16px 0 14px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+    border: 1px solid #DFD8CA;
+    box-shadow: 0 1px 2px rgba(42, 33, 24, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+  .m25-app-window[data-m25-variant="T1"][data-m25-theme="dark"] .tm-card {
+    background: linear-gradient(180deg, #1E1B17 0%, #141210 100%);
+    border-color: rgba(214, 184, 130, 0.22);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 240, 212, 0.08);
+  }
+  .m25-app-window[data-m25-variant="T1"] .tm-wrap:hover .tm-card,
+  .m25-app-window[data-m25-variant="T1"] .tm-wrap.is-weaving .tm-card {
+    border-color: var(--aw-champagne);
+  }
+  .m25-app-window[data-m25-variant="T1"] .tm-pip {
+    width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--tm-accent);
+  }
+  .m25-app-window[data-m25-variant="T1"] .tm-wrap:hover .tm-pip,
+  .m25-app-window[data-m25-variant="T1"] .tm-wrap.is-weaving .tm-pip {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 2.5px rgba(200, 173, 127, 0.28);
+  }
+  .m25-app-window[data-m25-variant="T1"] .tm-sub { margin-left: 2px; }
+  .m25-app-window[data-m25-variant="T1"] .tm-wrap:active .tm-stage { transform: translateY(1px); }
+
+  /* ---------- VARIANT T2: RECESSED BRASS GROOVE (8px inset slot, 0° tilt) ---------- */
+  .m25-app-window[data-m25-variant="T2"] .tm-card {
+    border-radius: 8px; padding: 0 13px 0 11px;
+    background: rgba(42, 33, 24, 0.052);
+    border: 1px solid rgba(182, 160, 126, 0.34);
+    box-shadow: inset 0 2px 4px rgba(42, 33, 24, 0.10), inset 0 -1px 0 rgba(255, 253, 249, 0.78);
+  }
+  .m25-app-window[data-m25-variant="T2"][data-m25-theme="dark"] .tm-card {
+    background: rgba(6, 5, 4, 0.44);
+    border-color: rgba(214, 184, 130, 0.16);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.52), inset 0 -1px 0 rgba(255, 238, 204, 0.08);
+  }
+  .m25-app-window[data-m25-variant="T2"] .tm-wrap:hover .tm-card,
+  .m25-app-window[data-m25-variant="T2"] .tm-wrap.is-weaving .tm-card {
+    background: rgba(255, 253, 249, 0.54);
+  }
+  .m25-app-window[data-m25-variant="T2"][data-m25-theme="dark"] .tm-wrap:hover .tm-card,
+  .m25-app-window[data-m25-variant="T2"][data-m25-theme="dark"] .tm-wrap.is-weaving .tm-card {
+    background: rgba(28, 24, 20, 0.72);
+  }
+  .m25-app-window[data-m25-variant="T2"] .tm-pip {
+    width: 3px; height: 16px; border-radius: 2px; background: var(--tm-accent);
+  }
+  .m25-app-window[data-m25-variant="T2"] .tm-pipe { display: block; margin-left: auto; }
+  .m25-app-window[data-m25-variant="T2"] .tm-title { font-size: 12px; font-weight: 600; letter-spacing: 0.015em; }
+  .m25-app-window[data-m25-variant="T2"] .tm-sub { font-size: 10.5px; color: var(--aw-muted); }
+  .m25-app-window[data-m25-variant="T2"] .tm-state-bar {
+    left: 10px; right: 10px; height: 1px; opacity: 0.78; transform: scaleX(1);
+    background: linear-gradient(90deg, transparent, var(--aw-champagne) 20%, var(--aw-champagne) 80%, transparent);
+  }
+  .m25-app-window[data-m25-variant="T2"] .tm-wrap:hover .tm-state-bar,
+  .m25-app-window[data-m25-variant="T2"] .tm-wrap.is-weaving .tm-state-bar {
+    background: linear-gradient(90deg, transparent, var(--tm-accent) 18%, var(--tm-accent) 82%, transparent);
+    opacity: 1;
+  }
+
+  /* ---------- VARIANT T3: LETTERPRESS WAX TAB (3/5px cotton stock + serif + 2px rule) ---------- */
+  .m25-app-window[data-m25-variant="T3"] .tm-stage { height: 39px; }
+  .m25-app-window[data-m25-variant="T3"] .tm-card {
+    border-radius: 3px 3px 5px 5px; padding: 0 14px 0 12px;
+    background: #F9F4EA;
+    border: 1px solid rgba(168, 144, 108, 0.30);
+    border-bottom: 2px solid #8A6F43;
+    box-shadow: 0 1px 1px rgba(42, 33, 24, 0.06);
+  }
+  .m25-app-window[data-m25-variant="T3"][data-m25-theme="dark"] .tm-card {
+    background: #1C1814;
+    border-color: rgba(214, 184, 130, 0.16);
+    border-bottom: 2px solid #D4AF6A;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.38);
+  }
+  .m25-app-window[data-m25-variant="T3"] .tm-wrap:hover .tm-card,
+  .m25-app-window[data-m25-variant="T3"] .tm-wrap.is-weaving .tm-card {
+    background: #FCF8F0; border-bottom-color: var(--tm-accent);
+  }
+  .m25-app-window[data-m25-variant="T3"][data-m25-theme="dark"] .tm-wrap:hover .tm-card,
+  .m25-app-window[data-m25-variant="T3"][data-m25-theme="dark"] .tm-wrap.is-weaving .tm-card {
+    background: #221D18; border-bottom-color: var(--tm-accent);
+  }
+  .m25-app-window[data-m25-variant="T3"] .tm-pip {
+    width: 8.5px; height: 8.5px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--tm-accent-hi) 0%, var(--tm-accent) 62%, #7D331B 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.45), 0 1px 1px rgba(42, 33, 24, 0.18);
+  }
+  .m25-app-window[data-m25-variant="T3"] .tm-title {
+    font-family: Georgia, "Iowan Old Style", serif; font-size: 13.25px; font-weight: 600;
+  }
+  .m25-app-window[data-m25-variant="T3"] .tm-wrap:hover .tm-title,
+  .m25-app-window[data-m25-variant="T3"] .tm-wrap.is-weaving .tm-title {
+    font-style: italic;
+  }
+  .m25-app-window[data-m25-variant="T3"] .tm-sub {
+    margin-left: auto; font-family: "Cascadia Mono", ui-monospace, Consolas, monospace;
+    font-size: 10.5px; letter-spacing: 0.03em; color: var(--aw-muted);
+  }
+  .m25-app-window[data-m25-variant="T3"] .tm-state-bar { display: none; }
+
+  /* ---------- VARIANT T4: FROSTED SILK PANE (translucent pre-baked WebP, 0 live blur!) ---------- */
+  .m25-app-window[data-m25-variant="T4"] .tm-card {
+    border-radius: 14px; padding: 0 10px 0 14px;
+    background-color: rgba(255, 253, 249, 0.56);
+    background-image: linear-gradient(155deg, rgba(255, 253, 249, 0.58) 0%, rgba(246, 240, 229, 0.38) 100%), var(--aw-frost-img);
+    background-size: cover; background-position: center;
+    border: 1px solid rgba(200, 173, 127, 0.44);
+    box-shadow: 0 4px 14px rgba(42, 33, 24, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(200, 173, 127, 0.22);
+  }
+  .m25-app-window[data-m25-variant="T4"][data-m25-theme="dark"] .tm-card {
+    background-color: rgba(24, 20, 17, 0.56);
+    background-image: linear-gradient(155deg, rgba(255, 240, 214, 0.08) 0%, rgba(14, 12, 10, 0.48) 100%), var(--aw-frost-img);
+    border-color: rgba(214, 178, 110, 0.30);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 240, 212, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.46);
+  }
+  .m25-app-window[data-m25-variant="T4"] .tm-pip { display: none; }
+  .m25-app-window[data-m25-variant="T4"] .tm-title { font-size: 12.25px; font-weight: 500; letter-spacing: -0.005em; }
+  .m25-app-window[data-m25-variant="T4"] .tm-sub {
+    margin-left: auto; font-size: 10px; font-weight: 600; color: var(--aw-muted);
+    padding: 3px 7px; border-radius: 999px; background: rgba(200, 173, 127, 0.18);
+  }
+  .m25-app-window[data-m25-variant="T4"][data-m25-theme="dark"] .tm-sub {
+    background: rgba(214, 178, 110, 0.14);
+  }
+  .m25-app-window[data-m25-variant="T4"] .tm-state-bar {
+    top: 0; bottom: auto; left: 14px; right: 14px; height: 1.5px; opacity: 0.72; transform: scaleX(1);
+    background: linear-gradient(90deg, rgba(200, 173, 127, 0.15), var(--tm-accent), rgba(200, 173, 127, 0.15));
+  }
+
+  /* ---------- VARIANT T5: WATCHMAKER LEDGER NOTCH (6px chamfer + 3-tick index notch) ---------- */
+  .m25-app-window[data-m25-variant="T5"] .tm-card {
+    border-radius: 6px; padding: 0 13px 0 11px;
+    background: #FAF6EE;
+    border: 1px solid #DFD8CA;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+  }
+  .m25-app-window[data-m25-variant="T5"][data-m25-theme="dark"] .tm-card {
+    background: #12100E;
+    border-color: rgba(214, 184, 130, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 240, 212, 0.06);
+  }
+  .m25-app-window[data-m25-variant="T5"] .tm-wrap:hover .tm-card,
+  .m25-app-window[data-m25-variant="T5"] .tm-wrap.is-weaving .tm-card {
+    border-color: var(--aw-bronze);
+  }
+  .m25-app-window[data-m25-variant="T5"] .tm-pip {
+    width: 2px; height: 14px; background: var(--tm-accent); border-radius: 1px;
+  }
+  .m25-app-window[data-m25-variant="T5"] .tm-ticks { display: flex; }
+  .m25-app-window[data-m25-variant="T5"] .tm-ticks i { opacity: 0.68; }
+  .m25-app-window[data-m25-variant="T5"] .tm-wrap:hover .tm-ticks i:nth-child(2),
+  .m25-app-window[data-m25-variant="T5"] .tm-wrap.is-weaving .tm-ticks i:nth-child(2),
+  .m25-app-window[data-m25-variant="T5"] .tm-wrap.is-detent .tm-ticks i:nth-child(2) {
+    height: 7.5px; opacity: 1; background: var(--tm-accent);
+  }
+  .m25-app-window[data-m25-variant="T5"] .tm-title { font-size: 12px; font-weight: 600; letter-spacing: 0.005em; }
+  .m25-app-window[data-m25-variant="T5"] .tm-sub {
+    margin-left: auto; font-size: 10.2px; font-weight: 600; letter-spacing: 0.04em; color: var(--aw-faint);
+  }
+  .m25-app-window[data-m25-variant="T5"] .tm-state-bar {
+    left: 0; right: 0; height: 1px;
+  }
+
+  /* ---------- INTENTIONAL A/B BEFORE MODE: OLD BLUE HAZE & FLOPPY TILT (from 10.5) ---------- */
+  .m25-app-window[data-m25-variant="before"] .tm-stage {
+    perspective: 720px;
+  }
+  .m25-app-window[data-m25-variant="before"] .tm-card {
+    border-radius: 13px; padding: 0 13px;
+    border: 1.5px solid rgba(111, 128, 190, 0.72);
+    background-size: cover; background-position: center;
+    box-shadow: 0 10px 22px -8px rgba(54, 58, 116, 0.42), inset 0 1px 0 rgba(182, 196, 244, 0.55);
+    transform: rotateX(-5deg) rotateY(8deg);
+  }
+  .m25-app-window[data-m25-variant="before"] .tm-wrap[data-mode="pomodoro"] .tm-card {
+    background-image: linear-gradient(90deg, rgba(246, 242, 250, 0.86), rgba(148, 168, 240, 0.42)), url('../assets/dioramas/world_pomo_desk_focus.jpg');
+  }
+  .m25-app-window[data-m25-variant="before"] .tm-wrap[data-mode="ultradian"] .tm-card {
+    background-image: linear-gradient(90deg, rgba(54, 58, 116, 0.84), rgba(122, 130, 196, 0.72)), url('../assets/dioramas/world_ultra_obs_focus.jpg');
+    border-color: #7A82C4;
+    box-shadow: 0 0 18px rgba(122, 130, 196, 0.55), 0 12px 24px -8px rgba(42, 48, 108, 0.52);
+  }
+  .m25-app-window[data-m25-variant="before"] .tm-wrap[data-mode="52_17"] .tm-card {
+    background-image: linear-gradient(90deg, rgba(226, 240, 246, 0.86), rgba(75, 156, 168, 0.36)), url('../assets/dioramas/world_5217_hinoki_focus.jpg');
+    border-color: rgba(75, 156, 168, 0.65);
+  }
+  .m25-app-window[data-m25-variant="before"][data-m25-theme="dark"] .tm-wrap[data-mode="pomodoro"] .tm-card,
+  .m25-app-window[data-m25-variant="before"][data-m25-theme="dark"] .tm-wrap[data-mode="52_17"] .tm-card {
+    background-image: linear-gradient(90deg, rgba(26, 30, 56, 0.88), rgba(78, 98, 176, 0.44)), url('../assets/dioramas/world_pomo_desk_focus.jpg');
+  }
+  .m25-app-window[data-m25-variant="before"][data-m25-theme="dark"] .tm-title,
+  .m25-app-window[data-m25-variant="before"] .tm-wrap[data-mode="ultradian"] .tm-title {
+    color: #F6F7FD;
+  }
+  .m25-app-window[data-m25-variant="before"][data-m25-theme="dark"] .tm-sub,
+  .m25-app-window[data-m25-variant="before"] .tm-wrap[data-mode="ultradian"] .tm-sub {
+    color: rgba(228, 232, 250, 0.85);
+  }
+  .m25-app-window[data-m25-variant="before"] .tm-pip {
+    width: 8px; height: 8px; transform: rotate(45deg); border-radius: 1px; background: #7A82C4;
+  }
+  .m25-app-window[data-m25-variant="before"] .tm-wrap:hover .tm-card,
+  .m25-app-window[data-m25-variant="before"] .tm-wrap.is-weaving .tm-card {
+    transform: rotateX(-9deg) rotateY(12deg) translateY(-2px);
+  }
+  .m25-app-window[data-m25-variant="before"] .tm-state-bar {
+    background: #7A82C4; left: 0; right: 0; height: 3px; opacity: 0.9; transform: scaleX(0.45);
+  }
+
+  /* UP NEXT (3) Divider & Exact Rows */
+  .m25-upnext-div {
+    display: flex; align-items: center; gap: 10px; margin-top: 2px; position: relative; z-index: 2;
+  }
+  .m25-upnext-lbl {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.13em; color: var(--aw-bronze); white-space: nowrap;
+  }
+  .m25-upnext-rule { flex: 1; height: 1px; background: var(--aw-divider); display: block; }
+  .m25-queue { display: flex; flex-direction: column; gap: 9px; position: relative; z-index: 2; }
+  .m25-qrow {
+    position: relative; height: 52px; padding: 0 12px 0 14px; border-radius: 13px;
+    background: var(--aw-row-bg); border: 1px solid var(--aw-border);
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 1px 2px rgba(42, 33, 24, 0.03);
+    transition: border-color 180ms ease, box-shadow 220ms ease;
+    overflow: hidden;
+  }
+  .m25-qrow.is-selected { border-color: var(--aw-terra); }
+  .m25-q-grip { color: var(--aw-faint); opacity: 0.65; display: inline-flex; flex-shrink: 0; }
+  .m25-q-idx {
+    font-size: 11px; font-weight: 700; color: var(--aw-faint); font-variant-numeric: tabular-nums;
+    width: 18px; flex-shrink: 0;
+  }
+  .m25-q-dur {
+    height: 22px; min-width: 38px; padding: 0 8px; border-radius: 999px;
+    border: 1px solid var(--aw-border); background: var(--aw-card-alt); color: var(--aw-ink);
+    font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .m25-q-title {
+    font-size: 13.5px; font-weight: 600; color: var(--aw-ink); flex: 1; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .m25-q-time {
+    font-size: 11.5px; color: var(--aw-faint); font-variant-numeric: tabular-nums;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .m25-q-copy, .m25-q-del {
+    width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--aw-border);
+    background: var(--aw-chip-bg); color: var(--aw-muted);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .m25-q-focus {
+    height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--aw-border);
+    background: var(--aw-chip-bg); color: var(--aw-ink); font-size: 11.5px; font-weight: 600;
+    display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0;
+  }
+  .m25-qrow-pulse {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    border-radius: inherit;
+  }
+
+  /* Subtle floating telemetry whisper in window bottom */
+  .m25-win-status {
+    margin-top: auto; padding-top: 18px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 10px;
+    color: var(--aw-faint); position: relative; z-index: 2;
+  }
+  .m25-status-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    background: var(--aw-chip-bg); border: 1px solid var(--aw-border); color: var(--aw-muted);
+  }
+  .m25-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aw-bronze); }
+  .m25-status-dot.is-behind { background: var(--aw-bronze); }
+  .m25-status-dot.is-front { background: var(--aw-terra); }
+
+  /* ELI10 Comparison Card & 5-Variant Matrix beneath the window */
+  .m25-eli-card {
+    margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow-sm);
+    display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px;
+  }
+  @media (max-width: 900px) { .m25-eli-card { grid-template-columns: 1fr; gap: 12px; } }
+  .m25-eli-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .m25-eli-card h3 { font-family: var(--serif); font-size: 21px; font-weight: 400; margin: 0 0 4px; color: var(--ink); }
+  .m25-eli-lbl {
+    font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 4px; display: block;
+  }
+  .m25-eli-card p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+  .m25-matrix {
+    margin-top: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+  }
+  @media (max-width: 1120px) { .m25-matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .m25-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .m25-mx-tile {
+    appearance: none; text-align: left; cursor: pointer;
+    padding: 10px 11px; border-radius: 12px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--ink);
+    display: flex; flex-direction: column; gap: 4px;
+    transition: border-color 150ms ease, transform 130ms ease, background-color 150ms ease;
+  }
+  .m25-mx-tile:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .m25-mx-tile.is-active { border-color: var(--accent); background: var(--accent-soft); }
+  .m25-mx-tile strong { font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
+  .m25-mx-tile span { font-family: var(--serif); font-size: 13.5px; color: var(--ink); line-height: 1.15; }
+  .m25-mx-tile small { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+
+  /* Click-Drop Portal (attached to document.body, ZERO clipping!) */
+  #m25-drop-portal {
+    position: fixed; inset: 0; pointer-events: none; z-index: 940; overflow: hidden;
+  }
+  .m25-p-actor {
+    position: fixed; left: 0; top: 0; width: 56px; height: 56px;
+    display: block; overflow: hidden; pointer-events: none; transform-origin: 50% 50%;
+  }
+  .m25-p-ring {
+    position: fixed; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%;
+    border: 2px solid var(--p-col, #E04F2E); pointer-events: none; display: block;
+  }
 </style>
 </head>
 <body>
@@ -122,28 +1323,300 @@
 <main class="hub-wrap">
   <header class="hub-hero">
     <div>
-      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 04 · Consolidates Legacy Boards 02, 04, 06 &amp; 13</div>
-      <h1>Plan, Worlds <em>&amp; Dial Liquid Lab</em><span class="dot">.</span></h1>
-      <p class="hub-sub">All 6 perspective-matched Focus &harr; Break <strong>diorama realms</strong>, the icon-only <strong>5 Plan Views</strong> (<code>Strike List</code>, <code>Pass Stubs</code>, <code>Hour Rail</code>, <code>Horizon Grid</code>, <code>Slim Strip</code>), the forgiving <strong>&ldquo;Chaos to Plan&rdquo; AI Bridge</strong>, and a live side-by-side <code>&lt;canvas&gt;</code> comparison of <strong>Legacy PyQt6 vs Upgraded Dial Liquid v2</strong>. Hidden dial loops automatically halt to 0% CPU when switching tabs.</p>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Mega-Hub 04 · Minimalist 2.5D Lab (T1–T5) + 3-Director Studio + Realms &amp; Dial v2</div>
+      <h1>Plan, Worlds <em>&amp; Minimalist 2.5D Lab</em><span class="dot">.</span></h1>
+      <p class="hub-sub">Compare all 5 calm, zero-blue-haze <strong>Technique Cards (<code>T1</code>&ndash;<code>T5</code>)</strong> inside an exact <strong>1:1 live-app Plan window</strong> where the card stays grounded and the mascot creates all the 2.5D depth (<code>z:2</code> behind &rarr; <code>z:6</code> in front with soft card shadow), plus <strong>Old Blue Haze (Before)</strong> A/B toggle, 3-Director Arena, 5 Plan Views, 6 Diorama Realms &amp; Dial Liquid v2.</p>
     </div>
     <div class="kpi-row">
-      <div class="kpi"><strong class="gold">6</strong><span>Diorama Pairs</span></div>
-      <div class="kpi"><strong class="accent">5</strong><span>Plan Views</span></div>
-      <div class="kpi"><strong class="sage">3-Harm</strong><span>Dial Liquid v2</span></div>
+      <div class="kpi"><strong class="accent">5</strong><span>Minimal T1–T5</span></div>
+      <div class="kpi"><strong class="gold">0</strong><span>Blue Haze Rules</span></div>
+      <div class="kpi"><strong class="sage">60</strong><span>Sheet Frames</span></div>
     </div>
   </header>
 
   <nav class="hub-tabs" role="tablist">
-    <button class="hub-tab is-active" role="tab" data-tab="dial">Legacy vs Dial Liquid v2 <span class="badge-cnt" id="dial-fps-badge">Live</span></button>
+    <button class="hub-tab is-active" role="tab" data-tab="minimal-25d">Minimalist 2.5D Lab <span class="badge-cnt">T1–T5</span></button>
+    <button class="hub-tab" role="tab" data-tab="dial">Legacy vs Dial Liquid v2 <span class="badge-cnt" id="dial-fps-badge">Live</span></button>
+    <button class="hub-tab" role="tab" data-tab="directors">3-Director Motion Studio <span class="badge-cnt">3</span></button>
     <button class="hub-tab" role="tab" data-tab="plan">5 Icon-Only Plan Views <span class="badge-cnt">5</span></button>
     <button class="hub-tab" role="tab" data-tab="worlds">Technique Diorama Realms <span class="badge-cnt">12</span></button>
     <button class="hub-tab" role="tab" data-tab="bridge">&ldquo;Chaos to Plan&rdquo; AI Bridge <span class="badge-cnt">Live</span></button>
   </nav>
 
+  <!-- TAB 0 (DEFAULT): MINIMALIST 2.5D LAB — EXACT 1:1 LIVE PLAN WINDOW REPLICA -->
+  <section class="hub-panel is-active" data-panel="minimal-25d" id="minimal-25d">
+    <div class="m25-controls" role="region" aria-label="Minimalist 2.5D Lab controls">
+      <div class="m25-ctrl-group" role="tablist" aria-label="Card variants">
+        <span class="m25-ctrl-lbl">Variant</span>
+        <button type="button" class="m25-var-btn is-active" data-m25-var="T1">T1</button>
+        <button type="button" class="m25-var-btn" data-m25-var="T2">T2</button>
+        <button type="button" class="m25-var-btn" data-m25-var="T3">T3</button>
+        <button type="button" class="m25-var-btn" data-m25-var="T4">T4</button>
+        <button type="button" class="m25-var-btn" data-m25-var="T5">T5</button>
+        <button type="button" class="m25-var-btn is-before" data-m25-var="before">Old Blue Haze (Before)</button>
+      </div>
+      <div class="m25-ctrl-group">
+        <button type="button" class="pill-btn" id="m25-theme-btn">Day Silk &harr; Nocturne Dark</button>
+        <button type="button" class="pill-btn" id="m25-weave-btn">Play Hover Weave</button>
+        <button type="button" class="pill-btn accent" id="m25-drop-btn">Click Drop &rarr; Up Next</button>
+        <button type="button" class="pill-btn" id="m25-tour-btn">Auto-Demo Tour</button>
+      </div>
+    </div>
+
+    <p class="m25-mobile-hint">Scroll sideways to pan the full 1:1 desktop Plan window &rarr;</p>
+
+    <div class="m25-window-scroller" id="m25-window-scroller" data-m25-theme="light">
+      <div class="m25-app-window" id="m25-app-window" data-m25-theme="light" data-m25-variant="T1">
+        <span class="m25-filigree tl" aria-hidden="true"></span>
+        <span class="m25-filigree tr" aria-hidden="true"></span>
+        <span class="m25-filigree bl" aria-hidden="true"></span>
+        <span class="m25-filigree br" aria-hidden="true"></span>
+
+        <!-- Exact 54px Live HeaderBar -->
+        <header class="m25-header">
+          <div class="m25-h-left">
+            <img class="m25-brand-icon" src="../assets/app_mirror/src_assets/mascot_brand.webp" alt="Flow mascot" width="28" height="28" />
+            <span class="m25-wordmark">Flow</span>
+            <span class="m25-icon-btn" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+            </span>
+          </div>
+
+          <!-- Exact 294x36 ConnectedTabPortal (Plan Active) -->
+          <div class="m25-portal-tabs" aria-label="App tabs replica">
+            <svg class="m25-portal-svg" width="294" height="36" viewBox="0 0 294 36" aria-hidden="true">
+              <path id="m25-tab-bg" d="M 1 28 L 1 9 L 9 1 L 285 1 L 293 9 L 293 28 L 287 34 L 7 34 Z" fill="rgba(237, 231, 220, 0.88)" />
+              <path id="m25-tab-active" d="M 98 34 L 98 1 L 196 1 L 196 34 Z" fill="#FFFDF9" />
+              <path id="m25-tab-stroke" d="M 98 1 L 98 34 L 7 34 L 1 28 L 1 9 L 9 1 L 285 1 L 293 9 L 293 28 L 287 34 L 196 34 L 196 1" fill="none" stroke="#E04F2E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="miter" />
+            </svg>
+            <div class="m25-portal-btns" aria-hidden="true">
+              <span class="m25-portal-btn">Focus</span>
+              <span class="m25-portal-btn is-active">Plan</span>
+              <span class="m25-portal-btn">Ledger</span>
+            </div>
+          </div>
+
+          <div class="m25-h-right">
+            <span class="m25-cmd-pill" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span>Ctrl+K</span>
+            </span>
+            <span class="m25-icon-btn" aria-hidden="true" title="Preferences">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+            </span>
+            <button type="button" class="m25-icon-btn" id="m25-win-theme-btn" aria-label="Toggle Day Silk and Nocturne Dark" title="Toggle Day / Dark">
+              <svg id="m25-theme-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+            <!-- Clean default silhouette avatar (ZERO personal photo!) -->
+            <span class="m25-avatar" aria-label="Default silhouette avatar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4.2 3.8-6.5 7.5-6.5s6.7 2.3 7.5 6.5"/></svg>
+              <span class="m25-avatar-dot" aria-hidden="true"></span>
+            </span>
+            <span class="m25-win-glyph" aria-hidden="true">&minus;</span>
+            <span class="m25-win-glyph" aria-hidden="true">&times;</span>
+          </div>
+        </header>
+
+        <!-- Exact Plan Page Body -->
+        <div class="m25-page">
+          <div class="m25-ed-head">
+            <div>
+              <h2 class="m25-h1">Architect your <em>day</em><span class="m25-dot">.</span></h2>
+              <p class="m25-sub">Drag &#8942;&#8942; to reorder, swipe right to load or left to remove, or click Chaos to Plan.</p>
+            </div>
+            <div class="m25-ed-right">
+              <div class="m25-budget-pill" id="m25-budget-pill">
+                <svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>
+                <span>03 BLOCKS &middot; 2h 55m &middot; ENDS 08:00 PM</span>
+              </div>
+              <div class="m25-view-pills" aria-hidden="true">
+                <span class="m25-vp-btn is-active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M13 6h8M13 10h6M13 16h8M13 20h6"/></svg></span>
+                <span class="m25-vp-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6Z"/><path d="M13 6v12" stroke-dasharray="2 2"/></svg></span>
+                <span class="m25-vp-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="m25-vp-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></span>
+                <span class="m25-vp-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="4" rx="1"/><rect x="3" y="11" width="18" height="4" rx="1"/><rect x="3" y="17" width="18" height="3" rx="1"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pre-Baked Frosted Glass Panel (0 live backdrop-filter!) -->
+          <div class="m25-glass-panel">
+            <!-- Composer Row -->
+            <div class="m25-composer" aria-hidden="true">
+              <div class="m25-input-wrap">Write sprint objective (Enter to append, or click a Technique)...</div>
+              <span class="m25-chev-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+              <span class="m25-comp-pill">Focus</span>
+              <span class="m25-comp-pill is-dur">15m</span>
+              <span class="m25-comp-pill is-dur is-active">25m</span>
+              <span class="m25-comp-pill is-dur">45m</span>
+              <span class="m25-comp-pill is-dur">60m</span>
+              <span class="m25-comp-pill is-dur">90m</span>
+              <span class="m25-comp-pill">Custom &middot; 35m &#9662;</span>
+              <span class="m25-add-btn">+ Add</span>
+            </div>
+
+            <!-- TECHNIQUES Strip (3 interactive cards with Z-weaving mascot sandwich) -->
+            <div class="m25-tech-strip">
+              <span class="m25-tech-label">TECHNIQUES</span>
+              <div class="m25-tech-cards" id="m25-tech-cards">
+                <button type="button" class="tm-wrap" data-mode="pomodoro" aria-label="Pomodoro 25m + 5m: hover to weave, click to drop into Up Next">
+                  <span class="tm-stage">
+                    <span class="tm-actor" data-m25-actor="pomodoro" aria-hidden="true">
+                      <span class="tm-sheet-viewport">
+                        <img class="tm-sheet-strip" data-m25-img="pomodoro" src="../assets/app_mirror/technique_sheets/sheet_clay_5x4.webp" alt="" draggable="false" />
+                      </span>
+                    </span>
+                    <span class="tm-rim-shadow" data-m25-rim="pomodoro" aria-hidden="true"></span>
+                    <span class="tm-ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="tm-card">
+                      <span class="tm-card-content">
+                        <span class="tm-pip" aria-hidden="true"></span>
+                        <span class="tm-title">Pomodoro</span>
+                        <span class="tm-pipe" aria-hidden="true"></span>
+                        <span class="tm-sub" data-m25-sub="pomodoro">&middot; 25m + 5m</span>
+                      </span>
+                      <span class="tm-front-shadow" data-m25-fshadow="pomodoro" aria-hidden="true"></span>
+                      <span class="tm-state-bar" aria-hidden="true"></span>
+                    </span>
+                  </span>
+                </button>
+
+                <button type="button" class="tm-wrap" data-mode="ultradian" aria-label="Ultradian 90m + 20m: hover to weave, click to drop into Up Next">
+                  <span class="tm-stage">
+                    <span class="tm-actor" data-m25-actor="ultradian" aria-hidden="true">
+                      <span class="tm-sheet-viewport">
+                        <img class="tm-sheet-strip" data-m25-img="ultradian" src="../assets/app_mirror/technique_sheets/sheet_clay_5x4.webp" alt="" draggable="false" />
+                      </span>
+                    </span>
+                    <span class="tm-rim-shadow" data-m25-rim="ultradian" aria-hidden="true"></span>
+                    <span class="tm-ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="tm-card">
+                      <span class="tm-card-content">
+                        <span class="tm-pip" aria-hidden="true"></span>
+                        <span class="tm-title">Ultradian</span>
+                        <span class="tm-pipe" aria-hidden="true"></span>
+                        <span class="tm-sub" data-m25-sub="ultradian">&middot; 90m + 20m</span>
+                      </span>
+                      <span class="tm-front-shadow" data-m25-fshadow="ultradian" aria-hidden="true"></span>
+                      <span class="tm-state-bar" aria-hidden="true"></span>
+                    </span>
+                  </span>
+                </button>
+
+                <button type="button" class="tm-wrap" data-mode="52_17" aria-label="52/17 Rule 52m + 17m: hover to weave, click to drop into Up Next">
+                  <span class="tm-stage">
+                    <span class="tm-actor" data-m25-actor="52_17" aria-hidden="true">
+                      <span class="tm-sheet-viewport">
+                        <img class="tm-sheet-strip" data-m25-img="52_17" src="../assets/app_mirror/technique_sheets/sheet_clay_5x4.webp" alt="" draggable="false" />
+                      </span>
+                    </span>
+                    <span class="tm-rim-shadow" data-m25-rim="52_17" aria-hidden="true"></span>
+                    <span class="tm-ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="tm-card">
+                      <span class="tm-card-content">
+                        <span class="tm-pip" aria-hidden="true"></span>
+                        <span class="tm-title">52/17 Rule</span>
+                        <span class="tm-pipe" aria-hidden="true"></span>
+                        <span class="tm-sub" data-m25-sub="52_17">&middot; 52m + 17m</span>
+                      </span>
+                      <span class="tm-front-shadow" data-m25-fshadow="52_17" aria-hidden="true"></span>
+                      <span class="tm-state-bar" aria-hidden="true"></span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+              <span class="m25-strip-spacer"></span>
+              <div class="m25-strip-actions" aria-hidden="true">
+                <span class="m25-chaos-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--aw-terra)" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+                  <span>Chaos to Plan</span>
+                </span>
+                <span class="m25-round-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></span>
+                <span class="m25-round-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></span>
+                <span class="m25-clear-btn">Clear</span>
+              </div>
+            </div>
+
+            <!-- UP NEXT (3) -->
+            <div class="m25-upnext-div">
+              <span class="m25-upnext-lbl">UP NEXT (3)</span>
+              <span class="m25-upnext-rule"></span>
+            </div>
+
+            <div class="m25-queue">
+              <div class="m25-qrow is-selected" id="m25-qrow-0">
+                <span class="m25-qrow-pulse" id="m25-qrow-pulse" aria-hidden="true"></span>
+                <span class="m25-q-grip" aria-hidden="true"><svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor"><circle cx="2.5" cy="2.5" r="1.15"/><circle cx="7.5" cy="2.5" r="1.15"/><circle cx="2.5" cy="7" r="1.15"/><circle cx="7.5" cy="7" r="1.15"/><circle cx="2.5" cy="11.5" r="1.15"/><circle cx="7.5" cy="11.5" r="1.15"/></svg></span>
+                <span class="m25-q-idx">01</span>
+                <span class="m25-q-dur">90m</span>
+                <span class="m25-q-title">Partnership Valuation &amp; Balance Sheet Synthesis</span>
+                <span class="m25-q-time">05:05 PM &ndash; 06:35 PM</span>
+                <span class="m25-q-copy" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                <span class="m25-q-focus">Focus &rarr;</span>
+                <span class="m25-q-del" aria-hidden="true">&times;</span>
+              </div>
+
+              <div class="m25-qrow">
+                <span class="m25-q-grip" aria-hidden="true"><svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor"><circle cx="2.5" cy="2.5" r="1.15"/><circle cx="7.5" cy="2.5" r="1.15"/><circle cx="2.5" cy="7" r="1.15"/><circle cx="7.5" cy="7" r="1.15"/><circle cx="2.5" cy="11.5" r="1.15"/><circle cx="7.5" cy="11.5" r="1.15"/></svg></span>
+                <span class="m25-q-idx">02</span>
+                <span class="m25-q-dur">60m</span>
+                <span class="m25-q-title">Quantitative Case Simulation</span>
+                <span class="m25-q-time">06:35 PM &ndash; 07:35 PM</span>
+                <span class="m25-q-copy" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                <span class="m25-q-focus">Focus &rarr;</span>
+                <span class="m25-q-del" aria-hidden="true">&times;</span>
+              </div>
+
+              <div class="m25-qrow">
+                <span class="m25-q-grip" aria-hidden="true"><svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor"><circle cx="2.5" cy="2.5" r="1.15"/><circle cx="7.5" cy="2.5" r="1.15"/><circle cx="2.5" cy="7" r="1.15"/><circle cx="7.5" cy="7" r="1.15"/><circle cx="2.5" cy="11.5" r="1.15"/><circle cx="7.5" cy="11.5" r="1.15"/></svg></span>
+                <span class="m25-q-idx">03</span>
+                <span class="m25-q-dur">25m</span>
+                <span class="m25-q-title">Evening Formula Consolidation</span>
+                <span class="m25-q-time">07:35 PM &ndash; 08:00 PM</span>
+                <span class="m25-q-copy" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                <span class="m25-q-focus">Focus &rarr;</span>
+                <span class="m25-q-del" aria-hidden="true">&times;</span>
+              </div>
+            </div>
+
+            <div class="m25-win-status">
+              <span class="m25-status-chip"><span class="m25-status-dot" id="m25-z-dot"></span><span id="m25-z-label">T1 &middot; Porcelain Hairline &middot; Hover or Click a Technique</span></span>
+              <span id="m25-sheet-label">Clay 5&times;4 Sheet &middot; 0&deg; card tilt &middot; 0 live blur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Concise ELI10 Comparison Card for Active Variant -->
+    <div class="m25-eli-card" id="m25-eli-card">
+      <div>
+        <div class="m25-eli-head">
+          <span class="tag accent" id="m25-eli-badge">T1</span>
+          <span class="tag gold" id="m25-eli-tilt">0&deg; tilt</span>
+          <span class="tag sage" id="m25-eli-sheet">Clay 5&times;4</span>
+        </div>
+        <h3 id="m25-eli-title">Porcelain Hairline</h3>
+        <p id="m25-eli-tradeoff">Simplest, airiest &ldquo;Apple-calm&rdquo; capsule leaving 95% attention on tasks &mdash; least ornate texture, highest daily serenity.</p>
+      </div>
+      <div>
+        <span class="m25-eli-lbl">Card Recipe</span>
+        <p id="m25-eli-recipe">999px true capsule, satin porcelain/obsidian fill, hairline champagne border, 6.5px warm dot indicator (Terracotta / Bronze / Hinoki).</p>
+      </div>
+      <div>
+        <span class="m25-eli-lbl">2.5D Mascot Z-Weave Story</span>
+        <p id="m25-eli-story">Peeks shyly behind the rounded lip (z:2), hops cleanly over the crest to front face (z:6) with a soft porcelain shadow, then perches calm.</p>
+      </div>
+    </div>
+
+    <!-- Compact Clickable Matrix (T1-T5 + Before) -->
+    <div class="m25-matrix" id="m25-matrix" role="list" aria-label="All variants comparison matrix"></div>
+  </section>
+
   <!-- TAB 1: DIAL LIQUID V2 -->
-  <section class="hub-panel is-active" data-panel="dial">
+  <section class="hub-panel" data-panel="dial">
     <div class="filter-bar">
-      <button type="button" class="pill-btn accent is-active" data-dphase="focus">Focus Active</button>
+      <button type="button" class="pill-btn is-active" data-dphase="focus">Focus Active</button>
       <button type="button" class="pill-btn" data-dphase="break">Break Sage</button>
       <button type="button" class="pill-btn" data-dphase="warn">Final 60s Amber</button>
       <button type="button" class="pill-btn" id="dial-halo-btn">Trigger 360° Halo</button>
@@ -171,7 +1644,95 @@
     </div>
   </section>
 
-  <!-- TAB 2: 5 PLAN VIEWS -->
+  <!-- TAB 2: 3-DIRECTOR TECHNIQUE MOTION STUDIO (Round 2 Locked) -->
+  <section class="hub-panel" data-panel="directors">
+    <div class="dir-studio-root" id="dir-studio-root" data-active-realm="atelier">
+      <div class="dir-toolbar">
+        <div class="dir-tool-group">
+          <span class="dir-tool-lbl">Technique</span>
+          <button type="button" class="pill-btn is-active" data-dir-mode="pomodoro">Pomodoro · 25+5</button>
+          <button type="button" class="pill-btn" data-dir-mode="ultradian">Ultradian · 90+20</button>
+          <button type="button" class="pill-btn" data-dir-mode="52_17">52/17 · Rhythm</button>
+        </div>
+        <div class="dir-tool-group">
+          <span class="dir-tool-lbl">Hidden Realm FX</span>
+          <div id="dir-realm-swatches" style="display:inline-flex;align-items:center;gap:5px;"></div>
+          <span class="tag gold" id="dir-realm-name">Atelier</span>
+          <button type="button" class="pill-btn" id="dir-cycle-realm-btn" title="Simulate the silent 12s background auto-cycle">Auto 12s: Off</button>
+        </div>
+        <div class="dir-tool-group">
+          <button type="button" class="pill-btn" id="dir-autocycle-fire-btn">Fire Auto-Cycle</button>
+          <button type="button" class="pill-btn" id="dir-mute-btn" aria-pressed="false">Audio: On</button>
+          <span class="dir-audio-pill" id="dir-audio-pill"><span class="dir-audio-dot"></span><span id="dir-audio-txt">D Maj · Suspended</span></span>
+        </div>
+      </div>
+
+      <div class="dir-grid" id="dir-grid"></div>
+
+      <div class="sec-head" style="margin-top:26px;">
+        <h2>Round 2 Unified Locks &amp; Architecture Comparison</h2>
+        <span class="meta">Zero hue-rotate · Shared D-Major / G-Lydian Ensemble · Pure GPU translate3d</span>
+      </div>
+      <div class="dir-cmp-wrap">
+        <table class="dir-cmp-tbl">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Clay Atelier (<code>clay</code>)</th>
+              <th>Swiss Horology (<code>horology</code>)</th>
+              <th>2.5D Showrunner (<code>arcade</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lineage</strong></td>
+              <td>Miyazaki &times; Aardman stoneware</td>
+              <td>Dieter Rams &times; Patek automaton</td>
+              <td>Volumetric vinyl &times; Cuphead box</td>
+            </tr>
+            <tr>
+              <td><strong>Sprite Sheet &amp; Scale</strong></td>
+              <td><code>sheet_clay_5x4.webp</code> · <code>54&ndash;64px</code> hero (<code>79px</code> apex)</td>
+              <td><code>sheet_horology_5x4.webp</code> · <code>60px</code> brass automaton</td>
+              <td><code>sheet_arcade_5x4.webp</code> · <code>60&ndash;64px</code> Z-vault toy</td>
+            </tr>
+            <tr>
+              <td><strong>Source Card Physics</strong></td>
+              <td><code>perspective(840px)</code> oily glide · <code>4.5 / 5.8 / 7.5px</code> dip</td>
+              <td><code>perspective(900px)</code> damped spring (<code>k/c</code> by realm) · plunger dip</td>
+              <td><code>perspective(720px)</code> 5-plane box · <code>+Z</code> vault (no 88&deg; flat flip!)</td>
+            </tr>
+            <tr>
+              <td><strong>Cross-Element Bridge</strong></td>
+              <td>Portal leap &rarr; terracotta shockwave + 2&ndash;3 re-absorbing droplets</td>
+              <td>Gleaming <code>30&times;14px</code> machined brass jewel shuttle drop</td>
+              <td>Cropped <code>f10</code> cannonball + 2 tapered amber air-ribbons</td>
+            </tr>
+            <tr>
+              <td><strong><code>Up Next</code> Arrival</strong></td>
+              <td>Heavy stoneware sink (<code>+5.5 / +6.5 / +8.0px</code>) + neighbor shudder</td>
+              <td>Hinged 3D catalog tray (<code>-34&deg; &rarr; +4.5&deg; &rarr; 0&deg;</code>) + seam lock</td>
+              <td>Alternating <code>&plusmn;rotateY</code> 3D tabletop domino wave (max 6 rows)</td>
+            </tr>
+            <tr>
+              <td><strong>D-Major Audio Trio</strong></td>
+              <td>Marimba/woodblock · Cello pizz · Hinoki clapper (<code>&le; 0.34</code>)</td>
+              <td>Mahogany watch brass · Bronze bell · Split kalimba + <code>+215ms</code> pawl</td>
+              <td>Plucked toy-synth · Velvet celesta · Twin kalimba + <code>+320ms</code> lock</td>
+            </tr>
+            <tr>
+              <td><strong>Round 1 Fix Killed</strong></td>
+              <td>Killed 44px postage stamp &amp; flying brown crumbs</td>
+              <td>Killed 1px cable line, tin robot &amp; shrill D6 treble</td>
+              <td>Killed 88&deg; cardboard flip, white stars &amp; C/G/F key clash</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 5 PLAN VIEWS -->
   <section class="hub-panel" data-panel="plan">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;">
       <div>
@@ -617,6 +2178,1450 @@ Reply to design notes</textarea>
       btn.textContent = 'Select & Ctrl+C';
     }
   });
+
+  // ---- TAB 2: 3-DIRECTOR TECHNIQUE MOTION STUDIO (Round 2 Locked) ----
+  const dirRoot = document.getElementById('dir-studio-root');
+  if (dirRoot) {
+    const REALMS = [
+      { id: 'atelier', label: 'Atelier', daySwatch: '#C8A562', darkSwatch: '#D5AF6E', dayRim: 'rgba(255,244,224,0.72)', darkRim: 'rgba(232,194,134,0.38)', sheen: '128deg', k: 280, c: 26, detent: 1.00, note: 'Sunlit workshop · warm champagne bevel' },
+      { id: 'sculptural', label: 'Sculptural', daySwatch: '#B4AEA4', darkSwatch: '#8E877E', dayRim: 'rgba(248,245,240,0.80)', darkRim: 'rgba(216,210,200,0.34)', sheen: '104deg', k: 340, c: 30, detent: 0.92, note: 'Gallery plaster · bead-blasted titanium' },
+      { id: 'cosmos', label: 'Cosmos', daySwatch: '#6D82BF', darkSwatch: '#92ACF4', dayRim: 'rgba(182,196,244,0.60)', darkRim: 'rgba(148,168,240,0.42)', sheen: '162deg', k: 220, c: 24, detent: 1.14, note: 'Starlight dome · blued-steel sapphire' },
+      { id: 'ghibli', label: 'Ghibli', daySwatch: '#6B9472', darkSwatch: '#A4D48E', dayRim: 'rgba(220,244,206,0.68)', darkRim: 'rgba(154,208,146,0.36)', sheen: '118deg', k: 245, c: 25, detent: 1.08, note: 'Hinoki meadow · mossy canopy gold' },
+      { id: 'cyber', label: 'Cyber', daySwatch: '#479BA6', darkSwatch: '#6FD6E0', dayRim: 'rgba(128,224,232,0.60)', darkRim: 'rgba(92,218,228,0.44)', sheen: '148deg', k: 380, c: 31, detent: 0.86, note: 'Porcelain glasshouse · slate-cyan dusk' },
+      { id: 'molten', label: 'Molten', daySwatch: '#D94B27', darkSwatch: '#F6824A', dayRim: 'rgba(255,192,134,0.72)', darkRim: 'rgba(248,128,72,0.46)', sheen: '110deg', k: 310, c: 26, detent: 0.95, note: 'Forged kiln · copper-ember rim glow' },
+    ];
+
+    const TECH_MODES = {
+      pomodoro: { label: 'Pomodoro', sub: '25m Focus · 5m Break', weight: '110g clay', plate: '../assets/dioramas/world_pomo_desk_focus.jpg', focusTitle: 'Draft deep-work chapter outline', breakTitle: 'Walk & hydrate away from screen', durF: '25m', durB: '5m', clayDip: 4.5, clayLand: 5.5, arcScale: 1.00, waveAmp: 1.00 },
+      ultradian: { label: 'Ultradian', sub: '90m Deep · 20m Rest', weight: '260g stoneware', plate: '../assets/dioramas/world_ultra_obs_focus.jpg', focusTitle: 'Deep architecture & synthesis block', breakTitle: 'Sunlight walk, zero screens', durF: '90m', durB: '20m', clayDip: 7.5, clayLand: 8.0, arcScale: 1.18, waveAmp: 1.28 },
+      '52_17': { label: '52/17', sub: '52m Sprint · 17m Pause', weight: '180g brick', plate: '../assets/dioramas/world_5217_hinoki_focus.jpg', focusTitle: 'Polish tactile motion physics', breakTitle: 'Tea pause & soft horizon gaze', durF: '52m', durB: '17m', clayDip: 5.8, clayLand: 6.5, arcScale: 0.94, waveAmp: 1.08 },
+    };
+
+    const DIRECTORS = [
+      {
+        id: 'clay',
+        title: 'Clay Atelier',
+        lineage: 'Miyazaki x Aardman · Stop-Motion',
+        badge: 'Director 1',
+        badgeCls: 'accent',
+        sheet: '../assets/app_mirror/technique_sheets/sheet_clay_5x4.webp',
+        sheetName: 'Clay Atelier 5x4 Sheet (20 Drawn Frames · 800x640)',
+        manifesto: 'Paper floats; clay presses, sticks, sighs, and leaves dust. Chunky 64px stoneware leaps with sticky pancake hit-stop and smooth re-absorbing droplets.',
+        frames: [
+          'Neutral loaf tucked behind rim', 'Inhale puff · leaves perk', 'Crouch look-up notice', 'Deep coiled spring tension', 'Tall launch stretch',
+          'Ascending diagonal leap I', 'Ascending leap II (near Z)', 'Joyful apex leap III', 'Forward tuck diving right', 'Roll-over crest',
+          'Steep plummet begin', 'Wide-eyes plummet!', 'Hands-brace pre-impact', 'Pancake squash kiss', 'Deepest grumpy cushion squash!',
+          'Snap rebound stretch', 'Happy secondary mini-hop', 'Soft micro-squash settle', 'Proud hands-on-hips blink', 'Neutral smile tuck'
+        ],
+        holds: [95, 75, 95, 115, 55, 58, 62, 68, 72, 64, 56, 52, 46, 55, 120, 66, 68, 72, 110, 95],
+        specs: [
+          'Scale upgraded from 44px to 54px hover / 64px portal leap (79px at 1.24x apex).',
+          'Wet-stoneware perspective(840px) tilt (+/-6.5deg / +/-8.0deg) with oily alpha=0.14 lerp.',
+          'Card weight yield: 4.5px (110g), 5.8px (180g), 7.5px (260g Ultradian) + thumb-dent heal.',
+          'Bridge: 1 sculpted wet-slip shockwave ellipse + 2-3 plump #D54B27 re-absorbing droplets (0 brown crumbs!).',
+          'Audio cap <= 0.34 peak, 4.5s per-technique reset, 600ms silence suspend.'
+        ],
+        audioRows: [
+          { s: 1, label: '1x', pomo: 'D4 Marimba + 1.38k wood', ultra: 'G2 Cello pizz + 92Hz thud', r52: 'F#4 Hinoki tok' },
+          { s: 2, label: '2x', pomo: 'E4 + 3.98x rosewood', ultra: 'A2 + G octave ghost', r52: 'A4 Double pickup' },
+          { s: 3, label: '3x', pomo: 'F#4 + grace-flam', ultra: 'B2 + rim slap snap', r52: 'B4 Tok-tok flam' },
+          { s: 4, label: '4x', pomo: 'A4 + hollow slap', ultra: 'D3 Open-5th double-stop', r52: 'D5 Warm cedar pad' },
+          { s: 5, label: '5x+', pomo: 'D5 Triad roll + lid kiss', ultra: 'E3 Ghibli 5th arpeggio', r52: 'E5 Ceremonial triad' },
+        ]
+      },
+      {
+        id: 'horology',
+        title: 'Swiss Horology',
+        lineage: 'Dieter Rams x Patek Automaton',
+        badge: 'Director 2',
+        badgeCls: 'gold',
+        sheet: '../assets/app_mirror/technique_sheets/sheet_horology_5x4.webp',
+        sheetName: 'Swiss Horology 5x4 Sheet (20 Drawn Frames · 800x640)',
+        manifesto: 'Three distinct calibres (P-25, U-90, R-52). Gleaming machined brass jewel shuttle drops to slam a hinged 3D catalog tray synced with a +215ms pawl click.',
+        frames: [
+          'Neutral watchmaker perch', '3/4 left caliper turn', 'Cute ledge-peek hands!', 'Poised wind-up arm raise', 'Reach forward for lever',
+          'Effort lever pull', 'Deep grit pull (140ms strain!)', 'Side-eye listening for click!', 'Detent pop recoil!', '3/4 right inspect',
+          'Right profile stride', 'Full rear clay back-turn!', 'Right profile finish', 'Tiptoe rise tension', 'Heavy downward frog-stamp!',
+          'Calibrated rebound', 'Micro-settle lock', 'Tiny watchmaker salute!', 'Eyes-closed proud perch', 'Neutral smile retract'
+        ],
+        holds: [95, 72, 105, 85, 70, 75, 140, 95, 65, 65, 60, 88, 60, 58, 95, 68, 70, 110, 95, 90],
+        specs: [
+          'Pure GPU translate3d stepping at 60x60px with 3 calibres: P-25 (1560ms), U-90 (2280ms), R-52 triplet.',
+          'perspective(900px) servo tilt (+/-8.5deg / +/-11.5deg) with realm-reactive spring (k/c).',
+          'Killed 1px hairline: 30x14px gleaming brushed-brass jewel shuttle drops straight onto Focus row.',
+          'Hinged 3D catalog-tray slam (origin 50% 0%): rotateX(-34deg -> +4.5deg -> -1.1deg -> 0deg) + seam lock.',
+          'Shared D Major / G Lydian mahogany-damped chimes (LP <= 2.2kHz) + +215ms seating pawl click!'
+        ],
+        audioRows: [
+          { s: 1, label: '1x', pomo: 'D4 Brass detent', ultra: 'G3 Bronze lever', r52: 'A3 Kalimba ping' },
+          { s: 2, label: '2x', pomo: 'D4 -> A4 Fifth', ultra: 'G3 -> D4 Fifth', r52: 'A3 -> E4 Fifth' },
+          { s: 3, label: '3x', pomo: 'D4-A4-E5 Ninth', ultra: 'G3-D4-A4 Open 9th', r52: 'A3-E4-B4 Sus9' },
+          { s: 4, label: '4x', pomo: 'F#4+D5 10th chime', ultra: 'B3+D4+F#4 Triad', r52: 'F#4+A4 Twin click' },
+          { s: 5, label: '5x+', pomo: 'Quarter-Repeat + pawl', ultra: 'Bronze Carillon + pawl', r52: 'Rattrapante + pawl' },
+        ]
+      },
+      {
+        id: 'arcade',
+        title: '2.5D Showrunner',
+        lineage: 'Volumetric Vinyl x Cuphead Box',
+        badge: 'Director 3',
+        badgeCls: 'sage',
+        sheet: '../assets/app_mirror/technique_sheets/sheet_arcade_5x4.webp',
+        sheetName: '2.5D Showrunner 5x4 Sheet (20 Drawn Frames · 800x640)',
+        manifesto: 'Zero flat 88deg cardboard flips, zero white Candy-Crush stars. Round volumetric clay vaults +Z toward your nose, shoots an f10 cannonball, and domino-ripples Up Next.',
+        frames: [
+          'Perky ready spy', 'Mischievous hop', 'Grinning wide rubber squash', 'Tall launch stretch', 'Somersault launch',
+          'Ball tuck roll', 'HUGE foreshortened hands (+Z!)', 'Heroic dive out of camera', 'Sideways barrel twist', 'UPSIDE-DOWN laughing flip!',
+          'Tight cannonball tuck (portal!)', 'Rocket dive grin', 'Pre-impact brace "oh!"', 'ULTRA-WIDE silly pancake slam!', 'Tall pear snap-back wobble',
+          'Jazz-hands double hop', 'Finger-guns ta-da!', 'Crescent-eye settle', 'Chest-puff hands-on-hips', 'Neutral smile tuck'
+        ],
+        holds: [55, 50, 110, 50, 52, 50, 88, 60, 58, 86, 56, 52, 48, 82, 62, 60, 115, 72, 82, 70],
+        specs: [
+          'True 5-plane diorama box (perspective: 720px): -28px plate, -8px shadow, bevel wall, +10px foil, +Z toy.',
+          'Banned 88deg flat cardboard flip: yaw clamped +/-16deg so mascot stays 100% round vinyl.',
+          'Cropped f10 spinning cannonball (depth-pop 1.0->1.48->0.88) + 2 tapered amber air-ribbons.',
+          '1 crisp hairline pressure-halo + alternating +/-rotateY 3D domino wave across visible siblings.',
+          'Unified D-Major pentatonic (LP <= 2.9kHz, cap <= 0.24) + 5x+ 4-inversion Fever Groove plateau.'
+        ],
+        audioRows: [
+          { s: 1, label: '1x', pomo: 'D5 Plucked boing', ultra: 'D3 Cannon + G4 celesta', r52: 'F#4 Kalimba flick' },
+          { s: 2, label: '2x', pomo: 'E5 -> F#5 grace', ultra: 'D4 + F#4 warm dyad', r52: 'A4(L) -> B4(R) flip' },
+          { s: 3, label: '3x', pomo: 'F#5 -> A5 bend', ultra: 'D4-F#4-A4 bell triad', r52: 'B4-D5-B4 swing' },
+          { s: 4, label: '4x', pomo: 'A5-D6-E6 harp', ultra: 'D3-A3-D4-F#4-A4', r52: 'F#4-A4-B4-D5 run' },
+          { s: 5, label: '5x+', pomo: 'Dmaj9 Fever Groove', ultra: 'Observatory D Lydian', r52: 'D6/9 Acrobat gliss' },
+        ]
+      }
+    ];
+
+    let activeDirMode = 'pomodoro';
+    let activeRealmIdx = 0;
+    let realmAutoOn = false;
+    let realmTimer = null;
+    let audioMuted = false;
+    let autoCycleCursor = 0;
+    let dirTabActive = false;
+
+    const STREAK_RESET_MS = 4500;
+    const streaks = new Map();
+    const inspState = {};
+    DIRECTORS.forEach(d => {
+      inspState[d.id] = { idx: d.id === 'clay' ? 14 : d.id === 'horology' ? 14 : 6, playing: false, timer: null };
+    });
+
+    // ---- Shared Consonant D-Major / G-Lydian Web Audio Synthesizer (600ms silence suspend!) ----
+    let actx = null;
+    let activeVoices = 0;
+    let suspendTimer = null;
+    const audioPill = document.getElementById('dir-audio-pill');
+    const audioTxt = document.getElementById('dir-audio-txt');
+
+    function setAudioBadge(stateText, cls) {
+      if (!audioTxt || !audioPill) return;
+      audioTxt.textContent = stateText;
+      audioPill.classList.toggle('is-live', cls === 'live');
+      audioPill.classList.toggle('is-muted', cls === 'muted');
+    }
+
+    function ensureAudio() {
+      if (audioMuted) { setAudioBadge('D Maj · Muted', 'muted'); return null; }
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!actx) actx = new Ctx();
+      if (suspendTimer) { clearTimeout(suspendTimer); suspendTimer = null; }
+      if (actx.state === 'suspended') { actx.resume().catch(() => {}); }
+      setAudioBadge('D Maj · Active', 'live');
+      return actx;
+    }
+
+    function trackNode(src, nodes, endAt) {
+      activeVoices++;
+      src.onended = () => {
+        nodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+        activeVoices = Math.max(0, activeVoices - 1);
+        if (activeVoices === 0) {
+          if (suspendTimer) clearTimeout(suspendTimer);
+          suspendTimer = setTimeout(() => {
+            if (activeVoices === 0 && actx && actx.state === 'running') {
+              actx.suspend().then(() => setAudioBadge(audioMuted ? 'D Maj · Muted' : 'D Maj · Suspended', audioMuted ? 'muted' : '')).catch(() => {});
+            }
+          }, 600);
+        }
+      };
+      void endAt;
+    }
+
+    function playTone(ctx, opts) {
+      const t0 = ctx.currentTime + (opts.delay || 0);
+      const dur = opts.dur || 0.28;
+      const osc = ctx.createOscillator();
+      osc.type = opts.type || 'sine';
+      osc.frequency.setValueAtTime(opts.freq, t0);
+      if (opts.endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(30, opts.endFreq), t0 + Math.min(dur, opts.slideDur || dur * 0.6));
+
+      const lp = ctx.createBiquadFilter();
+      lp.type = opts.filterType || 'lowpass';
+      lp.frequency.setValueAtTime(Math.min(3200, opts.lp || 2200), t0);
+      if (opts.lpEnd) lp.frequency.exponentialRampToValueAtTime(Math.max(220, opts.lpEnd), t0 + dur);
+      lp.Q.setValueAtTime(opts.q || 1.1, t0);
+
+      const g = ctx.createGain();
+      const peak = Math.min(0.32, opts.gain || 0.16);
+      const atk = opts.atk || 0.005;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(peak, t0 + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      const nodes = [osc, lp, g];
+      if (ctx.createStereoPanner) {
+        const pan = ctx.createStereoPanner();
+        pan.pan.setValueAtTime(Math.max(-0.5, Math.min(0.5, opts.pan || 0)), t0);
+        g.connect(pan);
+        pan.connect(ctx.destination);
+        nodes.push(pan);
+      } else {
+        g.connect(ctx.destination);
+      }
+      osc.connect(lp);
+      lp.connect(g);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+      trackNode(osc, nodes, t0 + dur + 0.03);
+    }
+
+    function playNoiseBurst(ctx, opts) {
+      const len = Math.max(128, Math.floor(ctx.sampleRate * (opts.dur || 0.018)));
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(Math.min(3400, opts.freq || 1500), ctx.currentTime + (opts.delay || 0));
+      bp.Q.setValueAtTime(opts.q || 4.0, ctx.currentTime + (opts.delay || 0));
+      const g = ctx.createGain();
+      const t0 = ctx.currentTime + (opts.delay || 0);
+      g.gain.setValueAtTime(Math.min(0.18, opts.gain || 0.08), t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (opts.dur || 0.018));
+      src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+      src.start(t0);
+      src.stop(t0 + (opts.dur || 0.018) + 0.01);
+      trackNode(src, [src, bp, g], t0 + (opts.dur || 0.018));
+    }
+
+    function playEscalation(mode, dirId, rawStreak) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const s = Math.max(1, Math.min(5, rawStreak));
+      const groove = rawStreak >= 5 ? (rawStreak - 5) % 4 : 0;
+      const jitter = rawStreak >= 6 ? (groove % 2 === 0 ? 1.015 : 0.985) : 1.0;
+      const panWalk = [-0.24, -0.10, 0.02, 0.14, 0.24][s - 1] * (groove % 2 === 1 ? -1 : 1);
+
+      if (dirId === 'clay') {
+        if (mode === 'pomodoro') {
+          const notes = [293.66, 329.63, 369.99, 440.00, 587.33];
+          playTone(ctx, { type: 'sine', freq: notes[s - 1] * jitter, dur: 0.30 + s * 0.04, gain: Math.min(0.24, 0.16 + s * 0.014), lp: 1900, pan: panWalk });
+          playTone(ctx, { type: 'sine', freq: 162, endFreq: 108, dur: 0.06, gain: 0.11, lp: 520, pan: panWalk });
+          playNoiseBurst(ctx, { freq: 1380 + s * 95, q: 4.5, dur: 0.016, gain: 0.075 });
+          if (s >= 3) playNoiseBurst(ctx, { freq: 1620, q: 4.8, dur: 0.014, gain: 0.055, delay: 0.038 });
+          if (s >= 5) { [369.99, 440.00, 587.33].forEach((f, i) => playTone(ctx, { type: 'sine', freq: f * jitter, delay: 0.028 * i, dur: 0.42, gain: 0.10, lp: 2100, pan: panWalk })); }
+        } else if (mode === 'ultradian') {
+          const notes = [98.00, 110.00, 123.47, 146.83, 164.81];
+          playTone(ctx, { type: 'triangle', freq: notes[s - 1] * jitter, dur: 0.44 + s * 0.04, gain: 0.22, lp: 980, lpEnd: 340, q: 1.6, pan: panWalk * 0.5 });
+          playTone(ctx, { type: 'sine', freq: 94, endFreq: 54, dur: 0.09, gain: 0.15, lp: 380, pan: 0 });
+          if (s >= 4) playTone(ctx, { type: 'sine', freq: 146.83, dur: 0.46, gain: 0.11, lp: 680 });
+          if (s >= 5) { [98.00, 146.83, 246.94].forEach((f, i) => playTone(ctx, { type: 'triangle', freq: f, delay: 0.038 * i, dur: 0.52, gain: 0.095, lp: 1100 })); }
+        } else {
+          const notes = [369.99, 440.00, 493.88, 587.33, 659.25];
+          playTone(ctx, { type: 'sine', freq: notes[s - 1] * jitter, dur: 0.24 + s * 0.03, gain: 0.17, lp: 2200, pan: panWalk });
+          playNoiseBurst(ctx, { freq: 890, q: 6.0, dur: 0.022, gain: 0.085 });
+          playNoiseBurst(ctx, { freq: 2140, q: 6.0, dur: 0.018, gain: 0.06, delay: s >= 3 ? 0.042 : 0.002 });
+          if (s >= 5) { [369.99, 440.00, 587.33].forEach((f, i) => playTone(ctx, { type: 'sine', freq: f, delay: 0.026 * i, dur: 0.36, gain: 0.09, lp: 2100 })); }
+        }
+      } else if (dirId === 'horology') {
+        // Shared D Major / G Lydian mahogany-damped brass + +215ms tray pawl click!
+        if (mode === 'pomodoro') {
+          const seq = s === 1 ? [293.66] : s === 2 ? [293.66, 440.00] : s === 3 ? [293.66, 440.00, 659.25] : s === 4 ? [369.99, 587.33] : [293.66, 440.00, 659.25, 739.99];
+          seq.forEach((f, i) => playTone(ctx, { type: 'sine', freq: f * jitter, delay: i * 0.034, atk: 0.008, dur: 0.30, gain: Math.min(0.16, 0.12 + s * 0.007), lp: 2000, lpEnd: 520, pan: panWalk }));
+          playNoiseBurst(ctx, { freq: 2600, q: 4.5, dur: 0.012, gain: 0.07 });
+        } else if (mode === 'ultradian') {
+          const seq = s === 1 ? [196.00] : s === 2 ? [196.00, 293.66] : s === 3 ? [196.00, 293.66, 440.00] : s === 4 ? [246.94, 293.66, 369.99] : [196.00, 293.66, 440.00, 554.37, 587.33];
+          seq.forEach((f, i) => playTone(ctx, { type: 'sine', freq: f * jitter, delay: i * 0.048, atk: 0.009, dur: 0.48, gain: 0.12, lp: 1500, lpEnd: 460 }));
+          playTone(ctx, { type: 'sine', freq: 148, endFreq: 86, dur: 0.05, gain: 0.10, lp: 420 });
+        } else {
+          const seq = s === 1 ? [220.00] : s === 2 ? [220.00, 329.63] : s === 3 ? [220.00, 329.63, 493.88] : s === 4 ? [369.99, 440.00] : [220.00, 329.63, 369.99, 493.88, 587.33];
+          seq.forEach((f, i) => playTone(ctx, { type: 'triangle', freq: f * jitter, delay: i * 0.028, atk: 0.006, dur: 0.25, gain: 0.12, lp: 1950, pan: i % 2 ? 0.18 : -0.18 }));
+          playNoiseBurst(ctx, { freq: 2900, q: 5.0, dur: 0.010, gain: 0.06 });
+          playNoiseBurst(ctx, { freq: 2900, q: 5.0, dur: 0.009, gain: 0.045, delay: 0.036 });
+        }
+        // Synced +215ms tray-latch seating pawl click
+        playTone(ctx, { type: 'sine', freq: 185, endFreq: 96, delay: 0.215, dur: 0.048, gain: 0.085, lp: 580 });
+        playNoiseBurst(ctx, { freq: 2350, q: 4.5, dur: 0.009, gain: 0.045, delay: 0.215 });
+      } else {
+        // 2.5D Volumetric Showrunner: unified D-Major / D-Pentatonic + dual-moment +320ms impact lock!
+        const inv = groove === 1 ? 1.122 : groove === 2 ? 1.25 : groove === 3 ? 0.94 : 1.0;
+        if (mode === 'pomodoro') {
+          const seq = s === 1 ? [587.33] : s === 2 ? [659.25, 739.99] : s === 3 ? [739.99, 880.00] : s === 4 ? [880.00, 1174.66] : [587.33, 739.99, 880.00, 1108.73];
+          seq.forEach((f, i) => playTone(ctx, { type: 'triangle', freq: Math.min(1320, f * (s >= 5 ? inv : 1)), delay: i * 0.032, dur: 0.18 + s * 0.025, gain: 0.11, lp: 2600, pan: panWalk }));
+          playTone(ctx, { type: 'sine', freq: 165, endFreq: 78, dur: 0.08, gain: 0.13, lp: 640 });
+        } else if (mode === 'ultradian') {
+          playTone(ctx, { type: 'sine', freq: 125, endFreq: 48, dur: 0.14, gain: 0.17, lp: 460 });
+          const seq = s === 1 ? [293.66] : s === 2 ? [293.66, 369.99] : s === 3 ? [293.66, 369.99, 440.00] : s === 4 ? [146.83, 293.66, 369.99, 440.00] : [196.00, 293.66, 369.99, 440.00, 587.33];
+          seq.forEach((f, i) => playTone(ctx, { type: 'sine', freq: f * jitter, delay: i * 0.038, dur: 0.34, gain: 0.10, lp: 1900 }));
+        } else {
+          const seq = s === 1 ? [369.99] : s === 2 ? [440.00, 493.88] : s === 3 ? [493.88, 587.33, 493.88] : s === 4 ? [369.99, 440.00, 493.88, 587.33] : [369.99, 440.00, 587.33, 659.25];
+          seq.forEach((f, i) => playTone(ctx, { type: 'triangle', freq: f * jitter, delay: i * 0.034, dur: 0.22, gain: 0.11, lp: 2400, pan: i % 2 ? 0.22 : -0.22 }));
+        }
+        // Dual-moment cannonball arrival thump @ +320ms
+        playTone(ctx, { type: 'sine', freq: mode === 'ultradian' ? 140 : 210, endFreq: 68, delay: 0.32, dur: 0.09, gain: 0.12, lp: 720 });
+      }
+    }
+
+    // ---- Helper: Pure-GPU 5x4 sprite transform (ZERO background-position repaints!) ----
+    function applySheetFrame(imgEl, idx) {
+      if (!imgEl) return;
+      const clamped = Math.max(0, Math.min(19, idx | 0));
+      const col = clamped % 5;
+      const row = Math.floor(clamped / 5);
+      imgEl.style.transform = `translate3d(-${col * 20}%, -${row * 25}%, 0)`;
+    }
+
+    // ---- Build Realm Swatches ----
+    const swatchHost = document.getElementById('dir-realm-swatches');
+    swatchHost.innerHTML = REALMS.map((r, i) =>
+      `<button type="button" class="dir-realm-swatch ${i === 0 ? 'is-active' : ''}" data-realm-idx="${i}" style="--sw-bg:${r.daySwatch}" title="${r.label}: ${r.note}" aria-label="Realm ${r.label}"></button>`
+    ).join('');
+
+    function setRealm(idx) {
+      activeRealmIdx = (idx + REALMS.length) % REALMS.length;
+      const r = REALMS[activeRealmIdx];
+      dirRoot.setAttribute('data-active-realm', r.id);
+      document.getElementById('dir-realm-name').textContent = r.label;
+      swatchHost.querySelectorAll('.dir-realm-swatch').forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === activeRealmIdx);
+      });
+    }
+    swatchHost.addEventListener('click', e => {
+      const btn = e.target.closest('.dir-realm-swatch');
+      if (btn) setRealm(Number(btn.dataset.realmIdx));
+    });
+
+    function syncRealmAuto() {
+      if (realmTimer) { clearInterval(realmTimer); realmTimer = null; }
+      const unlocked = document.documentElement.getAttribute('data-studio-state') === 'unlocked';
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (realmAutoOn && dirTabActive && unlocked && !document.hidden && !reduced) {
+        realmTimer = setInterval(() => setRealm(activeRealmIdx + 1), 12000);
+      }
+    }
+    document.getElementById('dir-cycle-realm-btn').addEventListener('click', e => {
+      realmAutoOn = !realmAutoOn;
+      e.currentTarget.textContent = realmAutoOn ? 'Auto 12s: On' : 'Auto 12s: Off';
+      e.currentTarget.classList.toggle('is-active', realmAutoOn);
+      syncRealmAuto();
+    });
+
+    // ---- Build 3 Director Arena Cards ----
+    function buildArenaHtml(d) {
+      const m = TECH_MODES[activeDirMode];
+      const inspIdx = inspState[d.id].idx;
+      const rSwatches = REALMS.map(r => `<div class="dir-realm-chip"><span class="dir-realm-dot" style="background:${r.daySwatch}"></span><span><strong>${r.label}</strong><br><small style="color:var(--faint)">${r.sheen} · ${r.detent.toFixed(2)}x</small></span></div>`).join('');
+      const audioTbl = d.audioRows.map(ar => `<tr><td><button type="button" class="dir-aud-row-btn" data-aud-dir="${d.id}" data-aud-s="${ar.s}">${ar.label} &#9654;</button></td><td>${ar.pomo}</td><td>${ar.ultra}</td><td>${ar.r52}</td></tr>`).join('');
+      return `
+        <article class="dir-arena-card" data-arena="${d.id}">
+          <div class="dir-card-head">
+            <div class="dir-head-top">
+              <span class="tag ${d.badgeCls}">${d.badge} · ${d.id}</span>
+              <span class="tag gold" data-streak-pill="${d.id}">Streak 0x · Ready</span>
+            </div>
+            <h3>${d.title}</h3>
+            <div class="dir-lineage">${d.lineage}</div>
+            <p class="dir-manifesto">${d.manifesto}</p>
+          </div>
+
+          <div class="dir-stage-zone">
+            <div class="dir-stage-hint">
+              <span>Hover: 2.5D tilt · Click: drop</span>
+              <span data-weight-lbl="${d.id}">${m.weight}</span>
+            </div>
+            <button type="button" class="dir-slot" data-dir="${d.id}" aria-label="Play ${d.title} drop animation and audio">
+              <span class="dir-3d-card" data-tilt-card="${d.id}">
+                <span class="dir-card-face">
+                  <img class="dir-plate" data-plate-img="${d.id}" src="${m.plate}" alt="" draggable="false" />
+                  <span class="dir-glaze"></span>
+                  <span class="dir-vignette"></span>
+                  <span class="dir-scrim"></span>
+                  <span class="dir-glare" data-glare="${d.id}"></span>
+                  <span class="dir-thumb-dent" data-dent="${d.id}"></span>
+                  <span class="dir-ticks"></span>
+                  <span class="dir-face-copy">
+                    <strong data-mode-title="${d.id}">${m.label}</strong>
+                    <span data-mode-sub="${d.id}">${m.sub}</span>
+                  </span>
+                </span>
+                <span class="dir-contact-shadow" data-shadow="${d.id}"></span>
+                <span class="dir-actor-anchor" data-actor="${d.id}">
+                  <span class="dir-sheet-clip">
+                    <img class="dir-sheet-img" data-actor-img="${d.id}" src="${d.sheet}" alt="${d.title} mascot" draggable="false" />
+                  </span>
+                </span>
+              </span>
+            </button>
+            <div class="dir-streak-meter"><span class="dir-streak-fill" data-streak-bar="${d.id}"></span></div>
+            <div class="dir-fire-row">
+              <button type="button" class="pill-btn accent dir-fire-btn" data-fire-dir="${d.id}">Click · Fire 1x &rarr; 5x+</button>
+              <button type="button" class="pill-btn" data-lightbox-sheet="${d.id}">Full Sheet</button>
+            </div>
+          </div>
+
+          <div class="dir-queue-box">
+            <div class="dir-queue-head" data-qhead="${d.id}"><span>Simulated Up Next</span><span data-qmode="${d.id}">${m.durF} / ${m.durB}</span></div>
+            <div class="dir-queue-list" data-qlist="${d.id}">
+              <div class="dir-q-row" data-qrow="${d.id}-0">
+                <span class="dir-q-seam"></span><span class="dir-q-latch"></span><span class="dir-q-bloom"></span>
+                <div><strong data-qf="${d.id}">${m.focusTitle}</strong><small>Focus · target drop row</small></div>
+                <span class="tag accent" data-qfd="${d.id}">${m.durF}</span>
+              </div>
+              <div class="dir-q-row is-break" data-qrow="${d.id}-1">
+                <span class="dir-q-seam"></span><span class="dir-q-latch"></span><span class="dir-q-bloom"></span>
+                <div><strong data-qb="${d.id}">${m.breakTitle}</strong><small>Break · companion echo</small></div>
+                <span class="tag sage" data-qbd="${d.id}">${m.durB}</span>
+              </div>
+              <div class="dir-q-row" data-qrow="${d.id}-2">
+                <span class="dir-q-seam"></span><span class="dir-q-latch"></span><span class="dir-q-bloom"></span>
+                <div><strong>Review evening calm notes</strong><small>Queued sibling · ripple check</small></div>
+                <span class="tag gold">15m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dir-inspector">
+            <div class="dir-insp-top">
+              <span class="dir-insp-preview">
+                <img class="dir-sheet-img" data-insp-img="${d.id}" src="${d.sheet}" alt="${d.title} frame preview" draggable="false" />
+              </span>
+              <div class="dir-insp-meta">
+                <strong data-insp-lbl="${d.id}">F${String(inspIdx).padStart(2, '0')} (0-19) · (r${Math.floor(inspIdx / 5)}, c${inspIdx % 5})</strong>
+                <span data-insp-desc="${d.id}">${d.frames[inspIdx]}</span>
+              </div>
+            </div>
+            <div class="dir-scrubber-row">
+              <button type="button" class="pill-btn" data-insp-play="${d.id}">Play</button>
+              <input type="range" min="0" max="19" value="${inspIdx}" data-insp-range="${d.id}" aria-label="${d.title} frame scrubber 0 to 19" />
+              <span style="font-family:var(--mono);font-size:10px;color:var(--faint);" data-insp-ms="${d.id}">${d.holds[inspIdx]}ms</span>
+            </div>
+          </div>
+
+          <div class="dir-details-wrap">
+            <details class="dir-details">
+              <summary>Physics &amp; Round 2 Bridge Math</summary>
+              <div class="dir-details-body"><ul class="dir-spec-list">${d.specs.map(s => `<li>${s}</li>`).join('')}</ul></div>
+            </details>
+            <details class="dir-details">
+              <summary>Sound Escalation Table (Click to Audition)</summary>
+              <div class="dir-details-body" style="overflow-x:auto;">
+                <table class="dir-audio-tbl">
+                  <thead><tr><th>Hit</th><th>Pomo</th><th>Ultra</th><th>52/17</th></tr></thead>
+                  <tbody>${audioTbl}</tbody>
+                </table>
+              </div>
+            </details>
+            <details class="dir-details">
+              <summary>Hidden 6-Realm FX Palette (0 Pill, 0 Hue-Rotate)</summary>
+              <div class="dir-details-body"><div class="dir-realm-list">${rSwatches}</div></div>
+            </details>
+          </div>
+        </article>`;
+    }
+
+    document.getElementById('dir-grid').innerHTML = DIRECTORS.map(buildArenaHtml).join('');
+    DIRECTORS.forEach(d => applySheetFrame(document.querySelector(`[data-insp-img="${d.id}"]`), inspState[d.id].idx));
+
+    // ---- Shared Portal Root for Cross-Element Bridge ----
+    function getPortal() {
+      let p = document.getElementById('dir-bridge-portal');
+      if (!p) {
+        p = document.createElement('div');
+        p.id = 'dir-bridge-portal';
+        p.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(p);
+      }
+      return p;
+    }
+
+    function realmBloomColor() {
+      return getComputedStyle(dirRoot).getPropertyValue('--r-bloom').trim() || '#C8A562';
+    }
+
+    function safeAnim(el, frames, opts) {
+      if (!el || typeof el.animate !== 'function') return null;
+      return el.animate(frames, opts);
+    }
+
+    // ---- Play Stepped One-Shot Sprite Playback on Card Actor ----
+    const actorTimers = {};
+    function playActorOneShot(dirId) {
+      const d = DIRECTORS.find(x => x.id === dirId);
+      const actor = document.querySelector(`[data-actor="${dirId}"]`);
+      const img = document.querySelector(`[data-actor-img="${dirId}"]`);
+      const shd = document.querySelector(`[data-shadow="${dirId}"]`);
+      if (!d || !actor || !img) return;
+      if (actorTimers[dirId]) { clearTimeout(actorTimers[dirId]); actorTimers[dirId] = null; }
+
+      const seq = dirId === 'clay'
+        ? [2, 3, 4, 5, 6, 8, 12, 13, 14, 15, 16, 17, 18, 19, 0]
+        : dirId === 'horology'
+          ? [5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 0]
+          : [2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 0];
+      let step = 0;
+      function next() {
+        const idx = seq[step++];
+        applySheetFrame(img, idx);
+        const h = (dirId === 'arcade' && (idx === 6 || idx === 7 || idx === 9)) ? 1.0 : (idx >= 4 && idx <= 11 ? 0.65 : 0.0);
+        const squashX = (dirId === 'clay' && idx === 14) || (dirId === 'arcade' && idx === 13) ? 1.22 : (idx === 4 || idx === 3 ? 0.88 : 1.0);
+        const squashY = squashX > 1 ? 0.82 : (squashX < 1 ? 1.14 : 1.0);
+        const liftY = dirId === 'arcade' && (idx === 6 || idx === 9) ? -24 : (h > 0.3 ? -16 : 0);
+        const zPop = dirId === 'arcade' && (idx === 6 || idx === 7) ? 1.32 : (dirId === 'clay' && idx === 8 ? 1.16 : 1.0);
+        const rot = dirId === 'arcade' && idx === 9 ? 16 : (dirId === 'horology' && idx === 6 ? -8 : 0);
+        actor.style.transform = `translate3d(0px, ${liftY}px, ${h * 30}px) rotateZ(${rot}deg) scale(${(squashX * zPop).toFixed(2)}, ${(squashY * zPop).toFixed(2)})`;
+        if (shd) {
+          shd.style.opacity = String(Math.max(0.10, 0.56 * (1 - 0.68 * h) + (squashX > 1.1 ? 0.2 : 0)));
+          shd.style.transform = `translate3d(${h * 8}px, ${h * 3}px, 0) scale(${(1 - 0.54 * h + (squashX > 1.1 ? 0.26 : 0)).toFixed(2)}, ${(1 - 0.6 * h).toFixed(2)})`;
+        }
+        if (step < seq.length) {
+          actorTimers[dirId] = setTimeout(next, Math.max(46, Math.round(d.holds[idx] * TECH_MODES[activeDirMode].arcScale)));
+        } else {
+          actor.style.transform = 'translate3d(0px, 0px, 0px) scale(1, 1)';
+          if (shd) { shd.style.opacity = '0.52'; shd.style.transform = 'scale(1, 1)'; }
+        }
+      }
+      next();
+    }
+
+    // ---- Cross-Element Drop Bridge + Simulated Up Next Reaction ----
+    function triggerDirectorFire(dirId) {
+      const d = DIRECTORS.find(x => x.id === dirId);
+      const m = TECH_MODES[activeDirMode];
+      if (!d) return;
+
+      const now = Date.now();
+      const prev = streaks.get(dirId) || { count: 0, lastAt: 0, decayTimer: null };
+      const count = (now - prev.lastAt > STREAK_RESET_MS) ? 1 : prev.count + 1;
+      if (prev.decayTimer) clearTimeout(prev.decayTimer);
+      const decayTimer = setTimeout(() => {
+        streaks.set(dirId, { count: 0, lastAt: 0, decayTimer: null });
+        const pill = document.querySelector(`[data-streak-pill="${dirId}"]`);
+        const bar = document.querySelector(`[data-streak-bar="${dirId}"]`);
+        if (pill) pill.textContent = 'Streak 0x · Ready';
+        if (bar) bar.style.width = '0%';
+      }, STREAK_RESET_MS);
+      streaks.set(dirId, { count, lastAt: now, decayTimer });
+
+      const tier = Math.min(5, count);
+      const pill = document.querySelector(`[data-streak-pill="${dirId}"]`);
+      const bar = document.querySelector(`[data-streak-bar="${dirId}"]`);
+      if (pill) pill.textContent = count >= 5 ? `Streak ${count}x · Fever Groove` : `Streak ${count}x · ${d.audioRows[tier - 1].label}`;
+      if (bar) bar.style.width = `${Math.min(100, tier * 20)}%`;
+
+      // Audio escalation (D Major / G Lydian!)
+      playEscalation(activeDirMode, dirId, count);
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const tiltCard = document.querySelector(`[data-tilt-card="${dirId}"]`);
+      const dent = document.querySelector(`[data-dent="${dirId}"]`);
+      const q0 = document.querySelector(`[data-qrow="${dirId}-0"]`);
+      const q1 = document.querySelector(`[data-qrow="${dirId}-1"]`);
+      const q2 = document.querySelector(`[data-qrow="${dirId}-2"]`);
+      if (reduced || !tiltCard || !q0) return;
+
+      playActorOneShot(dirId);
+      const bloom = realmBloomColor();
+
+      // 1. Source card push-off dip (differentiated mass!)
+      const dip = dirId === 'clay' ? m.clayDip : dirId === 'horology' ? 5.5 : 5.0 * m.arcScale;
+      safeAnim(tiltCard, [
+        { transform: 'perspective(840px) translate3d(0, 0, 0) rotateX(0deg) scale(1)' },
+        { transform: `perspective(840px) translate3d(0, ${dip}px, -8px) rotateX(${dirId === 'clay' ? -9.5 : -7.0}deg) scale(0.976)` },
+        { transform: 'perspective(840px) translate3d(0, -1.5px, 2px) rotateX(1.8deg) scale(1.006)' },
+        { transform: 'perspective(840px) translate3d(0, 0, 0) rotateX(0deg) scale(1)' },
+      ], { duration: dirId === 'clay' ? 420 : 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+
+      if (dent && dirId === 'clay') {
+        safeAnim(dent, [{ opacity: 0 }, { opacity: 0.9 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
+      }
+
+      // 2. Fixed-viewport Portal Cross-Element Bridge (zero clipping!)
+      const srcRect = tiltCard.getBoundingClientRect();
+      const dstRect = q0.getBoundingClientRect();
+      const portal = getPortal();
+      const x0 = srcRect.right - 46, y0 = srcRect.top + 8;
+      const x1 = dstRect.left + dstRect.width * 0.56, y1 = dstRect.top + 12;
+
+      if (dirId === 'clay') {
+        // Chunky 64px leaping clay actor + sculpted terracotta shockwave + 2-3 plump re-absorbing droplets!
+        const pActor = document.createElement('span');
+        pActor.className = 'dir-p-actor';
+        const pImg = document.createElement('img');
+        pImg.className = 'dir-sheet-img';
+        pImg.src = d.sheet;
+        pImg.draggable = false;
+        applySheetFrame(pImg, 11);
+        pActor.appendChild(pImg);
+        portal.appendChild(pActor);
+        const mx = (x0 + x1) * 0.5;
+        const my = Math.min(y0, y1) - 48 - tier * 4;
+        const anim = safeAnim(pActor, [
+          { transform: `translate3d(${x0 - 32}px, ${y0 - 32}px, 0) scale(0.92)`, opacity: 1 },
+          { transform: `translate3d(${mx - 32}px, ${my - 32}px, 0) scale(1.24)`, opacity: 1, offset: 0.45 },
+          { transform: `translate3d(${x1 - 32}px, ${y1 - 36}px, 0) scale(1.18, 0.80)`, opacity: 1, offset: 0.86 },
+          { transform: `translate3d(${x1 - 32}px, ${y1 - 32}px, 0) scale(0.92)`, opacity: 0 },
+        ], { duration: 480, easing: 'cubic-bezier(0.32, 0.04, 0.65, 0.98)' });
+        if (anim) anim.onfinish = () => pActor.remove(); else setTimeout(() => pActor.remove(), 500);
+
+        setTimeout(() => {
+          const ring = document.createElement('span');
+          ring.className = 'dir-p-ring';
+          ring.style.setProperty('--p-color', bloom);
+          portal.appendChild(ring);
+          const ra = safeAnim(ring, [
+            { transform: `translate3d(${x1 - 28}px, ${y1 - 28}px, 0) scale(0.28, 0.14)`, opacity: 0.85 },
+            { transform: `translate3d(${x1 - 28}px, ${y1 - 28}px, 0) scale(2.0, 0.54)`, opacity: 0 },
+          ], { duration: 440, easing: 'ease-out' });
+          if (ra) ra.onfinish = () => ring.remove(); else setTimeout(() => ring.remove(), 460);
+
+          const dropCnt = count >= 3 ? 3 : 2;
+          for (let i = 0; i < dropCnt; i++) {
+            const dr = document.createElement('span');
+            dr.className = 'dir-p-drop';
+            portal.appendChild(dr);
+            const ang = (i - (dropCnt - 1) / 2) * 28;
+            const da = safeAnim(dr, [
+              { transform: `translate3d(${x1 - 6}px, ${y1 - 6}px, 0) scale(0.6)`, opacity: 0.95 },
+              { transform: `translate3d(${x1 - 6 + ang}px, ${y1 - 22}px, 0) scale(1.05)`, opacity: 1, offset: 0.45 },
+              { transform: `translate3d(${x1 - 6 + ang * 0.15}px, ${y1 - 4}px, 0) scale(0.05)`, opacity: 0 },
+            ], { duration: 420, easing: 'cubic-bezier(0.25, 0.9, 0.35, 1)' });
+            if (da) da.onfinish = () => dr.remove(); else setTimeout(() => dr.remove(), 440);
+          }
+          // Weighted stoneware landing compression!
+          safeAnim(q0, [
+            { transform: 'perspective(960px) translate3d(0, 0, 0) rotateX(0deg) scale(1)' },
+            { transform: `perspective(960px) translate3d(0, ${m.clayLand}px, -10px) rotateX(7deg) scale(1.015, 0.96)`, offset: 0.28 },
+            { transform: 'perspective(960px) translate3d(0, -1.5px, 2px) rotateX(-1.5deg) scale(0.996, 1.006)', offset: 0.64 },
+            { transform: 'perspective(960px) translate3d(0, 0, 0) rotateX(0deg) scale(1)' },
+          ], { duration: 420, easing: 'ease-out' });
+          const b0 = q0.querySelector('.dir-q-bloom');
+          if (b0) safeAnim(b0, [{ opacity: 0 }, { opacity: 0.95, offset: 0.2 }, { opacity: 0 }], { duration: 500 });
+          if (q1) setTimeout(() => safeAnim(q1, [
+            { transform: 'perspective(960px) translate3d(0, 0, 0)' },
+            { transform: `perspective(960px) translate3d(0, ${(m.clayLand * 0.5).toFixed(1)}px, -5px) rotateX(3.8deg)` },
+            { transform: 'perspective(960px) translate3d(0, 0, 0)' },
+          ], { duration: 300 }), 85);
+          if (q2) setTimeout(() => safeAnim(q2, [
+            { transform: 'translate3d(0, 0, 0)' },
+            { transform: 'translate3d(0, 2px, 0)' },
+            { transform: 'translate3d(0, 0, 0)' },
+          ], { duration: 190 }), 120);
+        }, 360);
+
+      } else if (dirId === 'horology') {
+        // Gleaming machined brass jewel drop-weight shuttle -> hinged 3D catalog-tray slam!
+        const sh = document.createElement('span');
+        sh.className = 'dir-p-shuttle';
+        sh.style.setProperty('--p-jewel', bloom);
+        sh.innerHTML = '<b></b><i></i><b></b>';
+        portal.appendChild(sh);
+        const sa = safeAnim(sh, [
+          { transform: `translate3d(${x1 - 15}px, ${srcRect.bottom - 10}px, 0) scale(0.95)`, opacity: 0.98 },
+          { transform: `translate3d(${x1 - 15}px, ${y1 - 8}px, 0) scale(1.04)`, opacity: 1, offset: 0.72 },
+          { transform: `translate3d(${x1 - 15}px, ${y1 - 6}px, 0) scale(1.38, 0.52)`, opacity: 0 },
+        ], { duration: 240, easing: 'cubic-bezier(0.55, 0.04, 0.90, 0.35)' });
+        if (sa) sa.onfinish = () => sh.remove(); else setTimeout(() => sh.remove(), 260);
+
+        const qhead = document.querySelector(`[data-qhead="${dirId}"]`);
+        setTimeout(() => {
+          if (qhead) safeAnim(qhead, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(1.65)' }, { transform: 'scaleY(1)' }], { duration: 150 });
+          [q0, q1].forEach((row, i) => {
+            if (!row) return;
+            setTimeout(() => {
+              safeAnim(row, [
+                { transform: 'perspective(960px) translate3d(0, -14px, -28px) rotateX(-34deg)', opacity: 0.5 },
+                { transform: 'perspective(960px) translate3d(0, 1.5px, 2px) rotateX(4.5deg)', opacity: 1, offset: 0.52 },
+                { transform: 'perspective(960px) translate3d(0, -0.5px, 0) rotateX(-1.1deg)', opacity: 1, offset: 0.78 },
+                { transform: 'perspective(960px) translate3d(0, 0, 0) rotateX(0deg)', opacity: 1 },
+              ], { duration: 420, easing: 'cubic-bezier(0.20, 0.90, 0.30, 1)' });
+              const seam = row.querySelector('.dir-q-seam');
+              const latch = row.querySelector('.dir-q-latch');
+              if (seam) safeAnim(seam, [{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1, offset: 0.6 }, { transform: 'scaleX(1)', opacity: 0 }], { duration: 300 });
+              if (latch) safeAnim(latch, [{ opacity: 0 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], { duration: 220 });
+            }, i * 95);
+          });
+        }, 205);
+
+      } else {
+        // 2.5D Showrunner: cropped f10 spinning cannonball + 2 tapered amber air-ribbons -> alternating +/-rotateY domino wave!
+        const ball = document.createElement('span');
+        ball.className = 'dir-p-actor';
+        ball.style.width = '38px'; ball.style.height = '38px';
+        const bImg = document.createElement('img');
+        bImg.className = 'dir-sheet-img';
+        bImg.src = d.sheet;
+        bImg.draggable = false;
+        applySheetFrame(bImg, 10);
+        ball.appendChild(bImg);
+        portal.appendChild(ball);
+        const mx = (x0 + x1) * 0.5, my = Math.min(y0, y1) - 62;
+        const ba = safeAnim(ball, [
+          { transform: `translate3d(${x0 - 19}px, ${y0 - 19}px, 0) rotate(0deg) scale(1.0)`, opacity: 1 },
+          { transform: `translate3d(${mx - 19}px, ${my - 19}px, 0) rotate(180deg) scale(1.48)`, opacity: 1, offset: 0.46 },
+          { transform: `translate3d(${x1 - 19}px, ${y1 - 19}px, 0) rotate(360deg) scale(0.88)`, opacity: 1, offset: 0.94 },
+          { transform: `translate3d(${x1 - 19}px, ${y1 - 19}px, 0) rotate(360deg) scale(0.5)`, opacity: 0 },
+        ], { duration: 325, easing: 'cubic-bezier(0.28, 0.08, 0.65, 0.96)' });
+        if (ba) ba.onfinish = () => ball.remove(); else setTimeout(() => ball.remove(), 350);
+
+        for (let r = 0; r < 2; r++) {
+          const rib = document.createElement('span');
+          rib.className = 'dir-p-ribbon';
+          rib.style.setProperty('--p-color', r === 0 ? '#D94B27' : bloom);
+          portal.appendChild(rib);
+          const ra = safeAnim(rib, [
+            { transform: `translate3d(${x0 - 16}px, ${y0 - 3}px, 0) rotate(42deg) scaleX(0.4)`, opacity: 0.85 },
+            { transform: `translate3d(${mx - 16}px, ${my - 3 + r * 6}px, 0) rotate(56deg) scaleX(1.6)`, opacity: 0.9, offset: 0.5 },
+            { transform: `translate3d(${x1 - 16}px, ${y1 - 3}px, 0) rotate(72deg) scaleX(0.2)`, opacity: 0 },
+          ], { duration: 240, delay: r * 35, easing: 'ease-out' });
+          if (ra) ra.onfinish = () => rib.remove(); else setTimeout(() => rib.remove(), 300);
+        }
+
+        setTimeout(() => {
+          const ring = document.createElement('span');
+          ring.className = 'dir-p-ring';
+          ring.style.setProperty('--p-color', bloom);
+          portal.appendChild(ring);
+          const hr = safeAnim(ring, [
+            { transform: `translate3d(${x1 - 28}px, ${y1 - 28}px, 0) scale(0.3, 0.16)`, opacity: 0.85 },
+            { transform: `translate3d(${x1 - 28}px, ${y1 - 28}px, 0) scale(2.05, 0.62)`, opacity: 0 },
+          ], { duration: 340, easing: 'ease-out' });
+          if (hr) hr.onfinish = () => ring.remove(); else setTimeout(() => ring.remove(), 360);
+
+          const flecks = count >= 3 ? 3 : 2;
+          for (let f = 0; f < flecks; f++) {
+            const fl = document.createElement('span');
+            fl.className = 'dir-p-fleck';
+            fl.style.setProperty('--p-color', bloom);
+            portal.appendChild(fl);
+            const dx = (f - 1) * 30;
+            const fa = safeAnim(fl, [
+              { transform: `translate3d(${x1 - 3}px, ${y1 - 3}px, 0) scale(1)`, opacity: 0.72 },
+              { transform: `translate3d(${x1 - 3 + dx}px, ${y1 - 18 - f * 5}px, 0) scale(0.25)`, opacity: 0 },
+            ], { duration: 310, easing: 'ease-out' });
+            if (fa) fa.onfinish = () => fl.remove(); else setTimeout(() => fl.remove(), 330);
+          }
+
+          // Alternating +/-rotateY 3D tabletop domino wave!
+          [q0, q1, q2].forEach((row, idx) => {
+            if (!row) return;
+            const amp = Math.pow(0.72, idx) * m.waveAmp;
+            const ry = (idx % 2 === 0 ? -1 : 1) * 5.2 * amp;
+            setTimeout(() => {
+              safeAnim(row, [
+                { transform: 'perspective(900px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)' },
+                { transform: `perspective(900px) translate3d(0, ${(-5 * amp).toFixed(1)}px, ${(14 * amp).toFixed(0)}px) rotateX(${(13 * amp).toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`, offset: 0.30 },
+                { transform: `perspective(900px) translate3d(0, ${(2 * amp).toFixed(1)}px, 0) rotateX(${(-5 * amp).toFixed(1)}deg) rotateY(${(-ry * 0.45).toFixed(1)}deg)`, offset: 0.68 },
+                { transform: 'perspective(900px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)' },
+              ], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            }, idx * 48);
+          });
+        }, 320);
+      }
+    }
+
+    // ---- Pointer-Driven 2.5D Tilt + Glare (rAF-throttled, 0 idle CPU!) ----
+    document.querySelectorAll('.dir-slot').forEach(slot => {
+      const dirId = slot.dataset.dir;
+      const card = slot.querySelector(`[data-tilt-card="${dirId}"]`);
+      const glare = slot.querySelector(`[data-glare="${dirId}"]`);
+      const maxRy = dirId === 'horology' ? 11.5 : dirId === 'arcade' ? 11.0 : 8.0;
+      const maxRx = dirId === 'horology' ? 8.5 : dirId === 'arcade' ? 8.5 : 6.5;
+      let moveRaf = null, lastEv = null;
+      slot.addEventListener('pointermove', e => {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        lastEv = e;
+        if (moveRaf) return;
+        moveRaf = requestAnimationFrame(() => {
+          moveRaf = null;
+          if (!lastEv) return;
+          const r = slot.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const nx = Math.max(-1, Math.min(1, ((lastEv.clientX - r.left) / r.width) * 2 - 1));
+          const ny = Math.max(-1, Math.min(1, ((lastEv.clientY - r.top) / r.height) * 2 - 1));
+          card.style.transition = dirId === 'clay' ? 'transform 160ms ease-out' : 'transform 60ms linear';
+          card.style.transform = `rotateX(${(-ny * maxRx).toFixed(2)}deg) rotateY(${(nx * maxRy).toFixed(2)}deg)`;
+          if (glare) {
+            glare.style.setProperty('--gx', `${(nx * 46).toFixed(1)}px`);
+            glare.style.setProperty('--gy', `${(ny * 14).toFixed(1)}px`);
+          }
+        });
+      });
+      slot.addEventListener('pointerleave', () => {
+        if (moveRaf) { cancelAnimationFrame(moveRaf); moveRaf = null; }
+        card.style.transition = dirId === 'clay' ? 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)' : 'transform 280ms cubic-bezier(0.22, 1.32, 0.36, 1)';
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+      slot.addEventListener('click', () => triggerDirectorFire(dirId));
+    });
+
+    // ---- Wire Fire Buttons, Mode Switcher, Inspector Scrubbers, Audition & Lightbox ----
+    document.querySelectorAll('[data-fire-dir]').forEach(btn => {
+      btn.addEventListener('click', () => triggerDirectorFire(btn.dataset.fireDir));
+    });
+    document.getElementById('dir-autocycle-fire-btn').addEventListener('click', () => {
+      const target = DIRECTORS[autoCycleCursor % DIRECTORS.length].id;
+      autoCycleCursor++;
+      triggerDirectorFire(target);
+    });
+    document.getElementById('dir-mute-btn').addEventListener('click', e => {
+      audioMuted = !audioMuted;
+      e.currentTarget.setAttribute('aria-pressed', audioMuted ? 'true' : 'false');
+      e.currentTarget.textContent = audioMuted ? 'Audio: Off' : 'Audio: On';
+      setAudioBadge(audioMuted ? 'D Maj · Muted' : 'D Maj · Suspended', audioMuted ? 'muted' : '');
+    });
+    document.querySelectorAll('[data-dir-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDirMode = btn.dataset.dirMode;
+        document.querySelectorAll('[data-dir-mode]').forEach(b => b.classList.toggle('is-active', b === btn));
+        const m = TECH_MODES[activeDirMode];
+        DIRECTORS.forEach(d => {
+          const plate = document.querySelector(`[data-plate-img="${d.id}"]`);
+          if (plate) plate.src = m.plate;
+          document.querySelector(`[data-mode-title="${d.id}"]`).textContent = m.label;
+          document.querySelector(`[data-mode-sub="${d.id}"]`).textContent = m.sub;
+          document.querySelector(`[data-weight-lbl="${d.id}"]`).textContent = m.weight;
+          document.querySelector(`[data-qmode="${d.id}"]`).textContent = `${m.durF} / ${m.durB}`;
+          document.querySelector(`[data-qf="${d.id}"]`).textContent = m.focusTitle;
+          document.querySelector(`[data-qfd="${d.id}"]`).textContent = m.durF;
+          document.querySelector(`[data-qb="${d.id}"]`).textContent = m.breakTitle;
+          document.querySelector(`[data-qbd="${d.id}"]`).textContent = m.durB;
+        });
+      });
+    });
+
+    function setInspectorFrame(dirId, idx) {
+      const d = DIRECTORS.find(x => x.id === dirId);
+      if (!d) return;
+      const clamped = ((idx % 20) + 20) % 20;
+      inspState[dirId].idx = clamped;
+      applySheetFrame(document.querySelector(`[data-insp-img="${dirId}"]`), clamped);
+      document.querySelector(`[data-insp-lbl="${dirId}"]`).textContent = `F${String(clamped).padStart(2, '0')} (0-19) · (r${Math.floor(clamped / 5)}, c${clamped % 5})`;
+      document.querySelector(`[data-insp-desc="${dirId}"]`).textContent = d.frames[clamped];
+      document.querySelector(`[data-insp-ms="${dirId}"]`).textContent = `${d.holds[clamped]}ms`;
+      const rng = document.querySelector(`[data-insp-range="${dirId}"]`);
+      if (rng) rng.value = String(clamped);
+    }
+
+    function stopAllInspectors() {
+      DIRECTORS.forEach(d => {
+        const st = inspState[d.id];
+        if (st.timer) { clearTimeout(st.timer); st.timer = null; }
+        st.playing = false;
+        const btn = document.querySelector(`[data-insp-play="${d.id}"]`);
+        if (btn) { btn.textContent = 'Play'; btn.classList.remove('is-active'); }
+      });
+    }
+
+    document.querySelectorAll('[data-insp-range]').forEach(rng => {
+      rng.addEventListener('input', () => {
+        const id = rng.dataset.inspRange;
+        if (inspState[id].playing) {
+          clearTimeout(inspState[id].timer);
+          inspState[id].playing = false;
+          const pb = document.querySelector(`[data-insp-play="${id}"]`);
+          if (pb) { pb.textContent = 'Play'; pb.classList.remove('is-active'); }
+        }
+        setInspectorFrame(id, Number(rng.value));
+      });
+    });
+
+    document.querySelectorAll('[data-insp-play]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.inspPlay;
+        const d = DIRECTORS.find(x => x.id === id);
+        const st = inspState[id];
+        if (st.playing) {
+          st.playing = false;
+          if (st.timer) { clearTimeout(st.timer); st.timer = null; }
+          btn.textContent = 'Play';
+          btn.classList.remove('is-active');
+          return;
+        }
+        st.playing = true;
+        btn.textContent = 'Pause';
+        btn.classList.add('is-active');
+        function stepLoop() {
+          if (!st.playing || !dirTabActive || document.hidden || document.documentElement.getAttribute('data-studio-state') !== 'unlocked') {
+            st.playing = false;
+            btn.textContent = 'Play';
+            btn.classList.remove('is-active');
+            return;
+          }
+          const nextIdx = (st.idx + 1) % 20;
+          setInspectorFrame(id, nextIdx);
+          st.timer = setTimeout(stepLoop, d.holds[nextIdx]);
+        }
+        stepLoop();
+      });
+    });
+
+    document.querySelectorAll('[data-lightbox-sheet]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = DIRECTORS.find(x => x.id === btn.dataset.lightboxSheet);
+        if (d) FlowHub.openLightbox(d.sheet, d.sheetName);
+      });
+    });
+
+    document.querySelectorAll('[data-aud-dir]').forEach(btn => {
+      btn.addEventListener('click', () => playEscalation(activeDirMode, btn.dataset.audDir, Number(btn.dataset.audS)));
+    });
+
+    // Pause background inspectors & realm auto-cycle on tab switch / hidden / lock
+    dirTabActive = document.querySelector('.hub-panel[data-panel="directors"]').classList.contains('is-active');
+    document.addEventListener('hub:tab-change', e => {
+      dirTabActive = e.detail && e.detail.tab === 'directors';
+      if (!dirTabActive) stopAllInspectors();
+      syncRealmAuto();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAllInspectors();
+      syncRealmAuto();
+    });
+    window.addEventListener('pagehide', () => { stopAllInspectors(); if (realmTimer) clearInterval(realmTimer); });
+  }
+
+  // ---- TAB 0 (DEFAULT): MINIMALIST 2.5D LAB (T1-T5 + Old Blue Haze A/B) ----
+  const m25Win = document.getElementById('m25-app-window');
+  if (m25Win) {
+    const m25Scroller = document.getElementById('m25-window-scroller');
+    const SHEETS = {
+      clay: '../assets/app_mirror/technique_sheets/sheet_clay_5x4.webp',
+      horology: '../assets/app_mirror/technique_sheets/sheet_horology_5x4.webp',
+      arcade: '../assets/app_mirror/technique_sheets/sheet_arcade_5x4.webp',
+    };
+    const SHEET_LABELS = { clay: 'Clay 5\u00d74', horology: 'Horology 5\u00d74', arcade: 'Arcade 5\u00d74' };
+
+    const SUBS = {
+      default: { pomodoro: '\u00b7 25m + 5m', ultradian: '\u00b7 90m + 20m', '52_17': '\u00b7 52m + 17m' },
+      T2: { pomodoro: '25m + 5m', ultradian: '90m + 20m', '52_17': '52m + 17m' },
+      T3: { pomodoro: '25\u00b705', ultradian: '90\u00b720', '52_17': '52\u00b717' },
+      T4: { pomodoro: '25+5', ultradian: '90+20', '52_17': '52+17' },
+      T5: { pomodoro: '25\u2032 / 05\u2032', ultradian: '90\u2032 / 20\u2032', '52_17': '52\u2032 / 17\u2032' },
+    };
+
+    // Exact frame tables from scratch/t1_t5_minimal_25d_spec.md §4
+    const VARIANTS = {
+      T1: {
+        name: 'Porcelain Hairline',
+        short: 'Airy capsule · shy rim-hop',
+        sheet: 'clay',
+        tilt: '0\u00b0 tilt',
+        cardRx: 0, cardRy: 0, stampDip: 0,
+        recipe: '999px true capsule, satin porcelain/obsidian fill, hairline champagne border, 6.5px warm dot (Terracotta / Bronze / Hinoki).',
+        story: 'Peeks shyly behind the rounded lip (z:2), hops cleanly over the crest to front face (z:6) with a soft porcelain shadow, then perches calm.',
+        tradeoff: 'Simplest, airiest \u201cApple-calm\u201d capsule leaving 95% attention on tasks \u2014 least ornate texture, highest daily serenity.',
+        dropFrames: [3, 4, 10, 13], dropDur: 390, dropApex: -26, dropRing: '#E04F2E',
+        // [f, ms, tx, ty, sx, sy, rot, z, op, rimOp, fx, fy, fop, beat]
+        steps: [
+          [0, 90, 0, 26, 0.90, 0.90, 0, 2, 1, 0, 124, 14, 0, 'z:2 behind porcelain capsule'],
+          [2, 150, -4, 4, 0.96, 0.96, -2, 2, 1, 0.16, 124, 14, 0, 'z:2 shy peek over top lip'],
+          [3, 110, -6, 6, 1.10, 0.88, -3, 2, 1, 0.20, 124, 14, 0, 'z:2 coil squat behind rim'],
+          [4, 85, -12, -16, 0.92, 1.12, -5, 2, 1, 0.14, 124, 14, 0, 'z:2 lift-off above curve'],
+          [6, 85, -20, -24, 0.98, 1.04, 4, 6, 1, 0, 124, 14, 0.22, 'z:6 crosses in front!'],
+          [8, 80, -24, -16, 1.00, 1.00, 7, 6, 1, 0, 122, 16, 0.34, 'z:6 gliding down to face'],
+          [12, 95, -26, -4, 1.06, 0.94, 0, 6, 1, 0, 119, 20, 0.48, 'z:6 soft perch on front rim'],
+          [17, 140, -26, 1, 1.08, 0.92, 0, 6, 1, 0, 119, 23, 0.54, 'z:6 cozy duck peering down'],
+          [18, 180, -26, -2, 1.01, 0.99, 0, 6, 1, 0, 119, 21, 0.44, 'z:6 hands-on-hips settle'],
+          [19, 0, -26, -2, 1.00, 1.00, 0, 6, 1, 0, 119, 21, 0.42, 'z:6 serene perched rest'],
+        ],
+      },
+      T2: {
+        name: 'Recessed Brass Groove',
+        short: 'Inset slot · ledge peek & salute',
+        sheet: 'horology',
+        tilt: '0\u00b0 tilt',
+        cardRx: 0, cardRy: 0, stampDip: 0,
+        recipe: '8px recessed architectural slot carved into glass, 3\u00d716px left accent bar, 1px engraved brass floor rule, pipe divider.',
+        story: 'Emerges from inside the milled pocket (z:2), grips the rim with both hands (f:2), vaults forward to front-right (z:6), and snaps a salute (f:17)!',
+        tradeoff: 'Feels like a milled pocket carved right into the glass with the most charming salute \u2014 quieter silhouette than raised cards.',
+        dropFrames: [14, 14, 17, 14], dropDur: 340, dropApex: -10, dropRing: '#C8AD7F',
+        steps: [
+          [0, 85, -12, 28, 0.92, 0.92, 0, 2, 1, 0, 138, 12, 0, 'z:2 deep inside brass slot'],
+          [2, 210, -12, 3, 0.98, 0.98, 0, 2, 1, 0.22, 138, 12, 0, 'z:2 2-hand ledge peek!'],
+          [3, 105, -12, -6, 1.00, 1.04, -2, 2, 1, 0.18, 138, 12, 0, 'z:2 pulling up out of slot'],
+          [8, 90, -8, -18, 0.96, 1.06, 3, 2, 1, 0.12, 138, 12, 0, 'z:2 clearing brass upper lip'],
+          [9, 80, 0, -12, 1.04, 1.02, 5, 6, 1, 0, 134, 12, 0.24, 'z:6 vaults forward across rim!'],
+          [14, 115, 2, 7, 1.12, 0.88, 0, 6, 1, 0, 132, 24, 0.58, 'z:6 crouch landing on text'],
+          [15, 100, 2, 2, 0.99, 1.03, 0, 6, 1, 0, 132, 21, 0.46, 'z:6 stands tall in front'],
+          [17, 300, 2, 3, 1.02, 1.02, 0, 6, 1, 0, 132, 22, 0.52, 'z:6 crisp salute + shadow!'],
+          [18, 0, 2, 3, 1.00, 1.00, 0, 6, 1, 0, 132, 22, 0.48, 'z:6 serene closed-eye rest'],
+        ],
+      },
+      T3: {
+        name: 'Letterpress Wax Tab',
+        short: 'Cotton stock · serif wax stamp',
+        sheet: 'clay',
+        tilt: '0.6\u00b0 max',
+        cardRx: 0.4, cardRy: 0.6, stampDip: 1.5,
+        recipe: '3/5px square-shoulder cotton stock, Georgia serif title (italic on hover), monospace durations (25\u00b705), 8.5px wax pip, 2px bottom rule.',
+        story: 'Crouches behind the flat paper edge (z:2), somersaults over into z:6, then stamps straight down with a 115ms pancake squash (card dips 1.5px!).',
+        tradeoff: 'Unmistakably bespoke \u201cluxury notebook\u201d soul matching \u201cArchitect your day.\u201d \u2014 slightly more classic/formal than rounded pills.',
+        dropFrames: [3, 10, 13, 14], dropDur: 360, dropApex: -18, dropRing: '#E04F2E',
+        steps: [
+          [2, 120, -30, 8, 0.98, 0.94, 0, 2, 1, 0.14, 120, 14, 0, 'z:2 eyes-up behind paper lip'],
+          [3, 110, -30, 9, 1.14, 0.86, -4, 2, 1, 0.22, 120, 14, 0, 'z:2 coiled tight for edge roll'],
+          [5, 80, -24, -14, 0.94, 1.08, 95, 2, 1, 0.10, 120, 14, 0, 'z:2 launches into flip over edge'],
+          [6, 75, -16, -26, 0.98, 1.02, 215, 6, 1, 0, 118, 10, 0.18, 'z:6 rotates in foreground!'],
+          [10, 75, -12, -12, 0.95, 1.08, 348, 6, 1, 0, 120, 14, 0.30, 'z:6 locks eyes downward'],
+          [13, 85, -12, 9, 1.22, 0.80, 0, 6, 1, 0, 118, 25, 0.64, 'z:6 WAX STAMP HIT (card dips!)'],
+          [14, 115, -12, 10, 1.26, 0.76, 0, 6, 1, 0, 118, 26, 0.70, 'z:6 115ms sticky squash hit-stop!'],
+          [15, 85, -12, -5, 0.92, 1.10, 2, 6, 1, 0, 118, 17, 0.28, 'z:6 rebound spring pop'],
+          [16, 95, -12, -1, 0.99, 1.02, -1, 6, 1, 0, 118, 20, 0.44, 'z:6 happy closed-eye mini-hop'],
+          [18, 0, -12, 2, 1.00, 1.00, 0, 6, 1, 0, 118, 23, 0.50, 'z:6 proud wax-seal rest'],
+        ],
+      },
+      T4: {
+        name: 'Frosted Silk Pane',
+        short: 'Translucent glass · +Z jazz pop',
+        sheet: 'arcade',
+        tilt: '1.0\u00b0 max',
+        cardRx: 0.8, cardRy: 1.0, stampDip: 0,
+        recipe: '14px translucent pre-baked WebP silk pane (0 live blur!), specular champagne rim, soft right duration pill, whisper top-edge bar.',
+        story: 'Walks visibly BEHIND the translucent frosted glass at 62% opacity (z:2), rounds the right corner, and POPS out at +Z jazz-hands (f:6, z:6) to wink!',
+        tradeoff: 'Biggest \u201cwait, it walked behind the frosted glass!\u201d wow moment \u2014 needs careful Dark alpha contrast so silhouette stays crisp.',
+        dropFrames: [11, 8, 9, 13], dropDur: 380, dropApex: -30, dropRing: '#D6B26E',
+        steps: [
+          [1, 90, -126, 14, 0.92, 0.92, 0, 2, 0.60, 0, 132, 16, 0, 'z:2 smirking behind left glass!'],
+          [4, 85, -92, 4, 0.96, 0.96, 8, 2, 0.62, 0.12, 132, 16, 0, 'z:2 rolling behind frosted silk'],
+          [5, 85, -54, 6, 0.96, 0.96, -4, 2, 0.62, 0.12, 132, 16, 0, 'z:2 visible behind center text'],
+          [2, 100, -12, 10, 1.14, 0.86, 0, 2, 0.70, 0.18, 132, 16, 0, 'z:2 coiling at right glass edge'],
+          [3, 75, 10, -10, 0.90, 1.14, 6, 2, 0.92, 0.12, 132, 16, 0, 'z:2 scoots around right edge'],
+          [6, 145, -4, -14, 1.18, 1.16, -2, 6, 1, 0, 130, 16, 0.28, 'z:6 +Z POP! Giant jazz-hands!'],
+          [7, 90, -8, -10, 1.12, 1.10, 4, 6, 1, 0, 126, 18, 0.34, 'z:6 hover-drifts across pane'],
+          [13, 95, -12, 6, 1.18, 0.84, 0, 6, 1, 0, 124, 24, 0.58, 'z:6 playful puddle-tap on front'],
+          [14, 90, -12, -4, 0.95, 1.06, -2, 6, 1, 0, 124, 19, 0.34, 'z:6 pear rebound hop'],
+          [16, 0, -12, 1, 1.02, 1.01, -1, 6, 1, 0, 124, 22, 0.44, 'z:6 finger-guns wink in front!'],
+        ],
+      },
+      T5: {
+        name: 'Watchmaker Ledger Notch',
+        short: '3-tick notch · 3D turn & detent',
+        sheet: 'horology',
+        tilt: '0\u00b0 tilt',
+        cardRx: 0, cardRy: 0, stampDip: 1.0,
+        recipe: '6px precision chamfer, matte enamel surface, double inner bezel, top-right 3-tick bronze index notch, prime notation (25\u2032 / 05\u2032).',
+        story: 'Rises straight behind the 3-tick notch (z:2), performs a real 3D turnaround (f:11 back view!), steps forward onto front (z:6), and locks detent (f:14).',
+        tradeoff: 'Sharpest \u201cGrand Seiko \u00d7 Braun\u201d tool harmonizing seamlessly with UP NEXT \u2014 calmest, most serious energy of the five.',
+        dropFrames: [14, 14, 14, 14], dropDur: 260, dropApex: -4, dropRing: '#8A6F43',
+        steps: [
+          [0, 85, 0, 26, 0.92, 0.92, 0, 2, 1, 0, 134, 15, 0, 'z:2 behind 3-tick index notch'],
+          [2, 175, 0, 2, 0.98, 0.98, 0, 2, 1, 0.24, 134, 15, 0, 'z:2 framed by 3 bronze ticks'],
+          [3, 100, 0, -7, 1.00, 1.03, 0, 2, 1, 0.16, 134, 15, 0, 'z:2 climbs up raising fist'],
+          [9, 90, -2, -12, 1.00, 1.00, 0, 2, 1, 0.12, 134, 15, 0, 'z:2 3/4 turn above notch'],
+          [11, 110, -4, -13, 0.98, 1.00, 0, 2, 1, 0.10, 134, 15, 0, 'z:2 TRUE 3D back-turn!'],
+          [12, 90, -6, -8, 1.00, 1.02, 0, 6, 1, 0, 132, 15, 0.28, 'z:6 steps forward over notch!'],
+          [14, 135, -6, 5, 1.14, 0.86, 0, 6, 1, 0, 132, 23, 0.62, 'z:6 PRECISION DETENT LOCK!'],
+          [15, 95, -6, -2, 0.99, 1.02, 0, 6, 1, 0, 132, 20, 0.44, 'z:6 stands tall on enamel'],
+          [18, 0, -6, 0, 1.00, 1.00, 0, 6, 1, 0, 132, 22, 0.50, 'z:6 zen precision perch'],
+        ],
+      },
+      before: {
+        name: 'Old Blue Haze (Before)',
+        short: 'Cold #7A82C4 · floppy card tilt',
+        sheet: 'clay',
+        tilt: '12\u00b0 floppy',
+        cardRx: 9, cardRy: 12, stampDip: 0,
+        recipe: 'RETIRED 10.5 LOOK: Cold #7A82C4 / cosmos blue glaze washed over warm porcelain, competing dark painted backdrops, and tilted trading-card frame.',
+        story: 'Mascot hovered detached above a tilted blue plastic card with zero front-face shadow grounding or warm Atelier kinship.',
+        tradeoff: 'Kept ONLY for honest 1-click A/B comparison so you immediately feel why purging blue haze & calming cards transformed the app.',
+        dropFrames: [5, 8, 10, 11], dropDur: 400, dropApex: -32, dropRing: '#7A82C4',
+        steps: [
+          [0, 100, -10, -18, 0.98, 0.98, 0, 6, 1, 0, 124, 14, 0, 'Before: detached above tilted card'],
+          [6, 150, -16, -26, 1.08, 1.08, 6, 6, 1, 0, 124, 14, 0, 'Before: cold #7A82C4 haze behind'],
+          [18, 0, -12, -20, 1.00, 1.00, 0, 6, 1, 0, 124, 14, 0, 'Before: hovering with no card shadow'],
+        ],
+      },
+    };
+
+    const ORDER = ['T1', 'T2', 'T3', 'T4', 'T5'];
+    let curVar = 'T1';
+    let curTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    let weaveTimers = { pomodoro: null, ultradian: null, '52_17': null };
+    let tourTimer = null;
+    let tourRunning = false;
+    let tourIdx = 0;
+    let m25TabActive = document.querySelector('.hub-panel[data-panel="minimal-25d"]').classList.contains('is-active');
+
+    function setCell(img, idx) {
+      if (!img) return;
+      const c = Math.max(0, Math.min(19, idx | 0));
+      img.style.transform = `translate3d(-${(c % 5) * 20}%, -${Math.floor(c / 5) * 25}%, 0)`;
+    }
+
+    function applyTabSvgTheme(t) {
+      const dark = t === 'dark';
+      const bg = document.getElementById('m25-tab-bg');
+      const act = document.getElementById('m25-tab-active');
+      const st = document.getElementById('m25-tab-stroke');
+      const sunSvg = document.getElementById('m25-theme-svg');
+      if (bg) bg.setAttribute('fill', dark ? 'rgba(22, 19, 16, 0.90)' : 'rgba(237, 231, 220, 0.88)');
+      if (act) act.setAttribute('fill', dark ? '#1E1A16' : '#FFFDF9');
+      if (st) st.setAttribute('stroke', dark ? '#EC633E' : '#E04F2E');
+      if (sunSvg) {
+        sunSvg.innerHTML = dark
+          ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+          : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+      }
+    }
+
+    function applyM25Theme(t) {
+      curTheme = t === 'dark' ? 'dark' : 'light';
+      m25Win.setAttribute('data-m25-theme', curTheme);
+      if (m25Scroller) m25Scroller.setAttribute('data-m25-theme', curTheme);
+      applyTabSvgTheme(curTheme);
+    }
+
+    function updateStatus(text, isFront) {
+      const lbl = document.getElementById('m25-z-label');
+      const dot = document.getElementById('m25-z-dot');
+      if (lbl) lbl.textContent = text;
+      if (dot) {
+        dot.classList.toggle('is-front', !!isFront);
+        dot.classList.toggle('is-behind', !isFront);
+      }
+    }
+
+    function resetActor(mode) {
+      if (weaveTimers[mode]) { clearTimeout(weaveTimers[mode]); weaveTimers[mode] = null; }
+      const wrap = m25Win.querySelector(`.tm-wrap[data-mode="${mode}"]`);
+      const actor = m25Win.querySelector(`[data-m25-actor="${mode}"]`);
+      const rim = m25Win.querySelector(`[data-m25-rim="${mode}"]`);
+      const fsh = m25Win.querySelector(`[data-m25-fshadow="${mode}"]`);
+      const card = wrap ? wrap.querySelector('.tm-card') : null;
+      if (wrap) { wrap.classList.remove('is-weaving', 'is-detent'); }
+      if (actor) {
+        actor.classList.remove('is-front', 'is-visible');
+        actor.style.opacity = '0';
+        actor.style.transform = 'translate3d(0px, 26px, 0px) scale(0.90, 0.90)';
+      }
+      if (rim) rim.style.opacity = '0';
+      if (fsh) fsh.style.opacity = '0';
+      if (card) card.style.transform = '';
+    }
+
+    function applyWeavePose(mode, stepIdx) {
+      const v = VARIANTS[curVar];
+      const step = v.steps[Math.max(0, Math.min(v.steps.length - 1, stepIdx))];
+      if (!step) return;
+      const [f, , tx, ty, sx, sy, rot, z, op, rimOp, fx, fy, fop, beat] = step;
+      const wrap = m25Win.querySelector(`.tm-wrap[data-mode="${mode}"]`);
+      const actor = m25Win.querySelector(`[data-m25-actor="${mode}"]`);
+      const img = m25Win.querySelector(`[data-m25-img="${mode}"]`);
+      const rim = m25Win.querySelector(`[data-m25-rim="${mode}"]`);
+      const fsh = m25Win.querySelector(`[data-m25-fshadow="${mode}"]`);
+      const card = wrap ? wrap.querySelector('.tm-card') : null;
+      if (!actor || !img) return;
+
+      setCell(img, f);
+      actor.classList.add('is-visible');
+      actor.classList.toggle('is-front', z >= 6);
+      actor.style.opacity = String(op);
+      actor.style.transform = `translate3d(${tx}px, ${ty}px, ${z >= 6 ? 18 : -8}px) rotate(${rot}deg) scale(${sx}, ${sy})`;
+
+      if (rim) {
+        rim.style.opacity = String(rimOp);
+        rim.style.transform = `translate3d(${tx * 0.25}px, 0px, 0) scale(${(0.9 + rimOp).toFixed(2)}, 1)`;
+      }
+      if (fsh) {
+        fsh.style.opacity = String(fop);
+        const fScaleX = Math.max(0.45, Math.min(1.45, 0.78 + (sx - 1) * 1.1 + fop * 0.35));
+        const fScaleY = Math.max(0.40, Math.min(1.25, 0.65 + fop * 0.45));
+        fsh.style.transform = `translate3d(${fx}px, ${fy}px, 0) scale(${fScaleX.toFixed(2)}, ${fScaleY.toFixed(2)})`;
+      }
+      if (card) {
+        if (curVar === 'T3' && (f === 13 || f === 14)) {
+          card.style.transform = `translateY(${v.stampDip}px)`;
+        } else if (curVar === 'T5' && f === 14) {
+          card.style.transform = `translateY(${v.stampDip}px)`;
+          if (wrap) wrap.classList.add('is-detent');
+        } else if (curVar !== 'before') {
+          card.style.transform = '';
+          if (wrap) wrap.classList.remove('is-detent');
+        }
+      }
+      if (mode === 'pomodoro' || (wrap && wrap.classList.contains('is-weaving'))) {
+        updateStatus(`${curVar} \u00b7 ${beat}`, z >= 6);
+      }
+    }
+
+    function playWeave(mode) {
+      const target = mode || 'pomodoro';
+      ['pomodoro', 'ultradian', '52_17'].forEach(m => { if (m !== target) resetActor(m); });
+      if (weaveTimers[target]) { clearTimeout(weaveTimers[target]); weaveTimers[target] = null; }
+      const wrap = m25Win.querySelector(`.tm-wrap[data-mode="${target}"]`);
+      if (wrap) wrap.classList.add('is-weaving');
+      const v = VARIANTS[curVar];
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        applyWeavePose(target, v.steps.length - 1);
+        return;
+      }
+      let i = 0;
+      function runStep() {
+        if (!m25TabActive || document.hidden) return;
+        applyWeavePose(target, i);
+        const hold = v.steps[i][1];
+        i++;
+        if (i < v.steps.length && hold > 0) {
+          weaveTimers[target] = setTimeout(runStep, hold);
+        }
+      }
+      runStep();
+    }
+
+    function renderMatrix() {
+      const mx = document.getElementById('m25-matrix');
+      if (!mx) return;
+      const keys = ['T1', 'T2', 'T3', 'T4', 'T5', 'before'];
+      mx.innerHTML = keys.map(k => {
+        const v = VARIANTS[k];
+        return `<button type="button" class="m25-mx-tile ${k === curVar ? 'is-active' : ''}" data-mx-var="${k}">
+          <strong>${k === 'before' ? 'BEFORE' : k}</strong>
+          <span>${v.name}</span>
+          <small>${v.short}</small>
+        </button>`;
+      }).join('');
+      mx.querySelectorAll('[data-mx-var]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          setVariant(btn.dataset.mxVar, true);
+        });
+      });
+    }
+
+    function setVariant(code, autoPlayWeave) {
+      if (!VARIANTS[code]) return;
+      curVar = code;
+      const v = VARIANTS[code];
+      m25Win.setAttribute('data-m25-variant', code);
+      document.querySelectorAll('[data-m25-var]').forEach(b => b.classList.toggle('is-active', b.dataset.m25Var === code));
+      document.querySelectorAll('[data-mx-var]').forEach(b => b.classList.toggle('is-active', b.dataset.mxVar === code));
+
+      const subs = SUBS[code] || SUBS.default;
+      ['pomodoro', 'ultradian', '52_17'].forEach(m => {
+        resetActor(m);
+        const img = m25Win.querySelector(`[data-m25-img="${m}"]`);
+        if (img) img.src = SHEETS[v.sheet];
+        const sub = m25Win.querySelector(`[data-m25-sub="${m}"]`);
+        if (sub) sub.textContent = subs[m];
+      });
+
+      document.getElementById('m25-sheet-label').textContent = code === 'before'
+        ? 'Cold #7A82C4 haze \u00b7 floppy card tilt (A/B Before)'
+        : `${SHEET_LABELS[v.sheet]} Sheet \u00b7 ${v.tilt} \u00b7 0 live blur`;
+      document.getElementById('m25-eli-badge').textContent = code === 'before' ? 'Before' : code;
+      document.getElementById('m25-eli-tilt').textContent = v.tilt;
+      document.getElementById('m25-eli-sheet').textContent = SHEET_LABELS[v.sheet];
+      document.getElementById('m25-eli-title').textContent = v.name;
+      document.getElementById('m25-eli-recipe').textContent = v.recipe;
+      document.getElementById('m25-eli-story').textContent = v.story;
+      document.getElementById('m25-eli-tradeoff').textContent = v.tradeoff;
+      updateStatus(`${code === 'before' ? 'Before' : code} \u00b7 ${v.name} \u00b7 Hover or Click a Technique`, false);
+
+      if (autoPlayWeave) {
+        playWeave(code === 'T4' ? 'ultradian' : code === 'T2' ? '52_17' : 'pomodoro');
+      } else {
+        // Resting subtle peek on Pomodoro so the card feels immediately alive on arrival
+        applyWeavePose('pomodoro', 1);
+      }
+    }
+
+    function getDropPortal() {
+      let p = document.getElementById('m25-drop-portal');
+      if (!p) {
+        p = document.createElement('div');
+        p.id = 'm25-drop-portal';
+        p.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(p);
+      }
+      return p;
+    }
+
+    function triggerDrop(mode) {
+      const m = mode || 'pomodoro';
+      const v = VARIANTS[curVar];
+      const wrap = m25Win.querySelector(`.tm-wrap[data-mode="${m}"]`);
+      const q0 = document.getElementById('m25-qrow-0');
+      const pulse = document.getElementById('m25-qrow-pulse');
+      const pill = document.getElementById('m25-budget-pill');
+      if (!wrap || !q0) return;
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const card = wrap.querySelector('.tm-card');
+      if (card && typeof card.animate === 'function' && !reduced) {
+        card.animate([
+          { transform: 'translateY(0)' },
+          { transform: `translateY(${curVar === 'T3' ? 2.5 : 1.5}px)` },
+          { transform: 'translateY(0)' },
+        ], { duration: 180, easing: 'ease-out' });
+      }
+      if (reduced) {
+        updateStatus(`${curVar} \u00b7 Dropped into UP NEXT #1`, true);
+        return;
+      }
+
+      const src = wrap.getBoundingClientRect();
+      const dst = q0.getBoundingClientRect();
+      const x0 = src.right - 36, y0 = src.top + 4;
+      const x1 = dst.left + (curVar === 'T3' ? 84 : dst.width * 0.72), y1 = dst.top + 20;
+      const mx = (x0 + x1) * 0.5, my = Math.min(y0, y1) + v.dropApex;
+
+      const portal = getDropPortal();
+      // Cap concurrent pooled actors at 3
+      while (portal.children.length > 5) portal.firstElementChild.remove();
+
+      const actor = document.createElement('span');
+      actor.className = 'm25-p-actor';
+      const img = document.createElement('img');
+      img.className = 'tm-sheet-strip';
+      img.src = SHEETS[v.sheet];
+      img.draggable = false;
+      setCell(img, v.dropFrames[1]);
+      actor.appendChild(img);
+      portal.appendChild(actor);
+
+      setTimeout(() => setCell(img, v.dropFrames[2]), Math.round(v.dropDur * 0.48));
+      setTimeout(() => setCell(img, v.dropFrames[3]), Math.round(v.dropDur * 0.80));
+
+      const anim = actor.animate([
+        { transform: `translate3d(${x0 - 28}px, ${y0 - 28}px, 0) scale(0.95)`, opacity: 1 },
+        { transform: `translate3d(${mx - 28}px, ${my - 28}px, 0) scale(1.12)`, opacity: 1, offset: 0.46 },
+        { transform: `translate3d(${x1 - 28}px, ${y1 - 28}px, 0) scale(1.16, 0.82)`, opacity: 1, offset: 0.88 },
+        { transform: `translate3d(${x1 - 28}px, ${y1 - 22}px, 0) scale(0.84)`, opacity: 0 },
+      ], { duration: v.dropDur, easing: curVar === 'T5' ? 'cubic-bezier(0.32, 0.04, 0.55, 1)' : 'cubic-bezier(0.22, 0.85, 0.36, 1)' });
+      anim.onfinish = () => actor.remove();
+
+      updateStatus(`${curVar} \u00b7 Drop arc \u2192 UP NEXT #1`, true);
+
+      setTimeout(() => {
+        if (typeof q0.animate === 'function') {
+          q0.animate([
+            { transform: 'translateY(0)' },
+            { transform: `translateY(${curVar === 'T5' ? 1.2 : 2.5}px)` },
+            { transform: 'translateY(-0.5px)' },
+            { transform: 'translateY(0)' },
+          ], { duration: 280, easing: 'ease-out' });
+        }
+        const ring = document.createElement('span');
+        ring.className = 'm25-p-ring';
+        ring.style.setProperty('--p-col', v.dropRing);
+        portal.appendChild(ring);
+        const ra = ring.animate([
+          { transform: `translate3d(${x1 - 23}px, ${y1 - 23}px, 0) scale(0.3, 0.2)`, opacity: 0.9 },
+          { transform: `translate3d(${x1 - 23}px, ${y1 - 23}px, 0) scale(1.65, 0.65)`, opacity: 0 },
+        ], { duration: 400, easing: 'ease-out' });
+        ra.onfinish = () => ring.remove();
+
+        if (pulse && typeof pulse.animate === 'function') {
+          pulse.style.boxShadow = `inset 0 0 0 1.5px ${v.dropRing}`;
+          pulse.animate([{ opacity: 0 }, { opacity: 0.9, offset: 0.22 }, { opacity: 0 }], { duration: 440 });
+        }
+        if (pill) {
+          pill.classList.add('is-pulse');
+          setTimeout(() => pill.classList.remove('is-pulse'), 320);
+        }
+      }, Math.round(v.dropDur * 0.85));
+    }
+
+    function stopTour() {
+      tourRunning = false;
+      if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+      const tb = document.getElementById('m25-tour-btn');
+      if (tb) { tb.textContent = 'Auto-Demo Tour'; tb.classList.remove('is-active'); }
+    }
+
+    function toggleTour() {
+      if (tourRunning) { stopTour(); return; }
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tourRunning = true;
+      const tb = document.getElementById('m25-tour-btn');
+      if (tb) { tb.textContent = 'Stop Tour'; tb.classList.add('is-active'); }
+      tourIdx = Math.max(0, ORDER.indexOf(curVar));
+      setVariant(ORDER[tourIdx], true);
+      if (reduced) return;
+      tourTimer = setInterval(() => {
+        if (!tourRunning || !m25TabActive || document.hidden || document.documentElement.getAttribute('data-studio-state') !== 'unlocked') {
+          stopTour();
+          return;
+        }
+        tourIdx = (tourIdx + 1) % ORDER.length;
+        setVariant(ORDER[tourIdx], true);
+      }, 2400);
+    }
+
+    // Wire Variant buttons, controls, hovers & clicks
+    document.querySelectorAll('[data-m25-var]').forEach(btn => {
+      btn.addEventListener('click', () => { stopTour(); setVariant(btn.dataset.m25Var, true); });
+    });
+    document.getElementById('m25-theme-btn').addEventListener('click', () => {
+      FlowHub.applyTheme(curTheme === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('m25-win-theme-btn').addEventListener('click', () => {
+      FlowHub.applyTheme(curTheme === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('m25-weave-btn').addEventListener('click', () => {
+      stopTour();
+      playWeave('pomodoro');
+    });
+    document.getElementById('m25-drop-btn').addEventListener('click', () => {
+      stopTour();
+      triggerDrop('pomodoro');
+    });
+    document.getElementById('m25-tour-btn').addEventListener('click', toggleTour);
+
+    m25Win.querySelectorAll('.tm-wrap').forEach(btn => {
+      const mode = btn.dataset.mode;
+      btn.addEventListener('pointerenter', () => { stopTour(); playWeave(mode); });
+      btn.addEventListener('click', () => { stopTour(); triggerDrop(mode); });
+    });
+
+    // Sync global Hub theme toggle bidirectionally
+    new MutationObserver(() => {
+      const t = document.documentElement.getAttribute('data-theme');
+      applyM25Theme(t === 'dark' ? 'dark' : 'light');
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    document.addEventListener('hub:tab-change', e => {
+      m25TabActive = e.detail && e.detail.tab === 'minimal-25d';
+      if (!m25TabActive) stopTour();
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopTour(); });
+    window.addEventListener('pagehide', stopTour);
+
+    renderMatrix();
+    applyM25Theme(curTheme);
+    setVariant('T1', false);
+
+    // Non-invasive UI inspection hook for automated visual verification
+    window.__m25Lab = {
+      setVariant: (v, play) => { stopTour(); setVariant(v, !!play); },
+      setTheme: t => FlowHub.applyTheme(t),
+      freezePose: (mode, stepIdx) => {
+        stopTour();
+        const m = mode || 'pomodoro';
+        if (weaveTimers[m]) { clearTimeout(weaveTimers[m]); weaveTimers[m] = null; }
+        const wrap = m25Win.querySelector(`.tm-wrap[data-mode="${m}"]`);
+        if (wrap) wrap.classList.add('is-weaving');
+        applyWeavePose(m, stepIdx);
+      },
+      triggerDrop: mode => triggerDrop(mode || 'pomodoro'),
+    };
+  }
 })();
 </script>
 </body>
